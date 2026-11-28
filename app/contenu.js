@@ -179,6 +179,8 @@ async function noterLecon(q, juste) {
 
 /* ---------------------------------------------------------------- Fiches médicaments */
 const chargerMedicaments = () => contenu("medicaments", tout("medicaments", "*", "nom"));
+/* Identifiant utilisé par l'appli dans la progression (famille|nom) */
+const cleMed = (m) => `${m.famille}|${m.nom}`;
 
 async function vueMedicaments(zone, route) {
   const meds = await chargerMedicaments();
@@ -203,7 +205,7 @@ async function vueMedicaments(zone, route) {
     const n = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     const liste = meds.filter((m) => (!filtre || m.famille === filtre) && (!q || n(m.nom).includes(q) || n(m.classe).includes(q) || (m.noms_commerciaux || []).some((x) => n(x).includes(q))));
     $("#liste-med").innerHTML = liste.slice(0, 200).map((m) => `<a href="#/revision/medicaments/${encodeURIComponent(m.id)}" data-verrou="${libre(m) ? "" : "1"}">
-      <span class="num" style="background:${appris.has(m.id) ? "#34C759" : "#0D7340"}">${appris.has(m.id) ? "✓" : esc(m.nom[0])}</span>
+      <span class="num" style="background:${appris.has(cleMed(m)) ? "#34C759" : "#0D7340"}">${appris.has(cleMed(m)) ? "✓" : esc(m.nom[0])}</span>
       <span style="flex:1;min-width:0"><div class="t">${esc(m.nom)}</div><div class="s">${esc(m.classe)}${m.noms_commerciaux?.length ? " · " + esc(m.noms_commerciaux.slice(0, 3).join(", ")) : ""}</div></span>${cadenas(libre(m))}</a>`).join("")
       || '<div class="vide">Aucun médicament trouvé.</div>';
     $("#liste-med").querySelectorAll('[data-verrou="1"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); paywall("Cette fiche"); }));
@@ -218,8 +220,8 @@ function estMedicamentDuJour(meds, m) {
   return meds[(d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % meds.length] === m;
 }
 function ficheMedicament(zone, m) {
-  const difficile = etat.progression.medicaments_difficiles.includes(m.id);
-  const appris = etat.progression.fiches_apprises.includes(m.id);
+  const difficile = etat.progression.medicaments_difficiles.includes(cleMed(m));
+  const appris = etat.progression.fiches_apprises.includes(cleMed(m));
   const bloc = (ic, titre, texte, cls = "") => (texte ? `<div class="carte bloc-fiche ${cls}"><h3>${ic} ${titre}</h3><div class="md">${md(texte)}</div></div>` : "");
   zone.innerHTML = `<a class="retour" href="#/revision/medicaments">‹ Fiches médicaments</a>
     <div class="fiche-tete"><span class="lecon-emoji">💊</span><div><div class="sur">${esc(m.famille || "")}</div><h1>${esc(m.nom)}</h1>
@@ -235,16 +237,16 @@ function ficheMedicament(zone, m) {
       ${bloc("⛔", "Contre-indications", m.contre_indications, "alerte")}
       ${bloc("🔀", "Interactions", m.interactions)}
     </div>${m.source ? `<p class="petit-gris">Source : ${esc(m.source)}</p>` : ""}`;
-  $("#b-appris").addEventListener("click", () => { basculerDansListe("fiches_apprises", m.id); ficheMedicament(zone, m); });
+  $("#b-appris").addEventListener("click", () => { basculerDansListe("fiches_apprises", cleMed(m)); ficheMedicament(zone, m); });
   $("#b-diff").addEventListener("click", () => {
     if (!estPremium()) return paywall("La liste à réviser");
-    basculerDansListe("medicaments_difficiles", m.id); ficheMedicament(zone, m);
+    basculerDansListe("medicaments_difficiles", cleMed(m)); ficheMedicament(zone, m);
   });
 }
 async function vueDifficiles(zone) {
   if (!estPremium()) { location.hash = "#/revision"; return paywall("La liste à réviser"); }
   const meds = await chargerMedicaments();
-  const liste = meds.filter((m) => etat.progression.medicaments_difficiles.includes(m.id));
+  const liste = meds.filter((m) => etat.progression.medicaments_difficiles.includes(cleMed(m)));
   zone.innerHTML = `<a class="retour" href="#/revision">‹ Révision</a>${entete("Aujourd'hui", "Liste à réviser", "Les médicaments que tu as marqués comme difficiles.", "#FF9500")}
     ${liste.length ? `<div class="carte sans-pad liste-cours">${liste.map((m) => `<a href="#/revision/medicaments/${encodeURIComponent(m.id)}"><span class="num" style="background:#FF9500">🔖</span><span><div class="t">${esc(m.nom)}</div><div class="s">${esc(m.classe)}</div></span></a>`).join("")}</div>`
       : '<div class="carte vide">Ta liste est vide. Sur une fiche médicament, touche « À réviser » pour l\'ajouter ici.</div>'}`;

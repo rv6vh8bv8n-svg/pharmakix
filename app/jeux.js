@@ -175,7 +175,7 @@ async function vueQuizMedicaments(zone) {
   });
 }
 const qMed = (m, enonce, reponses, bonne, explication) =>
-  ({ id: m.id, enonce, reponses, bonnes: [bonne], type: "qcm", explication: explication || "", cours: m.famille || "Médicaments", cle: "med|" + m.id, med: m.id });
+  ({ id: m.id, enonce, reponses, bonnes: [bonne], type: "qcm", explication: explication || "", cours: m.famille || "Médicaments", cle: "med|" + m.id, med: m.nom });
 function noterMedicament(q, juste) {
   if (!juste && q.med && !etat.progression.medicaments_rates.includes(q.med)) majProgression({ medicaments_rates: [...etat.progression.medicaments_rates, q.med].slice(-200) });
 }

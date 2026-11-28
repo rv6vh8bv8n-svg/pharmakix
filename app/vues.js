@@ -134,7 +134,7 @@ function brancherCoquille() {
 const tuile = ({ href, id, titre, detail, icone, couleur, libre = true }) =>
   `<${href ? `a href="${href}"` : `button type="button" ${id ? `id="${id}"` : ""}`} class="tuile" style="--c:${couleur}">
     <span class="tuile-ic">${icone}</span><span class="tuile-txt"><b>${titre}</b><small>${detail}</small></span>${cadenas(libre)}</${href ? "a" : "button"}>`;
-const titreSection = (texte, icone, couleur = "var(--vert)") => `<h2 class="section-titre" style="--c:${couleur}"><span>${icone}</span>${texte}</h2>`;
+const titreSection = (texte, icone, couleur = "var(--accent-txt)") => `<h2 class="section-titre" style="--c:${couleur}"><span>${icone}</span>${texte}</h2>`;
 const entete = (sur, titre, texte = "", couleur) => `<div class="entete-page"><div class="sur" ${couleur ? `style="color:${couleur}"` : ""}>${sur}</div><h1>${titre}</h1>${texte ? `<p>${texte}</p>` : ""}</div>`;
 
 /* ---------------------------------------------------------------- Accueil */
