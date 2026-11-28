@@ -323,34 +323,26 @@ async function enregistrerPrenom(prenom) {
 }
 
 /* ---------------------------------------------------------------- Choix des études */
-function vueChoixEtudes(pourProfil = false) {
+function vueChoixEtudes() {
   const p = etat.profil;
   return `<div class="auth"><section class="auth-vitrine"><div class="logo"><img src="../logo.svg" alt="">PharmaKix</div>
-    <div><h1>Plus qu'une étape.</h1><ul><li>On t'affiche les matières de ton année</li><li>Le défi du jour suit ton semestre</li></ul></div><small></small></section>
-    <section class="auth-panneau"><div class="auth-carte"><div class="logo-mobile"><img src="../logo.svg" alt="">PharmaKix</div>
-      <h2>${p.prenom ? "Bienvenue " + esc(p.prenom) + " !" : "Bienvenue !"}</h2><p class="sous">En quelle année es-tu ?</p>
-      <div class="choix-annees">${ANNEES.map((a) => `<button type="button" data-annee="${esc(a)}" class="${p.annee_etudes === a ? "actif" : ""}">${esc(a)}</button>`).join("")}</div>
-      <div class="champ"><label for="fac">Faculté</label><select id="fac"><option value="">Choisis ta faculté</option>
-        ${FACULTES.map((f) => `<option ${p.faculte === f ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></div>
-      <div id="msg-etudes"></div><button class="bouton" id="valider-etudes">Continuer</button></div></section></div>`;
+    <div><h1>Plus qu'une étape.</h1><ul><li>On t'affiche les matières de ton année</li><li>Le défi du jour suit ton semestre</li><li>Tu es classé(e) avec ta promo</li></ul></div><small></small></section>
+    <section class="auth-panneau"><div class="auth-carte large"><div class="logo-mobile"><img src="../logo.svg" alt="">PharmaKix</div>
+      <h2>${p.prenom ? "Bienvenue " + esc(p.prenom) + " !" : "Bienvenue !"}</h2><p class="sous">Dis-nous où tu en es pour personnaliser ton espace.</p>
+      <div id="ce-etudes">${selecteurEtudes(p.annee_etudes, p.faculte)}</div>
+      <div id="msg-etudes"></div><button class="bouton" id="valider-etudes" style="margin-top:16px">Continuer</button></div></section></div>`;
 }
 function brancherChoixEtudes() {
-  let choix = etat.profil.annee_etudes || "";
-  document.querySelectorAll("[data-annee]").forEach((b) => b.addEventListener("click", () => {
-    choix = b.dataset.annee;
-    document.querySelectorAll("[data-annee]").forEach((x) => x.classList.toggle("actif", x === b));
-  }));
+  const valeurs = { annee: etat.profil.annee_etudes || "", faculte: etat.profil.faculte || "" };
+  brancherSelecteurEtudes($("#ce-etudes"), valeurs);
   $("#valider-etudes").addEventListener("click", async () => {
-    const fac = $("#fac").value;
-    if (!choix || !fac) { $("#msg-etudes").innerHTML = '<div class="message erreur">Choisis ton année et ta faculté.</div>'; return; }
-    await sb.from("profils").update({ annee_etudes: choix, faculte: fac }).eq("id", etat.session.user.id);
-    etat.profil.annee_etudes = choix; etat.profil.faculte = fac;
-    etat.annee = numeroAnnee(choix); localStorage.setItem("coursAnnee", etat.annee);
+    if (!valeurs.annee || !valeurs.faculte) { $("#msg-etudes").innerHTML = '<div class="message erreur" style="margin-top:12px">Choisis ton année et ta faculté.</div>'; return; }
+    await sb.from("profils").update({ annee_etudes: valeurs.annee, faculte: valeurs.faculte }).eq("id", etat.session.user.id);
+    etat.profil.annee_etudes = valeurs.annee; etat.profil.faculte = valeurs.faculte;
+    etat.annee = numeroAnnee(valeurs.annee); localStorage.setItem("coursAnnee", etat.annee);
     rendre();
   });
 }
-
-/* ---------------------------------------------------------------- Accueil */
 
 function uesDeLAnnee(annee, semestre) {
   const avecCours = new Set(etat.resumes.map((r) => r.ue_id));
@@ -480,7 +472,8 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
       ${nbJamais && b.faites ? `<button class="raccourci" id="go-new"><span>✦</span>Les ${nbJamais} jamais faite${nbJamais > 1 ? "s" : ""}</button>` : ""}</div>` : ""}
     <h2 class="section-titre" style="--c:var(--accent-txt)"><span>🧰</span>Pour réviser ce cours</h2>
     <div class="outils-grille">
-      ${outil(fiche, `href="fiches/fiche-${k}.pdf" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF")}
+      ${fiche ? outil(true, `href="fiches/fiche-${k}.pdf" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF")
+        : `<div id="fiche-stockage">${outil(false, "", "📄", "Fiche du cours", "L'essentiel du cours, en PDF")}</div>`}
       ${outil(nbFlash > 0, 'id="flash" type="button"', "🃏", "Flashcards", nbFlash ? `${nbFlash} notions clés à mémoriser` : "Les notions clés à mémoriser")}
       ${outil(true, `href="#/cours/${ueId}/classement"`, "🏆", "Classement", "Les meilleurs de la matière")}
     </div>`;
@@ -514,6 +507,13 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
     $("#go-new")?.addEventListener("click", () => lancer((q) => !etat.suivis[q.cle], 0, "Questions jamais faites"));
   }
   $("#pw")?.addEventListener("click", () => paywall("Ce cours"));
+  // Fiches rangées dans le stockage Supabase (dossier privé « fiches ») : lien temporaire d'une heure
+  if (!fiche) {
+    sb.storage.from("fiches").createSignedUrl(`fiche-${k}.pdf`, 3600).then(({ data }) => {
+      if (!data?.signedUrl || !$("#fiche-stockage")) return;
+      $("#fiche-stockage").innerHTML = outil(true, `href="${data.signedUrl}" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF");
+    }).catch(() => {});
+  }
   $("#flash")?.addEventListener("click", () => {
     if (r.premium && !etat.premium) return paywall("Les flashcards de ce cours");
     ouvrirFlashcards(r, t);

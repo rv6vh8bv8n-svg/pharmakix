@@ -168,6 +168,7 @@ async function vueAccueil(zone) {
       <a class="stat" href="#/cours/lecons"><span class="stat-ic" style="--c:#5856D6">📖</span><b>${etat.progression?.lecons_terminees.length || 0}</b><small>leçons terminées</small></a>
       <a class="stat" href="#/profil"><span class="stat-ic" style="--c:#FF9500">✓</span><b>${Object.keys(etat.suivis).length}</b><small>questions travaillées</small></a>
     </div>
+    ${carteObjectif()}
     ${derniere ? `<a class="carte continuer" href="#/cours/lecons/${encodeURIComponent(derniere.matiere)}/${encodeURIComponent(derniere.id)}">
       <span class="tuile-ic" style="--c:#0D7340">▶</span><span><small class="gris">Reprendre ta leçon</small><b>${esc(derniere.nom)}</b></span><span class="fin">›</span></a>` : ""}
     ${titreSection("Mes matières de fac", "🎓")}
@@ -175,6 +176,7 @@ async function vueAccueil(zone) {
     ${titreSection("Le saviez-vous ?", "💡", "#FF9500")}
     <div class="carte anecdote" id="anecdote"><div class="squelette"></div></div>`;
   $("#lancer-defi").addEventListener("click", lancerDefi);
+  brancherObjectif();
   const ues = uesDeLAnnee(etat.annee, semestreEnCours());
   $("#mes-matieres").innerHTML = ues.length ? ues.map(carteMatiere).join("") : `<div class="carte vide" style="grid-column:1/-1">Pas encore de QCM pour ton semestre. <a href="#/cours">Voir toutes les matières</a></div>`;
 
@@ -215,7 +217,8 @@ function vueCours(zone, route) {
 /* ---------------------------------------------------------------- Révision */
 async function vueRevision(zone, route) {
   const sous = { erreurs: vueErreurs, medicaments: vueMedicaments, memos: vueMemos, schemas: vueSchemas, glossaire: vueGlossaire,
-    fiches: vueFichesPratiques, calculatrice: vueCalculatrice, notes: vueNotes, difficiles: vueDifficiles };
+    fiches: vueFichesPratiques, calculatrice: vueCalculatrice, notes: vueNotes, difficiles: vueDifficiles,
+    structures: vueStructures, voies: vueVoies };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   const dues = Object.values(etat.suivis).filter(estDue);
   const nbErr = nombreErreurs();
@@ -235,6 +238,8 @@ async function vueRevision(zone, route) {
       ${tuile({ href: "#/revision/medicaments", titre: "Fiches médicaments", detail: "Mécanismes, posologies…", icone: "💊", couleur: "#0D7340" })}
       ${tuile({ href: "#/revision/memos", titre: "Mémos", detail: "Astuces pour retenir", icone: "🧠", couleur: "#AF52DE" })}
       ${tuile({ href: "#/revision/schemas", titre: "Schémas et tableaux", detail: "Pour visualiser", icone: "📊", couleur: "#30B0C7" })}
+      ${tuile({ href: "#/revision/structures", titre: "Structures chimiques", detail: "Reconnaître une molécule", icone: "⬡", couleur: "#5856D6" })}
+      ${tuile({ href: estPremium() ? "#/revision/voies" : null, id: "t-voies", titre: "Voies d'administration", detail: "12 voies expliquées", icone: "💉", couleur: "#007AFF", libre: estPremium() })}
       ${tuile({ href: "#/revision/fiches", titre: "Fiches conseil", detail: "Conseils, plantes, vaccins", icone: "🌿", couleur: "#34C759" })}
       ${tuile({ href: estPremium() ? "#/revision/glossaire" : null, id: "t-glo", titre: "Glossaire", detail: "Termes et abréviations", icone: "📚", couleur: "#007AFF", libre: estPremium() })}
     </div>
@@ -245,6 +250,7 @@ async function vueRevision(zone, route) {
     </div>`;
   $("#t-diff")?.addEventListener("click", () => paywall("La liste à réviser"));
   $("#t-glo")?.addEventListener("click", () => paywall("Le glossaire"));
+  $("#t-voies")?.addEventListener("click", () => paywall("Les voies d'administration"));
   $("#t-calc")?.addEventListener("click", () => paywall("La calculatrice de doses"));
   $("#revoir")?.addEventListener("click", async () => {
     const qs = await questionsParCles(dues.map((s) => s.cle));
@@ -254,13 +260,15 @@ async function vueRevision(zone, route) {
 
 /* ---------------------------------------------------------------- Quiz */
 function vueQuiz(zone, route) {
-  const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, duels: vueDuels, amis: vueAmis, groupes: vueGroupes };
+  const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, duels: vueDuels, amis: vueAmis, groupes: vueGroupes,
+    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   zone.innerHTML = `${entete("Quiz", "S'entraîner", "Des séries rapides pour ancrer tes connaissances.")}
     ${titreSection("Cours de fac", "🎓")}
     <div class="tuiles">
       ${tuile({ id: "q-annee", titre: "Série de mon année", detail: `20 questions · ${etat.annee ? etat.annee + "e année" : "toutes les années"}`, icone: "🎯", couleur: "#0D7340" })}
       ${tuile({ id: "q-defi", titre: "Défi du jour", detail: "5 questions, les mêmes pour tous", icone: "⚡", couleur: "#FF9500" })}
+      ${tuile({ href: "#/quiz/examen", titre: "Examen blanc", detail: "Chronométré, correction à la fin", icone: "📝", couleur: "#5856D6" })}
       ${tuile({ id: "q-faibles", titre: "Mes points faibles", detail: "Les cours où tu rates le plus", icone: "📉", couleur: "#FF3B30" })}
     </div>
     ${titreSection("Comptoir", "🧑‍⚕️", "#30B0C7")}
@@ -268,6 +276,8 @@ function vueQuiz(zone, route) {
       ${tuile({ href: "#/quiz/cas/ordonnance", titre: "Analyse d'ordonnances", detail: "Repère ce qui pose problème", icone: "📋", couleur: "#5856D6" })}
       ${tuile({ href: "#/quiz/cas/comptoir", titre: "Cas de comptoir", detail: "Conseiller, orienter", icone: "💬", couleur: "#30B0C7" })}
     </div>
+    ${titreSection("Officine", "🏥", "#D9404D")}
+    <div class="tuiles">${Object.entries(MODES).map(([k, m]) => tuile({ href: `#/quiz/officine/${k}`, titre: m.titre, detail: m.accroche, icone: m.icone, couleur: m.couleur })).join("")}</div>
     ${titreSection("Médicaments", "💊")}
     <div class="tuiles">
       ${tuile({ href: "#/quiz/medicaments", titre: "Trouver…", detail: "Classe, indication, mécanisme", icone: "🔎", couleur: "#0D7340" })}
@@ -480,16 +490,18 @@ async function supprimerCompte() {
 
 function vueProfilModifier(zone) {
   const p = etat.profil;
+  const valeurs = { annee: p.annee_etudes, faculte: p.faculte };
   zone.innerHTML = `<a class="retour" href="#/profil">‹ Profil</a>${entete("Mon compte", "Modifier mon profil")}
     <div class="carte formulaire">
       <div class="deux-col"><div class="champ"><label for="p-prenom">Prénom</label><input id="p-prenom" value="${esc(p.prenom)}"></div>
       <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" value="${esc(p.nom)}"></div></div>
-      <div class="deux-col"><div class="champ"><label for="p-annee">Année d'études</label><select id="p-annee">${ANNEES.map((a) => `<option ${p.annee_etudes === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div>
-      <div class="champ"><label for="p-fac">Faculté</label><select id="p-fac">${FACULTES.map((f) => `<option ${p.faculte === f ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></div></div>
-      <p class="petit-gris">Ton année sert à t'ouvrir les bons cours, à tirer le défi du jour et à te classer avec ta promo.</p>
-      <button class="bouton" id="p-ok" style="max-width:260px">Enregistrer</button></div>`;
+    </div>
+    <div class="carte formulaire" style="margin-top:14px" id="p-etudes">${selecteurEtudes(p.annee_etudes, p.faculte)}
+      <p class="petit-gris">Ton année sert à t'ouvrir les bons cours, à tirer le défi du jour et à te classer avec ta promo.</p></div>
+    <button class="bouton gros" id="p-ok" style="max-width:320px;margin-top:16px;--c:var(--vert)">Enregistrer</button>`;
+  brancherSelecteurEtudes($("#p-etudes"), valeurs);
   $("#p-ok").addEventListener("click", async () => {
-    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), annee_etudes: $("#p-annee").value, faculte: $("#p-fac").value };
+    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), annee_etudes: valeurs.annee, faculte: valeurs.faculte };
     const { error } = await sb.from("profils").update(maj).eq("id", etat.session.user.id);
     if (error) return toast("Enregistrement impossible.");
     Object.assign(etat.profil, maj);

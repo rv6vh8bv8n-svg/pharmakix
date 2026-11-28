@@ -19,19 +19,25 @@ async function chargerSemaine() {
   etat.semaine = { lundi, bonnes: data?.bonnes || 0, total: data?.total || 0 };
 }
 let minuterieSemaine = null;
+const enAttenteSemaine = { bonnes: 0, total: 0 };
 function noterSemaine(juste) {
+  compterJour();
   if (!etat.semaine) return;
   if (etat.semaine.lundi !== lundiParis()) etat.semaine = { lundi: lundiParis(), bonnes: 0, total: 0 };
   etat.semaine.total += 1;
   if (juste) etat.semaine.bonnes += 1;
+  enAttenteSemaine.total += 1;
+  if (juste) enAttenteSemaine.bonnes += 1;
   clearTimeout(minuterieSemaine);
   minuterieSemaine = setTimeout(envoyerSemaine, 3000);
 }
+/* On envoie seulement les nouvelles réponses : le serveur les ajoute (l'appli fait de même) */
 async function envoyerSemaine() {
-  const s = etat.semaine;
-  if (!s || !s.total || !etat.session) return;
-  await sb.from("scores_semaine").upsert({ user_id: etat.session.user.id, semaine: s.lundi, bonnes: s.bonnes, total: Math.min(s.total, 5000), maj: new Date().toISOString() },
-    { onConflict: "user_id,semaine" });
+  if (!enAttenteSemaine.total || !etat.session) return;
+  const lot = { ...enAttenteSemaine };
+  enAttenteSemaine.bonnes = 0; enAttenteSemaine.total = 0;
+  const { error } = await sb.rpc("ajouter_score_semaine", { p_bonnes: lot.bonnes, p_total: lot.total });
+  if (error) { enAttenteSemaine.bonnes += lot.bonnes; enAttenteSemaine.total += lot.total; }
 }
 window.addEventListener("pagehide", envoyerSemaine);
 
