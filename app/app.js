@@ -433,35 +433,86 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
   const k = cleCours(r);
   const nbFlash = etat.flashDispo[k] || 0;
   const fiche = FICHES_WEB.has(k);
+  const lignes = Object.values(etat.suivis).filter((s) => s.ue_id === ueId && s.partie_ordre === partie && s.cours_ordre === coursOrdre);
+  const nbErreurs = lignes.filter((s) => s.en_erreur).length;
+  const nbJamais = Math.max(0, b.total - b.faites);
+  const reussite = b.faites ? Math.round((b.justes / b.faites) * 100) : 0;
+  // Réglages retenus d'une visite à l'autre
+  const reglage = JSON.parse(localStorage.getItem("reglageSerie") || '{"nb":10,"type":"tous","ordre":"priorite"}');
+  const nbDispo = (type) => (type === "qcm" ? r.nb_qcm : type === "qrm" ? r.nb_qrm : b.total);
+
+  const outil = (actif, attrs, ic, titre, detail) => actif
+    ? `<${attrs.startsWith("href") ? "a" : "button"} class="outil-carte" ${attrs}><span class="outil-ic" style="--c:${t}">${ic}</span><span><b>${titre}</b><small>${detail}</small></span><span class="fleche">›</span></${attrs.startsWith("href") ? "a" : "button"}>`
+    : `<div class="outil-carte bientot"><span class="outil-ic">${ic}</span><span><b>${titre}</b><small>${detail}</small></span><span class="tag-bientot">Bientôt</span></div>`;
+
   zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a>
-    <div class="entete-page"><div class="sur" style="color:${t}">${esc(r.partie || u.nom)} · cours ${r.cours_ordre}</div><h1>${esc(r.cours)}</h1></div>
-    <div class="carte" style="--teinte:${t}">
-      <div class="ligne"><div><h3>QCM du cours</h3><p>${r.nb_qcm} QCM · ${r.nb_qrm} QRM${b.faites ? ` · ${b.justes}/${b.faites} justes à la dernière tentative` : ""}</p></div>
-        ${verrou ? '<span class="etiquette premium fin">Premium</span>' : ""}</div>
-      <div class="barre-prog"><span style="width:${b.pct}%;background:${t}"></span></div>
-      ${verrou ? `<p style="margin-top:14px">Ce cours fait partie de Premium. Le premier cours de chaque matière est gratuit ; Premium s'active depuis l'appli iPhone.</p>`
-        : `<div class="selecteur"><label>Questions :</label><select id="nb"><option>10</option><option>20</option><option value="0">Toutes</option></select>
-          <select id="type"><option value="tous">QCM et QRM</option><option value="qcm">QCM seulement</option><option value="qrm">QRM seulement</option></select>
-          <button class="bouton petit" id="go" style="background:${t}">Commencer</button></div>`}
+    <div class="cours-tete" style="--c:${t}"><span class="cours-num">${r.cours_ordre}</span><div>
+      <div class="sur" style="color:${t}">${esc(r.partie || u.nom)} · cours ${r.cours_ordre}</div><h1>${esc(r.cours)}</h1>
+      <div class="meta"><span>${b.total} questions</span><span>${r.nb_qcm} QCM</span><span>${r.nb_qrm} QRM</span>${r.premium ? "" : '<span class="gratuit">Gratuit</span>'}</div></div></div>
+    <div class="carte lanceur" style="--c:${t}">
+      <div class="lanceur-bilan">
+        <div class="anneau" style="--p:${b.pct}"><div><b>${b.pct} %</b><small>du cours fait</small></div></div>
+        <ul class="mini-stats">
+          <li><span class="pt" style="background:#34C759"></span><b>${reussite} %</b> de réussite</li>
+          <li><span class="pt" style="background:#FF3B30"></span><b>${nbErreurs}</b> erreur${nbErreurs > 1 ? "s" : ""} à reprendre</li>
+          <li><span class="pt" style="background:var(--trait)"></span><b>${nbJamais}</b> jamais faite${nbJamais > 1 ? "s" : ""}</li>
+        </ul>
+      </div>
+      ${verrou ? `<div class="lanceur-reglages verrouille"><span class="gros-cadenas">🔒</span><h3>Cours Premium</h3>
+          <p class="gris">Le premier cours de chaque matière est gratuit. Premium s'active depuis l'appli iPhone et fonctionne aussi ici.</p>
+          <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`
+      : `<div class="lanceur-reglages">
+          <div class="reglage"><span class="reglage-titre">Nombre de questions</span>
+            <div class="choix-pilules" id="r-nb">${[[10, "10"], [20, "20"], [0, `Toutes · ${b.total}`]].map(([v, n]) => `<button data-v="${v}" class="${reglage.nb === v ? "actif" : ""}">${n}</button>`).join("")}</div></div>
+          <div class="reglage"><span class="reglage-titre">Type de questions</span>
+            <div class="choix-pilules" id="r-type">${[["tous", "Toutes"], ["qcm", `QCM · ${r.nb_qcm}`], ["qrm", `QRM · ${r.nb_qrm}`]].map(([v, n]) => `<button data-v="${v}" class="${reglage.type === v ? "actif" : ""}" ${nbDispo(v) ? "" : "disabled"}>${n}</button>`).join("")}</div>
+            <small class="aide-reglage" id="aide-type"></small></div>
+          <div class="reglage"><span class="reglage-titre">Ordre</span>
+            <div class="choix-pilules" id="r-ordre">${[["priorite", "Nouvelles et ratées d'abord"], ["hasard", "Au hasard"]].map(([v, n]) => `<button data-v="${v}" class="${reglage.ordre === v ? "actif" : ""}">${n}</button>`).join("")}</div></div>
+          <button class="bouton gros" id="go" style="background:${t}"></button>
+        </div>`}
     </div>
-    <div class="outils">
-      ${fiche ? `<a class="carte outil" href="fiches/fiche-${k}.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><span><h3>Fiche du cours</h3><p>L'essentiel du cours, en PDF</p></span></a>`
-        : `<div class="carte outil bientot"><span class="ic">📄</span><span><h3>Fiche du cours</h3><p>${r.ue_id >= 37 && r.ue_id <= 40 ? "Dans l'appli iPhone" : "Bientôt"}</p></span></div>`}
-      ${nbFlash ? `<button class="carte outil" id="flash"><span class="ic">🃏</span><span><h3>Flashcards</h3><p>${nbFlash} notions clés</p></span></button>`
-        : `<div class="carte outil bientot"><span class="ic">🃏</span><span><h3>Flashcards</h3><p>Bientôt</p></span></div>`}
+    ${!verrou && (nbErreurs || (nbJamais && b.faites)) ? `<div class="raccourcis">
+      ${nbErreurs ? `<button class="raccourci" id="go-err"><span>↩︎</span>Refaire mes ${nbErreurs} erreur${nbErreurs > 1 ? "s" : ""}</button>` : ""}
+      ${nbJamais && b.faites ? `<button class="raccourci" id="go-new"><span>✦</span>Les ${nbJamais} jamais faite${nbJamais > 1 ? "s" : ""}</button>` : ""}</div>` : ""}
+    <h2 class="section-titre" style="--c:var(--accent-txt)"><span>🧰</span>Pour réviser ce cours</h2>
+    <div class="outils-grille">
+      ${outil(fiche, `href="fiches/fiche-${k}.pdf" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF")}
+      ${outil(nbFlash > 0, 'id="flash" type="button"', "🃏", "Flashcards", nbFlash ? `${nbFlash} notions clés à mémoriser` : "Les notions clés à mémoriser")}
+      ${outil(true, `href="#/cours/${ueId}/classement"`, "🏆", "Classement", "Les meilleurs de la matière")}
     </div>`;
-  $("#go")?.addEventListener("click", async () => {
-    const nb = Number($("#nb").value), type = $("#type").value;
-    let qs = await questionsDuCours(ueId, partie, coursOrdre);
-    if (type !== "tous") qs = qs.filter((q) => q.type === type);
-    if (!qs.length) return toast("Aucune question de ce type.");
-    // D'abord les questions jamais faites ou ratées, puis les autres
-    const rang = (q) => { const s = etat.suivis[q.cle]; return !s ? 0 : !s.derniere_correcte ? 1 : 2; };
-    qs = melanger(qs).sort((a, b) => rang(a) - rang(b));
-    lancerSerie({ titre: r.cours, questions: nb ? qs.slice(0, nb) : qs, couleur: t, nomCours: r.cours });
-  });
+
+  const majBouton = () => {
+    const nb = reglage.nb, dispo = nbDispo(reglage.type);
+    const n = nb ? Math.min(nb, dispo) : dispo;
+    $("#go").textContent = `Commencer · ${n} question${n > 1 ? "s" : ""}`;
+    $("#aide-type").textContent = reglage.type === "qrm" ? "QRM : plusieurs bonnes réponses possibles." : reglage.type === "qcm" ? "QCM : une seule bonne réponse." : "Un mélange de QCM et de QRM, comme à l'examen.";
+  };
+  const pilules = (id, cle, conv = (x) => x) => zone.querySelectorAll(`#${id} button`).forEach((btn) => btn.addEventListener("click", () => {
+    reglage[cle] = conv(btn.dataset.v);
+    localStorage.setItem("reglageSerie", JSON.stringify(reglage));
+    zone.querySelectorAll(`#${id} button`).forEach((x) => x.classList.toggle("actif", x === btn));
+    majBouton();
+  }));
+  const rang = (q) => { const s = etat.suivis[q.cle]; return !s ? 0 : !s.derniere_correcte ? 1 : 2; };
+  const lancer = async (filtre, nb, titre) => {
+    let qs = (await questionsDuCours(ueId, partie, coursOrdre)).filter(filtre);
+    if (!qs.length) return toast("Aucune question à proposer.");
+    qs = melanger(qs);
+    if (reglage.ordre === "priorite") qs.sort((a, c) => rang(a) - rang(c));
+    lancerSerie({ titre: titre || r.cours, questions: nb ? qs.slice(0, nb) : qs, couleur: t, nomCours: r.cours, melanger: false });
+  };
+  if (!verrou) {
+    if (!nbDispo(reglage.type)) reglage.type = "tous";
+    pilules("r-nb", "nb", Number); pilules("r-type", "type"); pilules("r-ordre", "ordre");
+    majBouton();
+    $("#go").addEventListener("click", () => lancer((q) => reglage.type === "tous" || q.type === reglage.type, reglage.nb));
+    $("#go-err")?.addEventListener("click", () => lancer((q) => etat.suivis[q.cle]?.en_erreur, 0, "Mes erreurs du cours"));
+    $("#go-new")?.addEventListener("click", () => lancer((q) => !etat.suivis[q.cle], 0, "Questions jamais faites"));
+  }
+  $("#pw")?.addEventListener("click", () => paywall("Ce cours"));
   $("#flash")?.addEventListener("click", () => {
-    if (r.premium && !etat.premium) return toast("Flashcards réservées à Premium.");
+    if (r.premium && !etat.premium) return paywall("Les flashcards de ce cours");
     ouvrirFlashcards(r, t);
   });
 }

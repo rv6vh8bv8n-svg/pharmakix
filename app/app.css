@@ -400,3 +400,55 @@ a.carte.continuer { display: flex; }
 .md p, .md li, .md td { font-size: 15.5px; color: var(--encre); }
 .carte .md p { margin: 8px 0; }
 .memo p, .anecdote p { color: var(--encre); }
+
+/* ---------- Page d'un cours : lanceur de série ---------- */
+.cours-tete { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+.cours-tete h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 850; margin: 4px 0 8px; }
+.cours-num { width: 56px; height: 56px; border-radius: 16px; background: var(--c); color: white; display: grid; place-items: center; font-size: 24px; font-weight: 900; flex-shrink: 0;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 35%, transparent); }
+.meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.meta span { font-size: 13px; font-weight: 650; color: var(--doux); background: var(--carte); border: 1px solid var(--trait); border-radius: 99px; padding: 3px 10px; }
+.meta .gratuit { color: var(--accent-txt); background: var(--vert-pale); border-color: transparent; }
+.lanceur { display: grid; grid-template-columns: 260px 1fr; gap: 0; padding: 0; overflow: hidden; }
+@media (max-width: 760px) { .lanceur { grid-template-columns: 1fr; } }
+.lanceur-bilan { padding: 24px; background: color-mix(in srgb, var(--c) 7%, var(--carte)); border-right: 1px solid var(--trait); display: grid; justify-items: center; align-content: center; gap: 18px; }
+@media (max-width: 760px) { .lanceur-bilan { border-right: 0; border-bottom: 1px solid var(--trait); grid-template-columns: auto 1fr; justify-items: start; align-items: center; } }
+.anneau { --p: 0; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--trait) 0); }
+.anneau > div { width: 106px; height: 106px; border-radius: 50%; background: var(--carte); display: grid; place-content: center; text-align: center; }
+.anneau b { font-size: 26px; font-weight: 900; }
+.anneau small { font-size: 12px; color: var(--doux); }
+@media (max-width: 760px) { .anneau { width: 104px; height: 104px; } .anneau > div { width: 82px; height: 82px; } .anneau b { font-size: 21px; } }
+.mini-stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 14px; color: var(--doux); }
+.mini-stats b { color: var(--encre); }
+.mini-stats .pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.lanceur-reglages { padding: 22px 24px; display: grid; gap: 18px; align-content: start; }
+.reglage { display: grid; gap: 8px; }
+.reglage-titre { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--doux); }
+.choix-pilules { display: flex; gap: 8px; flex-wrap: wrap; }
+.choix-pilules button { border: 1.5px solid var(--trait); background: var(--carte); border-radius: 12px; padding: 9px 16px; font-weight: 700; font-size: 15px;
+  transition: all .15s; color: var(--encre); }
+.choix-pilules button:hover:not(:disabled):not(.actif) { border-color: color-mix(in srgb, var(--c) 50%, var(--trait)); }
+.choix-pilules button.actif { background: var(--c); border-color: var(--c); color: white; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 30%, transparent); }
+.choix-pilules button:disabled { opacity: .4; cursor: default; }
+.aide-reglage { color: var(--doux); font-size: 13px; }
+.bouton.gros { padding: 16px; font-size: 17px; border-radius: 14px; box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 30%, transparent); }
+.lanceur-reglages.verrouille { text-align: center; justify-items: center; align-content: center; }
+.lanceur-reglages.verrouille .bouton { width: auto; }
+.gros-cadenas { font-size: 34px; }
+.raccourcis { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.raccourci { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--trait); background: var(--carte); border-radius: 99px; padding: 9px 16px; font-weight: 700; font-size: 14px; box-shadow: var(--ombre); }
+.raccourci span { color: var(--rouge); font-weight: 900; }
+.raccourci:hover { border-color: var(--vert-vif); }
+.outils-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.outil-carte { display: flex; align-items: center; gap: 12px; background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 14px 16px;
+  text-decoration: none; color: inherit; text-align: left; width: 100%; box-shadow: var(--ombre); transition: transform .12s, border-color .12s; }
+a.outil-carte:hover, button.outil-carte:hover { transform: translateY(-2px); border-color: var(--vert-vif); }
+.outil-carte b { display: block; font-size: 15.5px; }
+.outil-carte small { color: var(--doux); font-size: 13px; }
+.outil-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 21px; flex-shrink: 0; background: color-mix(in srgb, var(--c, #8E8E93) 14%, transparent); }
+.outil-carte .fleche { margin-left: auto; font-size: 22px; color: var(--doux); }
+.outil-carte.bientot { background: transparent; border-style: dashed; box-shadow: none; }
+.outil-carte.bientot .outil-ic { filter: grayscale(1); opacity: .6; background: var(--trait); }
+.outil-carte.bientot b { color: var(--doux); }
+.tag-bientot { margin-left: auto; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); background: var(--trait); padding: 4px 9px; border-radius: 99px; }
