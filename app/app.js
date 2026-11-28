@@ -194,32 +194,7 @@ function bilanCours(r) {
 }
 
 /* ---------------------------------------------------------------- Rendu principal */
-function rendre() {
-  const racine = $("#racine");
-  if (!etat.session) { racine.innerHTML = vueAuth(); brancherAuth(); return; }
-  if (!etat.pret) { racine.innerHTML = '<div class="chargement-page"><img src="../logo.svg" alt="" width="64" height="64"><p>Chargement de ton espace…</p></div>'; return; }
-  if (!numeroAnnee(etat.profil.annee_etudes) && !ANNEES.slice(5).includes(etat.profil.annee_etudes)) { racine.innerHTML = vueChoixEtudes(); brancherChoixEtudes(); return; }
-  const route = (location.hash.replace(/^#\/?/, "") || "accueil").split("/");
-  const onglet = route[0];
-  racine.innerHTML = coquille(onglet);
-  const zone = $(".principal");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil };
-  (vues[onglet] || vueAccueil)(zone, route.slice(1));
-  window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", () => { if (etat.session && etat.pret) rendre(); });
 
-function coquille(onglet) {
-  const dues = nombreDues();
-  const liens = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["profil", "Profil"]];
-  const lien = ([id, nom], cls) => `<a class="${cls} ${onglet === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}</a>`;
-  return `<div class="appli">
-    <aside class="barre-laterale"><div class="logo"><img src="../logo.svg" alt="">PharmaKix</div>
-      ${liens.map((l) => lien(l, "nav-lien")).join("")}
-      <div class="bas">Mêmes compte et progression que l'appli iPhone.</div></aside>
-    <main class="principal"></main>
-    <nav class="barre-bas">${liens.map((l) => lien(l, "")).join("")}</nav></div>`;
-}
 
 /* ---------------------------------------------------------------- Connexion */
 function vueAuth() {
@@ -373,31 +348,6 @@ function brancherChoixEtudes() {
 }
 
 /* ---------------------------------------------------------------- Accueil */
-function vueAccueil(zone) {
-  const prenom = etat.profil.prenom;
-  const h = new Date().getHours();
-  const salut = h < 5 || h >= 18 ? "Bonsoir" : "Bonjour";
-  const dues = nombreDues(), erreurs = nombreErreurs();
-  const repondues = Object.keys(etat.suivis).length;
-  const justes = Object.values(etat.suivis).filter((s) => s.derniere_correcte).length;
-  const defiFait = localStorage.getItem("defiFait") === new Date().toDateString();
-  zone.innerHTML = `
-    <div class="entete-page"><div class="sur">${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</div>
-      <h1>${salut}${prenom ? " " + esc(prenom) : ""} 👋</h1><p>${esc(etat.profil.annee_etudes)} · Semestre ${semestreEnCours()}</p></div>
-    <div class="carte carte-heros"><div class="sur" style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#3FD18A">Défi du jour</div>
-      <h3 style="font-size:22px;margin-top:4px">${defiFait ? "Défi réussi aujourd'hui ✓" : "5 questions, ton année, ton semestre"}</h3>
-      <p>${defiFait ? "Reviens demain pour un nouveau défi." : "Les mêmes questions pour tous les étudiants de ton année, toute la journée."}</p>
-      <button class="bouton" id="lancer-defi">${defiFait ? "Le refaire" : "Relever le défi"}</button></div>
-    <div class="grille" style="margin-top:14px">
-      <a class="carte" href="#/revision"><div class="chiffre">${dues}</div><h3>À revoir aujourd'hui</h3><p>Révision espacée</p></a>
-      <a class="carte" href="#/revision/erreurs"><div class="chiffre" style="color:var(--rouge)">${erreurs}</div><h3>Mes erreurs</h3><p>À réussir 2 fois de suite</p></a>
-      <div class="carte"><div class="chiffre">${repondues}</div><h3>Questions travaillées</h3><p>${repondues ? Math.round((justes / repondues) * 100) + " % de bonnes réponses" : "Lance ta première série"}</p></div>
-    </div>
-    <div class="titre-section">Mes matières</div><div class="grille" id="mes-matieres"></div>`;
-  $("#lancer-defi").addEventListener("click", lancerDefi);
-  const ues = uesDeLAnnee(etat.annee, semestreEnCours());
-  $("#mes-matieres").innerHTML = ues.length ? ues.map(carteMatiere).join("") : `<div class="carte vide" style="grid-column:1/-1">Pas encore de QCM pour ton semestre. <a href="#/cours">Voir toutes les matières</a></div>`;
-}
 
 function uesDeLAnnee(annee, semestre) {
   const avecCours = new Set(etat.resumes.map((r) => r.ue_id));
@@ -441,21 +391,6 @@ async function lancerDefi() {
 }
 
 /* ---------------------------------------------------------------- Cours */
-function vueCours(zone, route) {
-  if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
-  if (route[0]) return vueMatiere(zone, Number(route[0]), route[1] === "classement");
-  const annees = [...new Set(etat.ues.filter((u) => etat.resumes.some((r) => r.ue_id === u.id)).map((u) => u.annee))].sort();
-  const choix = etat.annee;
-  const sems = [1, 2].map((s) => ({ s, ues: uesDeLAnnee(choix, s) })).filter((x) => x.ues.length);
-  zone.innerHTML = `<div class="entete-page"><div class="sur">Cours de fac</div><h1>Matières</h1><p>Des QCM écrits à partir des cours, corrigés et expliqués.</p></div>
-    <div class="puces">${annees.map((a) => `<button class="puce ${a === choix ? "actif" : ""}" data-a="${a}">${a}<sup>e</sup> année</button>`).join("")}
-      <button class="puce ${!choix ? "actif" : ""}" data-a="0">Toutes</button></div>
-    ${choix ? sems.map((x) => `<div class="titre-section">Semestre ${x.s}</div><div class="grille">${x.ues.map(carteMatiere).join("")}</div>`).join("") || '<div class="vide">Pas encore de matière pour cette année.</div>'
-      : `<div class="grille">${uesDeLAnnee(0, 0).map(carteMatiere).join("")}</div>`}`;
-  zone.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
-    etat.annee = Number(b.dataset.a); localStorage.setItem("coursAnnee", etat.annee); rendre();
-  }));
-}
 
 function vueMatiere(zone, ueId, classement) {
   const u = ueParId(ueId);
@@ -544,21 +479,6 @@ async function vueClassement(zone, u) {
 }
 
 /* ---------------------------------------------------------------- Révision */
-async function vueRevision(zone, route) {
-  if (route[0] === "erreurs") return vueErreurs(zone);
-  const dues = Object.values(etat.suivis).filter(estDue);
-  zone.innerHTML = `<div class="entete-page"><div class="sur">Révision</div><h1>Réviser</h1><p>Les questions reviennent après 1, 3, 7, 14 puis 30 jours.</p></div>
-    <div class="carte carte-heros"><h3 style="font-size:22px">${dues.length ? `${dues.length} question${dues.length > 1 ? "s" : ""} à revoir aujourd'hui` : "Rien à revoir aujourd'hui 🎉"}</h3>
-      <p>${dues.length ? "Une bonne réponse fait passer la question au délai suivant." : "Tes questions ratées reviendront ici au bon moment."}</p>
-      ${dues.length ? '<button class="bouton" id="revoir">Commencer</button>' : ""}</div>
-    <div class="grille" style="margin-top:14px">
-      <a class="carte" href="#/revision/erreurs"><div class="chiffre" style="color:var(--rouge)">${nombreErreurs()}</div><h3>Mes erreurs</h3><p>Chaque question sort après 2 bonnes réponses d'affilée</p></a>
-      <a class="carte" href="#/cours"><div class="chiffre">📚</div><h3>Cours de fac</h3><p>Choisir une matière et un cours</p></a></div>`;
-  $("#revoir")?.addEventListener("click", async () => {
-    const qs = await questionsParCles(dues.map((s) => s.cle));
-    lancerSerie({ titre: "À revoir", questions: melanger(qs).slice(0, 30), couleur: "#0E9F5B" });
-  });
-}
 
 async function vueErreurs(zone) {
   const erreurs = Object.values(etat.suivis).filter((s) => s.en_erreur);
@@ -583,58 +503,11 @@ async function vueErreurs(zone) {
 }
 
 /* ---------------------------------------------------------------- Quiz */
-function vueQuiz(zone) {
-  zone.innerHTML = `<div class="entete-page"><div class="sur">Quiz</div><h1>S'entraîner</h1><p>Des séries rapides, tirées de tous les cours accessibles.</p></div>
-    <div class="grille">
-      <button class="carte" id="q-annee"><div class="chiffre">🎯</div><h3>Série de mon année</h3><p>20 questions de toutes les matières de ${etat.annee ? etat.annee + "e année" : "toutes les années"}</p></button>
-      <button class="carte" id="q-defi"><div class="chiffre">⚡</div><h3>Défi du jour</h3><p>5 questions, les mêmes pour tous aujourd'hui</p></button>
-      <a class="carte" href="#/revision/erreurs"><div class="chiffre">🔁</div><h3>Mes erreurs</h3><p>Refaire les questions ratées</p></a>
-    </div>
-    <div class="titre-section">Bientôt sur le web</div>
-    <div class="grille">${["Duels entre amis", "Vrai ou faux chrono", "Vérificateur d'ordonnance", "Modes officine"].map((n) =>
-      `<div class="carte outil bientot"><span class="ic">⏳</span><span><h3>${n}</h3><p>Disponible dans l'appli iPhone</p></span></div>`).join("")}</div>`;
-  $("#q-defi").addEventListener("click", lancerDefi);
-  $("#q-annee").addEventListener("click", async () => {
-    const ues = new Set(uesDeLAnnee(etat.annee, 0).map((u) => u.id));
-    const cours = melanger(etat.resumes.filter((r) => ues.has(r.ue_id) && (etat.premium || !r.premium))).slice(0, 8);
-    if (!cours.length) return toast("Aucune question accessible.");
-    toast("Préparation de la série…");
-    let qs = [];
-    for (const r of cours) qs = qs.concat(melanger(await questionsDuCours(r.ue_id, r.partie_ordre, r.cours_ordre)).slice(0, 4));
-    lancerSerie({ titre: "Série de mon année", questions: melanger(qs).slice(0, 20), couleur: "#0E9F5B" });
-  });
-}
 
 /* ---------------------------------------------------------------- Profil */
-function vueProfil(zone) {
-  const p = etat.profil;
-  zone.innerHTML = `<div class="entete-page"><div class="sur">Profil</div><h1>${esc(p.prenom || "Mon profil")}</h1><p>${esc(etat.session.user.email)}</p></div>
-    <div class="carte" style="max-width:560px">
-      <div class="champ"><label for="p-prenom">Prénom</label><input id="p-prenom" value="${esc(p.prenom)}"></div>
-      <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" value="${esc(p.nom)}"></div>
-      <div class="champ"><label for="p-annee">Année d'études</label><select id="p-annee">${ANNEES.map((a) => `<option ${p.annee_etudes === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div>
-      <div class="champ"><label for="p-fac">Faculté</label><select id="p-fac">${FACULTES.map((f) => `<option ${p.faculte === f ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></div>
-      <button class="bouton" id="p-ok">Enregistrer</button>
-    </div>
-    <div class="carte" style="max-width:560px;margin-top:14px"><h3>Abonnement</h3>
-      <p>${etat.premium ? "Premium actif ✓ — tous les cours sont débloqués." : "Version gratuite : le premier cours de chaque matière. Premium s'active depuis l'appli iPhone et fonctionne aussi ici."}</p></div>
-    <div style="max-width:560px;margin-top:14px;display:grid;gap:10px">
-      <button class="bouton secondaire" id="p-deco">Se déconnecter</button>
-      <a class="bouton discret" href="../aide.html" style="justify-content:flex-start">Aide et contact</a></div>`;
-  $("#p-ok").addEventListener("click", async () => {
-    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), annee_etudes: $("#p-annee").value, faculte: $("#p-fac").value };
-    const { error } = await sb.from("profils").update(maj).eq("id", etat.session.user.id);
-    if (error) return toast("Enregistrement impossible.");
-    Object.assign(etat.profil, maj);
-    etat.annee = numeroAnnee(maj.annee_etudes); localStorage.setItem("coursAnnee", etat.annee);
-    toast("Profil enregistré.");
-    rendre();
-  });
-  $("#p-deco").addEventListener("click", async () => { await envoyerSuivi(); await sb.auth.signOut(); });
-}
 
 /* ---------------------------------------------------------------- Série de QCM */
-function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours }) {
+function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours, onReponse }) {
   if (!questions.length) return toast("Aucune question disponible.");
   const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, ratees: [], termine: false };
   const couche = $("#couche");
@@ -651,7 +524,7 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
           <div class="actions-serie" style="justify-content:center">${s.ratees.length ? '<button class="bouton petit" id="refaire">Refaire mes erreurs</button>' : ""}
             <button class="bouton petit secondaire" id="x2">Terminer</button></div></div></div>`;
       $("#x").onclick = fermer; $("#x2").onclick = fermer;
-      $("#refaire")?.addEventListener("click", () => { couche.innerHTML = ""; lancerSerie({ titre, questions: [...s.ratees], couleur, nomCours }); });
+      $("#refaire")?.addEventListener("click", () => { couche.innerHTML = ""; lancerSerie({ titre, questions: [...s.ratees], couleur, nomCours, onReponse }); });
       return;
     }
     const qrm = q.type === "qrm";
@@ -682,14 +555,15 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         ${q.explication ? `<div style="margin-top:6px">${esc(q.explication)}</div>` : ""}
         <div style="margin-top:10px"><button class="lien-bouton" id="signaler">Signaler une erreur</button></div></div>`;
       $("#signaler").onclick = () => signaler(q, nomCours || q.cours);
-      $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length); } affiche(); };
+      $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length); finDeSerie(s.justes, s.liste.length); } affiche(); };
     } else {
       $("#valider").onclick = () => {
         const bonnes = new Set(q.bonnes);
         const juste = s.choix.size === bonnes.size && [...s.choix].every((k) => bonnes.has(k));
         s.valide = true; s.dernierJuste = juste;
         if (juste) s.justes += 1; else s.ratees.push(q);
-        noter(q, juste);
+        (onReponse || noter)(q, juste);
+        if (!juste) etat.serieSansFaute = false;
         affiche();
       };
     }
@@ -710,7 +584,7 @@ function signaler(q, lecon) {
   $("#sig-ok").onclick = async () => {
     const message = $("#sig-msg").value.trim();
     if (!message) return;
-    const { error } = await sb.from("signalements").insert({ lecon, element: q.enonce, message, question_id: q.id, ue_id: q.ue_id });
+    const { error } = await sb.from("signalements").insert({ lecon, element: q.enonce, message, question_id: typeof q.id === "number" ? q.id : null, ue_id: q.ue_id ?? null });
     fond.remove();
     toast(error ? "Envoi impossible, réessaie." : "Merci ! Ton signalement a été envoyé.");
   };
@@ -752,6 +626,7 @@ async function ouvrirFlashcards(r, couleur) {
 }
 
 /* ---------------------------------------------------------------- Démarrage */
+function demarrer() {
 sb.auth.onAuthStateChange((evenement, session) => {
   const avant = etat.session?.user?.id;
   etat.session = session;
@@ -767,10 +642,13 @@ sb.auth.onAuthStateChange((evenement, session) => {
   rendre();
   // Hors du rappel : Supabase recommande de ne pas attendre d'autres appels à l'intérieur
   setTimeout(async () => {
-    try { await chargerDonnees(); } catch (e) { console.error(e); toast("Certaines données n'ont pas pu être chargées."); }
+    try { await chargerDonnees(); await chargerExtras(); } catch (e) { console.error(e); toast("Certaines données n'ont pas pu être chargées."); }
     etat.profil = etat.profil || { prenom: "", nom: "", annee_etudes: "", faculte: "" };
+    etat.progression = etat.progression || { lecons_terminees: [], medicaments_difficiles: [], fiches_apprises: [], medicaments_rates: [], streak_jours: 1 };
+    etat.notes = etat.notes || {};
     etat.pret = true;
     if (!location.hash) location.hash = "#/accueil";
     rendre();
   }, 0);
 });
+}
