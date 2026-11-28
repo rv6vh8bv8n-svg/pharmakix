@@ -620,6 +620,7 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         s.valide = true; s.dernierJuste = juste;
         if (juste) s.justes += 1; else s.ratees.push(q);
         (onReponse || noter)(q, juste);
+        noterSemaine(juste);
         if (!juste) etat.serieSansFaute = false;
         affiche();
       };

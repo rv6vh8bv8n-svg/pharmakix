@@ -30,6 +30,7 @@ async function chargerExtras() {
   ]);
   etat.progression = prog.data || { lecons_terminees: [], medicaments_difficiles: [], fiches_apprises: [], streak_jours: 0, derniere_ouverture: null };
   for (const k of ["lecons_terminees", "medicaments_difficiles", "fiches_apprises", "medicaments_rates"]) etat.progression[k] = etat.progression[k] || [];
+  await chargerSemaine().catch(() => {});
   etat.notes = {};
   (notes.data || []).forEach((n) => (etat.notes[n.lecon] = n.texte));
   // Série de jours : un jour d'ouverture de plus si la dernière visite date d'hier
@@ -253,7 +254,7 @@ async function vueRevision(zone, route) {
 
 /* ---------------------------------------------------------------- Quiz */
 function vueQuiz(zone, route) {
-  const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps };
+  const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, duels: vueDuels, amis: vueAmis, groupes: vueGroupes };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   zone.innerHTML = `${entete("Quiz", "S'entraîner", "Des séries rapides pour ancrer tes connaissances.")}
     ${titreSection("Cours de fac", "🎓")}
@@ -275,10 +276,11 @@ function vueQuiz(zone, route) {
     ${titreSection("Défis", "🏆", "#FF9500")}
     <div class="tuiles">
       ${tuile({ href: "#/quiz/chrono", titre: "Vrai / Faux chrono", detail: "60 secondes, un maximum de bonnes réponses", icone: "⏱️", couleur: "#FF2D55" })}
-      ${tuile({ id: "q-duel", titre: "Duels entre amis", detail: "Dans l'appli iPhone", icone: "⚔️", couleur: "#8E8E93" })}
+      ${tuile({ href: "#/quiz/duels", titre: "Duels", detail: "Mêmes questions, le meilleur gagne", icone: "⚔️", couleur: "#FF9500" })}
+      ${tuile({ href: "#/quiz/amis", titre: "Mes amis", detail: "Classement de la semaine", icone: "🫶", couleur: "#FF2D55" })}
+      ${tuile({ href: "#/quiz/groupes", titre: "Groupes de TD", detail: "Révise avec ta promo", icone: "👥", couleur: "#007AFF" })}
     </div>`;
   $("#q-defi").addEventListener("click", lancerDefi);
-  $("#q-duel").addEventListener("click", () => toast("Les duels arrivent bientôt sur le web : ils sont déjà dans l'appli iPhone."));
   $("#q-annee").addEventListener("click", async () => {
     const ues = new Set(uesDeLAnnee(etat.annee, 0).map((u) => u.id));
     const cours = melanger(etat.resumes.filter((r) => ues.has(r.ue_id) && (etat.premium || !r.premium))).slice(0, 8);
@@ -387,8 +389,8 @@ function vueProfil(zone, route) {
       ligneReglage({ href: "#/profil/securite", ic: picto("key"), c: "#8E8E93", titre: "Mot de passe et e-mail" }),
       ligneReglage({ href: "#/profil/stats", ic: picto("chart"), c: "#FF9500", titre: "Statistiques et badges" }),
       ligneReglage({ id: "pr-export", ic: picto("upload"), c: "#30B0C7", titre: "Exporter mes données" }),
-      ligneReglage({ id: "pr-groupes", ic: picto("users"), c: "#007AFF", titre: "Mes groupes de TD", valeur: "Sur l'appli" }),
-      ligneReglage({ id: "pr-amis", ic: picto("heart"), c: "#FF2D55", titre: "Mes amis", valeur: "Sur l'appli" })
+      ligneReglage({ href: "#/quiz/groupes", ic: picto("users"), c: "#007AFF", titre: "Mes groupes de TD" }),
+      ligneReglage({ href: "#/quiz/amis", ic: picto("heart"), c: "#FF2D55", titre: "Mes amis" })
     ].join(""))}
     ${groupe("Réglages", `
       <label class="ligne-reglage"><span class="lr-ic" style="background:#30B0C7">${picto("text")}</span><span class="lr-titre">Texte des leçons</span>
@@ -421,8 +423,6 @@ function vueProfil(zone, route) {
   $("#pr-premium")?.addEventListener("click", allerPremium);
   $("#pr-premium2").addEventListener("click", () => { if (!etat.premium) allerPremium(); });
   $("#pr-promo").addEventListener("click", () => fenetreInfo("Code promo", "Les codes promo s'utilisent dans l'appli iPhone : Profil → « J'ai un code promo ». Ton Premium apparaîtra ensuite ici automatiquement."));
-  $("#pr-groupes").addEventListener("click", () => fenetreInfo("Groupes de TD", "Les groupes de TD sont disponibles dans l'appli iPhone. Ils arrivent bientôt sur le site."));
-  $("#pr-amis").addEventListener("click", () => fenetreInfo("Mes amis", "Les amis et les duels sont disponibles dans l'appli iPhone. Ils arrivent bientôt sur le site."));
   $("#pr-taille").addEventListener("change", (e) => { localStorage.setItem("texteLecons", e.target.value); appliquerTheme(); toast("Taille du texte enregistrée"); });
   $("#pr-theme").addEventListener("change", (e) => { localStorage.setItem("theme", e.target.value); appliquerTheme(); });
   $("#pr-explication").addEventListener("change", (e) => localStorage.setItem("explicationAuToucher", e.target.checked ? "1" : "0"));
