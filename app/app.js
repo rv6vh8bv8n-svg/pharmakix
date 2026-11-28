@@ -603,9 +603,12 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
       const juste = s.dernierJuste;
       $("#corr").innerHTML = `<div class="correction ${juste ? "ok" : "ko"}"><b>${juste ? "Bonne réponse ✓" : "Pas tout à fait"}</b>
         ${juste ? "" : `<div>Réponse${q.bonnes.length > 1 ? "s" : ""} : ${q.bonnes.map((b) => lettres[b]).join(", ")}</div>`}
-        ${q.explication ? `<div style="margin-top:6px">${esc(q.explication)}</div>` : ""}
+        ${q.explication ? (localStorage.getItem("explicationAuToucher") === "1"
+          ? `<div style="margin-top:6px"><button class="lien-bouton" id="voir-expl">Voir l'explication</button><div id="expl" class="cache">${esc(q.explication)}</div></div>`
+          : `<div style="margin-top:6px">${esc(q.explication)}</div>`) : ""}
         <div style="margin-top:10px"><button class="lien-bouton" id="signaler">Signaler une erreur</button></div></div>`;
       $("#signaler").onclick = () => signaler(q, nomCours || q.cours);
+      $("#voir-expl")?.addEventListener("click", () => { $("#expl").classList.remove("cache"); $("#voir-expl").remove(); });
       $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length); finDeSerie(s.justes, s.liste.length); } affiche(); };
     } else {
       $("#valider").onclick = () => {

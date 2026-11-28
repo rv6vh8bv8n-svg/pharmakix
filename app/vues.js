@@ -317,16 +317,217 @@ function badges() {
   return liste;
 }
 
-function vueProfil(zone) {
+const PICTOS = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  upload: '<path d="M12 15V3M7 8l5-5 5 5M5 14v6h14v-6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2.5.5 4 2.3 4 5.5"/>',
+  heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',
+  text: '<path d="M3 19l5-14 5 14M5 14h6M15 19l3-8 3 8M16 16.5h4"/>',
+  contrast: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+  pill: '<rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/>',
+  star: '<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z" fill="currentColor"/>',
+  ticket: '<path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  alert: '<path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/>',
+  refresh: '<path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/>',
+  question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17h.01"/>',
+  doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+  logout: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>'
+};
+const picto = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PICTOS[n]}</svg>`;
+/* Ligne de réglage façon iPhone : icône colorée, titre, valeur ou interrupteur, chevron */
+const ligneReglage = ({ id, href, ic, c, titre, valeur = "", chevron = true, rouge = false, cible = "" }) =>
+  `<${href ? `a href="${href}" ${cible}` : `button type="button" id="${id}"`} class="ligne-reglage ${rouge ? "rouge" : ""}">
+    <span class="lr-ic" style="background:${c}">${ic}</span><span class="lr-titre">${titre}</span>
+    ${valeur ? `<span class="lr-valeur">${valeur}</span>` : ""}${chevron ? '<span class="lr-chevron">›</span>' : ""}</${href ? "a" : "button"}>`;
+const interrupteur = (id, titre, ic, c, actif) =>
+  `<label class="ligne-reglage"><span class="lr-ic" style="background:${c}">${ic}</span><span class="lr-titre">${titre}</span>
+    <input type="checkbox" class="interrupteur" id="${id}" ${actif ? "checked" : ""}></label>`;
+const groupe = (titre, contenu, note = "") => `<h2 class="groupe-titre">${titre}</h2><div class="groupe">${contenu}</div>${note ? `<p class="groupe-note">${note}</p>` : ""}`;
+const TAILLES_TEXTE = [["petit", "Petit", "14px"], ["normal", "Normal", "15.5px"], ["grand", "Grand", "17.5px"], ["tres-grand", "Très grand", "19.5px"]];
+
+function vueProfil(zone, route) {
+  const sous = { modifier: vueProfilModifier, securite: vueProfilSecurite, stats: vueProfilStats };
+  if (sous[route[0]]) return sous[route[0]](zone);
   const p = etat.profil;
+  const nom = p.prenom ? p.prenom + (p.nom ? " " + p.nom : "") : "Mon profil";
+  const suivis = Object.values(etat.suivis);
+  const justes = suivis.filter((s) => s.derniere_correcte).length;
+  const b = badges();
+  const theme = localStorage.getItem("theme") || "auto";
+  const taille = localStorage.getItem("texteLecons") || "normal";
+  zone.innerHTML = `
+    <div class="profil-heros ${etat.premium ? "premium" : ""}">
+      <div class="profil-identite"><span class="profil-avatar">${esc((p.prenom || etat.session.user.email || "?")[0].toUpperCase())}</span>
+        <div><h1>${esc(nom)}</h1><p>${esc(etat.session.user.email)}</p>${p.faculte ? `<p>🏛️ ${esc(p.faculte)}</p>` : ""}
+          <div class="profil-puces"><span class="blanc">${etat.premium ? "✦ Premium" : "👤 Gratuit"}</span>${p.annee_etudes ? `<span>${esc(p.annee_etudes)}</span>` : ""}</div></div></div>
+      ${etat.premium ? "" : `<button class="profil-premium" id="pr-premium"><span>✨ Passer à Premium</span><span>›</span></button>`}
+    </div>
+    <a class="profil-stats" href="#/profil/stats">
+      <div><b>🔥 ${etat.progression.streak_jours || 1}</b><small>jours de suite</small></div>
+      <div><b>${suivis.length}</b><small>questions</small></div>
+      <div><b>${suivis.length ? Math.round((justes / suivis.length) * 100) : 0} %</b><small>réussite</small></div>
+      <div><b>🏅 ${b.filter((x) => x[3]).length}/${b.length}</b><small>badges</small></div>
+    </a>
+    <div class="profil-colonnes"><div>
+    ${groupe("Mon compte", [
+      ligneReglage({ href: "#/profil/modifier", ic: picto("user"), c: "#007AFF", titre: "Modifier mon profil" }),
+      ligneReglage({ href: "#/profil/securite", ic: picto("key"), c: "#8E8E93", titre: "Mot de passe et e-mail" }),
+      ligneReglage({ href: "#/profil/stats", ic: picto("chart"), c: "#FF9500", titre: "Statistiques et badges" }),
+      ligneReglage({ id: "pr-export", ic: picto("upload"), c: "#30B0C7", titre: "Exporter mes données" }),
+      ligneReglage({ id: "pr-groupes", ic: picto("users"), c: "#007AFF", titre: "Mes groupes de TD", valeur: "Sur l'appli" }),
+      ligneReglage({ id: "pr-amis", ic: picto("heart"), c: "#FF2D55", titre: "Mes amis", valeur: "Sur l'appli" })
+    ].join(""))}
+    ${groupe("Réglages", `
+      <label class="ligne-reglage"><span class="lr-ic" style="background:#30B0C7">${picto("text")}</span><span class="lr-titre">Texte des leçons</span>
+        <select class="lr-select" id="pr-taille">${TAILLES_TEXTE.map(([v, n]) => `<option value="${v}" ${taille === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+      <label class="ligne-reglage"><span class="lr-ic" style="background:#5856D6">${picto("contrast")}</span><span class="lr-titre">Apparence</span>
+        <select class="lr-select" id="pr-theme">${[["auto", "Automatique"], ["clair", "Clair"], ["sombre", "Sombre"]].map(([v, n]) => `<option value="${v}" ${theme === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>`)}
+    ${groupe("Quiz", interrupteur("pr-explication", "Explication au toucher", picto("bulb"), "#FFCC00", localStorage.getItem("explicationAuToucher") === "1")
+      + interrupteur("pr-princeps", "Afficher le princeps", picto("pill"), "#34C759", localStorage.getItem("afficherPrinceps") === "1"),
+      "Explication au toucher : la correction s'affiche seulement si tu touches « Voir l'explication ». Afficher le princeps : les médicaments apparaissent sous la forme « Amoxicilline (Clamoxyl) » dans les quiz médicaments.")}
+    </div><div>
+    ${groupe("Abonnement", [
+      ligneReglage({ id: "pr-premium2", ic: picto("star"), c: "#FFCC00", titre: etat.premium ? "Premium actif" : "Passer à Premium", valeur: etat.premium ? "✓" : "", chevron: !etat.premium }),
+      ligneReglage({ id: "pr-promo", ic: picto("ticket"), c: "#AF52DE", titre: "J'ai un code promo" })
+    ].join(""), etat.premium ? "" : "Premium s'achète dans l'appli iPhone et se retrouve automatiquement ici, avec le même compte.")}
+    ${groupe("Aide et infos", [
+      ligneReglage({ href: "mailto:contact@pharmakix.fr", ic: picto("mail"), c: "#007AFF", titre: "Nous contacter" }),
+      ligneReglage({ id: "pr-signaler", ic: picto("alert"), c: "#FF9500", titre: "Signaler une erreur" }),
+      ligneReglage({ id: "pr-recharger", ic: picto("refresh"), c: "#32ADE6", titre: "Recharger le contenu" }),
+      ligneReglage({ href: "../aide.html", cible: 'target="_blank"', ic: picto("question"), c: "#30B0C7", titre: "Aide" }),
+      ligneReglage({ href: "../conditions.html", cible: 'target="_blank"', ic: picto("doc"), c: "#8E8E93", titre: "Conditions d'utilisation" }),
+      ligneReglage({ href: "../confidentialite.html", cible: 'target="_blank"', ic: picto("lock"), c: "#8E8E93", titre: "Politique de confidentialité" }),
+      `<div class="ligne-reglage"><span class="lr-ic" style="background:#8E8E93">${picto("info")}</span><span class="lr-titre">Version</span><span class="lr-valeur">Web 2.0</span></div>`
+    ].join(""))}
+    ${groupe("Compte", ligneReglage({ id: "pr-deco", ic: picto("logout"), c: "#FF3B30", titre: "Se déconnecter", chevron: false, rouge: true })
+      + ligneReglage({ id: "pr-suppr", ic: picto("trash"), c: "#FF3B30", titre: "Supprimer mon compte", chevron: false, rouge: true }),
+      "La suppression efface définitivement ton compte et ta progression. Elle n'annule pas un abonnement en cours : pense à le résilier depuis « Gérer mon abonnement » dans l'appli.")}
+    </div></div>`;
+
+  const allerPremium = () => paywall("Premium");
+  $("#pr-premium")?.addEventListener("click", allerPremium);
+  $("#pr-premium2").addEventListener("click", () => { if (!etat.premium) allerPremium(); });
+  $("#pr-promo").addEventListener("click", () => fenetreInfo("Code promo", "Les codes promo s'utilisent dans l'appli iPhone : Profil → « J'ai un code promo ». Ton Premium apparaîtra ensuite ici automatiquement."));
+  $("#pr-groupes").addEventListener("click", () => fenetreInfo("Groupes de TD", "Les groupes de TD sont disponibles dans l'appli iPhone. Ils arrivent bientôt sur le site."));
+  $("#pr-amis").addEventListener("click", () => fenetreInfo("Mes amis", "Les amis et les duels sont disponibles dans l'appli iPhone. Ils arrivent bientôt sur le site."));
+  $("#pr-taille").addEventListener("change", (e) => { localStorage.setItem("texteLecons", e.target.value); appliquerTheme(); toast("Taille du texte enregistrée"); });
+  $("#pr-theme").addEventListener("change", (e) => { localStorage.setItem("theme", e.target.value); appliquerTheme(); });
+  $("#pr-explication").addEventListener("change", (e) => localStorage.setItem("explicationAuToucher", e.target.checked ? "1" : "0"));
+  $("#pr-princeps").addEventListener("change", (e) => localStorage.setItem("afficherPrinceps", e.target.checked ? "1" : "0"));
+  $("#pr-export").addEventListener("click", exporterDonnees);
+  $("#pr-signaler").addEventListener("click", () => signalerGeneral());
+  $("#pr-recharger").addEventListener("click", () => {
+    Object.keys(cacheContenu).forEach((k) => delete cacheContenu[k]);
+    Object.keys(cacheQuestions).forEach((k) => delete cacheQuestions[k]);
+    toast("Le contenu sera rechargé à la prochaine ouverture ✓");
+  });
+  $("#pr-deco").addEventListener("click", async () => { await envoyerSuivi(); await sb.auth.signOut(); });
+  $("#pr-suppr").addEventListener("click", supprimerCompte);
+}
+
+function fenetreInfo(titre, texte) {
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond";
+  fond.innerHTML = `<div class="fenetre"><h3>${esc(titre)}</h3><p class="gris">${esc(texte)}</p><button class="bouton" id="fi-ok">OK</button></div>`;
+  document.body.appendChild(fond);
+  fond.addEventListener("click", (e) => { if (e.target === fond || e.target.id === "fi-ok") fond.remove(); });
+}
+function signalerGeneral() {
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond";
+  fond.innerHTML = `<div class="fenetre"><h3>Signaler une erreur</h3><p class="gris" style="margin-top:0">Une erreur dans un cours, une leçon ou une fiche ? Dis-nous où et ce qui ne va pas.</p>
+    <div class="champ"><input id="sg-ou" placeholder="Où ? (ex. Cardiologie, cours 3, question sur les AVK)"></div>
+    <textarea id="sg-msg" placeholder="Ce qui ne va pas"></textarea>
+    <div class="actions-serie"><button class="bouton secondaire" id="sg-non">Annuler</button><button class="bouton" id="sg-ok">Envoyer</button></div></div>`;
+  document.body.appendChild(fond);
+  $("#sg-non").onclick = () => fond.remove();
+  $("#sg-ok").onclick = async () => {
+    const message = $("#sg-msg").value.trim();
+    if (!message) return;
+    const { error } = await sb.from("signalements").insert({ lecon: $("#sg-ou").value.trim() || "Général (site web)", element: "", message });
+    fond.remove();
+    toast(error ? "Envoi impossible, réessaie." : "Merci ! Ton signalement a été envoyé.");
+  };
+}
+function exporterDonnees() {
+  const donnees = { exporte_le: new Date().toISOString(), email: etat.session.user.email, profil: etat.profil, progression: etat.progression,
+    suivi_cours: Object.values(etat.suivis), notes: etat.notes };
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(new Blob([JSON.stringify(donnees, null, 2)], { type: "application/json" }));
+  lien.download = "pharmakix-mes-donnees.json";
+  lien.click();
+  toast("Fichier téléchargé ✓");
+}
+async function supprimerCompte() {
+  if (prompt("Ton compte, ta progression et tes statistiques seront supprimés définitivement.\nPour confirmer, tape SUPPRIMER") !== "SUPPRIMER") return;
+  const { error } = await sb.rpc("supprimer_mon_compte");
+  if (error) return toast("Suppression impossible, réessaie.");
+  await sb.auth.signOut();
+}
+
+function vueProfilModifier(zone) {
+  const p = etat.profil;
+  zone.innerHTML = `<a class="retour" href="#/profil">‹ Profil</a>${entete("Mon compte", "Modifier mon profil")}
+    <div class="carte formulaire">
+      <div class="deux-col"><div class="champ"><label for="p-prenom">Prénom</label><input id="p-prenom" value="${esc(p.prenom)}"></div>
+      <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" value="${esc(p.nom)}"></div></div>
+      <div class="deux-col"><div class="champ"><label for="p-annee">Année d'études</label><select id="p-annee">${ANNEES.map((a) => `<option ${p.annee_etudes === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div>
+      <div class="champ"><label for="p-fac">Faculté</label><select id="p-fac">${FACULTES.map((f) => `<option ${p.faculte === f ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></div></div>
+      <p class="petit-gris">Ton année sert à t'ouvrir les bons cours, à tirer le défi du jour et à te classer avec ta promo.</p>
+      <button class="bouton" id="p-ok" style="max-width:260px">Enregistrer</button></div>`;
+  $("#p-ok").addEventListener("click", async () => {
+    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), annee_etudes: $("#p-annee").value, faculte: $("#p-fac").value };
+    const { error } = await sb.from("profils").update(maj).eq("id", etat.session.user.id);
+    if (error) return toast("Enregistrement impossible.");
+    Object.assign(etat.profil, maj);
+    etat.annee = numeroAnnee(maj.annee_etudes); localStorage.setItem("coursAnnee", etat.annee);
+    toast("Profil enregistré ✓");
+    location.hash = "#/profil";
+  });
+}
+
+function vueProfilSecurite(zone) {
+  zone.innerHTML = `<a class="retour" href="#/profil">‹ Profil</a>${entete("Mon compte", "Mot de passe et e-mail")}
+    <div class="carte formulaire"><h3>Mot de passe</h3>
+      <div class="champ"><label for="s-mdp">Nouveau mot de passe</label><input id="s-mdp" type="password" autocomplete="new-password" placeholder="6 caractères minimum"></div>
+      <div class="champ"><label for="s-mdp2">Confirmer</label><input id="s-mdp2" type="password" autocomplete="new-password"></div>
+      <button class="bouton" id="s-mdp-ok" style="max-width:260px">Changer le mot de passe</button></div>
+    <div class="carte formulaire" style="margin-top:14px"><h3>Adresse e-mail</h3>
+      <p class="gris">Adresse actuelle : <b>${esc(etat.session.user.email)}</b></p>
+      <div class="champ"><label for="s-mail">Nouvelle adresse</label><input id="s-mail" type="email" autocomplete="email"></div>
+      <button class="bouton secondaire" id="s-mail-ok" style="max-width:260px">Changer l'adresse</button>
+      <p class="petit-gris">Un e-mail de confirmation est envoyé à la nouvelle adresse : le changement est effectif après validation.</p></div>`;
+  $("#s-mdp-ok").addEventListener("click", async () => {
+    const a = $("#s-mdp").value, c = $("#s-mdp2").value;
+    if (a.length < 6) return toast("6 caractères minimum.");
+    if (a !== c) return toast("Les deux mots de passe ne correspondent pas.");
+    const { error } = await sb.auth.updateUser({ password: a });
+    toast(error ? traduire(error) : "Mot de passe modifié ✓");
+    if (!error) { $("#s-mdp").value = ""; $("#s-mdp2").value = ""; }
+  });
+  $("#s-mail-ok").addEventListener("click", async () => {
+    const mail = $("#s-mail").value.trim().toLowerCase();
+    if (!mail.includes("@")) return toast("Adresse e-mail invalide.");
+    const { error } = await sb.auth.updateUser({ email: mail });
+    toast(error ? traduire(error) : "Vérifie ta nouvelle boîte mail pour confirmer ✓");
+  });
+}
+
+function vueProfilStats(zone) {
   const suivis = Object.values(etat.suivis);
   const justes = suivis.filter((s) => s.derniere_correcte).length;
   const tentatives = suivis.reduce((a, s) => a + s.tentatives, 0);
   const parUe = {};
   suivis.forEach((s) => { const x = (parUe[s.ue_id] ||= { n: 0, j: 0 }); x.n++; if (s.derniere_correcte) x.j++; });
   const b = badges();
-  const theme = localStorage.getItem("theme") || "auto";
-  zone.innerHTML = `${entete("Profil", esc(p.prenom ? p.prenom + (p.nom ? " " + p.nom : "") : "Mon profil"), `${esc(etat.session.user.email)} · ${esc(p.annee_etudes)}${p.faculte ? " · " + esc(p.faculte) : ""}`)}
+  zone.innerHTML = `<a class="retour" href="#/profil">‹ Profil</a>${entete("Mon compte", "Statistiques et badges")}
     <div class="grille-stats">
       <div class="stat"><span class="stat-ic" style="--c:#FF9500">🔥</span><b>${etat.progression.streak_jours || 1}</b><small>jours de suite</small></div>
       <div class="stat"><span class="stat-ic" style="--c:#0D7340">✓</span><b>${suivis.length}</b><small>questions travaillées</small></div>
@@ -340,65 +541,14 @@ function vueProfil(zone) {
     }).join("") : '<p class="gris">Tes résultats par matière apparaîtront ici après tes premières séries.</p>'}
     <p class="petit-gris">${tentatives} réponses données au total.</p></div>
     ${titreSection(`Mes badges · ${b.filter((x) => x[3]).length}/${b.length}`, "🏅", "#FF9500")}
-    <div class="badges">${b.map(([ic, t, d, ok]) => `<div class="badge ${ok ? "" : "eteint"}"><span>${ic}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
-    ${titreSection("Mes informations", "👤")}
-    <div class="carte formulaire">
-      <div class="deux-col"><div class="champ"><label for="p-prenom">Prénom</label><input id="p-prenom" value="${esc(p.prenom)}"></div>
-      <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" value="${esc(p.nom)}"></div></div>
-      <div class="deux-col"><div class="champ"><label for="p-annee">Année d'études</label><select id="p-annee">${ANNEES.map((a) => `<option ${p.annee_etudes === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div>
-      <div class="champ"><label for="p-fac">Faculté</label><select id="p-fac">${FACULTES.map((f) => `<option ${p.faculte === f ? "selected" : ""}>${esc(f)}</option>`).join("")}</select></div></div>
-      <p class="petit-gris">Ton année sert à t'ouvrir les bons cours, à tirer le défi du jour et à te classer avec ta promo.</p>
-      <button class="bouton petit" id="p-ok">Enregistrer</button></div>
-    ${titreSection("Réglages", "⚙️", "#8E8E93")}
-    <div class="carte formulaire">
-      <div class="champ"><label>Apparence</label><div class="segments petit">${[["auto", "Automatique"], ["clair", "Clair"], ["sombre", "Sombre"]].map(([v, n]) => `<button data-theme="${v}" class="${theme === v ? "actif" : ""}">${n}</button>`).join("")}</div></div>
-      <div class="champ"><label>Abonnement</label><p style="margin:0">${etat.premium ? "Premium actif ✦ — tout est débloqué." : "Version gratuite : le premier cours de chaque matière, la première leçon et les contenus gratuits. Premium s'active depuis l'appli iPhone et fonctionne aussi ici."}</p></div>
-    </div>
-    ${titreSection("Compte", "🔐", "#8E8E93")}
-    <div class="carte formulaire">
-      <div class="champ"><label for="p-mdp">Nouveau mot de passe</label><div class="ligne"><input id="p-mdp" type="password" autocomplete="new-password" placeholder="6 caractères minimum"><button class="bouton petit secondaire" id="p-mdp-ok">Modifier</button></div></div>
-      <div class="actions-compte">
-        <button class="bouton petit secondaire" id="p-export">Exporter mes données</button>
-        <button class="bouton petit secondaire" id="p-deco">Se déconnecter</button>
-        <button class="bouton petit danger" id="p-suppr">Supprimer mon compte</button></div>
-      <p class="petit-gris">La suppression efface définitivement ton compte et ta progression. Elle n'annule pas un abonnement en cours : résilie-le depuis l'appli.</p></div>`;
-  $("#p-ok").addEventListener("click", async () => {
-    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), annee_etudes: $("#p-annee").value, faculte: $("#p-fac").value };
-    const { error } = await sb.from("profils").update(maj).eq("id", etat.session.user.id);
-    if (error) return toast("Enregistrement impossible.");
-    Object.assign(etat.profil, maj);
-    etat.annee = numeroAnnee(maj.annee_etudes); localStorage.setItem("coursAnnee", etat.annee);
-    toast("Profil enregistré ✓");
-    rendre();
-  });
-  zone.querySelectorAll("[data-theme]").forEach((x) => x.addEventListener("click", () => { localStorage.setItem("theme", x.dataset.theme); rendre(); }));
-  $("#p-mdp-ok").addEventListener("click", async () => {
-    const mdp = $("#p-mdp").value;
-    if (mdp.length < 6) return toast("6 caractères minimum.");
-    const { error } = await sb.auth.updateUser({ password: mdp });
-    toast(error ? traduire(error) : "Mot de passe modifié ✓");
-    $("#p-mdp").value = "";
-  });
-  $("#p-export").addEventListener("click", () => {
-    const donnees = { exporte_le: new Date().toISOString(), email: etat.session.user.email, profil: etat.profil, progression: etat.progression,
-      suivi_cours: Object.values(etat.suivis), notes: etat.notes };
-    const lien = document.createElement("a");
-    lien.href = URL.createObjectURL(new Blob([JSON.stringify(donnees, null, 2)], { type: "application/json" }));
-    lien.download = "pharmakix-mes-donnees.json";
-    lien.click();
-  });
-  $("#p-deco").addEventListener("click", async () => { await envoyerSuivi(); await sb.auth.signOut(); });
-  $("#p-suppr").addEventListener("click", async () => {
-    if (prompt("Pour supprimer définitivement ton compte, tape SUPPRIMER") !== "SUPPRIMER") return;
-    const { error } = await sb.rpc("supprimer_mon_compte");
-    if (error) return toast("Suppression impossible, réessaie.");
-    await sb.auth.signOut();
-  });
+    <div class="badges">${b.map(([ic, t, d, ok]) => `<div class="badge ${ok ? "" : "eteint"}"><span>${ic}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>`;
 }
 
 function appliquerTheme() {
   const t = localStorage.getItem("theme") || "auto";
   document.documentElement.dataset.theme = t;
+  const taille = TAILLES_TEXTE.find(([v]) => v === (localStorage.getItem("texteLecons") || "normal"));
+  document.documentElement.style.setProperty("--taille-lecon", taille ? taille[2] : "15.5px");
 }
 
 /* ---------------------------------------------------------------- Recherche globale */

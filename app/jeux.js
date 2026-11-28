@@ -162,18 +162,19 @@ async function vueQuizMedicaments(zone) {
       const type = i % 3;
       if (type === 0) {
         const opts = melanger([m.classe, ...[...new Set(autres.map((x) => x.classe))].filter((c) => c !== m.classe).slice(0, 3)]);
-        return qMed(m, `À quelle classe appartient ${m.nom} ?`, opts, opts.indexOf(m.classe), m.mecanisme);
+        return qMed(m, `À quelle classe appartient ${nomMed(m)} ?`, opts, opts.indexOf(m.classe), m.mecanisme);
       }
       if (type === 1) {
         const opts = melanger([m, ...autres.slice(0, 3)]);
-        return qMed(m, `Quel médicament est indiqué dans : « ${m.indication.slice(0, 160)} » ?`, opts.map((x) => x.nom), opts.indexOf(m), `${m.nom} : ${m.classe}.`);
+        return qMed(m, `Quel médicament est indiqué dans : « ${m.indication.slice(0, 160)} » ?`, opts.map(nomMed), opts.indexOf(m), `${m.nom} : ${m.classe}.`);
       }
       const opts = melanger([m, ...autres.filter((x) => x.mecanisme).slice(0, 3)]);
-      return qMed(m, `Quel médicament agit ainsi : « ${(m.mecanisme || m.classe).slice(0, 180)} » ?`, opts.map((x) => x.nom), opts.indexOf(m), m.indication);
+      return qMed(m, `Quel médicament agit ainsi : « ${(m.mecanisme || m.classe).slice(0, 180)} » ?`, opts.map(nomMed), opts.indexOf(m), m.indication);
     });
     lancerSerie({ titre: "Trouver…", questions: qs, couleur: "#0D7340", onReponse: noterMedicament });
   });
 }
+const nomMed = (m) => (localStorage.getItem("afficherPrinceps") === "1" && m.noms_commerciaux?.length ? `${m.nom} (${m.noms_commerciaux[0]})` : m.nom);
 const qMed = (m, enonce, reponses, bonne, explication) =>
   ({ id: m.id, enonce, reponses, bonnes: [bonne], type: "qcm", explication: explication || "", cours: m.famille || "Médicaments", cle: "med|" + m.id, med: m.nom });
 function noterMedicament(q, juste) {
