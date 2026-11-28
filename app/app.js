@@ -91,6 +91,9 @@ const ICONES = {
 /* ---------------------------------------------------------------- Données */
 async function chargerDonnees() {
   const uid = etat.session.user.id;
+  // Essai gratuit : démarré à la première connexion, une seule fois par compte (30 jours, réglé côté Supabase)
+  const essai = await sb.rpc("demarrer_essai");
+  etat.finEssai = essai.data ? new Date(essai.data) : null;
   const [profil, premium, ues, resumes, flash, suivis] = await Promise.all([
     sb.from("profils").select("prenom, nom, annee_etudes, faculte").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),

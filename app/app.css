@@ -503,3 +503,9 @@ a.outil-carte:hover, button.outil-carte:hover { transform: translateY(-2px); bor
 }
 
 .lr-ic svg { width: 19px; height: 19px; }
+
+.essai-pastille { background: linear-gradient(135deg, #2F7CF6, #39B5D0); color: white; border-radius: 99px; padding: 6px 12px; font-weight: 800; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.barre-haut .essai-pastille { margin-left: auto; }
+.barre-haut .essai-pastille + .flamme { margin-left: 0; }
+.profil-essai { position: relative; z-index: 1; margin-top: 16px; background: rgba(255,255,255,.18); border-radius: 14px; padding: 12px 16px; font-size: 15px; }
+.profil-essai .barre-prog { background: rgba(255,255,255,.3); margin-top: 8px; }

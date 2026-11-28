@@ -62,11 +62,14 @@ function finDeSerie(justes, total) {
 
 /* ---------------------------------------------------------------- Premium */
 const estPremium = () => etat.premium;
+/* Jours restants d'essai gratuit (0 si pas d'essai en cours) */
+const joursEssai = () => (etat.finEssai && etat.finEssai > new Date() ? Math.ceil((etat.finEssai - new Date()) / 864e5) : 0);
+const essaiTermine = () => etat.finEssai && etat.finEssai <= new Date();
 function paywall(nom = "Cette fonction") {
   const fond = document.createElement("div");
   fond.className = "fenetre-fond";
   fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">✦ PREMIUM</div>
-    <h3>${esc(nom)} fait partie de Premium</h3>
+    <h3>${esc(nom)} fait partie de Premium</h3>${essaiTermine() ? '<p><b>Ton essai gratuit est terminé.</b></p>' : ""}
     <p>Avec Premium : tous les cours et QCM de fac, toutes les leçons, les fiches, les cas pratiques et tous les modes de jeu.</p>
     <p class="petit-gris">Premium s'active depuis l'appli PharmaKix sur iPhone et se retrouve automatiquement ici, avec le même compte.</p>
     <button class="bouton" id="pw-ok">J'ai compris</button></div>`;
@@ -113,11 +116,12 @@ function coquille(onglet) {
     <aside class="barre-laterale"><a class="logo" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
       ${ONGLETS.map((l) => lien(l, "nav-lien")).join("")}
       <div class="bas"><a class="mini-profil" href="#/profil"><span class="avatar">${esc(initiale)}</span>
-        <span><b>${esc(etat.profil.prenom || "Mon profil")}</b><small>${etat.premium ? "Premium ✦" : "Version gratuite"}</small></span></a></div></aside>
+        <span><b>${esc(etat.profil.prenom || "Mon profil")}</b><small>${joursEssai() ? `Essai gratuit · ${joursEssai()} j` : etat.premium ? "Premium ✦" : "Version gratuite"}</small></span></a></div></aside>
     <main class="principal">
       <div class="barre-haut"><a class="logo-mobile-haut" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
         <form class="recherche-globale" id="form-recherche" role="search"><span>🔍</span>
           <input id="champ-recherche" type="search" placeholder="Rechercher un médicament, une leçon, un cours…" autocomplete="off"></form>
+        ${joursEssai() ? `<a class="essai-pastille" href="#/profil" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : ""}
         <span class="flamme" title="Jours de suite">🔥 ${p.streak_jours || 1}</span></div>
       <div class="principal-contenu"></div></main>
     <nav class="barre-bas">${ONGLETS.map((l) => lien(l, "")).join("")}</nav></div>`;
@@ -366,8 +370,10 @@ function vueProfil(zone, route) {
     <div class="profil-heros ${etat.premium ? "premium" : ""}">
       <div class="profil-identite"><span class="profil-avatar">${esc((p.prenom || etat.session.user.email || "?")[0].toUpperCase())}</span>
         <div><h1>${esc(nom)}</h1><p>${esc(etat.session.user.email)}</p>${p.faculte ? `<p>🏛️ ${esc(p.faculte)}</p>` : ""}
-          <div class="profil-puces"><span class="blanc">${etat.premium ? "✦ Premium" : "👤 Gratuit"}</span>${p.annee_etudes ? `<span>${esc(p.annee_etudes)}</span>` : ""}</div></div></div>
-      ${etat.premium ? "" : `<button class="profil-premium" id="pr-premium"><span>✨ Passer à Premium</span><span>›</span></button>`}
+          <div class="profil-puces"><span class="blanc">${joursEssai() ? "🎁 Essai gratuit" : etat.premium ? "✦ Premium" : "👤 Gratuit"}</span>${p.annee_etudes ? `<span>${esc(p.annee_etudes)}</span>` : ""}</div></div></div>
+      ${joursEssai() ? `<div class="profil-essai"><b>Accès complet offert</b> encore ${joursEssai()} jour${joursEssai() > 1 ? "s" : ""}, jusqu'au ${etat.finEssai.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}.
+        <div class="barre-prog"><span style="width:${Math.max(4, (joursEssai() / 30) * 100)}%;background:white"></span></div></div>`
+        : etat.premium ? "" : `<button class="profil-premium" id="pr-premium"><span>✨ Passer à Premium</span><span>›</span></button>`}
     </div>
     <a class="profil-stats" href="#/profil/stats">
       <div><b>🔥 ${etat.progression.streak_jours || 1}</b><small>jours de suite</small></div>
@@ -394,7 +400,7 @@ function vueProfil(zone, route) {
       "Explication au toucher : la correction s'affiche seulement si tu touches « Voir l'explication ». Afficher le princeps : les médicaments apparaissent sous la forme « Amoxicilline (Clamoxyl) » dans les quiz médicaments.")}
     </div><div>
     ${groupe("Abonnement", [
-      ligneReglage({ id: "pr-premium2", ic: picto("star"), c: "#FFCC00", titre: etat.premium ? "Premium actif" : "Passer à Premium", valeur: etat.premium ? "✓" : "", chevron: !etat.premium }),
+      ligneReglage({ id: "pr-premium2", ic: picto("star"), c: "#FFCC00", titre: joursEssai() ? "Essai gratuit en cours" : etat.premium ? "Premium actif" : "Passer à Premium", valeur: joursEssai() ? `${joursEssai()} j restants` : etat.premium ? "✓" : "", chevron: !etat.premium }),
       ligneReglage({ id: "pr-promo", ic: picto("ticket"), c: "#AF52DE", titre: "J'ai un code promo" })
     ].join(""), etat.premium ? "" : "Premium s'achète dans l'appli iPhone et se retrouve automatiquement ici, avec le même compte.")}
     ${groupe("Aide et infos", [
