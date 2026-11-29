@@ -94,14 +94,16 @@ async function chargerDonnees() {
   // Essai gratuit : démarré à la première connexion, une seule fois par compte (30 jours, réglé côté Supabase)
   const essai = await sb.rpc("demarrer_essai");
   etat.finEssai = essai.data ? new Date(essai.data) : null;
-  const [profil, premium, ues, resumes, flash, suivis] = await Promise.all([
+  const [profil, premium, ues, resumes, flash, suivis, acces] = await Promise.all([
     sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),
     sb.from("ue").select("*").order("ordre"),
     sb.rpc("liste_cours_questions"),
     sb.rpc("liste_flashcards"),
-    chargerTout(() => sb.from("suivi_cours").select("*").eq("user_id", uid))
+    chargerTout(() => sb.from("suivi_cours").select("*").eq("user_id", uid)),
+    sb.rpc("fin_acces_web")
   ]);
+  etat.finAcces = acces.data ? new Date(acces.data) : null;
   etat.profil = profil.data || { prenom: "", nom: "", annee_etudes: "", faculte: "" };
   etat.premium = premium.data === true;
   etat.ues = ues.data || [];

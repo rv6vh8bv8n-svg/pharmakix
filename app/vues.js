@@ -64,18 +64,22 @@ function finDeSerie(justes, total) {
 /* ---------------------------------------------------------------- Premium */
 const estPremium = () => etat.premium;
 /* Jours restants d'essai gratuit (0 si pas d'essai en cours) */
-const joursEssai = () => (etat.finEssai && etat.finEssai > new Date() ? Math.ceil((etat.finEssai - new Date()) / 864e5) : 0);
-const essaiTermine = () => etat.finEssai && etat.finEssai <= new Date();
+const joursEssai = () => (!etat.finAcces && etat.finEssai && etat.finEssai > new Date() ? Math.ceil((etat.finEssai - new Date()) / 864e5) : 0);
+const essaiTermine = () => !etat.premium && etat.finEssai && etat.finEssai <= new Date();
 function paywall(nom = "Cette fonction") {
   const fond = document.createElement("div");
   fond.className = "fenetre-fond";
   fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">✦ PREMIUM</div>
-    <h3>${esc(nom)} fait partie de Premium</h3>${essaiTermine() ? '<p><b>Ton essai gratuit est terminé.</b></p>' : ""}
-    <p>Avec Premium : tous les cours et QCM de fac, toutes les leçons, les fiches, les cas pratiques et tous les modes de jeu.</p>
-    <p class="petit-gris">Premium s'active depuis l'appli PharmaKix sur iPhone et se retrouve automatiquement ici, avec le même compte.</p>
-    <button class="bouton" id="pw-ok">J'ai compris</button></div>`;
+    <h3>${esc(nom)} fait partie de Premium</h3>${essaiTermine() ? '<p><b>Ton essai gratuit est terminé.</b> Ta progression est conservée.</p>' : ""}
+    <p>Tous les cours et QCM de fac, les fiches, les leçons, les cas pratiques, les examens blancs et tous les modes de jeu.</p>
+    <div class="premium-prix petit"><b>24,99 €</b><span>le semestre<small>paiement unique · sans abonnement</small></span></div>
+    <button class="bouton" id="pw-payer">Débloquer Premium</button>
+    <button class="bouton secondaire" id="pw-offre">Voir ce qui est inclus</button>
+    <button class="lien-discret" id="pw-ok">Plus tard</button></div>`;
   document.body.appendChild(fond);
   fond.addEventListener("click", (e) => { if (e.target === fond || e.target.id === "pw-ok") fond.remove(); });
+  fond.querySelector("#pw-payer").onclick = (e) => payer(e.currentTarget);
+  fond.querySelector("#pw-offre").onclick = () => { fond.remove(); location.hash = "#/premium"; };
 }
 const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">🔒</span>');
 
@@ -94,7 +98,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil, recherche: vueRecherche };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil, recherche: vueRecherche, premium: vuePremium };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -105,6 +109,7 @@ function rendre() {
 window.addEventListener("hashchange", () => {
   // Changer de page ferme une série ou un jeu resté ouvert
   if ($("#couche").innerHTML) { $("#couche").innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll(".fenetre-fond").forEach((f) => f.remove());
   if (etat.session && etat.pret) rendre();
 });
 
@@ -122,7 +127,7 @@ function coquille(onglet) {
       <div class="barre-haut"><a class="logo-mobile-haut" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
         <form class="recherche-globale" id="form-recherche" role="search"><span>🔍</span>
           <input id="champ-recherche" type="search" placeholder="Rechercher un médicament, une leçon, un cours…" autocomplete="off"></form>
-        ${joursEssai() ? `<a class="essai-pastille" href="#/profil" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : ""}
+        ${joursEssai() ? `<a class="essai-pastille" href="#/premium" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : !etat.premium ? `<a class="essai-pastille premium-pastille" href="#/premium">✨ Premium</a>` : ""}
         <span class="flamme" title="Jours de suite">🔥 ${p.streak_jours || 1}</span></div>
       <div class="principal-contenu"></div></main>
     <nav class="barre-bas">${ONGLETS.map((l) => lien(l, "")).join("")}</nav></div>`;
@@ -413,7 +418,7 @@ function vueProfil(zone, route) {
       "Explication au toucher : la correction s'affiche seulement si tu touches « Voir l'explication ». Afficher le princeps : les médicaments apparaissent sous la forme « Amoxicilline (Clamoxyl) » dans les quiz médicaments.")}
     </div><div>
     ${groupe("Abonnement", [
-      ligneReglage({ id: "pr-premium2", ic: picto("star"), c: "#FFCC00", titre: joursEssai() ? "Essai gratuit en cours" : etat.premium ? "Premium actif" : "Passer à Premium", valeur: joursEssai() ? `${joursEssai()} j restants` : etat.premium ? "✓" : "", chevron: !etat.premium }),
+      ligneReglage({ id: "pr-premium2", ic: picto("star"), c: "#FFCC00", titre: etat.finAcces ? "Premium actif" : joursEssai() ? "Essai gratuit en cours" : etat.premium ? "Premium actif" : "Passer à Premium", valeur: etat.finAcces ? `jusqu'au ${etat.finAcces.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}` : joursEssai() ? `${joursEssai()} j restants` : etat.premium ? "✓" : "", chevron: true }),
       ligneReglage({ id: "pr-promo", ic: picto("ticket"), c: "#AF52DE", titre: "J'ai un code promo" })
     ].join(""), etat.premium ? "" : "Premium s'achète dans l'appli iPhone et se retrouve automatiquement ici, avec le même compte.")}
     ${groupe("Aide et infos", [
@@ -430,10 +435,10 @@ function vueProfil(zone, route) {
       "La suppression efface définitivement ton compte et ta progression. Elle n'annule pas un abonnement en cours : pense à le résilier depuis « Gérer mon abonnement » dans l'appli.")}
     </div></div>`;
 
-  const allerPremium = () => paywall("Premium");
+  const allerPremium = () => (location.hash = "#/premium");
   $("#pr-premium")?.addEventListener("click", allerPremium);
-  $("#pr-premium2").addEventListener("click", () => { if (!etat.premium) allerPremium(); });
-  $("#pr-promo").addEventListener("click", () => fenetreInfo("Code promo", "Les codes promo s'utilisent dans l'appli iPhone : Profil → « J'ai un code promo ». Ton Premium apparaîtra ensuite ici automatiquement."));
+  $("#pr-premium2").addEventListener("click", allerPremium);
+  $("#pr-promo").addEventListener("click", () => fenetreInfo("Code promo", "Clique sur « Débloquer Premium », puis saisis ton code sur la page de paiement, sous le montant (« Ajouter un code promo »). La réduction s'applique tout de suite."));
   $("#pr-taille").addEventListener("change", (e) => { localStorage.setItem("texteLecons", e.target.value); appliquerTheme(); toast("Taille du texte enregistrée"); });
   $("#pr-theme").addEventListener("change", (e) => { localStorage.setItem("theme", e.target.value); appliquerTheme(); });
   $("#pr-explication").addEventListener("change", (e) => localStorage.setItem("explicationAuToucher", e.target.checked ? "1" : "0"));
