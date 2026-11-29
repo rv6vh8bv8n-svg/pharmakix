@@ -230,3 +230,10 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
   .ag-jour { min-height: 0; }
   .ag-nav b { min-width: 0; }
 }
+
+/* Consentement avant paiement */
+.pm-consentement { display: flex; gap: 12px; align-items: flex-start; max-width: 760px; margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--trait); border-radius: 12px; background: var(--carte); font-size: 13.5px; line-height: 1.45; color: var(--doux); cursor: pointer; }
+.pm-consentement input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: #0D7340; }
+.pm-consentement a { color: var(--accent-txt); }
+.pm-consentement.a-cocher { border-color: #C8102E; animation: secousse .35s; }
+@keyframes secousse { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }

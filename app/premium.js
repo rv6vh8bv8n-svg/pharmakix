@@ -16,8 +16,14 @@ async function erreurFonction(error) {
 }
 
 async function payer(bouton, formule = "semestre") {
+  const accord = $("#pm-accord");
+  if (!accord?.checked) {
+    $(".pm-consentement")?.classList.add("a-cocher");
+    accord?.focus();
+    return toast("Coche la case au-dessus des offres pour continuer.");
+  }
   if (bouton) { bouton.disabled = true; bouton.dataset.texte = bouton.innerHTML; bouton.innerHTML = "Ouverture du paiement sécurisé…"; }
-  const { data, error } = await sb.functions.invoke("stripe-paiement", { body: { action: "payer", formule } });
+  const { data, error } = await sb.functions.invoke("stripe-paiement", { body: { action: "payer", formule, renonciation_retractation: true } });
   if (error || !data?.url) {
     toast(error ? await erreurFonction(error) : "Le paiement est indisponible pour le moment.");
     if (bouton) { bouton.disabled = false; bouton.innerHTML = bouton.dataset.texte; }
@@ -45,6 +51,8 @@ async function vuePremium(zone, route, params) {
     ${fin ? `<div class="bandeau-info ok">Ton accès Premium est actif jusqu'au <b>${dernierJour(fin)}</b>. Tu peux déjà prendre la période suivante : elle commencera à la suite.</div>`
       : joursEssai() ? `<div class="bandeau-info">Essai gratuit : encore ${joursEssai()} jour${joursEssai() > 1 ? "s" : ""}. Si tu prends Premium maintenant, il démarre à la fin de l'essai.</div>`
       : essaiTermine() ? `<div class="bandeau-info">Ton essai gratuit est terminé. Ta progression est conservée.</div>` : ""}
+    <label class="pm-consentement"><input type="checkbox" id="pm-accord">
+      <span>J'accepte les <a href="../conditions.html" target="_blank" rel="noopener">conditions générales de vente</a>. Je demande à accéder à Premium dès le paiement et je reconnais perdre mon droit de rétractation de 14 jours une fois l'accès commencé (article L221-28, 13° du Code de la consommation).</span></label>
     <div class="offres" id="offres"><div class="carte offre squelette-offre"></div><div class="carte offre squelette-offre"></div></div>
     <p class="petit-gris paiement-note">${ic("cadenas")} Paiement sécurisé par Stripe : carte bancaire, Apple Pay ou Google Pay. Reçu envoyé par e-mail.</p>
     ${titreSection("Ce qui est inclus", "")}
@@ -61,6 +69,7 @@ async function vuePremium(zone, route, params) {
       ].map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("")}
     </div>
     <div id="pm-achats"></div>`;
+  $("#pm-accord").addEventListener("change", () => $(".pm-consentement").classList.remove("a-cocher"));
   afficherOffres();
   afficherAchats();
 }
