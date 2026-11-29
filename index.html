@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PharmaKix — Les QCM de tes cours de pharma</title>
+  <title>PharmaKix — QCM de pharmacie corrigés, de la 2e à la 6e année</title>
   <meta name="description" content="14 795 QCM et QRM écrits à partir de vrais cours de faculté de pharmacie, corrigés et expliqués, avec un assistant IA. L'application de révision des étudiants en pharmacie, de la 2e à la 6e année.">
   <link rel="canonical" href="https://pharmakix.fr/">
-  <meta property="og:title" content="PharmaKix — Les QCM de tes cours de pharma">
+  <meta property="og:title" content="PharmaKix — QCM de pharmacie corrigés, de la 2e à la 6e année">
   <meta property="og:description" content="14 795 QCM et QRM écrits à partir de vrais cours de faculté, corrigés et expliqués. Boîte de 383 cours.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -24,14 +24,39 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "name": "PharmaKix",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "iOS",
-    "inLanguage": "fr",
-    "url": "https://pharmakix.fr/",
-    "description": "Application de révision pour les étudiants en pharmacie : QCM et QRM écrits à partir des cours de faculté, corrigés et expliqués.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://pharmakix.fr/#site",
+        "name": "PharmaKix",
+        "alternateName": ["Pharma Kix", "Pharmakix"],
+        "url": "https://pharmakix.fr/",
+        "inLanguage": "fr"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://pharmakix.fr/#organisation",
+        "name": "PharmaKix",
+        "url": "https://pharmakix.fr/",
+        "logo": "https://pharmakix.fr/icones/icone-512.png",
+        "email": "contact@pharmakix.fr"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "PharmaKix",
+        "url": "https://pharmakix.fr/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "inLanguage": "fr",
+        "description": "Application de révision pour les étudiants en pharmacie : 14 795 QCM et QRM écrits à partir des cours de faculté, corrigés et expliqués, de la 2e à la 6e année.",
+        "publisher": { "@id": "https://pharmakix.fr/#organisation" },
+        "offers": [
+          { "@type": "Offer", "name": "Essai", "price": "0", "priceCurrency": "EUR" },
+          { "@type": "Offer", "name": "Semestre", "price": "24.99", "priceCurrency": "EUR" },
+          { "@type": "Offer", "name": "Année", "price": "39.99", "priceCurrency": "EUR" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
