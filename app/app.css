@@ -627,3 +627,11 @@ button.carte.objectif { display: flex; }
 :root[data-theme="sombre"] .ecart.plus { color: #5BE38F; } :root[data-theme="sombre"] .ecart.moins { color: #FF8A80; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) .ecart.plus { color: #5BE38F; } :root:not([data-theme="clair"]) .ecart.moins { color: #FF8A80; } }
 .num.pct { font-size: 11px; letter-spacing: -.3px; }
+
+/* Pseudo et statut de classement */
+.aide-pseudo { display: block; margin-top: 6px; font-size: 12.5px; color: var(--doux); }
+.aide-pseudo.ok { color: #1E8E4E; } .aide-pseudo.ko { color: #D70015; }
+a.carte.statut-classement, .carte.statut-classement { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; text-decoration: none; color: inherit; }
+.statut-classement > .txt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.bouton.petit { width: auto; padding: 8px 14px; font-size: 14px; }
+a.bouton.petit { text-decoration: none; }

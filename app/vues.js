@@ -381,7 +381,7 @@ function vueProfil(zone, route) {
   zone.innerHTML = `
     <div class="profil-heros ${etat.premium ? "premium" : ""}">
       <div class="profil-identite"><span class="profil-avatar">${esc((p.prenom || etat.session.user.email || "?")[0].toUpperCase())}</span>
-        <div><h1>${esc(nom)}</h1><p>${esc(etat.session.user.email)}</p>${p.faculte ? `<p>🏛️ ${esc(p.faculte)}</p>` : ""}
+        <div><h1>${esc(nom)}</h1>${p.pseudo ? `<p><b>@${esc(p.pseudo)}</b></p>` : ""}<p>${esc(etat.session.user.email)}</p>${p.faculte ? `<p>🏛️ ${esc(p.faculte)}</p>` : ""}
           <div class="profil-puces"><span class="blanc">${joursEssai() ? "🎁 Essai gratuit" : etat.premium ? "✦ Premium" : "👤 Gratuit"}</span>${p.annee_etudes ? `<span>${esc(p.annee_etudes)}</span>` : ""}</div></div></div>
       ${joursEssai() ? `<div class="profil-essai"><b>Accès complet offert</b> encore ${joursEssai()} jour${joursEssai() > 1 ? "s" : ""}, jusqu'au ${etat.finEssai.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}.
         <div class="barre-prog"><span style="width:${Math.max(4, (joursEssai() / 30) * 100)}%;background:white"></span></div></div>`
@@ -496,14 +496,35 @@ function vueProfilModifier(zone) {
     <div class="carte formulaire">
       <div class="deux-col"><div class="champ"><label for="p-prenom">Prénom</label><input id="p-prenom" value="${esc(p.prenom)}"></div>
       <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" value="${esc(p.nom)}"></div></div>
+      <div class="champ"><label for="p-pseudo">Pseudo <span class="gris">(affiché dans les classements)</span></label>
+        <input id="p-pseudo" value="${esc(p.pseudo || "")}" maxlength="20" autocomplete="off" spellcheck="false" placeholder="ex. lea_pharma">
+        <small class="aide-pseudo" id="p-pseudo-aide">3 à 20 caractères : lettres, chiffres, _ . -  Laisse vide pour rester « Étudiant anonyme ».</small></div>
     </div>
     <div class="carte formulaire" style="margin-top:14px" id="p-etudes">${selecteurEtudes(p.annee_etudes, p.faculte)}
       <p class="petit-gris">Ton année sert à t'ouvrir les bons cours, à tirer le défi du jour et à te classer avec ta promo.</p></div>
     <button class="bouton gros" id="p-ok" style="max-width:320px;margin-top:16px;--c:var(--vert)">Enregistrer</button>`;
   brancherSelecteurEtudes($("#p-etudes"), valeurs);
+  const FORMAT_PSEUDO = /^[A-Za-z0-9_.\-À-ÿ]{3,20}$/;
+  const aide = (txt, cls) => { const a = $("#p-pseudo-aide"); if (!a) return; a.textContent = txt; a.className = "aide-pseudo " + (cls || ""); };
+  const verifierPseudo = async (v) => {
+    if (!v) { aide("Pas de pseudo : tu apparaîtras comme « Étudiant anonyme »."); return true; }
+    if (!FORMAT_PSEUDO.test(v)) { aide("3 à 20 caractères, uniquement lettres, chiffres, _ . -", "ko"); return false; }
+    if (v.toLowerCase() === (p.pseudo || "").toLowerCase()) { aide("C'est ton pseudo actuel.", "ok"); return true; }
+    const { data, error } = await sb.rpc("pseudo_disponible", { p_pseudo: v });
+    if (error) { aide(""); return true; }
+    aide(data ? "✓ Pseudo disponible" : "✗ Ce pseudo est déjà pris", data ? "ok" : "ko");
+    return !!data;
+  };
+  let minuterie;
+  window.addEventListener("hashchange", () => clearTimeout(minuterie), { once: true });
+  $("#p-pseudo").addEventListener("input", (e) => { clearTimeout(minuterie); minuterie = setTimeout(() => verifierPseudo(e.target.value.trim()), 350); });
   $("#p-ok").addEventListener("click", async () => {
-    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), annee_etudes: valeurs.annee, faculte: valeurs.faculte };
+    const pseudo = $("#p-pseudo").value.trim() || null;
+    if (!(await verifierPseudo(pseudo || ""))) { $("#p-pseudo").focus(); return toast("Choisis un autre pseudo."); }
+    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), pseudo, annee_etudes: valeurs.annee, faculte: valeurs.faculte };
     const { error } = await sb.from("profils").update(maj).eq("id", etat.session.user.id);
+    if (error?.code === "23505") { aide("✗ Ce pseudo vient d'être pris", "ko"); return toast("Ce pseudo est déjà pris."); }
+    if (error?.code === "23514") { aide("3 à 20 caractères, uniquement lettres, chiffres, _ . -", "ko"); return toast("Format de pseudo invalide."); }
     if (error) return toast("Enregistrement impossible.");
     Object.assign(etat.profil, maj);
     etat.annee = numeroAnnee(maj.annee_etudes); localStorage.setItem("coursAnnee", etat.annee);
