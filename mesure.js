@@ -27,7 +27,7 @@
     var ref = "";
     try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) { ref = ""; }
     if (/pharmakix\.fr$/.test(ref)) ref = "";
-    origine = { fixee: 1, source: ref, us: params.get("utm_source") || params.get("ref") || "", um: params.get("utm_medium") || "", uc: params.get("utm_campaign") || "" };
+    origine = { fixee: 1, source: ref, us: params.get("utm_source") || params.get("ref") || (params.get("p") ? "parrainage" : ""), um: params.get("utm_medium") || "", uc: params.get("utm_campaign") || "" };
     stocker("pk_o", JSON.stringify(origine));
   }
 

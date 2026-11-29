@@ -36,6 +36,24 @@ const etat = {
   pret: false,
   auth: { vue: "connexion", email: "", prenom: "", erreur: "", info: "", enCours: false }
 };
+
+function codeParrainEnAttente() {
+  try {
+    const p = JSON.parse(localStorage.getItem("pk_parrain") || "null");
+    return p && Date.now() - p.le < 30 * 864e5 ? p.code : null;   // valable 30 jours
+  } catch { return null; }
+}
+
+// Arrivée depuis le site : ?inscription=1&email=… ouvre l'inscription ; ?p=CODE garde le code de parrainage
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (q.get("inscription")) etat.auth.vue = "inscription";
+  const email = q.get("email");
+  if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) etat.auth.email = email.slice(0, 200);
+  const code = (q.get("p") || "").toUpperCase();
+  if (/^[A-Z0-9]{4,12}$/.test(code)) { try { localStorage.setItem("pk_parrain", JSON.stringify({ code, le: Date.now() })); } catch { /* rien */ } etat.auth.vue = "inscription"; }
+  if (q.toString()) history.replaceState(null, "", location.pathname + location.hash);
+})();
 const enAttente = new Set();
 let minuterieEnvoi = null;
 
@@ -99,7 +117,8 @@ async function chargerDonnees() {
   etat.finEssai = essai.data ? new Date(essai.data) : null;
   // Nouveau compte (créé il y a moins d'une heure) : étape « inscription » du parcours, comptée une fois par compte
   const creeLe = new Date(etat.session.user.created_at || 0);
-  if (Date.now() - creeLe < 3600e3) mesurer("inscription", { espace: "site" });
+  if (Date.now() - creeLe < 3600e3) mesurer("inscription", { espace: "site", parrainage: !!codeParrainEnAttente() });
+  if (codeParrainEnAttente()) appliquerParrainage().catch(() => {});
   const [profil, premium, ues, resumes, flash, suivis, acces, admin] = await Promise.all([
     sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),
@@ -218,7 +237,8 @@ function vueAuth() {
     const inscr = a.vue === "inscription";
     corps = `
       <h2>${inscr ? "Crée ton compte" : "Bon retour !"}</h2>
-      <p class="sous">${inscr ? "Gratuit, et le même compte que sur l'appli iPhone." : "Connecte-toi pour retrouver tes révisions."}</p>
+      <p class="sous">${inscr ? "1 mois de Premium offert, sans carte bancaire." : "Connecte-toi pour retrouver tes révisions."}</p>
+      ${inscr && codeParrainEnAttente() ? `<div class="message info">Tu as été invité par un ami : 5 € de réduction sur ton premier achat Premium.</div>` : ""}
       <div class="onglets-auth"><button type="button" data-vue="connexion" class="${!inscr ? "actif" : ""}">Connexion</button>
         <button type="button" data-vue="inscription" class="${inscr ? "actif" : ""}">Inscription</button></div>
       ${msg}
@@ -719,7 +739,8 @@ sb.auth.onAuthStateChange((evenement, session) => {
   if (!session) {
     etat.pret = false;
     Object.assign(etat, { profil: null, suivis: {}, questionsConnues: {} });
-    etat.auth = { vue: "connexion", email: etat.auth.email, prenom: "", erreur: "", info: "", enCours: false };
+    // au chargement, on garde l'écran demandé (ex. inscription depuis le site) ; après une déconnexion, retour à la connexion
+    etat.auth = { vue: evenement === "INITIAL_SESSION" ? etat.auth.vue : "connexion", email: etat.auth.email, prenom: "", erreur: "", info: "", enCours: false };
     rendre();
     return;
   }

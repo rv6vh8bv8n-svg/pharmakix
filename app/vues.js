@@ -165,6 +165,7 @@ async function vueAccueil(zone) {
     <div class="accueil-haut"><div><div class="sur">${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</div>
       <h1>${salut}${prenom ? ", " + esc(prenom) : ""} 👋</h1>
       <p class="gris">🔥 ${serie} jour${serie > 1 ? "s" : ""} de suite · ${esc(etat.profil.annee_etudes)} · semestre ${semestreEnCours()}</p></div></div>
+    <div id="installer"></div>
     <div class="carte ag-accueil" id="ag-aujourdhui"><div class="squelette"></div></div>
     <div class="grille-accueil">
       <div class="carte carte-heros defi"><div class="etiq">⚡ Défi du jour</div>
@@ -188,6 +189,8 @@ async function vueAccueil(zone) {
     <div class="carte anecdote" id="anecdote"><div class="squelette"></div></div>`;
   $("#lancer-defi").addEventListener("click", lancerDefi);
   brancherObjectif();
+  remplirInstallation();
+  setTimeout(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] in { "": 1, accueil: 1 }) lancerVisite(); }, 700);
   remplirAujourdhui().catch(() => { const b = $("#ag-aujourdhui"); if (b) b.remove(); });
   const ues = uesDeLAnnee(etat.annee, semestreEnCours());
   $("#mes-matieres").innerHTML = ues.length ? ues.map(carteMatiere).join("") : `<div class="carte vide" style="grid-column:1/-1">Pas encore de QCM pour ton semestre. <a href="#/cours">Voir toutes les matières</a></div>`;
@@ -382,7 +385,7 @@ const groupe = (titre, contenu, note = "") => `<h2 class="groupe-titre">${titre}
 const TAILLES_TEXTE = [["petit", "Petit", "14px"], ["normal", "Normal", "15.5px"], ["grand", "Grand", "17.5px"], ["tres-grand", "Très grand", "19.5px"]];
 
 function vueProfil(zone, route) {
-  const sous = { modifier: vueProfilModifier, securite: vueProfilSecurite, stats: vueProfilStats, promo: vuePromo };
+  const sous = { modifier: vueProfilModifier, securite: vueProfilSecurite, stats: vueProfilStats, promo: vuePromo, parrainage: vueParrainage };
   if (sous[route[0]]) return sous[route[0]](zone);
   const p = etat.profil;
   const nom = p.prenom ? p.prenom + (p.nom ? " " + p.nom : "") : "Mon profil";
@@ -412,6 +415,7 @@ function vueProfil(zone, route) {
       ligneReglage({ href: "#/profil/securite", ic: picto("key"), c: "#8E8E93", titre: "Mot de passe et e-mail" }),
       ligneReglage({ href: "#/profil/stats", ic: picto("chart"), c: "#FF9500", titre: "Statistiques et badges" }),
       ligneReglage({ href: "#/profil/promo", ic: picto("users"), c: "#5856D6", titre: "Me comparer à ma promo" }),
+      ligneReglage({ href: "#/profil/parrainage", ic: ic("cadeau"), c: "#0D7340", titre: "Parrainer un ami", valeur: "+7 jours" }),
       ...(etat.admin ? [ligneReglage({ href: "#/admin", ic: picto("chart"), c: "#0D7340", titre: "Statistiques du site (éditeur)" })] : []),
       ligneReglage({ id: "pr-export", ic: picto("upload"), c: "#30B0C7", titre: "Exporter mes données" }),
       ligneReglage({ href: "#/quiz/groupes", ic: picto("users"), c: "#007AFF", titre: "Mes groupes de TD" }),

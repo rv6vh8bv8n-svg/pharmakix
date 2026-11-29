@@ -1,3 +1,22 @@
+/* Lien de parrainage (pharmakix.fr/?p=CODE) : le code est gardé 30 jours pour l'inscription */
+(function () {
+  try {
+    var code = (new URLSearchParams(location.search).get("p") || "").toUpperCase();
+    if (/^[A-Z0-9]{4,12}$/.test(code)) {
+      localStorage.setItem("pk_parrain", JSON.stringify({ code: code, le: Date.now() }));
+      document.documentElement.classList.add("parraine");
+      var bandeau = function () {
+        var b = document.createElement("a");
+        b.className = "bandeau-parrain";
+        b.href = "app/?inscription=1";
+        b.innerHTML = "<b>Un ami t'invite sur PharmaKix</b> — 1 mois offert, puis 5 € de réduction sur Premium. <span>Créer mon compte →</span>";
+        document.body.insertBefore(b, document.body.firstChild);
+      };
+      if (document.body) bandeau(); else document.addEventListener("DOMContentLoaded", bandeau);
+    }
+  } catch (e) { /* rien */ }
+})();
+
 /* =============================================================================
    PharmaKix — la boîte et la plaquette
    Partagé par l'accueil et par les pages de matière.
@@ -264,31 +283,21 @@
 })();
 
 /* =============================================================================
-   L'ordonnance : on envoie l'adresse sans quitter la page, et le tampon tombe.
+   L'ordonnance : le tampon tombe, puis on part créer son compte avec l'adresse saisie.
    ========================================================================== */
 (function () {
   var form = document.getElementById("ordonnance");
-  if (!form || !window.fetch) return;
+  if (!form) return;
   var confirmation = document.getElementById("confirmation");
-
   form.addEventListener("submit", function (e) {
     if (!form.checkValidity()) return;          // le navigateur affiche son message
     e.preventDefault();
     form.classList.add("delivre");
-
-    var donnees = new URLSearchParams(new FormData(form)).toString();
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: "form-name=" + encodeURIComponent(form.getAttribute("name")) + "&" + donnees
-    }).then(function () {
-      if (confirmation) confirmation.hidden = false;
-      form.querySelector("button[type=submit]").disabled = true;
-      form.querySelector("input[type=email]").readOnly = true;
-    }).catch(function () {
-      form.classList.remove("delivre");
-      form.submit();                            // repli : envoi classique
-    });
+    if (confirmation) confirmation.hidden = false;
+    var email = form.querySelector("input[type=email]").value.trim();
+    var suite = "app/?inscription=1&email=" + encodeURIComponent(email);
+    var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function () { location.href = suite; }, reduit ? 0 : 900);
   });
 })();
 

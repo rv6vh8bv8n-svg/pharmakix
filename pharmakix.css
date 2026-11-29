@@ -2006,3 +2006,8 @@ p:last-child { margin-bottom: 0; }
 .nav a.nav-connexion:hover { background: var(--vert-fonce); border: 0; }
 .nav a.nav-connexion { white-space: nowrap; }
 @media (max-width: 560px) { .nav a:not(.nav-connexion) { display: none; } }
+
+/* Arrivée par un lien de parrainage */
+.bandeau-parrain { display: block; text-align: center; padding: 10px 16px; background: #0d2b22; color: #e7f3ec; font-size: 14px; text-decoration: none; line-height: 1.4; }
+.bandeau-parrain b { color: #fff; }
+.bandeau-parrain span { color: #f2c14e; font-weight: 700; white-space: nowrap; }

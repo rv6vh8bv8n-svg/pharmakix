@@ -289,3 +289,46 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
 .ad-table small { color: var(--doux); }
 .ad-cellule { display: inline-block; min-width: 46px; padding: 2px 6px; border-radius: 5px; font-weight: 650; background: linear-gradient(90deg, color-mix(in srgb, #2FA36B 28%, transparent) var(--p), transparent var(--p)); }
 @media (max-width: 640px) { .ad-etape, .ad-ligne { grid-template-columns: 1fr auto; } .ad-etape .ad-piste, .ad-ligne .ad-piste { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Installation sur l'écran d'accueil */
+.carte.installer { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 14px 16px; position: relative; }
+.installer img { border-radius: 10px; flex: none; }
+.installer .txt { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.installer .txt small { color: var(--doux); font-size: 13px; }
+.installer-fermer { border: 0; background: none; color: var(--doux); font-size: 22px; line-height: 1; padding: 4px 6px; cursor: pointer; }
+.installer-aide ol { padding-left: 20px; display: grid; gap: 10px; margin: 14px 0 18px; text-align: left; }
+.installer-aide .bouton { width: 100%; }
+
+/* ---------------------------------------------------------------- Parrainage */
+.pa-heros { padding: 22px; display: grid; gap: 18px; }
+.pa-offres { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .pa-offres { grid-template-columns: 1fr; } }
+.pa-offres > div { border: 1px solid var(--trait); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
+.pa-sur { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.pa-offres b { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; }
+.pa-offres small { color: var(--doux); font-size: 13px; line-height: 1.4; }
+.pa-lien { display: grid; gap: 6px; font-size: 13px; color: var(--doux); }
+.pa-lien input { font: inherit; font-size: 15px; color: var(--encre); background: var(--fond); border: 1px solid var(--trait); border-radius: 10px; padding: 12px 14px; }
+.pa-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pa-actions .bouton { width: auto; text-decoration: none; }
+.pa-code { font-family: var(--mono); letter-spacing: .12em; color: var(--encre); }
+.pa-chiffres { margin-top: 14px; }
+.pa-etapes { padding-left: 20px; display: grid; gap: 10px; max-width: 70ch; margin: 0 0 16px; }
+.pa-etapes li { line-height: 1.5; }
+.carte.pa-encart { display: flex; align-items: center; gap: 14px; margin-top: 18px; text-decoration: none; color: inherit; max-width: 760px; }
+.pa-encart > svg.i { width: 24px; height: 24px; color: var(--accent-txt); }
+.pa-encart .txt { flex: 1; display: grid; gap: 2px; }
+.pa-encart small { color: var(--doux); }
+.offre-prix s { font-size: 22px; color: var(--doux); font-weight: 500; margin-right: 4px; }
+.offre-parrain { font-size: 13px; font-weight: 650; color: var(--accent-txt); }
+
+/* ---------------------------------------------------------------- Visite guidée */
+.visite { position: fixed; inset: 0; z-index: 200; }
+.visite-trou { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(6, 20, 15, .62); transition: all .3s cubic-bezier(.2,.8,.2,1); pointer-events: none; outline: 2px solid #F2C14E; outline-offset: 2px; }
+.visite-bulle { position: fixed; background: var(--carte); color: var(--encre); border-radius: 14px; padding: 16px 18px; box-shadow: 0 16px 40px rgba(0,0,0,.28); display: grid; gap: 6px; transition: top .3s, left .3s; }
+.visite-bulle b { font-size: 16px; font-weight: 700; }
+.visite-bulle p { margin: 0; color: var(--doux); font-size: 14px; line-height: 1.45; }
+.visite-num { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--doux); }
+.visite-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.visite-actions .lien-discret { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .visite-trou, .visite-bulle { transition: none; } }

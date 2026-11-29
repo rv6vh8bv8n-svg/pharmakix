@@ -70,6 +70,7 @@ async function vuePremium(zone, route, params) {
         ["Un problème avec un paiement ?", "Écris-nous depuis Profil, Nous contacter. On répond vite."]
       ].map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("")}
     </div>
+    <div id="pm-parrainage"></div>
     <div id="pm-achats"></div>`;
   $("#pm-accord").addEventListener("change", () => $(".pm-consentement").classList.remove("a-cocher"));
   afficherOffres();
@@ -77,7 +78,8 @@ async function vuePremium(zone, route, params) {
 }
 
 async function afficherOffres() {
-  const { data } = await sb.rpc("mes_offres");
+  const [{ data }, parr] = await Promise.all([sb.rpc("mes_offres"), sb.rpc("mon_parrainage").then((r) => r.data, () => null)]);
+  const reduction = Number(parr?.reduction || 0);
   const zone = $("#offres");
   if (!zone) return;
   const parFormule = Object.fromEntries((data || []).map((o) => [o.formule, o]));
@@ -90,7 +92,7 @@ async function afficherOffres() {
     <div class="carte offre ${mis ? "mise-en-avant" : ""}">
       ${mis ? '<span class="offre-etiquette">Le plus avantageux</span>' : ""}
       <div class="offre-nom">${OFFRES[cle].nom}</div>
-      <div class="offre-prix">${OFFRES[cle].prix}</div>
+      ${reduction ? `<div class="offre-prix"><s>${OFFRES[cle].prix}</s> ${((OFFRES[cle].centimes - reduction) / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}</div><div class="offre-parrain">−5 € grâce au parrainage${parr.parrain ? " de " + esc(parr.parrain) : ""}</div>` : `<div class="offre-prix">${OFFRES[cle].prix}</div>`}
       <div class="offre-dates">Accès jusqu'au <b>${dernierJour(o.fin)}</b></div>
       ${cle === "annee" ? '<div class="offre-detail">Les deux semestres pour 39,99 € au lieu de 49,98 €.</div>' : jours < 45 ? `<div class="offre-detail attention">Il reste ${jours} jours sur ce semestre.</div>` : `<div class="offre-detail">Le semestre en cours, jusqu'aux partiels.</div>`}
       <button class="bouton ${mis ? "" : "secondaire"}" data-formule="${cle}">Choisir ${OFFRES[cle].nom.toLowerCase()}</button>
@@ -98,6 +100,7 @@ async function afficherOffres() {
   zone.classList.toggle("une", !anneeUtile);
   zone.innerHTML = carte("semestre", sem, false) + (anneeUtile ? carte("annee", an, true) : "");
   zone.querySelectorAll("[data-formule]").forEach((b) => b.addEventListener("click", () => payer(b, b.dataset.formule)));
+  if (!reduction && $("#pm-parrainage")) $("#pm-parrainage").innerHTML = encartParrainage();
 }
 
 async function afficherAchats() {
