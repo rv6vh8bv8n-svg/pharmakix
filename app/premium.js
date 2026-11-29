@@ -115,6 +115,7 @@ async function vueMerci(zone, params) {
   document.querySelectorAll(".essai-pastille, .encart-premium").forEach((e) => e.remove());
   document.querySelectorAll(".barre-laterale small, aside small").forEach((e) => { if (/Essai|gratuite/.test(e.textContent)) e.textContent = "Premium ✦"; });
   history.replaceState(null, "", "#/premium/merci");
+  setTimeout(confettis, 250);
   zone.innerHTML = `<div class="merci">
     <div class="merci-anneau ok">${ic("valide")}</div>
     <h1>Bienvenue dans Premium${etat.profil.prenom ? ", " + esc(etat.profil.prenom) : ""} !</h1>
@@ -129,10 +130,44 @@ function echecMerci(zone, message) {
 }
 
 function confettis() {
-  const couleurs = ["#0D7340", "#3FD18A", "#FFCC00", "#FF9500", "#2F7CF6", "#FF2D55"];
-  const boite = document.createElement("div");
-  boite.className = "confettis";
-  boite.innerHTML = Array.from({ length: 60 }, () => `<i style="left:${Math.random() * 100}%;background:${couleurs[Math.floor(Math.random() * couleurs.length)]};animation-delay:${Math.random() * 0.6}s;animation-duration:${1.8 + Math.random() * 1.4}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join("");
-  document.body.appendChild(boite);
-  setTimeout(() => boite.remove(), 3800);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const toile = document.createElement("canvas");
+  toile.className = "confettis";
+  document.body.appendChild(toile);
+  const ctx = toile.getContext("2d");
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const L = innerWidth, H = innerHeight;
+  toile.width = L * dpr; toile.height = H * dpr; ctx.scale(dpr, dpr);
+  const couleurs = ["#0D7340", "#0E9F5B", "#3FD18A", "#F2C14E", "#E9B949", "#FFFFFF", "#0D2B22"];
+  const pieces = [];
+  // Deux jets, depuis les coins bas, vers le centre de l'écran
+  for (const cote of [-1, 1]) {
+    for (let i = 0; i < 90; i++) {
+      const angle = (cote < 0 ? -60 : -120) + (Math.random() - 0.5) * 40;
+      const vitesse = 11 + Math.random() * 9;
+      pieces.push({
+        x: cote < 0 ? -10 : L + 10, y: H * 0.85,
+        vx: Math.cos(angle * Math.PI / 180) * vitesse, vy: Math.sin(angle * Math.PI / 180) * vitesse,
+        l: 6 + Math.random() * 6, h: 4 + Math.random() * 6, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+        bascule: Math.random() * Math.PI, c: couleurs[(Math.random() * couleurs.length) | 0], rond: Math.random() < 0.25
+      });
+    }
+  }
+  const debut = performance.now();
+  const image = (t) => {
+    const age = t - debut;
+    ctx.clearRect(0, 0, L, H);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (4200 - age) / 900));
+    for (const p of pieces) {
+      p.vy += 0.32; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.bascule += 0.12;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.cos(p.bascule));
+      ctx.fillStyle = p.c;
+      if (p.c === "#FFFFFF") { ctx.strokeStyle = "rgba(13,43,34,.25)"; ctx.lineWidth = 0.6; }
+      if (p.rond) { ctx.beginPath(); ctx.arc(0, 0, p.h / 2, 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.fillRect(-p.l / 2, -p.h / 2, p.l, p.h); if (p.c === "#FFFFFF") ctx.strokeRect(-p.l / 2, -p.h / 2, p.l, p.h); }
+      ctx.restore();
+    }
+    if (age < 4200) requestAnimationFrame(image); else toile.remove();
+  };
+  requestAnimationFrame(image);
 }

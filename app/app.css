@@ -678,8 +678,7 @@ a.bouton.petit { text-decoration: none; }
 @keyframes tourne { to { transform: rotate(360deg); } }
 @keyframes apparait { from { transform: scale(.4); opacity: 0; } }
 .confettis { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
-.confettis i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: tombe linear forwards; }
-@keyframes tombe { to { top: 105%; transform: rotate(720deg) translateX(40px); } }
+.confettis { width: 100vw; height: 100vh; }
 @media (max-width: 560px) {
   .premium-grille { grid-template-columns: 1fr 1fr; gap: 10px; }
   .premium-avantage { padding: 14px; }

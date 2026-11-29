@@ -74,7 +74,7 @@ async function vueLecons(zone, route) {
     return;
   }
   zone.innerHTML = `${entete("Cours", "Mes cours")}
-    <div class="segments"><a href="#/cours">🎓 Cours de fac</a><a class="actif" href="#/cours/lecons">📖 Leçons PharmaKix</a></div>
+    ${ongletsCours("lecons")}
     <p class="gris" style="margin-top:0">Des leçons courtes par pathologie, avec un quiz à la fin. ${paths.length} leçons dans ${matieres.length} matières.</p>
     <div class="grille">${matieres.map((m) => {
       const liste = paths.filter((p) => p.matiere_id === m.id);

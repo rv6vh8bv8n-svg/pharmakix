@@ -163,6 +163,7 @@ async function vueAccueil(zone) {
     <div class="accueil-haut"><div><div class="sur">${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</div>
       <h1>${salut}${prenom ? ", " + esc(prenom) : ""} 👋</h1>
       <p class="gris">🔥 ${serie} jour${serie > 1 ? "s" : ""} de suite · ${esc(etat.profil.annee_etudes)} · semestre ${semestreEnCours()}</p></div></div>
+    <div class="carte ag-accueil" id="ag-aujourdhui"><div class="squelette"></div></div>
     <div class="grille-accueil">
       <div class="carte carte-heros defi"><div class="etiq">⚡ Défi du jour</div>
         <h3>${defiFait ? "Défi réussi aujourd'hui ✓" : "5 questions de ton année"}</h3>
@@ -185,6 +186,7 @@ async function vueAccueil(zone) {
     <div class="carte anecdote" id="anecdote"><div class="squelette"></div></div>`;
   $("#lancer-defi").addEventListener("click", lancerDefi);
   brancherObjectif();
+  remplirAujourdhui().catch(() => { const b = $("#ag-aujourdhui"); if (b) b.remove(); });
   const ues = uesDeLAnnee(etat.annee, semestreEnCours());
   $("#mes-matieres").innerHTML = ues.length ? ues.map(carteMatiere).join("") : `<div class="carte vide" style="grid-column:1/-1">Pas encore de QCM pour ton semestre. <a href="#/cours">Voir toutes les matières</a></div>`;
 
@@ -204,15 +206,16 @@ async function vueAccueil(zone) {
 }
 
 /* ---------------------------------------------------------------- Cours : cours de fac et leçons PharmaKix */
-function vueCours(zone, route) {
+function vueCours(zone, route, params) {
   if (route[0] === "lecons") return vueLecons(zone, route.slice(1));
+  if (route[0] === "agenda") return vueAgenda(zone, route.slice(1), params);
   if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
   if (route[0]) return vueMatiere(zone, Number(route[0]), route[1] === "classement");
   const annees = [...new Set(etat.ues.filter((u) => etat.resumes.some((r) => r.ue_id === u.id)).map((u) => u.annee))].sort();
   const choix = etat.annee;
   const sems = [1, 2].map((s) => ({ s, ues: uesDeLAnnee(choix, s) })).filter((x) => x.ues.length);
   zone.innerHTML = `${entete("Cours", "Mes cours")}
-    <div class="segments"><a class="actif" href="#/cours">🎓 Cours de fac</a><a href="#/cours/lecons">📖 Leçons PharmaKix</a></div>
+    ${ongletsCours("fac")}
     <div class="puces">${annees.map((a) => `<button class="puce ${a === choix ? "actif" : ""}" data-a="${a}">${a}<sup>e</sup> année</button>`).join("")}
       <button class="puce ${!choix ? "actif" : ""}" data-a="0">Toutes</button></div>
     ${choix ? sems.map((x) => `${titreSection(`Semestre ${x.s}`, x.s === semestreEnCours() ? "📍" : "📅")}<div class="grille">${x.ues.map(carteMatiere).join("")}</div>`).join("") || '<div class="vide">Pas encore de matière pour cette année.</div>'
