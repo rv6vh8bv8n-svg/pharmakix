@@ -369,7 +369,7 @@ const groupe = (titre, contenu, note = "") => `<h2 class="groupe-titre">${titre}
 const TAILLES_TEXTE = [["petit", "Petit", "14px"], ["normal", "Normal", "15.5px"], ["grand", "Grand", "17.5px"], ["tres-grand", "Très grand", "19.5px"]];
 
 function vueProfil(zone, route) {
-  const sous = { modifier: vueProfilModifier, securite: vueProfilSecurite, stats: vueProfilStats };
+  const sous = { modifier: vueProfilModifier, securite: vueProfilSecurite, stats: vueProfilStats, promo: vuePromo };
   if (sous[route[0]]) return sous[route[0]](zone);
   const p = etat.profil;
   const nom = p.prenom ? p.prenom + (p.nom ? " " + p.nom : "") : "Mon profil";
@@ -398,6 +398,7 @@ function vueProfil(zone, route) {
       ligneReglage({ href: "#/profil/modifier", ic: picto("user"), c: "#007AFF", titre: "Modifier mon profil" }),
       ligneReglage({ href: "#/profil/securite", ic: picto("key"), c: "#8E8E93", titre: "Mot de passe et e-mail" }),
       ligneReglage({ href: "#/profil/stats", ic: picto("chart"), c: "#FF9500", titre: "Statistiques et badges" }),
+      ligneReglage({ href: "#/profil/promo", ic: picto("users"), c: "#5856D6", titre: "Me comparer à ma promo" }),
       ligneReglage({ id: "pr-export", ic: picto("upload"), c: "#30B0C7", titre: "Exporter mes données" }),
       ligneReglage({ href: "#/quiz/groupes", ic: picto("users"), c: "#007AFF", titre: "Mes groupes de TD" }),
       ligneReglage({ href: "#/quiz/amis", ic: picto("heart"), c: "#FF2D55", titre: "Mes amis" })
@@ -406,7 +407,7 @@ function vueProfil(zone, route) {
       <label class="ligne-reglage"><span class="lr-ic" style="background:#30B0C7">${picto("text")}</span><span class="lr-titre">Texte des leçons</span>
         <select class="lr-select" id="pr-taille">${TAILLES_TEXTE.map(([v, n]) => `<option value="${v}" ${taille === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <label class="ligne-reglage"><span class="lr-ic" style="background:#5856D6">${picto("contrast")}</span><span class="lr-titre">Apparence</span>
-        <select class="lr-select" id="pr-theme">${[["auto", "Automatique"], ["clair", "Clair"], ["sombre", "Sombre"]].map(([v, n]) => `<option value="${v}" ${theme === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>`)}
+        <select class="lr-select" id="pr-theme">${[["auto", "Auto (sombre le soir)"], ["clair", "Toujours clair"], ["sombre", "Toujours sombre"]].map(([v, n]) => `<option value="${v}" ${theme === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>`)}
     ${groupe("Quiz", interrupteur("pr-explication", "Explication au toucher", picto("bulb"), "#FFCC00", localStorage.getItem("explicationAuToucher") === "1")
       + interrupteur("pr-princeps", "Afficher le princeps", picto("pill"), "#34C759", localStorage.getItem("afficherPrinceps") === "1"),
       "Explication au toucher : la correction s'affiche seulement si tu touches « Voir l'explication ». Afficher le princeps : les médicaments apparaissent sous la forme « Amoxicilline (Clamoxyl) » dans les quiz médicaments.")}
@@ -558,13 +559,19 @@ function vueProfilStats(zone) {
       return `<div class="barre-matiere"><span>${esc(u?.nom || "Matière")}</span><div class="barre-prog"><span style="width:${pct}%;background:${teinte(u)}"></span></div><b>${pct} %</b></div>`;
     }).join("") : '<p class="gris">Tes résultats par matière apparaîtront ici après tes premières séries.</p>'}
     <p class="petit-gris">${tentatives} réponses données au total.</p></div>
+    <a class="carte promo-lien" href="#/profil/promo"><span style="font-size:26px">👥</span><span><b>Me comparer à ma promo</b><small class="gris">Ta réussite face à ta fac et à toute la France, et les pièges les plus ratés.</small></span><span class="fin">›</span></a>
     ${titreSection(`Mes badges · ${b.filter((x) => x[3]).length}/${b.length}`, "🏅", "#FF9500")}
     <div class="badges">${b.map(([ic, t, d, ok]) => `<div class="badge ${ok ? "" : "eteint"}"><span>${ic}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>`;
 }
 
 function appliquerTheme() {
   const t = localStorage.getItem("theme") || "auto";
-  document.documentElement.dataset.theme = t;
+  const voulu = t === "auto" && typeof estLeSoir === "function" && estLeSoir() ? "sombre" : t;
+  if (document.documentElement.dataset.theme && document.documentElement.dataset.theme !== voulu) {
+    document.documentElement.classList.add("transition-theme");
+    setTimeout(() => document.documentElement.classList.remove("transition-theme"), 700);
+  }
+  document.documentElement.dataset.theme = voulu;
   const taille = TAILLES_TEXTE.find(([v]) => v === (localStorage.getItem("texteLecons") || "normal"));
   document.documentElement.style.setProperty("--taille-lecon", taille ? taille[2] : "15.5px");
 }

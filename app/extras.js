@@ -205,3 +205,60 @@ function brancherSelecteurEtudes(racine, valeurs) {
   racine.querySelector("#se-recherche").addEventListener("input", dessinerFacs);
   dessinerFacs();
 }
+
+/* ---------------------------------------------------------------- Statistiques de promo */
+async function vuePromo(zone) {
+  const p = etat.profil;
+  zone.innerHTML = `<a class="retour" href="#/profil">‹ Profil</a>${entete("Mon compte", "👥 Ma promo", "Ta réussite comparée à celle des autres étudiants. Tout est anonyme : une moyenne ne s'affiche qu'à partir de 3 autres étudiants.", "#5856D6")}<div id="promo"><div class="vide">Calcul en cours…</div></div>`;
+  if (!p.annee_etudes || !p.faculte) {
+    $("#promo").innerHTML = `<div class="carte vide">Indique ton année et ta faculté pour te comparer à ta promo.<br><a class="bouton" style="margin-top:12px" href="#/profil/modifier">Compléter mon profil</a></div>`;
+    return;
+  }
+  const { data: s, error } = await sb.rpc("stats_promo");
+  if (error || !s) { $("#promo").innerHTML = `<div class="carte vide">Impossible de charger les statistiques pour le moment.</div>`; return; }
+  const ecart = (moi, ref) => {
+    if (ref == null || moi == null) return "";
+    const d = moi - ref;
+    return `<span class="ecart ${d >= 0 ? "plus" : "moins"}">${d >= 0 ? "+" : ""}${d} pts</span>`;
+  };
+  const rang = (pct) => pct == null ? "" : pct >= 50 ? `Tu fais mieux que <b>${pct} %</b> des étudiants de ${esc(s.annee)}.` : `<b>${100 - pct} %</b> des étudiants de ${esc(s.annee)} font mieux : tu as de la marge !`;
+  const ues = (s.ues || []).map((x) => ({ ...x, u: ueParId(x.ue_id) })).filter((x) => x.u).sort((a, b) => (b.moi - (b.annee ?? b.moi)) - (a.moi - (a.annee ?? a.moi)));
+  let pieges = [];
+  if (s.pieges?.length) {
+    const { data } = await sb.from("questions_cours").select(COLONNES_Q).in("id", s.pieges.map((q) => q.question_id));
+    const parId = Object.fromEntries((data || []).map((q) => [q.id, q]));
+    pieges = s.pieges.map((x) => ({ ...x, q: parId[x.question_id] })).filter((x) => x.q);
+  }
+  $("#promo").innerHTML = `
+    <div class="grille-stats">
+      <div class="stat"><span class="stat-ic" style="--c:#5856D6">🏛️</span><b>${s.inscrits_promo}</b><small>inscrit${s.inscrits_promo > 1 ? "s" : ""} en ${esc(s.annee)} à ${esc(s.faculte)}</small></div>
+      <div class="stat"><span class="stat-ic" style="--c:#007AFF">🇫🇷</span><b>${s.inscrits_annee}</b><small>en ${esc(s.annee)} partout en France</small></div>
+      <div class="stat"><span class="stat-ic" style="--c:#0D7340">🎯</span><b>${s.moi_global ?? "–"}${s.moi_global != null ? " %" : ""}</b><small>ma réussite</small></div>
+      <div class="stat"><span class="stat-ic" style="--c:#FF9500">📊</span><b>${s.annee_global ?? "–"}${s.annee_global != null ? " %" : ""}</b><small>moyenne de l'année</small></div>
+    </div>
+    ${s.devant_global_pct != null ? `<div class="carte promo-rang"><div class="anneau petit" style="--p:${s.devant_global_pct};--c:#5856D6"><div><b>${s.devant_global_pct}</b></div></div><p>${rang(s.devant_global_pct)}</p></div>`
+      : `<div class="carte promo-rang"><span style="font-size:28px">🌱</span><p>${s.moi_global == null ? "Réponds à au moins 20 questions pour obtenir ta position." : "Pas encore assez d'étudiants de ton année pour te situer. Invite ta promo !"}</p><button class="bouton secondaire" id="promo-inviter">Inviter</button></div>`}
+    ${titreSection("Par matière", "📚")}
+    <div class="carte">${ues.length ? ues.map((x) => `
+      <div class="promo-ue">
+        <div class="promo-ue-t"><span class="pastille" style="background:${teinte(x.u)}"></span><b>${esc(x.u.nom)}</b>${ecart(x.moi, x.annee ?? x.promo)}</div>
+        <div class="promo-barres">
+          <div><small>Moi</small><div class="barre-prog"><span style="width:${x.moi}%;background:${teinte(x.u)}"></span></div><b>${x.moi} %</b></div>
+          <div><small>Ma fac</small><div class="barre-prog"><span style="width:${x.promo ?? 0}%;background:#8E8E93"></span></div><b>${x.promo != null ? x.promo + " %" : "–"}</b></div>
+          <div><small>France</small><div class="barre-prog"><span style="width:${x.annee ?? 0}%;background:#C7C7CC"></span></div><b>${x.annee != null ? x.annee + " %" : "–"}</b></div>
+        </div>
+      </div>`).join("") : '<p class="gris">Réponds à au moins 10 questions dans une matière pour la voir apparaître ici.</p>'}</div>
+    ${pieges.length ? `${titreSection("Les pièges de ta promo", "⚠️", "#FF3B30")}
+      <p class="petit-gris">Les questions les plus ratées par les étudiants de ${esc(s.annee)}. Entraîne-toi dessus avant le partiel.</p>
+      <div class="carte sans-pad liste-cours">${pieges.map((x) => `<a href="#/cours/${x.ue_id}/${x.partie_ordre}/${x.cours_ordre}"><span class="num pct" style="background:#FF3B30">${x.taux}%</span><span><div class="t">${esc(x.q.enonce).slice(0, 140)}</div><div class="s">${esc(x.q.cours || "")} · ${x.etudiants} étudiants</div></span></a>`).join("")}</div>
+      <button class="bouton" id="promo-pieges" style="margin-top:12px">S'entraîner sur ces ${pieges.length} pièges</button>` : ""}
+    <p class="petit-gris">Les moyennes donnent le même poids à chaque étudiant. Seuls les étudiants ayant répondu à au moins 10 questions d'une matière sont comptés.</p>`;
+  $("#promo-inviter")?.addEventListener("click", () => partager("Je révise sur PharmaKix, rejoins-moi pour qu'on compare nos résultats !", "https://pharmakix.fr/app/"));
+  $("#promo-pieges")?.addEventListener("click", () => lancerSerie({ titre: "Les pièges de ta promo", questions: pieges.map((x) => x.q), couleur: "#FF3B30" }));
+}
+
+/* ---------------------------------------------------------------- Mode sombre du soir */
+// En mode « Automatique », le site suit le réglage de l'appareil et passe aussi en sombre de 21 h à 7 h.
+const estLeSoir = () => { const h = new Date().getHours(); return h >= 21 || h < 7; };
+setInterval(() => { if ((localStorage.getItem("theme") || "auto") === "auto") appliquerTheme(); }, 60000);
+appliquerTheme();
