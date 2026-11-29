@@ -10,7 +10,9 @@
   var refus = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1";
   var robot = navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(ua);
   var local = /^(localhost|127\.)/.test(location.hostname) && !window.PK_MESURE_TEST;
-  var actif = !refus && !robot && !local;
+  var exclu = false;
+  try { exclu = localStorage.getItem("pk_sans_mesure") === "1"; } catch (e) { exclu = false; }
+  var actif = !refus && !robot && !local && !exclu;
 
   function stocker(cle, valeur) { try { if (valeur === undefined) return sessionStorage.getItem(cle); sessionStorage.setItem(cle, valeur); } catch (e) { return null; } }
   var session = stocker("pk_s");

@@ -131,6 +131,8 @@ async function chargerDonnees() {
   ]);
   etat.finAcces = acces.data ? new Date(acces.data) : null;
   etat.admin = admin.data === true;
+  // ce navigateur appartient à un compte exclu des statistiques : on ne le compte plus, même déconnecté
+  sb.rpc("est_hors_stats").then((r) => { try { if (r.data === true) localStorage.setItem("pk_sans_mesure", "1"); } catch { /* rien */ } });
   etat.profil = profil.data || { prenom: "", nom: "", annee_etudes: "", faculte: "" };
   etat.premium = premium.data === true;
   etat.ues = ues.data || [];
