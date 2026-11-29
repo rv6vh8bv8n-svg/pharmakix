@@ -8,22 +8,17 @@
 /* La police est hébergée sur le site : aucune requête vers Google, un seul
    fichier pour toutes les graisses (100 à 900) et toutes les largeurs (62 à 125 %).
    Archivo, licence SIL Open Font (voir polices/LICENCE-archivo.txt). */
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url("polices/archivo-variable.woff2") format("woff2-variations");
-}
-@font-face {
-  font-family: "Archivo";
-  font-style: italic;
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-  src: url("polices/archivo-variable-italique.woff2") format("woff2-variations");
-}
+/* Archivo (SIL Open Font License, voir polices/OFL.txt) */
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400; font-stretch: 100%; font-display: swap; src: url("polices/Archivo-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: italic; font-weight: 400; font-stretch: 100%; font-display: swap; src: url("polices/Archivo-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 500; font-stretch: 100%; font-display: swap; src: url("polices/Archivo-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 600; font-stretch: 100%; font-display: swap; src: url("polices/Archivo-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-stretch: 100%; font-display: swap; src: url("polices/Archivo-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 800; font-stretch: 100%; font-display: swap; src: url("polices/Archivo-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 900; font-stretch: 100%; font-display: swap; src: url("polices/Archivo-Black.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-stretch: 75%; font-display: swap; src: url("polices/ArchivoCondensed-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 800; font-stretch: 75%; font-display: swap; src: url("polices/ArchivoCondensed-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 900; font-stretch: 75%; font-display: swap; src: url("polices/ArchivoCondensed-Black.woff2") format("woff2"); }
 
 :root {
   /* Couleurs */

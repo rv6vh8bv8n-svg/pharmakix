@@ -69,16 +69,14 @@ const essaiTermine = () => !etat.premium && etat.finEssai && etat.finEssai <= ne
 function paywall(nom = "Cette fonction") {
   const fond = document.createElement("div");
   fond.className = "fenetre-fond";
-  fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">✦ PREMIUM</div>
-    <h3>${esc(nom)} fait partie de Premium</h3>${essaiTermine() ? '<p><b>Ton essai gratuit est terminé.</b> Ta progression est conservée.</p>' : ""}
+  fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">Premium</div>
+    <h3>${esc(nom)} : réservé à Premium</h3>${essaiTermine() ? '<p><b>Ton essai gratuit est terminé.</b> Ta progression est conservée.</p>' : ""}
     <p>Tous les cours et QCM de fac, les fiches, les leçons, les cas pratiques, les examens blancs et tous les modes de jeu.</p>
-    <div class="premium-prix petit"><b>24,99 €</b><span>le semestre<small>paiement unique · sans abonnement</small></span></div>
-    <button class="bouton" id="pw-payer">Débloquer Premium</button>
-    <button class="bouton secondaire" id="pw-offre">Voir ce qui est inclus</button>
+    <p class="pw-prix">Dès <b>24,99 €</b> le semestre, en paiement unique.</p>
+    <button class="bouton" id="pw-offre">Voir les offres</button>
     <button class="lien-discret" id="pw-ok">Plus tard</button></div>`;
   document.body.appendChild(fond);
   fond.addEventListener("click", (e) => { if (e.target === fond || e.target.id === "pw-ok") fond.remove(); });
-  fond.querySelector("#pw-payer").onclick = (e) => payer(e.currentTarget);
   fond.querySelector("#pw-offre").onclick = () => { fond.remove(); location.hash = "#/premium"; };
 }
 const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">🔒</span>');
@@ -121,13 +119,18 @@ function coquille(onglet) {
   return `<div class="appli">
     <aside class="barre-laterale"><a class="logo" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
       ${ONGLETS.map((l) => lien(l, "nav-lien")).join("")}
+      ${!etat.finAcces ? `<a class="encart-premium" href="#/premium">
+        <span class="encart-sur">${joursEssai() ? `Essai gratuit · ${joursEssai()} j restant${joursEssai() > 1 ? "s" : ""}` : "Version gratuite"}</span>
+        <b>Devenir Premium</b>
+        <small>Tous les cours, les fiches et les examens blancs. Dès 24,99 € le semestre.</small>
+        <span class="encart-bouton">Voir les offres <span aria-hidden="true">→</span></span></a>` : ""}
       <div class="bas"><a class="mini-profil" href="#/profil"><span class="avatar">${esc(initiale)}</span>
         <span><b>${esc(etat.profil.prenom || "Mon profil")}</b><small>${joursEssai() ? `Essai gratuit · ${joursEssai()} j` : etat.premium ? "Premium ✦" : "Version gratuite"}</small></span></a></div></aside>
     <main class="principal">
       <div class="barre-haut"><a class="logo-mobile-haut" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
         <form class="recherche-globale" id="form-recherche" role="search"><span>🔍</span>
           <input id="champ-recherche" type="search" placeholder="Rechercher un médicament, une leçon, un cours…" autocomplete="off"></form>
-        ${joursEssai() ? `<a class="essai-pastille" href="#/premium" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : !etat.premium ? `<a class="essai-pastille premium-pastille" href="#/premium">✨ Premium</a>` : ""}
+        ${joursEssai() ? `<a class="essai-pastille" href="#/premium" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : !etat.premium ? `<a class="essai-pastille premium-pastille" href="#/premium">Premium</a>` : ""}
         <span class="flamme" title="Jours de suite">🔥 ${p.streak_jours || 1}</span></div>
       <div class="principal-contenu"></div></main>
     <nav class="barre-bas">${ONGLETS.map((l) => lien(l, "")).join("")}</nav></div>`;
@@ -417,7 +420,7 @@ function vueProfil(zone, route) {
       + interrupteur("pr-princeps", "Afficher le princeps", picto("pill"), "#34C759", localStorage.getItem("afficherPrinceps") === "1"),
       "Explication au toucher : la correction s'affiche seulement si tu touches « Voir l'explication ». Afficher le princeps : les médicaments apparaissent sous la forme « Amoxicilline (Clamoxyl) » dans les quiz médicaments.")}
     </div><div>
-    ${groupe("Abonnement", [
+    ${groupe("Premium", [
       ligneReglage({ id: "pr-premium2", ic: picto("star"), c: "#FFCC00", titre: etat.finAcces ? "Premium actif" : joursEssai() ? "Essai gratuit en cours" : etat.premium ? "Premium actif" : "Passer à Premium", valeur: etat.finAcces ? `jusqu'au ${etat.finAcces.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}` : joursEssai() ? `${joursEssai()} j restants` : etat.premium ? "✓" : "", chevron: true }),
       ligneReglage({ id: "pr-promo", ic: picto("ticket"), c: "#AF52DE", titre: "J'ai un code promo" })
     ].join(""), etat.premium ? "" : "Premium s'achète dans l'appli iPhone et se retrouve automatiquement ici, avec le même compte.")}

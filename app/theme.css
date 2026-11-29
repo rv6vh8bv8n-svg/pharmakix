@@ -1,0 +1,163 @@
+/* PharmaKix — habillage de l'espace étudiant, aligné sur le site (la boîte, la notice).
+   Typographie Archivo, filets fins, une seule couleur d'accent, icônes au trait.
+   Chargé après app.css : il ne fait que reprendre l'apparence. */
+
+:root {
+  --fond: #F4F5F1;
+  --carte: #FFFFFF;
+  --encre: #0B1F18;
+  --doux: #5E6E66;
+  --trait: #E1E5DF;
+  --trait-fort: #C9D0C8;
+  --vert-pale: #E7F0EA;
+  --rayon: 14px;
+  --ombre: none;
+  --police: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --accent-txt: #0D7340;
+}
+:root[data-theme="sombre"] { --fond: #0A1411; --carte: #111D19; --encre: #E8EFEB; --doux: #92A79D; --trait: #1F2E29; --trait-fort: #2C3F38; --vert-pale: #13302A; --accent-txt: #5CD69B; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) { --fond: #0A1411; --carte: #111D19; --encre: #E8EFEB; --doux: #92A79D; --trait: #1F2E29; --trait-fort: #2C3F38; --vert-pale: #13302A; --accent-txt: #5CD69B; }
+}
+
+html, body { font-family: var(--police); font-feature-settings: "ss01", "tnum" 0; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+b, strong { font-weight: 650; }
+
+/* Icônes au trait */
+svg.i { width: 1.1em; height: 1.1em; vertical-align: -0.18em; flex-shrink: 0; }
+svg.medaille-or { color: #B8860B; } svg.medaille-argent { color: #8A949A; } svg.medaille-bronze { color: #A0612F; }
+
+/* Cartes : un filet plutôt qu'une ombre */
+.carte, .tuile, .stat, .groupe, .outil-carte, .profil-stats { box-shadow: none !important; border: 1px solid var(--trait); }
+a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform: none; box-shadow: none; border-color: var(--trait-fort); background: color-mix(in srgb, var(--carte) 96%, var(--encre)); }
+.carte { border-radius: var(--rayon); }
+
+/* En-têtes de page : sur-titre façon notice */
+.entete-page .sur, .accueil-haut .sur { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; color: var(--doux) !important; }
+.entete-page h1, .accueil-haut h1 { font-weight: 750; letter-spacing: -0.025em; }
+.entete-page p { max-width: 62ch; }
+
+/* Titres de section : une étiquette et un filet, sans couleur ni icône */
+.section-titre { color: var(--encre) !important; font-size: 13px; font-weight: 650; letter-spacing: .02em; text-transform: none; margin: 34px 0 12px; gap: 12px; }
+.section-titre > span:first-child { display: none; }
+.section-titre::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+
+/* Tuiles : icône au trait sur fond neutre */
+.tuile { border-radius: 12px; padding: 14px 16px; }
+.tuile-ic, .stat-ic { background: transparent !important; border: 1px solid var(--trait); color: var(--encre); font-size: 20px; }
+.tuile-ic { width: 40px; height: 40px; border-radius: 10px; }
+.tuile:hover .tuile-ic { border-color: var(--trait-fort); color: var(--accent-txt); }
+.tuile-txt b { font-weight: 650; font-size: 15px; }
+.stat .stat-ic { width: 32px; height: 32px; border-radius: 8px; font-size: 16px; }
+.stat b { font-weight: 750; letter-spacing: -0.02em; }
+.cadenas { filter: none; color: var(--doux); }
+
+/* Grands encarts : aplat vert profond, sans dégradé */
+.carte-heros, .carte-heros.defi { background: #0D2B22 !important; color: white; }
+.carte-heros.orange, .carte-heros.rose, .carte-heros.bleu { background: #0D2B22 !important; }
+.carte-heros .bouton { background: white; color: #0D2B22; }
+.etiq { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; color: #8FD9B4; }
+.etiq.vert { color: var(--accent-txt); }
+
+/* Boutons */
+.bouton { border-radius: 10px; font-weight: 650; }
+.bouton.gros { box-shadow: none; border-radius: 12px; }
+.bouton.secondaire { background: transparent; border: 1px solid var(--trait-fort); color: var(--encre); }
+.bouton.secondaire:hover { background: var(--carte); filter: none; }
+.choix-pilules button.actif, .grille-annees button.actif { box-shadow: none; }
+
+/* Barre latérale */
+.barre-laterale { background: #0B241C; }
+.nav-lien { border-radius: 8px; font-weight: 550; color: #A9C2B7; }
+.nav-lien.actif { background: rgba(255,255,255,.07); color: white; box-shadow: inset 2px 0 0 #3FD18A; }
+.barre-laterale .logo { font-weight: 750; letter-spacing: -0.01em; }
+.avatar { font-weight: 700; }
+
+/* Barre du haut */
+.recherche-globale { border-radius: 10px; }
+.recherche-globale > span { color: var(--doux); display: inline-flex; }
+.flamme { font-weight: 650; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; }
+.flamme svg.i { color: #E0622A; }
+.essai-pastille, .premium-pastille { background: transparent !important; color: var(--encre); border: 1px solid var(--trait-fort); border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.essai-pastille:hover { border-color: var(--encre); }
+
+/* Profil */
+.profil-heros, .profil-heros.premium { background: #0D2B22 !important; box-shadow: none !important; border-radius: 18px; }
+.profil-avatar { font-weight: 700; }
+.groupe { border-radius: 14px; }
+
+/* Premium */
+.premium-badge { background: transparent; border: 1px solid currentColor; color: #E9B949; font-family: var(--mono); font-weight: 500; letter-spacing: .1em; }
+.premium-fenetre .premium-badge { color: #B07A12; }
+.premium-heros { background: #0D2B22 !important; border-radius: 20px; }
+.premium-payer { background: #F2C14E !important; color: #231500; }
+.merci-anneau.ok { background: #0D2B22; box-shadow: none; color: #F2C14E; }
+
+/* Connexion */
+.auth-vitrine { background: #0B241C; }
+.auth-vitrine li::before { content: "—"; color: #3FD18A; }
+
+/* Fenêtres */
+.fenetre { border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.22); border: 1px solid var(--trait); }
+
+/* Anneaux de progression : trait plus fin */
+.anneau { --c: var(--accent-txt); }
+
+/* Profil : réglages au trait, comme le reste */
+.profil-heros::after { display: none; }
+.profil-avatar { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); font-weight: 650; }
+.profil-puces span { background: rgba(255,255,255,.1); font-weight: 550; border-radius: 6px; }
+.profil-puces .blanc, .profil-heros.premium .profil-puces .blanc { background: #F2C14E; color: #231500; }
+.profil-essai { background: rgba(255,255,255,.06) !important; border-radius: 10px; }
+.lr-ic { background: transparent !important; color: var(--encre); border: 1px solid var(--trait); width: 32px; height: 32px; border-radius: 8px; }
+.lr-ic svg { width: 17px; height: 17px; }
+.ligne-reglage.rouge .lr-ic { color: #C8102E; border-color: color-mix(in srgb, #C8102E 30%, var(--trait)); }
+.profil-stats b { font-weight: 700; }
+
+/* Page d'un cours : la couleur de la matière reste un repère, sans effet */
+.cours-num { box-shadow: none !important; border-radius: 12px; font-weight: 750; }
+.cours-tete h1 { font-weight: 750; letter-spacing: -0.02em; }
+.cours-tete .sur { font-family: var(--mono); font-weight: 500; font-size: 11.5px; }
+.lanceur-bilan { background: var(--fond) !important; }
+.lanceur .reglage-titre, .reglage-titre { font-family: var(--mono); font-weight: 500; letter-spacing: .08em; font-size: 11px; color: var(--doux); }
+.choix-pilules button { border-radius: 8px; font-weight: 600; }
+.puce, .puces span { font-weight: 550; }
+
+/* Page Premium */
+.bandeau-info { border: 1px solid var(--trait-fort); border-left: 3px solid var(--accent-txt); background: var(--carte); border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 14.5px; }
+.bandeau-info.ok { border-left-color: #E0A22E; }
+.offres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 760px; }
+.offres.une { grid-template-columns: minmax(0, 380px); }
+@media (max-width: 640px) { .offres { grid-template-columns: 1fr; } }
+.offre { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 16px; }
+.offre.mise-en-avant { border: 1.5px solid var(--encre); }
+.offre-etiquette { position: absolute; top: -11px; left: 20px; background: var(--encre); color: var(--fond); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 5px; }
+.offre-nom { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.offre-prix { font-size: 40px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
+.offre-dates { font-size: 15px; }
+.offre-detail { color: var(--doux); font-size: 13.5px; margin-bottom: 10px; }
+.offre-detail.attention { color: #B25E09; }
+.offre .bouton { margin-top: auto; }
+.squelette-offre { min-height: 230px; background: linear-gradient(90deg, var(--carte), var(--fond), var(--carte)); background-size: 200% 100%; animation: chargement 1.2s infinite linear; }
+@keyframes chargement { to { background-position: -200% 0; } }
+.paiement-note { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.inclus { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 28px; }
+.inclus-ligne { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+.inclus-ligne svg.i { width: 22px; height: 22px; margin-top: 2px; color: var(--accent-txt); }
+.inclus-ligne b { display: block; font-weight: 650; }
+.inclus-ligne small { color: var(--doux); }
+.pw-prix { color: var(--encre) !important; margin: 14px 0 4px; }
+.premium-fenetre h3 { margin-top: 4px; }
+.merci-anneau.ok svg.i { width: 40px; height: 40px; }
+
+/* Encart « Devenir Premium » dans la barre latérale (comptes sans achat) */
+.encart-premium { margin: auto 4px 16px; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: white; text-decoration: none; transition: border-color .15s, background .15s; }
+.encart-premium:hover { border-color: rgba(242,193,78,.6); background: rgba(255,255,255,.07); }
+.encart-sur { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #F2C14E; }
+.encart-premium b { font-size: 16px; font-weight: 700; }
+.encart-premium small { color: #A9C2B7; font-size: 12.5px; line-height: 1.4; }
+.encart-bouton { margin-top: 6px; display: inline-flex; justify-content: center; gap: 6px; background: #F2C14E; color: #231500; font-weight: 650; font-size: 14px; border-radius: 8px; padding: 9px 12px; }
+.encart-premium + .bas { margin-top: 0; }

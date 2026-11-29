@@ -615,7 +615,7 @@ button.carte.objectif { display: flex; }
 .promo-ue:last-child { border-bottom: 0; }
 .promo-ue-t { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .promo-ue-t b { flex: 1; }
-.pastille { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.pastille-ue { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .promo-barres > div { display: grid; grid-template-columns: 56px 1fr 48px; align-items: center; gap: 10px; margin: 4px 0; }
 .promo-barres small { color: var(--doux); }
 .promo-barres b { text-align: right; font-size: 13px; }

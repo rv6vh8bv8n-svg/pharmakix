@@ -241,7 +241,7 @@ async function vuePromo(zone) {
     ${titreSection("Par matière", "📚")}
     <div class="carte">${ues.length ? ues.map((x) => `
       <div class="promo-ue">
-        <div class="promo-ue-t"><span class="pastille" style="background:${teinte(x.u)}"></span><b>${esc(x.u.nom)}</b>${ecart(x.moi, x.annee ?? x.promo)}</div>
+        <div class="promo-ue-t"><span class="pastille-ue" style="background:${teinte(x.u)}"></span><b>${esc(x.u.nom)}</b>${ecart(x.moi, x.annee ?? x.promo)}</div>
         <div class="promo-barres">
           <div><small>Moi</small><div class="barre-prog"><span style="width:${x.moi}%;background:${teinte(x.u)}"></span></div><b>${x.moi} %</b></div>
           <div><small>Ma fac</small><div class="barre-prog"><span style="width:${x.promo ?? 0}%;background:#8E8E93"></span></div><b>${x.promo != null ? x.promo + " %" : "–"}</b></div>

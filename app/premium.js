@@ -1,8 +1,13 @@
 /* PharmaKix web — Premium : offre, paiement Stripe, confirmation */
 "use strict";
 
-const OFFRE = { formule: "semestre", prix: "24,99 €", duree: "6 mois", parMois: "≈ 4,16 € par mois" };
+const OFFRES = {
+  semestre: { nom: "Semestre", prix: "24,99 €", centimes: 2499 },
+  annee: { nom: "Année", prix: "39,99 €", centimes: 3999 }
+};
 const dateLongue = (d) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+// La fin stockée est exclue (1er janvier 00:00) : on affiche le dernier jour inclus
+const dernierJour = (fin) => dateLongue(new Date(new Date(fin).getTime() - 1000));
 
 // Message d'erreur lisible renvoyé par une fonction serveur
 async function erreurFonction(error) {
@@ -10,9 +15,9 @@ async function erreurFonction(error) {
   catch { return "Le paiement est indisponible pour le moment. Vérifie ta connexion."; }
 }
 
-async function payer(bouton) {
+async function payer(bouton, formule = "semestre") {
   if (bouton) { bouton.disabled = true; bouton.dataset.texte = bouton.innerHTML; bouton.innerHTML = "Ouverture du paiement sécurisé…"; }
-  const { data, error } = await sb.functions.invoke("stripe-paiement", { body: { action: "payer", formule: OFFRE.formule } });
+  const { data, error } = await sb.functions.invoke("stripe-paiement", { body: { action: "payer", formule } });
   if (error || !data?.url) {
     toast(error ? await erreurFonction(error) : "Le paiement est indisponible pour le moment.");
     if (bouton) { bouton.disabled = false; bouton.innerHTML = bouton.dataset.texte; }
@@ -22,58 +27,75 @@ async function payer(bouton) {
 }
 
 const AVANTAGES = [
-  ["📚", "Tous les QCM de fac", "Toutes les matières de la 2e à la 6e année, en QCM et QRM, avec les corrections."],
-  ["📄", "Toutes les fiches de cours", "Les synthèses en PDF de chaque cours, prêtes à imprimer."],
-  ["🧠", "Révision intelligente", "Flashcards, mes erreurs, questions à revoir au bon moment."],
-  ["📝", "Examens blancs illimités", "Chronométrés, notés sur 20, comme le jour J."],
-  ["💊", "Officine et médicaments", "Interactions, calculs de doses, antidotes, phyto, vaccins, cas pratiques."],
-  ["⚔️", "Duels et classements", "Défie tes amis et ta promo, sans limite."]
+  ["toque", "Tous les QCM de fac", "Chaque cours, de la 2e à la 6e année, en QCM et QRM corrigés."],
+  ["document", "Les fiches de cours", "La synthèse de chaque cours en PDF, prête à imprimer."],
+  ["boucle", "La révision espacée", "Tes erreurs et les questions à revoir reviennent au bon moment."],
+  ["chrono", "Les examens blancs", "Chronométrés, notés sur 20, sans limite."],
+  ["gelule", "L'officine", "Interactions, doses, antidotes, phyto, vaccins, cas de comptoir."],
+  ["epees", "Duels et classements", "Contre tes amis, ton groupe de TD et ta promo."]
 ];
 
-function vuePremium(zone, route, params) {
+async function vuePremium(zone, route, params) {
   if (route[0] === "merci") return vueMerci(zone, params);
   const fin = etat.finAcces;
-  const essai = joursEssai();
-  const statut = fin
-    ? `<div class="carte premium-statut ok"><span>✦</span><div><b>Premium actif jusqu'au ${dateLongue(fin)}</b><small class="gris">Tu peux racheter un semestre à l'avance : il s'ajoutera à la suite.</small></div></div>`
-    : essai ? `<div class="carte premium-statut"><span>🎁</span><div><b>Ton essai gratuit se termine dans ${essai} jour${essai > 1 ? "s" : ""}</b><small class="gris">Si tu prends Premium maintenant, tes 6 mois commencent le ${dateLongue(etat.finEssai)}, à la fin de l'essai. Tu ne perds aucun jour.</small></div></div>`
-    : essaiTermine() ? `<div class="carte premium-statut fini"><span>⏳</span><div><b>Ton essai gratuit est terminé</b><small class="gris">Reprends là où tu t'étais arrêté : ta progression est conservée.</small></div></div>` : "";
   zone.innerHTML = `
-    ${params.get("annule") ? `<div class="carte premium-statut fini"><span>↩︎</span><div><b>Paiement annulé</b><small class="gris">Aucun montant n'a été débité.</small></div></div>` : ""}
-    <div class="premium-heros">
-      <div class="premium-badge">✦ PREMIUM</div>
-      <h1>Tout PharmaKix,<br>pour tout le semestre.</h1>
-      <p>Un seul paiement, ${OFFRE.duree} d'accès complet. Pas d'abonnement, rien ne se renouvelle tout seul.</p>
-      <div class="premium-prix"><b>${OFFRE.prix}</b><span>le semestre<small>${OFFRE.parMois}</small></span></div>
-      <button class="bouton gros premium-payer" id="pm-payer">${fin ? "Ajouter un semestre" : "Débloquer Premium"} · ${OFFRE.prix}</button>
-      <p class="premium-rassurant">🔒 Paiement sécurisé par Stripe · Carte bancaire, Apple Pay, Google Pay · Reçu envoyé par e-mail</p>
-    </div>
-    ${statut}
-    ${titreSection("Ce que tu débloques", "✨")}
-    <div class="premium-grille">${AVANTAGES.map(([ic, t, d]) => `<div class="carte premium-avantage"><span>${ic}</span><b>${t}</b><small class="gris">${d}</small></div>`).join("")}</div>
-    ${titreSection("Questions fréquentes", "💬")}
+    ${params.get("annule") ? `<div class="bandeau-info">Paiement annulé. Aucun montant n'a été débité.</div>` : ""}
+    <div class="entete-page"><div class="sur">Premium</div><h1>Tout PharmaKix, jusqu'aux partiels.</h1>
+      <p>Un paiement unique, pour le semestre ou pour l'année. Rien ne se renouvelle tout seul.</p></div>
+    ${fin ? `<div class="bandeau-info ok">Ton accès Premium est actif jusqu'au <b>${dernierJour(fin)}</b>. Tu peux déjà prendre la période suivante : elle commencera à la suite.</div>`
+      : joursEssai() ? `<div class="bandeau-info">Essai gratuit : encore ${joursEssai()} jour${joursEssai() > 1 ? "s" : ""}. Si tu prends Premium maintenant, il démarre à la fin de l'essai.</div>`
+      : essaiTermine() ? `<div class="bandeau-info">Ton essai gratuit est terminé. Ta progression est conservée.</div>` : ""}
+    <div class="offres" id="offres"><div class="carte offre squelette-offre"></div><div class="carte offre squelette-offre"></div></div>
+    <p class="petit-gris paiement-note">${ic("cadenas")} Paiement sécurisé par Stripe : carte bancaire, Apple Pay ou Google Pay. Reçu envoyé par e-mail.</p>
+    ${titreSection("Ce qui est inclus", "")}
+    <div class="inclus">${AVANTAGES.map(([i, t, d]) => `<div class="inclus-ligne">${ic(i)}<div><b>${t}</b><small>${d}</small></div></div>`).join("")}</div>
+    ${titreSection("Questions fréquentes", "")}
     <div class="carte sans-pad faq">
       ${[
-        ["Est-ce un abonnement ?", "Non. Tu paies une fois et tu as accès pendant 6 mois. À la fin, rien n'est prélevé : tu choisis si tu veux continuer."],
-        ["Ça marche aussi sur l'appli iPhone ?", "Oui, avec le même compte. Ton accès Premium est reconnu partout."],
-        ["Et si je suis encore en essai gratuit ?", "Tes 6 mois commencent à la fin de l'essai : tu ne perds aucun jour."],
-        ["Mes données sont-elles conservées ?", "Oui. Ta progression, tes erreurs et tes statistiques restent sur ton compte, même sans Premium."],
-        ["J'ai un code promo", "Tu peux le saisir sur la page de paiement, sous le montant (« Ajouter un code promo »)."],
-        ["Un problème avec un paiement ?", "Écris-nous depuis Profil → Signaler un problème, on te répond rapidement."]
+        ["Comment marchent les dates ?", "Les semestres suivent l'année universitaire : du 15 juillet au 31 décembre, puis du 1er janvier au 14 juillet. L'offre Année couvre les deux. Ta date de fin est affichée avant le paiement."],
+        ["Est-ce un abonnement ?", "Non. Tu paies une fois. À la fin de la période, rien n'est prélevé : tu choisis si tu continues."],
+        ["Ça marche aussi sur l'appli iPhone ?", "Oui, avec le même compte."],
+        ["Et si je suis encore en essai gratuit ?", "Premium prend le relais à la fin de l'essai, pour la période en cours à ce moment-là."],
+        ["J'ai un code promo", "Saisis-le sur la page de paiement, sous le montant."],
+        ["Un problème avec un paiement ?", "Écris-nous depuis Profil, Nous contacter. On répond vite."]
       ].map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("")}
     </div>
     <div id="pm-achats"></div>`;
-  $("#pm-payer").addEventListener("click", (e) => payer(e.currentTarget));
+  afficherOffres();
   afficherAchats();
+}
+
+async function afficherOffres() {
+  const { data } = await sb.rpc("mes_offres");
+  const zone = $("#offres");
+  if (!zone) return;
+  const parFormule = Object.fromEntries((data || []).map((o) => [o.formule, o]));
+  const sem = parFormule.semestre, an = parFormule.annee;
+  if (!sem) { zone.innerHTML = '<div class="carte vide">Les offres sont indisponibles pour le moment. Réessaie dans un instant.</div>'; return; }
+  // Au 2e semestre, l'offre Année s'arrête à la même date : on ne la montre pas
+  const anneeUtile = an && new Date(an.fin) > new Date(sem.fin);
+  const jours = Math.ceil((new Date(sem.fin) - new Date(sem.debut)) / 864e5);
+  const carte = (cle, o, mis) => `
+    <div class="carte offre ${mis ? "mise-en-avant" : ""}">
+      ${mis ? '<span class="offre-etiquette">Le plus avantageux</span>' : ""}
+      <div class="offre-nom">${OFFRES[cle].nom}</div>
+      <div class="offre-prix">${OFFRES[cle].prix}</div>
+      <div class="offre-dates">Accès jusqu'au <b>${dernierJour(o.fin)}</b></div>
+      ${cle === "annee" ? '<div class="offre-detail">Les deux semestres pour 39,99 € au lieu de 49,98 €.</div>' : jours < 45 ? `<div class="offre-detail attention">Il reste ${jours} jours sur ce semestre.</div>` : `<div class="offre-detail">Le semestre en cours, jusqu'aux partiels.</div>`}
+      <button class="bouton ${mis ? "" : "secondaire"}" data-formule="${cle}">Choisir ${OFFRES[cle].nom.toLowerCase()}</button>
+    </div>`;
+  zone.classList.toggle("une", !anneeUtile);
+  zone.innerHTML = carte("semestre", sem, false) + (anneeUtile ? carte("annee", an, true) : "");
+  zone.querySelectorAll("[data-formule]").forEach((b) => b.addEventListener("click", () => payer(b, b.dataset.formule)));
 }
 
 async function afficherAchats() {
   const { data } = await sb.from("achats_web").select("formule,montant,devise,debut,fin,rembourse,cree_le").order("cree_le", { ascending: false });
   if (!data?.length || !$("#pm-achats")) return;
-  $("#pm-achats").innerHTML = `${titreSection("Mes achats", "🧾")}<div class="carte sans-pad liste-cours">${data.map((a) => `
-    <div class="achat"><span class="num" style="background:${a.rembourse ? "#8E8E93" : "#0D7340"}">✦</span>
-      <span><div class="t">Premium · 1 semestre — ${(a.montant / 100).toLocaleString("fr-FR", { style: "currency", currency: a.devise.toUpperCase() })}</div>
-      <div class="s">Payé le ${dateLongue(new Date(a.cree_le))} · ${a.rembourse ? "remboursé" : `accès du ${dateLongue(new Date(a.debut))} au ${dateLongue(new Date(a.fin))}`}</div></span></div>`).join("")}</div>
+  $("#pm-achats").innerHTML = `${titreSection("Mes achats", "")}<div class="carte sans-pad liste-cours">${data.map((a) => `
+    <div class="achat"><span class="num" style="background:${a.rembourse ? "#8E8E93" : "#0D2B22"}">${ic("document")}</span>
+      <span><div class="t">Premium · ${a.formule === "annee" ? "Année" : "Semestre"} — ${(a.montant / 100).toLocaleString("fr-FR", { style: "currency", currency: a.devise.toUpperCase() })}</div>
+      <div class="s">Payé le ${dateLongue(new Date(a.cree_le))} · ${a.rembourse ? "remboursé" : `accès du ${dateLongue(new Date(a.debut))} au ${dernierJour(a.fin)}`}</div></span></div>`).join("")}</div>
     <p class="petit-gris">Ton reçu t'a été envoyé par e-mail au moment du paiement.</p>`;
 }
 
@@ -90,15 +112,15 @@ async function vueMerci(zone, params) {
   if (!fin) return echecMerci(zone, "Ton paiement n'est pas encore confirmé par la banque. Ton accès s'activera tout seul dans quelques minutes.");
   etat.finAcces = fin; etat.premium = true;
   // Met à jour la barre du haut et le menu sans recharger la page
-  document.querySelectorAll(".essai-pastille").forEach((e) => e.remove());
+  document.querySelectorAll(".essai-pastille, .encart-premium").forEach((e) => e.remove());
   document.querySelectorAll(".barre-laterale small, aside small").forEach((e) => { if (/Essai|gratuite/.test(e.textContent)) e.textContent = "Premium ✦"; });
   history.replaceState(null, "", "#/premium/merci");
   zone.innerHTML = `<div class="merci">
-    <div class="merci-anneau ok">✦</div>
+    <div class="merci-anneau ok">${ic("valide")}</div>
     <h1>Bienvenue dans Premium${etat.profil.prenom ? ", " + esc(etat.profil.prenom) : ""} !</h1>
-    <p>Ton accès complet est actif jusqu'au <b>${dateLongue(fin)}</b>. Un reçu t'a été envoyé par e-mail.</p>
+    <p>Ton accès complet est actif jusqu'au <b>${dernierJour(fin)}</b>. Un reçu t'a été envoyé par e-mail.</p>
     <div class="merci-actions"><a class="bouton" href="#/cours">Voir tous mes cours</a><a class="bouton secondaire" href="#/quiz/examen">Faire un examen blanc</a></div></div>`;
-  confettis();
+
 }
 function echecMerci(zone, message) {
   zone.innerHTML = `<div class="merci"><div class="merci-anneau attente">⏳</div><h1>Presque fini</h1><p>${esc(message)}</p>
