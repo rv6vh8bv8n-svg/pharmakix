@@ -412,6 +412,7 @@ function vueProfil(zone, route) {
       ligneReglage({ href: "#/profil/securite", ic: picto("key"), c: "#8E8E93", titre: "Mot de passe et e-mail" }),
       ligneReglage({ href: "#/profil/stats", ic: picto("chart"), c: "#FF9500", titre: "Statistiques et badges" }),
       ligneReglage({ href: "#/profil/promo", ic: picto("users"), c: "#5856D6", titre: "Me comparer à ma promo" }),
+      ...(etat.admin ? [ligneReglage({ href: "#/admin", ic: picto("chart"), c: "#0D7340", titre: "Statistiques du site (éditeur)" })] : []),
       ligneReglage({ id: "pr-export", ic: picto("upload"), c: "#30B0C7", titre: "Exporter mes données" }),
       ligneReglage({ href: "#/quiz/groupes", ic: picto("users"), c: "#007AFF", titre: "Mes groupes de TD" }),
       ligneReglage({ href: "#/quiz/amis", ic: picto("heart"), c: "#FF2D55", titre: "Mes amis" })
