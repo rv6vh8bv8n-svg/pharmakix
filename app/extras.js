@@ -102,6 +102,7 @@ function passerExamen(questions, { titre, chrono }) {
     const histo = JSON.parse(localStorage.getItem("examens") || "[]");
     histo.unshift({ date: new Date().toISOString(), titre, nb: questions.length, note, duree });
     localStorage.setItem("examens", JSON.stringify(histo.slice(0, 20)));
+    mesurer("examen_termine", { questions: questions.length, note: Math.round(note * 10) / 10 });
     const parUe = {};
     questions.forEach((q, k) => { const x = (parUe[q.ue_id] ||= { n: 0, j: 0 }); x.n++; if (estJuste(k)) x.j++; });
     couche.innerHTML = `<div class="plein examen" style="--teinte:#5856D6"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>${esc(titre)}</b></div>

@@ -22,6 +22,9 @@ let minuterieSemaine = null;
 const enAttenteSemaine = { bonnes: 0, total: 0 };
 function noterSemaine(juste) {
   compterJour();
+  // Première question répondue par ce compte (comptée une fois, côté serveur aussi)
+  const clePq = "pk_pq_" + etat.session?.user?.id;
+  if (etat.session && !localStorage.getItem(clePq)) { localStorage.setItem(clePq, "1"); mesurer("premiere_question"); }
   if (!etat.semaine) return;
   if (etat.semaine.lundi !== lundiParis()) etat.semaine = { lundi: lundiParis(), bonnes: 0, total: 0 };
   etat.semaine.total += 1;

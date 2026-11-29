@@ -1,0 +1,206 @@
+/* PharmaKix web — tableau de bord de l'éditeur (réservé aux comptes administrateurs) */
+"use strict";
+
+const ADMIN_COULEURS = () => {
+  const sombre = document.documentElement.dataset.theme === "sombre" ||
+    (document.documentElement.dataset.theme !== "clair" && matchMedia("(prefers-color-scheme: dark)").matches);
+  // Paire validée (daltonisme, contraste) pour chaque mode
+  return sombre ? { a: "#3AA676", b: "#7C8CF0" } : { a: "#0D7340", b: "#5B6AD9" };
+};
+const adN = (n) => Number(n || 0).toLocaleString("fr-FR");
+const adEuros = (c) => (Number(c || 0) / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+const adPct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+const adJourCourt = (j) => new Date(j + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+const adJourLong = (j) => new Date(j + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+
+/* ---------- Graphiques (SVG, survol au pointeur) ---------- */
+// Barres d'une série dans le temps
+function graphBarres(points, { valeur, format = adN, couleur, nom }) {
+  const L = 430, H = 160, g = 44, b = 22, h = 8;
+  const max = Math.max(1, ...points.map(valeur));
+  const pas = (L - g) / points.length, larg = Math.max(2, Math.min(28, pas - 2));
+  const graduations = [0, 0.5, 1].map((f) => Math.round(max * f));
+  const tous = Math.ceil(points.length / 5);
+  return `<div class="ad-graph" data-nom="${esc(nom)}">
+    <svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${esc(nom)}">
+      ${graduations.map((v) => { const y = H - b - ((H - b - h) * v) / max; return `<line x1="${g}" x2="${L}" y1="${y}" y2="${y}" class="ad-grille"/><text x="${g - 6}" y="${y + 4}" class="ad-axe" text-anchor="end">${format(v)}</text>`; }).join("")}
+      ${points.map((p, i) => {
+        const v = valeur(p), hb = ((H - b - h) * v) / max, x = g + i * pas + (pas - larg) / 2, y = H - b - hb;
+        return `<g class="ad-cible" data-t="${esc(adJourLong(p.jour))}" data-v="${esc(format(v))}">
+          <rect x="${g + i * pas}" y="0" width="${pas}" height="${H - b}" fill="transparent"/>
+          ${v ? `<path d="M${x},${H - b} V${y + Math.min(4, hb)} q0,-4 4,-4 h${larg - 8} q4,0 4,4 V${H - b} Z" fill="${couleur}"/>` : ""}
+        </g>${i % tous === 0 ? `<text x="${x + larg / 2}" y="${H - 6}" class="ad-axe" text-anchor="middle">${adJourCourt(p.jour)}</text>` : ""}`;
+      }).join("")}
+      <line x1="${g}" x2="${L}" y1="${H - b}" y2="${H - b}" class="ad-base"/>
+    </svg></div>`;
+}
+
+// Deux courbes (site / espace étudiant) avec réticule
+function graphCourbes(points, series) {
+  const L = 640, H = 200, g = 34, b = 22, h = 10;
+  const max = Math.max(1, ...points.flatMap((p) => series.map((s) => p[s.cle])));
+  const x = (i) => g + (points.length < 2 ? (L - g) / 2 : (i * (L - g)) / (points.length - 1));
+  const y = (v) => H - b - ((H - b - h) * v) / max;
+  const tous = Math.ceil(points.length / 7);
+  return `<div class="ad-graph ad-courbes">
+    <svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Visiteurs par jour">
+      ${[0, 0.5, 1].map((f) => { const v = Math.round(max * f); return `<line x1="${g}" x2="${L}" y1="${y(v)}" y2="${y(v)}" class="ad-grille"/><text x="${g - 6}" y="${y(v) + 4}" class="ad-axe" text-anchor="end">${adN(v)}</text>`; }).join("")}
+      ${series.map((s) => `<polyline fill="none" stroke="${s.couleur}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${points.map((p, i) => `${x(i)},${y(p[s.cle])}`).join(" ")}"/>`).join("")}
+      <line class="ad-reticule" x1="0" x2="0" y1="${h}" y2="${H - b}" style="display:none"/>
+      ${points.map((p, i) => `${i % tous === 0 ? `<text x="${x(i)}" y="${H - 6}" class="ad-axe" text-anchor="middle">${adJourCourt(p.jour)}</text>` : ""}
+        <rect class="ad-cible" x="${x(i) - (L - g) / Math.max(1, points.length - 1) / 2}" y="0" width="${(L - g) / Math.max(1, points.length - 1)}" height="${H - b}" fill="transparent"
+          data-x="${x(i)}" data-t="${esc(adJourLong(p.jour))}" data-v="${esc(series.map((s) => `${s.nom} : ${adN(p[s.cle])}`).join(" · "))}"/>`).join("")}
+      <line x1="${g}" x2="${L}" y1="${H - b}" y2="${H - b}" class="ad-base"/>
+    </svg></div>`;
+}
+
+// Barres horizontales (classements, répartitions)
+function listeBarres(lignes, { libelle, valeur, total, couleur, detail }) {
+  if (!lignes.length) return '<p class="ad-vide">Pas encore de données.</p>';
+  const max = Math.max(1, ...lignes.map(valeur));
+  return `<div class="ad-liste">${lignes.map((l) => `<div class="ad-ligne">
+    <span class="ad-lib" title="${esc(libelle(l))}">${esc(libelle(l))}</span>
+    <span class="ad-piste"><span style="width:${(100 * valeur(l)) / max}%;background:${couleur}"></span></span>
+    <span class="ad-val">${adN(valeur(l))}${total ? `<small>${adPct(valeur(l), total)} %</small>` : ""}${detail ? `<small>${detail(l)}</small>` : ""}</span></div>`).join("")}</div>`;
+}
+
+function tuileAdmin(titre, valeur, sous = "") {
+  return `<div class="ad-tuile"><span>${titre}</span><b>${valeur}</b>${sous ? `<small>${sous}</small>` : ""}</div>`;
+}
+
+function brancherSurvol(conteneur) {
+  const bulle = document.createElement("div");
+  bulle.className = "ad-bulle";
+  conteneur.appendChild(bulle);
+  conteneur.querySelectorAll(".ad-graph").forEach((gr) => {
+    const svg = gr.querySelector("svg"), ret = gr.querySelector(".ad-reticule");
+    gr.addEventListener("pointermove", (e) => {
+      const c = e.target.closest(".ad-cible");
+      if (!c) { bulle.style.display = "none"; if (ret) ret.style.display = "none"; return; }
+      bulle.innerHTML = `<b>${c.dataset.t}</b><br>${c.dataset.v}`;
+      bulle.style.display = "block";
+      const r = conteneur.getBoundingClientRect();
+      bulle.style.left = Math.min(e.clientX - r.left + 14, r.width - 220) + "px";
+      bulle.style.top = e.clientY - r.top + 14 + "px";
+      if (ret && c.dataset.x) { ret.setAttribute("x1", c.dataset.x); ret.setAttribute("x2", c.dataset.x); ret.style.display = ""; }
+    });
+    gr.addEventListener("pointerleave", () => { bulle.style.display = "none"; if (ret) ret.style.display = "none"; });
+    void svg;
+  });
+}
+
+/* ---------- Page ---------- */
+async function vueAdmin(zone, route, params) {
+  if (!etat.admin) { location.hash = "#/accueil"; return; }
+  const jours = [7, 30, 90].includes(Number(params.get("j"))) ? Number(params.get("j")) : 30;
+  zone.innerHTML = `${entete("Éditeur", "Statistiques")}
+    <div class="ad-barre">
+      <div class="segments">${[7, 30, 90].map((j) => `<a class="${j === jours ? "actif" : ""}" href="#/admin?j=${j}">${j} jours</a>`).join("")}</div>
+      <span id="ad-direct" class="ad-direct"></span>
+    </div>
+    <div id="ad"><div class="vide">Calcul des statistiques…</div></div>`;
+  const { data: s, error } = await sb.rpc("stats_admin", { p_jours: jours });
+  if (!$("#ad")) return;
+  if (error || !s) { $("#ad").innerHTML = '<div class="carte vide">Impossible de charger les statistiques.</div>'; return; }
+  const C = ADMIN_COULEURS();
+  const e = s.entonnoir;
+  const etapes = [
+    ["Visiteurs du site", e.visiteurs_site],
+    ["Visiteurs de l'espace étudiant", e.visiteurs_app],
+    ["Comptes créés", e.inscriptions],
+    ["Première question répondue", e.premiere_question],
+    ["Page Premium vue", e.premium_vu],
+    ["Paiement commencé", e.paiement_debute],
+    ["Paiement réussi", e.payes]
+  ];
+  const appareils = Object.entries(s.appareils || {}).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+  const navigateurs = Object.entries(s.navigateurs || {}).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+  const totalApp = appareils.reduce((t, a) => t + a.n, 0);
+
+  $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment`;
+  $("#ad").innerHTML = `
+    <div class="ad-tuiles">
+      ${tuileAdmin("Visiteurs", adN(s.visiteurs), `${adN(s.pages_vues)} pages vues · ${s.pages_par_visite || 0} par visite`)}
+      ${tuileAdmin("Comptes créés", adN(s.inscriptions_periode), `${adN(s.comptes_total)} au total · ${adN(s.comptes_confirmes)} confirmés`)}
+      ${tuileAdmin("Étudiants actifs", adN(s.actifs_7j), `sur 7 jours · ${adN(s.actifs_jour)} aujourd'hui · ${adN(s.actifs_30j)} sur 30 jours`)}
+      ${tuileAdmin("Chiffre d'affaires", adEuros(s.ca_periode), `${adN(s.achats_periode)} achat${s.achats_periode > 1 ? "s" : ""} · ${adEuros(s.ca_total)} au total`)}
+      ${tuileAdmin("Premium actifs", adN(s.premium_actifs), `${adN(s.acheteurs_web)} sur le site · ${adN(s.abonnes_appli)} sur l'appli`)}
+      ${tuileAdmin("Essais gratuits", adN(s.essais_en_cours), `en cours · ${adN(s.essais_termines)} terminés`)}
+    </div>
+
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Visiteurs par jour</h3>
+        <span class="ad-legende"><i style="background:${C.a}"></i>Site vitrine <i style="background:${C.b}"></i>Espace étudiant</span></div>
+      ${graphCourbes(s.audience_jours, [{ cle: "site", nom: "Site", couleur: C.a }, { cle: "app", nom: "Espace étudiant", couleur: C.b }])}
+    </section>
+
+    <div class="ad-deux">
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Comptes créés par jour</h3></div>
+        ${graphBarres(s.inscriptions_jours, { valeur: (p) => p.n, couleur: C.a, nom: "Comptes créés" })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Étudiants actifs par jour</h3></div>
+        ${graphBarres(s.actifs_jours, { valeur: (p) => p.n, couleur: C.a, nom: "Étudiants actifs" })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Questions répondues par jour</h3><span class="ad-note">${adN(s.questions_total)} réponses enregistrées depuis le début</span></div>
+        ${graphBarres(s.questions_jours, { valeur: (p) => p.n, couleur: C.a, nom: "Questions répondues" })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Ventes par jour</h3></div>
+        ${graphBarres(s.ventes_jours, { valeur: (p) => p.montant, format: adEuros, couleur: C.a, nom: "Ventes" })}</section>
+    </div>
+
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Parcours sur ${jours} jours</h3><span class="ad-note">Où les étudiants s'arrêtent, de la visite au paiement</span></div>
+      <div class="ad-entonnoir">${etapes.map(([nom, n], i) => {
+        const avant = i ? etapes[i - 1][1] : null;
+        return `<div class="ad-etape"><span class="ad-lib">${nom}</span>
+          <span class="ad-piste"><span style="width:${adPct(n, Math.max(1, etapes[0][1], ...etapes.map((x) => x[1])))}%;background:${C.a}"></span></span>
+          <span class="ad-val">${adN(n)}${avant != null ? `<small>${avant ? adPct(n, avant) + " % de l'étape d'avant" : "–"}</small>` : ""}</span></div>`;
+      }).join("")}</div>
+      ${s.paywall.length ? `<h4 class="ad-sous">Ce que les comptes gratuits ont voulu ouvrir</h4>${listeBarres(s.paywall, { libelle: (l) => l.fonction || "Autre", valeur: (l) => l.n, couleur: C.a })}` : ""}
+    </section>
+
+    <div class="ad-deux">
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>D'où viennent les visiteurs</h3></div>
+        ${listeBarres(s.sources, { libelle: (l) => l.source, valeur: (l) => l.visiteurs, total: s.visiteurs, couleur: C.a })}
+        ${s.campagnes.length ? `<h4 class="ad-sous">Campagnes (liens suivis)</h4>${listeBarres(s.campagnes, { libelle: (l) => `${l.campagne}${l.source ? " · " + l.source : ""}`, valeur: (l) => l.visiteurs, couleur: C.a })}` : ""}
+        <p class="ad-astuce">Pour savoir ce que rapporte une publication, ajoute <code>?utm_source=instagram&amp;utm_campaign=rentree</code> à la fin du lien pharmakix.fr que tu partages.</p></section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Pages les plus vues</h3></div>
+        ${listeBarres(s.top_pages, { libelle: (l) => (l.espace === "app" ? "" : "") + l.chemin, valeur: (l) => l.vues, couleur: C.a, detail: (l) => `${adN(l.visiteurs)} visiteurs` })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Appareils et navigateurs</h3></div>
+        ${listeBarres(appareils, { libelle: (l) => ({ mobile: "Téléphone", tablette: "Tablette", ordinateur: "Ordinateur" })[l.k] || "Inconnu", valeur: (l) => l.n, total: totalApp, couleur: C.a })}
+        <h4 class="ad-sous">Navigateurs</h4>
+        ${listeBarres(navigateurs, { libelle: (l) => l.k, valeur: (l) => l.n, total: totalApp, couleur: C.a })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Qui sont les inscrits</h3><span class="ad-note">tous les comptes</span></div>
+        ${listeBarres(s.par_annee, { libelle: (l) => l.annee, valeur: (l) => l.n, total: s.comptes_total, couleur: C.a })}
+        <h4 class="ad-sous">Facultés</h4>
+        ${listeBarres(s.par_faculte, { libelle: (l) => l.faculte, valeur: (l) => l.n, total: s.comptes_total, couleur: C.a })}
+        <div class="ad-mini">
+          <span><b>${adPct(s.avec_pseudo, s.comptes_total)} %</b> ont un pseudo</span>
+          <span><b>${adPct(s.avec_agenda, s.comptes_total)} %</b> ont ajouté leur emploi du temps</span>
+          <span><b>${adPct(s.avec_amis, s.comptes_total)} %</b> ont des amis</span>
+        </div></section>
+    </div>
+
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Est-ce qu'ils reviennent ?</h3><span class="ad-note">Comptes regroupés par semaine d'inscription</span></div>
+      ${s.retention.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Semaine du</th><th>Inscrits</th><th>Revenus la 1re semaine</th><th>Revenus le 1er mois</th></tr></thead><tbody>
+        ${s.retention.map((r) => `<tr><td>${adJourCourt(r.semaine)}</td><td>${adN(r.inscrits)}</td>
+          <td><span class="ad-cellule" style="--p:${adPct(r.revenus_s1, r.inscrits)}%">${adPct(r.revenus_s1, r.inscrits)} %</span> <small>(${r.revenus_s1})</small></td>
+          <td><span class="ad-cellule" style="--p:${adPct(r.revenus_m1, r.inscrits)}%">${adPct(r.revenus_m1, r.inscrits)} %</span> <small>(${r.revenus_m1})</small></td></tr>`).join("")}
+      </tbody></table></div>` : '<p class="ad-vide">Pas encore de données.</p>'}
+    </section>
+
+    <div class="ad-deux">
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Matières les plus travaillées</h3></div>
+        ${s.matieres.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Matière</th><th>Étudiants</th><th>Réponses</th><th>Réussite</th></tr></thead><tbody>
+          ${s.matieres.map((m) => `<tr><td>${esc(m.nom)} <small>${m.annee}e</small></td><td>${adN(m.etudiants)}</td><td>${adN(m.reponses)}</td><td>${m.reussite ?? "–"} %</td></tr>`).join("")}
+        </tbody></table></div>` : '<p class="ad-vide">Pas encore de données.</p>'}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Ventes</h3></div>
+        <div class="ad-mini colonne">
+          ${Object.entries(s.ca_par_formule || {}).map(([f, v]) => `<span><b>${adN(v.n)} × ${f === "annee" ? "Année" : "Semestre"}</b> ${adEuros(v.montant)}</span>`).join("") || "<span>Aucune vente pour l'instant.</span>"}
+          <span><b>${adN(s.rembourses)}</b> remboursement${s.rembourses > 1 ? "s" : ""}</span>
+          <span><b>${adPct(s.acheteurs_web, s.essais_termines + s.acheteurs_web)} %</b> des essais terminés convertis en achat</span>
+          <span><b>${adN(s.examens)}</b> examens blancs terminés sur la période</span>
+          <span><b>${adN(s.signalements_ouverts)}</b> signalement${s.signalements_ouverts > 1 ? "s" : ""} d'erreur à traiter</span>
+        </div></section>
+    </div>
+    <p class="petit-gris">Mis à jour le ${new Date(s.genere_le).toLocaleString("fr-FR")}. Mesure anonyme, sans cookie : les visiteurs qui refusent le suivi dans leur navigateur et les robots ne sont pas comptés. Ton propre compte est exclu des statistiques d'inscription.</p>`;
+  brancherSurvol($("#ad"));
+}

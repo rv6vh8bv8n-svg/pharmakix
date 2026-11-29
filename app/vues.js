@@ -67,6 +67,7 @@ const estPremium = () => etat.premium;
 const joursEssai = () => (!etat.finAcces && etat.finEssai && etat.finEssai > new Date() ? Math.ceil((etat.finEssai - new Date()) / 864e5) : 0);
 const essaiTermine = () => !etat.premium && etat.finEssai && etat.finEssai <= new Date();
 function paywall(nom = "Cette fonction") {
+  mesurer("paywall", { nom: String(nom).slice(0, 60) });
   const fond = document.createElement("div");
   fond.className = "fenetre-fond";
   fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">Premium</div>
@@ -96,7 +97,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil, recherche: vueRecherche, premium: vuePremium };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -119,6 +120,7 @@ function coquille(onglet) {
   return `<div class="appli">
     <aside class="barre-laterale"><a class="logo" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
       ${ONGLETS.map((l) => lien(l, "nav-lien")).join("")}
+      ${etat.admin ? `<a class="nav-lien ${onglet === "admin" ? "actif" : ""}" href="#/admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></a>` : ""}
       ${!etat.finAcces ? `<a class="encart-premium" href="#/premium">
         <span class="encart-sur">${joursEssai() ? `Essai gratuit · ${joursEssai()} j restant${joursEssai() > 1 ? "s" : ""}` : "Version gratuite"}</span>
         <b>Devenir Premium</b>

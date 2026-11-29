@@ -22,6 +22,7 @@ async function payer(bouton, formule = "semestre") {
     accord?.focus();
     return toast("Coche la case au-dessus des offres pour continuer.");
   }
+  mesurer("paiement_debute", { formule });
   if (bouton) { bouton.disabled = true; bouton.dataset.texte = bouton.innerHTML; bouton.innerHTML = "Ouverture du paiement sécurisé…"; }
   const { data, error } = await sb.functions.invoke("stripe-paiement", { body: { action: "payer", formule, renonciation_retractation: true } });
   if (error || !data?.url) {
@@ -43,6 +44,7 @@ const AVANTAGES = [
 
 async function vuePremium(zone, route, params) {
   if (route[0] === "merci") return vueMerci(zone, params);
+  mesurer("premium_vu", { essai: !!joursEssai(), premium: !!etat.finAcces });
   const fin = etat.finAcces;
   zone.innerHTML = `
     ${params.get("annule") ? `<div class="bandeau-info">Paiement annulé. Aucun montant n'a été débité.</div>` : ""}

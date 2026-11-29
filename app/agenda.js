@@ -221,6 +221,7 @@ function vueSynchroniser(zone) {
     const { error: e2 } = await sb.from("agendas").upsert({ user_id: etat.session.user.id, ics_url: url, maj: new Date().toISOString() });
     if (e2) return toast("Enregistrement impossible.");
     await chargerAgenda(true);
+    mesurer("agenda_configure", { mode: "ical", cours: n });
     $("#ag-resultat").innerHTML = `<div class="bandeau-info ok">${n ? `C'est bon : ${n} cours trouvés sur les 4 prochaines semaines.` : "Le lien fonctionne, mais aucun cours n'est prévu sur les 4 prochaines semaines. Vérifie la période choisie à l'export."}</div>
       <a class="bouton" style="margin-top:12px" href="#/cours/agenda">Voir mon emploi du temps</a>`;
   });
@@ -284,6 +285,7 @@ async function vueSemaineType(zone) {
     e.currentTarget.disabled = false;
     if (e1 || e2) return toast("Enregistrement impossible.");
     await chargerAgenda(true);
+    mesurer("agenda_configure", { mode: "semaine_type", creneaux: valides.length });
     toast("Semaine type enregistrée ✓");
     location.hash = "#/cours/agenda";
   });
