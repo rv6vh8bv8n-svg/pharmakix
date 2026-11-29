@@ -46,7 +46,7 @@ function vuePremium(zone, route, params) {
       <p>Un seul paiement, ${OFFRE.duree} d'accès complet. Pas d'abonnement, rien ne se renouvelle tout seul.</p>
       <div class="premium-prix"><b>${OFFRE.prix}</b><span>le semestre<small>${OFFRE.parMois}</small></span></div>
       <button class="bouton gros premium-payer" id="pm-payer">${fin ? "Ajouter un semestre" : "Débloquer Premium"} · ${OFFRE.prix}</button>
-      <p class="premium-rassurant">🔒 Paiement sécurisé par Stripe · Carte, Apple Pay, Google Pay · Facture envoyée par e-mail</p>
+      <p class="premium-rassurant">🔒 Paiement sécurisé par Stripe · Carte bancaire, Apple Pay, Google Pay · Reçu envoyé par e-mail</p>
     </div>
     ${statut}
     ${titreSection("Ce que tu débloques", "✨")}
@@ -74,7 +74,7 @@ async function afficherAchats() {
     <div class="achat"><span class="num" style="background:${a.rembourse ? "#8E8E93" : "#0D7340"}">✦</span>
       <span><div class="t">Premium · 1 semestre — ${(a.montant / 100).toLocaleString("fr-FR", { style: "currency", currency: a.devise.toUpperCase() })}</div>
       <div class="s">Payé le ${dateLongue(new Date(a.cree_le))} · ${a.rembourse ? "remboursé" : `accès du ${dateLongue(new Date(a.debut))} au ${dateLongue(new Date(a.fin))}`}</div></span></div>`).join("")}</div>
-    <p class="petit-gris">Ta facture t'a été envoyée par e-mail par Stripe au moment du paiement.</p>`;
+    <p class="petit-gris">Ton reçu t'a été envoyé par e-mail au moment du paiement.</p>`;
 }
 
 async function vueMerci(zone, params) {
