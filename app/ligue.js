@@ -26,9 +26,11 @@ async function chargerLigue() {
 }
 
 async function vueLigue(zone) {
-  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a><div class="vide">Chargement de ta ligue…</div>`;
+  const retour = ligueDepuisAccueil ? `<a class="retour" href="#/accueil">‹ Accueil</a>` : `<a class="retour" href="#/quiz">‹ Quiz</a>`;
+  ligueDepuisAccueil = false;
+  zone.innerHTML = `${retour}<div class="vide">Chargement de ta ligue…</div>`;
   let L;
-  try { L = await chargerLigue(); } catch { zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a><div class="carte vide">Ligue indisponible pour l'instant${horsLigne.actif ? " (hors ligne)" : ""}.</div>`; return; }
+  try { L = await chargerLigue(); } catch { zone.innerHTML = `${retour}<div class="carte vide">Ligue indisponible pour l'instant${horsLigne.actif ? " (hors ligne)" : ""}.</div>`; return; }
   const d = division(L?.division);
   const prec = L?.precedent;
   const bandeauPrec = prec ? `<div class="carte lg-prec lg-${prec.resultat}">
@@ -39,7 +41,7 @@ async function vueLigue(zone) {
   const pied = `<p class="petit-gris">Le classement compte tes bonnes réponses de la semaine, du lundi au dimanche. Tu apparais sous ton pseudo, ou comme « Étudiant anonyme » si tu n'en as pas (<a href="#/profil/modifier">choisir un pseudo</a>).</p>`;
 
   if (!L?.inscrit) {
-    zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${entete("Défis", `${d.ic} Ligue ${d.nom}`, "Réponds à une question pour entrer dans ta ligue de la semaine.", d.c)}
+    zone.innerHTML = `${retour}${entete("Défis", `${d.ic} Ligue ${d.nom}`, "Réponds à une question pour entrer dans ta ligue de la semaine.", d.c)}
       ${echelle}${bandeauPrec}
       <div class="carte lg-vide"><b>Tu n'as pas encore joué cette semaine.</b>
         <p>Dès ta première réponse, tu rejoins un groupe de 20 étudiants de ta division. Le dimanche soir, les premiers montent, les derniers descendent.</p>
@@ -49,7 +51,7 @@ async function vueLigue(zone) {
   }
   const lignes = L.membres || [];
   const zoneMontee = L.montee, zoneDescente = L.n - L.descente;
-  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${entete("Défis", `${d.ic} Ligue ${d.nom}`, `${L.n} étudiant${L.n > 1 ? "s" : ""} dans ton groupe · ${tempsRestant(L.fin)}`, d.c)}
+  zone.innerHTML = `${retour}${entete("Défis", `${d.ic} Ligue ${d.nom}`, `${L.n} étudiant${L.n > 1 ? "s" : ""} dans ton groupe · ${tempsRestant(L.fin)}`, d.c)}
     ${echelle}${bandeauPrec}
     <div class="carte lg-table">${lignes.map((m) => {
       const zoneCls = m.rang <= zoneMontee && L.division < 5 ? "monte" : L.descente && m.rang > zoneDescente && L.division > 1 ? "descend" : "";
@@ -64,7 +66,8 @@ async function vueLigue(zone) {
   $("#lg-go").onclick = lancerDefi;
 }
 
-/* Carte compacte sur l'accueil */
+/* Badge de division à côté du « Bonjour » de l'accueil */
+let ligueDepuisAccueil = false;
 async function remplirCarteLigue() {
   const boite = $("#acc-ligue");
   if (!boite || horsLigne.actif) { boite?.remove(); return; }
@@ -72,9 +75,8 @@ async function remplirCarteLigue() {
     const L = await chargerLigue();
     const d = division(L?.division);
     const moi = L?.inscrit ? (L.membres || []).find((m) => m.moi) : null;
-    boite.outerHTML = `<a class="carte continuer lg-carte" href="#/quiz/ligue" style="--c:${d.c}">
-      <span class="tuile-ic" style="--c:${d.c}">${d.ic}</span>
-      <span><small class="gris">Ligue ${d.nom} · ${L?.inscrit ? tempsRestant(L.fin) : "nouvelle semaine"}</small>
-      <b>${moi ? `${moi.rang}e sur ${L.n} · ${moi.bonnes} bonne${moi.bonnes > 1 ? "s" : ""} réponse${moi.bonnes > 1 ? "s" : ""}` : "Réponds à une question pour entrer dans ta ligue"}</b></span><span class="fin">›</span></a>`;
+    const info = moi ? `Ligue ${d.nom} · ${moi.rang}e sur ${L.n}` : `Ligue ${d.nom}`;
+    boite.outerHTML = `<a class="lg-badge" href="#/quiz/ligue" style="--c:${d.c}" title="${info}" aria-label="${info}">${d.ic}${moi ? `<small>${moi.rang}</small>` : ""}</a>`;
+    document.querySelector(".lg-badge").addEventListener("click", () => { ligueDepuisAccueil = true; });
   } catch { boite.remove(); }
 }

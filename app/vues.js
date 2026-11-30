@@ -163,7 +163,7 @@ async function vueAccueil(zone) {
   const serie = etat.progression?.streak_jours || 1;
   zone.innerHTML = `
     <div class="accueil-haut"><div><div class="sur">${new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</div>
-      <h1>${salut}${prenom ? ", " + esc(prenom) : ""} 👋</h1>
+      <div class="salut-ligne"><h1>${salut}${prenom ? ", " + esc(prenom) : ""} 👋</h1><span id="acc-ligue"></span></div>
       <p class="gris">🔥 ${serie} jour${serie > 1 ? "s" : ""} de suite · ${esc(etat.profil.annee_etudes)} · semestre ${semestreEnCours()}</p></div></div>
     <div id="installer"></div>
     <div id="invit-notif"></div>
@@ -181,7 +181,6 @@ async function vueAccueil(zone) {
       <a class="stat" href="#/cours/lecons"><span class="stat-ic" style="--c:#5856D6">📖</span><b>${etat.progression?.lecons_terminees.length || 0}</b><small>leçons terminées</small></a>
       <a class="stat" href="#/profil"><span class="stat-ic" style="--c:#FF9500">✓</span><b>${Object.keys(etat.suivis).length}</b><small>questions travaillées</small></a>
     </div>
-    <div id="acc-ligue"></div>
     ${carteObjectif()}
     ${derniere ? `<a class="carte continuer" href="#/cours/lecons/${encodeURIComponent(derniere.matiere)}/${encodeURIComponent(derniere.id)}">
       <span class="tuile-ic" style="--c:#0D7340">▶</span><span><small class="gris">Reprendre ta leçon</small><b>${esc(derniere.nom)}</b></span><span class="fin">›</span></a>` : ""}
