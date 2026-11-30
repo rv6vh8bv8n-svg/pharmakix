@@ -2011,3 +2011,48 @@ p:last-child { margin-bottom: 0; }
 .bandeau-parrain { display: block; text-align: center; padding: 10px 16px; background: #0d2b22; color: #e7f3ec; font-size: 14px; text-decoration: none; line-height: 1.4; }
 .bandeau-parrain b { color: #fff; }
 .bandeau-parrain span { color: #f2c14e; font-weight: 700; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- Atouts (ce qu'il y a en plus) */
+.atouts { padding-block: var(--bande); background: var(--encre); color: #fff; }
+.atouts-sur { font-family: var(--code); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8fd9b4; margin: 0 0 .7rem; }
+.atouts h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-stretch: 78%; font-weight: 900; line-height: 1; margin: 0 0 .8rem; }
+.atouts-intro { color: #b9cfc5; font-weight: 500; max-width: 46ch; margin: 0 0 clamp(1.8rem, 4vw, 2.8rem); }
+.atouts-grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.atout { background: #0e3326; border: 1px solid #1d4a3a; border-radius: 18px; padding: 16px 16px 20px; display: flex; flex-direction: column; }
+.atout h3 { font-size: 1.15rem; margin: 16px 2px 6px; font-weight: 800; }
+.atout p { margin: 0 2px; color: #b9cfc5; font-size: .95rem; line-height: 1.45; }
+.atout-visuel { background: #f4f5f1; color: var(--encre); border-radius: 12px; padding: 12px; height: 142px; display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden; font-size: 13px; }
+/* ligue */
+.ligue .lg { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; padding: 4px 8px; border-radius: 8px; }
+.ligue .lg span { font-weight: 800; color: #0d7340; text-align: center; }
+.ligue .lg i { font-style: normal; font-weight: 800; }
+.ligue .lg.moi { background: #dce9e1; } .ligue .lg.moi b { font-weight: 900; }
+.ligue .zone { display: block; padding: 0 8px; } .ligue .zone em { font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #0d7340; border-top: 1.5px dashed #0d7340; display: block; padding-top: 3px; }
+/* duel */
+.atout-visuel.duel { background: radial-gradient(120% 90% at 50% 0%, #174a39, #0d2b22); color: #fff; align-items: center; text-align: center; }
+.duel .dl { display: flex; align-items: center; gap: 10px; }
+.duel .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; background: #26473c; color: #bfd8cc; }
+.duel .av.or { background: #f2c14e; color: #231500; }
+.duel .dl b { font-size: 28px; font-weight: 900; font-stretch: 75%; } .duel .dl b.pale { color: #9fb8ad; } .duel .dl small { color: #f2c14e; font-weight: 900; }
+.duel p { margin: 4px 0 0; font-weight: 800; font-size: 13.5px; line-height: 1.25; color: #fff; }
+/* barème */
+.atout-visuel.bareme { gap: 4px; }
+.bareme .br { display: flex; justify-content: space-between; padding: 3px 10px; font-size: 12.5px; border-radius: 8px; background: #fff; }
+.bareme .br b { font-variant-numeric: tabular-nums; }
+.bareme .br:nth-child(1) b { color: #0d7340; } .bareme .br:nth-child(2) b, .bareme .br:nth-child(3) b { color: #b8860b; } .bareme .br:nth-child(4) b { color: #c8102e; }
+/* discussions */
+.discu { justify-content: center; gap: 6px; }
+.discu .bulle { background: #fff; border: 1px solid #dde2dc; border-radius: 10px; padding: 7px 10px; line-height: 1.3; }
+.discu .bulle b { display: block; font-size: 11.5px; }
+.discu .bulle.rep { margin-left: 16px; border-left: 3px solid #0d7340; }
+.discu .bulle em { font-style: normal; font-size: 11.5px; color: #0d7340; font-weight: 800; margin-left: 4px; }
+/* hors ligne */
+.horsligne { align-items: flex-start; }
+.horsligne .statut { font-size: 11.5px; font-weight: 800; background: #1c2b26; color: #fff; border-radius: 999px; padding: 4px 10px; }
+.horsligne .statut span { color: #f2c14e; }
+.horsligne b { font-size: 34px; font-weight: 900; font-stretch: 75%; line-height: 1; margin-top: 4px; } .horsligne small { color: #40584e; }
+@media (min-width: 1000px) {
+  .atouts-grille { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .atout { grid-column: span 2; }
+  .atout:nth-child(n+4) { grid-column: span 3; }
+}
