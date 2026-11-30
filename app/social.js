@@ -90,6 +90,8 @@ function partager(texte, lien) {
   if (navigator.share) return navigator.share({ title: "PharmaKix", text: texte, url: lien }).catch(() => {});
   navigator.clipboard?.writeText(complet).then(() => toast("Lien copié : colle-le à ton ami ✓"), () => prompt("Copie ce message :", complet));
 }
+// score d'un joueur : points au barème de fac (anciens duels et appli iPhone : nombre de bonnes réponses)
+const ptsDuel = (s) => Number(s.points ?? s.score ?? 0);
 const messageDuel = (d) => `Je te défie sur PharmaKix ! ${d.questions.length} questions (${d.titre}). Code du duel : ${d.code}`;
 
 /* Choix des matières et du nombre de questions (réutilisé pour les duels, les amis et les groupes) */
@@ -169,17 +171,17 @@ async function vueDuels(zone, route) {
   });
   const [duels, scores] = await Promise.all([
     sb.from("duels").select("id,code,titre,questions,createur,cree_le").order("cree_le", { ascending: false }).limit(30),
-    sb.from("duel_scores").select("duel_id,user_id,prenom,score,total").order("joue_le", { ascending: false }).limit(500)
+    sb.from("duel_scores").select("duel_id,user_id,prenom,score,total,points").order("joue_le", { ascending: false }).limit(500)
   ]);
   const moi = etat.session.user.id;
   const liste = duels.data || [];
   $("#d-liste").innerHTML = liste.length ? `<div class="carte sans-pad liste-cours">${liste.map((d) => {
     const sc = (scores.data || []).filter((s) => s.duel_id === d.id);
     const mien = sc.find((s) => s.user_id === moi);
-    const meilleur = sc.reduce((m, s) => (!m || s.score > m.score ? s : m), null);
+    const meilleur = sc.reduce((m, s) => (!m || ptsDuel(s) > ptsDuel(m) ? s : m), null);
     return `<a href="#/quiz/duels/${d.code}"><span class="num" style="background:#FF9500">⚔️</span>
       <span style="flex:1;min-width:0"><div class="t">${esc(d.titre)}</div><div class="s">Code ${d.code} · ${d.questions.length} questions · ${sc.length} joueur${sc.length > 1 ? "s" : ""}</div></span>
-      <span class="s" style="text-align:right">${mien ? `<b>${mien.score}/${mien.total}</b><br>${meilleur?.user_id === moi && sc.length > 1 ? "🥇 en tête" : ""}` : '<span class="etiquette premium">À jouer</span>'}</span></a>`;
+      <span class="s" style="text-align:right">${mien ? `<b>${fmtPoints(ptsDuel(mien))}/${mien.total}</b><br>${meilleur?.user_id === moi && sc.length > 1 ? "🥇 en tête" : ""}` : '<span class="etiquette premium">À jouer</span>'}</span></a>`;
   }).join("")}</div>` : '<div class="carte vide">Aucun duel pour l\'instant. Crée-en un et envoie le code à un ami.</div>';
 }
 
@@ -187,27 +189,29 @@ async function vueDuel(zone, code) {
   zone.innerHTML = `<a class="retour" href="#/quiz/duels">‹ Duels</a><div class="vide">Recherche du duel…</div>`;
   let duel;
   try { duel = await trouverDuel(code); } catch (e) { zone.innerHTML = `<a class="retour" href="#/quiz/duels">‹ Duels</a><div class="carte vide">${esc(e.message)}</div>`; return; }
-  const { data: scores } = await sb.from("duel_scores").select("duel_id,user_id,prenom,score,total").eq("duel_id", duel.id).order("score", { ascending: false });
+  const { data: brut } = await sb.from("duel_scores").select("duel_id,user_id,prenom,score,total,points,detail,joue_le").eq("duel_id", duel.id);
+  const scores = (brut || []).sort((a, b) => ptsDuel(b) - ptsDuel(a) || new Date(a.joue_le) - new Date(b.joue_le));
   const moi = etat.session.user.id;
   const mien = (scores || []).find((s) => s.user_id === moi);
   zone.innerHTML = `<a class="retour" href="#/quiz/duels">‹ Duels</a>
     <div class="carte carte-heros orange duel-tete"><div><div class="etiq">Duel · ${duel.questions.length} questions</div><h3>${esc(duel.titre)}</h3>
       <p>Une seule tentative : ton premier score compte.</p></div>
       <div class="code-duel"><small>CODE DU DUEL</small><b>${duel.code}</b></div></div>
-    <div class="actions-serie">${mien ? `<div class="carte" style="flex:1;margin:0"><b>Ta manche : ${mien.score}/${mien.total}</b> <span class="gris">— attends que tes amis jouent la leur !</span></div>`
+    <div class="actions-serie">${mien ? `<div class="carte" style="flex:1;margin:0"><b>Ta manche : ${fmtPoints(ptsDuel(mien))}/${mien.total}</b> <span class="gris">— attends que tes amis jouent la leur !</span></div>`
       : `<button class="bouton gros" id="du-jouer" style="background:#FF9500;--c:#FF9500">▶ Jouer ma manche</button>`}
       <button class="bouton secondaire" id="du-partager" style="max-width:260px">📤 Envoyer à un ami</button></div>
     ${titreSection("Classement", "🏆", "#FF9500")}
     <div class="carte sans-pad">${scores?.length ? `<table class="classement">${scores.map((s, i) => `<tr class="${s.user_id === moi ? "moi" : ""}"><td class="rang">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</td>
-      <td>${esc(s.prenom)}${s.user_id === moi ? " (toi)" : ""}</td><td style="text-align:right;font-weight:800">${s.score}/${s.total}</td></tr>`).join("")}</table>`
+      <td>${esc(s.prenom)}${s.user_id === moi ? " (toi)" : ""}</td><td style="text-align:right;font-weight:800">${fmtPoints(ptsDuel(s))}/${s.total}</td></tr>`).join("")}</table>`
       : '<div class="vide">Personne n\'a encore joué.</div>'}</div>`;
   $("#du-partager").addEventListener("click", () => partager(messageDuel(duel), lienDuel(duel.code)));
   $("#du-jouer")?.addEventListener("click", async () => {
     let qs;
     try { qs = ordreDuel(await questionsDuel(duel), duel); } catch (e) { return e.message.includes("Premium") ? paywall("Ce duel") : toast(e.message); }
     lancerSerie({ titre: duel.titre, questions: qs, couleur: "#FF9500", melanger: false,
-      fin: async (bonnes, total) => {
-        const { error } = await sb.from("duel_scores").insert({ duel_id: duel.id, prenom: monPrenom(), score: Math.min(Math.max(bonnes, 0), total), total });
+      fin: async (bonnes, total, points, detail) => {
+        const { error } = await sb.from("duel_scores").insert({ duel_id: duel.id, prenom: monPrenom(), score: Math.min(Math.max(bonnes, 0), total), total,
+          points: Math.min(Math.max(points ?? bonnes, 0), total), detail: detail?.slice(0, 20) ?? null });
         if (error) toast(String(error.code) === "23505" ? "Tu as déjà joué ce duel." : "Score non enregistré, réessaie.");
         else toast("Score enregistré ✓");
       } });

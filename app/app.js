@@ -648,7 +648,7 @@ const libellePoints = (x) => `${fmtPoints(x)} point${x > 1 ? "s" : ""}`;
 /* ---------------------------------------------------------------- Série de QCM */
 function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours, onReponse }) {
   if (!questions.length) return toast("Aucune question disponible.");
-  const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, points: 0, ratees: [], termine: false };
+  const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, points: 0, detail: [], ratees: [], termine: false };
   const couche = $("#couche");
   const fermer = () => { couche.innerHTML = ""; document.body.style.overflow = ""; envoyerSuivi(); rendre(); };
   document.body.style.overflow = "hidden";
@@ -701,13 +701,14 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
       $("#signaler").onclick = () => signaler(q, nomCours || q.cours);
       brancherBoutonDiscussion(q);
       $("#voir-expl")?.addEventListener("click", () => { $("#expl").classList.remove("cache"); $("#voir-expl").remove(); });
-      $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length); finDeSerie(s.justes, s.liste.length); } affiche(); };
+      $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length, Math.round(s.points * 100) / 100, s.detail); finDeSerie(s.justes, s.liste.length); } affiche(); };
     } else {
       $("#valider").onclick = () => {
         const nbErr = erreursQuestion(q, s.choix);
         const juste = nbErr === 0;
         s.valide = true; s.dernierJuste = juste; s.dernieresErreurs = nbErr; s.derniersPoints = pointsQuestion(q, s.choix);
         s.points += s.derniersPoints;
+        s.detail.push(s.derniersPoints);
         if (juste) s.justes += 1; else s.ratees.push(q);
         (onReponse || noter)(q, juste);
         noterSemaine(juste);
