@@ -74,8 +74,7 @@ async function vueAnnales(zone, ueId, route) {
   const qcm = (COURS_ANNALES[ueId] || []).map((o) => etat.resumes.find((r) => r.ue_id === ueId && r.cours_ordre === o)).filter(Boolean);
   zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a>
     ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
-    <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p>
-      <button class="bouton secondaire petit" id="ann-pdf">${ic("document")} Tout en PDF</button></div>
+    <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p></div>
     ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
       const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
       const verrou = !s.gratuit && !etat.premium;
@@ -86,21 +85,6 @@ async function vueAnnales(zone, ueId, route) {
         <small class="gris">${vu ? `${vu} / ${s.questions} corrections lues` : "Pas encore commencée"}</small></a>`;
     }).join("")}</div>`).join("")}
     ${qcm.length ? `${titreSection("QCM d'annales", "🎯", t)}<div class="carte sans-pad liste-cours">${qcm.map((r) => `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${t}">${r.cours_ordre}</span><span style="flex:1"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions</div></span><span class="fin">›</span></a>`).join("")}</div>` : ""}`;
-  $("#ann-pdf").addEventListener("click", () => telechargerPdfAnnales(dossier, u.nom));
-}
-
-async function telechargerPdfAnnales(dossier, nom) {
-  if (!etat.premium) return paywall("Les annales en PDF");
-  toast("Préparation du PDF…");
-  try {
-    const r = await fetch(`annales/${dossier}/annales.pdf.enc`);
-    const octets = await dechiffrer(await r.json());
-    const url = URL.createObjectURL(new Blob([octets], { type: "application/pdf" }));
-    const a = document.createElement("a");
-    a.href = url; a.download = `Annales corrigées ${nom} - PharmaKix.pdf`;
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch { toast("Le PDF n'a pas pu être préparé. Réessaie dans un instant."); }
 }
 
 /* ---------------------------------------------------------------- Une session */
@@ -149,6 +133,8 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
     $("#ann-tout").textContent = tout ? "Tout masquer" : "Tout afficher";
     majCompte();
   });
+  const ann = zone.querySelector(".ann");
+  ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => ann.addEventListener(ev, (e) => e.preventDefault()));
   majCompte();
   mesurer("annales_session", { ue: u.id, session: sid });
 }
