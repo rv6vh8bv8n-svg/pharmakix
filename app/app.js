@@ -678,8 +678,10 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         ${q.explication ? (localStorage.getItem("explicationAuToucher") === "1"
           ? `<div style="margin-top:6px"><button class="lien-bouton" id="voir-expl">Voir l'explication</button><div id="expl" class="cache">${esc(q.explication)}</div></div>`
           : `<div style="margin-top:6px">${esc(q.explication)}</div>`) : ""}
-        <div style="margin-top:10px"><button class="lien-bouton" id="signaler">Signaler une erreur</button></div></div>`;
+        <div style="margin-top:10px"><button class="lien-bouton" id="signaler">Signaler une erreur</button></div></div>
+        ${boutonDiscussion(q)}`;
       $("#signaler").onclick = () => signaler(q, nomCours || q.cours);
+      brancherBoutonDiscussion(q);
       $("#voir-expl")?.addEventListener("click", () => { $("#expl").classList.remove("cache"); $("#voir-expl").remove(); });
       $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length); finDeSerie(s.justes, s.liste.length); } affiche(); };
     } else {
@@ -696,6 +698,7 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
     }
   };
   if (doitMelanger) s.liste = melanger(s.liste);
+  chargerComptesDiscussions(s.liste.filter((x) => x.cle).map((x) => x.id)).catch(() => {});
   affiche();
 }
 

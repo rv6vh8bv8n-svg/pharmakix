@@ -97,7 +97,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -108,7 +108,7 @@ function rendre() {
 window.addEventListener("hashchange", () => {
   // Changer de page ferme une série ou un jeu resté ouvert
   if ($("#couche").innerHTML) { $("#couche").innerHTML = ""; document.body.style.overflow = ""; }
-  document.querySelectorAll(".fenetre-fond").forEach((f) => f.remove());
+  document.querySelectorAll(".fenetre-fond, .disc-fond").forEach((f) => f.remove());
   if (etat.session && etat.pret) rendre();
 });
 

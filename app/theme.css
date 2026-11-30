@@ -381,3 +381,41 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
 :root[data-theme="sombre"] .lg-ligne-zone.monte, :root[data-theme="sombre"] .lg-ligne.monte .lg-rang { color: #3AA676; }
 .lg-vide p { color: var(--doux); }
 .lg-vide .bouton { width: auto; }
+
+/* ---------------------------------------------------------------- Discussions sous les QCM */
+.disc-ouvrir { display: block; width: 100%; margin-top: 10px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--trait-fort); background: transparent; color: var(--accent-txt); font: inherit; font-weight: 700; font-size: 14px; text-align: left; cursor: pointer; }
+.disc-ouvrir:hover { background: color-mix(in srgb, #0D7340 6%, transparent); border-style: solid; }
+.disc-fond { position: fixed; inset: 0; z-index: 120; background: rgba(5, 15, 11, .45); display: flex; justify-content: flex-end; }
+.disc-tiroir { width: min(520px, 100vw); height: 100%; background: var(--fond); display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,.18); animation: disc-entree .2s ease-out; }
+@keyframes disc-entree { from { transform: translateX(40px); opacity: 0; } }
+@media (max-width: 760px) { .disc-fond { align-items: flex-end; } .disc-tiroir { height: 92vh; border-radius: 18px 18px 0 0; } @keyframes disc-entree { from { transform: translateY(40px); opacity: 0; } } }
+.disc-page { min-height: 70vh; display: flex; flex-direction: column; }
+.disc-entete { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--trait); }
+.disc-entete div { display: grid; }
+.disc-corps { flex: 1; overflow-y: auto; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+.disc-page .disc-corps { overflow: visible; padding: 14px 0; }
+.disc-rappel { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.disc-rappel summary { cursor: pointer; font-weight: 700; }
+.disc-rappel ol { margin: 8px 0; padding-left: 22px; }
+.disc-rappel li.juste { color: var(--accent-txt); font-weight: 700; }
+.disc-vide { color: var(--doux); font-size: 14px; padding: 18px 4px; text-align: center; }
+.disc-msg { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 10px 14px; }
+.disc-msg.reponse { margin-left: 22px; border-left: 3px solid color-mix(in srgb, #0D7340 40%, var(--trait)); }
+.disc-tete { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 12.5px; color: var(--doux); }
+.disc-tete b { color: var(--encre); font-size: 14px; }
+.disc-equipe { background: #0D7340; color: #fff; border-radius: 999px; padding: 1px 8px; font-weight: 700; font-size: 11px; }
+.disc-texte { margin: 6px 0 4px; font-size: 14.5px; line-height: 1.5; word-break: break-word; }
+.disc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; }
+.disc-actions .lien-bouton { font-size: 13px; }
+.disc-actions .discret { color: var(--doux); }
+.disc-utile { border: 1px solid var(--trait); background: transparent; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12.5px; cursor: pointer; color: var(--encre); }
+.disc-utile.actif { background: color-mix(in srgb, #0D7340 14%, transparent); border-color: #0D7340; color: var(--accent-txt); font-weight: 700; }
+.disc-votes { color: var(--doux); font-size: 12.5px; }
+.disc-saisie, .disc-pseudo { border-top: 1px solid var(--trait); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--fond); display: grid; gap: 8px; }
+.disc-page .disc-saisie { padding-left: 0; padding-right: 0; }
+.disc-pseudo.carte { margin: 0; border-radius: 0; border-width: 1px 0 0; }
+.disc-zone { width: 100%; min-height: 76px; resize: vertical; border: 1px solid var(--trait-fort); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; background: var(--carte); color: var(--encre); box-sizing: border-box; }
+.disc-ligne { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.disc-ligne input { flex: 1; min-width: 0; }
+.disc-ligne .bouton { width: auto; flex: none; }
+.disc-cible { font-size: 13px; color: var(--doux); }

@@ -101,7 +101,7 @@ function jouerCas(c) {
   const coul = c.type === "ordonnance" ? "#5856D6" : "#30B0C7";
   const couche = $("#couche");
   document.body.style.overflow = "hidden";
-  let e = 0, choix = new Set(), valide = false, justes = 0;
+  let e = 0, choix = new Set(), valide = false, justes = 0, ordre = null;
   const fermer = () => { couche.innerHTML = ""; document.body.style.overflow = ""; location.hash = `#/quiz/cas/${c.type}`; };
   const contexte = `<div class="carte cas-contexte">
       ${k.patient ? `<p>👤 <b>${esc(k.patient)}</b></p>` : ""}${k.contexte ? `<p>${esc(k.contexte)}</p>` : ""}${k.demande ? `<p class="demande">💬 « ${esc(k.demande)} »</p>` : ""}</div>
@@ -123,16 +123,19 @@ function jouerCas(c) {
     const lignes = et.type === "lignes";
     const options = lignes ? (k.ordonnance?.lignes || []) : (et.options || []);
     const bonnes = new Set(et.bonnes || []);
+    // les propositions sont mélangées (dans la base, les bonnes réponses sont rangées en premier) ; les lignes d'ordonnance gardent leur ordre
+    if (!ordre) ordre = lignes ? options.map((_, i) => i) : melanger(options.map((_, i) => i));
     couche.innerHTML = `<div class="plein" style="--teinte:${coul}">
       <div class="plein-entete"><button class="bouton discret" id="x">✕</button><div class="prog"><span style="width:${(e / etapes.length) * 100}%"></span></div><b>${e + 1}/${etapes.length}</b></div>
       <div class="plein-corps"><span class="etiquette" style="background:color-mix(in srgb, ${coul} 15%, transparent);color:${coul}">${esc(c.theme)}</span>
         <h2 style="margin:8px 0 14px">${esc(c.titre)}</h2>${contexte}
         ${et.info ? `<div class="carte info-etape">ℹ️ ${esc(et.info)}</div>` : ""}
         <div class="enonce">${esc(et.question)}</div><p class="petit-gris">${bonnes.size > 1 || lignes ? "Plusieurs réponses possibles" : "Une seule réponse"}</p>
-        <div class="choix">${options.map((o, i) => {
+        <div class="choix">${ordre.map((i, place) => {
+          const o = options[i];
           let cls = choix.has(i) ? "choisi" : "";
           if (valide) cls = bonnes.has(i) ? "juste" : choix.has(i) ? "faux" : "";
-          return `<button data-k="${i}" class="${cls}" ${valide ? "disabled" : ""}><span class="lettre">${lignes ? i + 1 : "ABCDEFGH"[i]}</span><span>${esc(o)}</span></button>`;
+          return `<button data-k="${i}" class="${cls}" ${valide ? "disabled" : ""}><span class="lettre">${lignes ? i + 1 : "ABCDEFGH"[place]}</span><span>${esc(o)}</span></button>`;
         }).join("")}</div>
         ${valide ? `<div class="correction ${s_ok() ? "ok" : "ko"}"><b>${s_ok() ? "Bonne réponse ✓" : "Pas tout à fait"}</b>${et.explication ? `<div>${esc(et.explication)}</div>` : ""}</div>` : ""}
         <div class="actions-serie">${valide ? `<button class="bouton" id="suivant" style="background:${coul}">${e + 1 < etapes.length ? "Étape suivante" : "Voir le bilan"}</button>`
@@ -144,7 +147,7 @@ function jouerCas(c) {
       affiche();
     }));
     $("#valider")?.addEventListener("click", () => { valide = true; if (s_ok()) justes++; affiche(); });
-    $("#suivant")?.addEventListener("click", () => { e++; choix = new Set(); valide = false; affiche(); couche.querySelector(".plein").scrollTop = 0; });
+    $("#suivant")?.addEventListener("click", () => { e++; choix = new Set(); valide = false; ordre = null; affiche(); couche.querySelector(".plein").scrollTop = 0; });
     function s_ok() { return choix.size === bonnes.size && [...choix].every((x) => bonnes.has(x)); }
   };
   affiche();

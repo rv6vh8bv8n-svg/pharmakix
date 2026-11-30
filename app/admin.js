@@ -201,6 +201,10 @@ async function vueAdmin(zone, route, params) {
           <span><b>${adN(s.signalements_ouverts)}</b> signalement${s.signalements_ouverts > 1 ? "s" : ""} d'erreur à traiter</span>
         </div></section>
     </div>
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Discussions</h3><span class="ad-note">${adN(s.discussions_messages || 0)} message${(s.discussions_messages || 0) > 1 ? "s" : ""} sur la période · ${adN(s.discussions_signales || 0)} signalé${(s.discussions_signales || 0) > 1 ? "s" : ""}</span></div>
+      <div id="ad-moderation" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
+    </section>
     <section class="carte ad-bloc" id="ad-erreurs">
       <div class="ad-tete"><h3>Bugs rencontrés par les étudiants</h3><span class="ad-note">${adN(s.erreurs_total || 0)} occurrence${(s.erreurs_total || 0) > 1 ? "s" : ""} sur la période</span></div>
       ${(s.erreurs || []).length ? `<div class="ad-erreurs">${s.erreurs.map((e) => `<details class="ad-erreur" data-e="${esc(e.empreinte)}">
@@ -212,6 +216,7 @@ async function vueAdmin(zone, route, params) {
     </section>
     <p class="petit-gris">Mis à jour le ${new Date(s.genere_le).toLocaleString("fr-FR")}. Mesure anonyme, sans cookie : les visiteurs qui refusent le suivi dans leur navigateur et les robots ne sont pas comptés. Ton propre compte est exclu des statistiques d'inscription.</p>`;
   brancherSurvol($("#ad"));
+  remplirModeration().catch(() => {});
   $("#ad-erreurs")?.addEventListener("click", async (ev) => {
     const b = ev.target.closest("[data-resoudre]");
     if (!b) return;
