@@ -220,15 +220,13 @@ function estMedicamentDuJour(meds, m) {
   return meds[(d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % meds.length] === m;
 }
 function ficheMedicament(zone, m) {
-  const difficile = etat.progression.medicaments_difficiles.includes(cleMed(m));
   const appris = etat.progression.fiches_apprises.includes(cleMed(m));
   const bloc = (ic, titre, texte, cls = "") => (texte ? `<div class="carte bloc-fiche ${cls}"><h3>${ic} ${titre}</h3><div class="md">${md(texte)}</div></div>` : "");
   zone.innerHTML = `<a class="retour" href="#/revision/medicaments">‹ Fiches médicaments</a>
     <div class="fiche-tete"><span class="lecon-emoji">💊</span><div><div class="sur">${esc(m.famille || "")}</div><h1>${esc(m.nom)}</h1>
       <p class="gris">${esc(m.classe)}</p>${m.noms_commerciaux?.length ? `<div class="puces petites">${m.noms_commerciaux.map((n) => `<span class="puce">${esc(n)}</span>`).join("")}</div>` : ""}</div></div>
     <div class="actions-serie" style="margin:0 0 16px">
-      <button class="bouton petit ${appris ? "" : "secondaire"}" id="b-appris">${appris ? "✓ Je la connais" : "Je la connais"}</button>
-      <button class="bouton petit ${difficile ? "orange" : "secondaire"}" id="b-diff">${difficile ? "🔖 Dans ma liste à réviser" : "🔖 À réviser"}</button></div>
+      <button class="bouton petit ${appris ? "" : "secondaire"}" id="b-appris">${appris ? "✓ Je la connais" : "Je la connais"}</button></div>
     <div class="grille-fiche">
       ${bloc("🎯", "Indication", m.indication)}
       ${bloc("⚙️", "Mécanisme d'action", m.mecanisme)}
@@ -238,20 +236,7 @@ function ficheMedicament(zone, m) {
       ${bloc("🔀", "Interactions", m.interactions)}
     </div>${m.source ? `<p class="petit-gris">Source : ${esc(m.source)}</p>` : ""}`;
   $("#b-appris").addEventListener("click", () => { basculerDansListe("fiches_apprises", cleMed(m)); ficheMedicament(zone, m); });
-  $("#b-diff").addEventListener("click", () => {
-    if (!estPremium()) return paywall("La liste à réviser");
-    basculerDansListe("medicaments_difficiles", cleMed(m)); ficheMedicament(zone, m);
-  });
 }
-async function vueDifficiles(zone) {
-  if (!estPremium()) { location.hash = "#/revision"; return paywall("La liste à réviser"); }
-  const meds = await chargerMedicaments();
-  const liste = meds.filter((m) => etat.progression.medicaments_difficiles.includes(cleMed(m)));
-  zone.innerHTML = `<a class="retour" href="#/revision">‹ Révision</a>${entete("Aujourd'hui", "Liste à réviser", "Les médicaments que tu as marqués comme difficiles.", "#FF9500")}
-    ${liste.length ? `<div class="carte sans-pad liste-cours">${liste.map((m) => `<a href="#/revision/medicaments/${encodeURIComponent(m.id)}"><span class="num" style="background:#FF9500">🔖</span><span><div class="t">${esc(m.nom)}</div><div class="s">${esc(m.classe)}</div></span></a>`).join("")}</div>`
-      : '<div class="carte vide">Ta liste est vide. Sur une fiche médicament, touche « À réviser » pour l\'ajouter ici.</div>'}`;
-}
-
 /* ---------------------------------------------------------------- Mémos */
 async function vueMemos(zone) {
   const memos = await contenu("memos", tout("memos", "*", "ordre"));

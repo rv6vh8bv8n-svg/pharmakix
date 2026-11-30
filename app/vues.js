@@ -236,12 +236,11 @@ function vueCours(zone, route, params) {
 /* ---------------------------------------------------------------- Révision */
 async function vueRevision(zone, route) {
   const sous = { erreurs: vueErreurs, medicaments: vueMedicaments, memos: vueMemos, schemas: vueSchemas, glossaire: vueGlossaire,
-    fiches: vueFichesPratiques, calculatrice: vueCalculatrice, notes: vueNotes, difficiles: vueDifficiles,
+    fiches: vueFichesPratiques, calculatrice: vueCalculatrice, notes: vueNotes,
     structures: vueStructures, voies: vueVoies };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   const dues = Object.values(etat.suivis).filter(estDue);
   const nbErr = nombreErreurs();
-  const nbDiff = etat.progression.medicaments_difficiles.length;
   zone.innerHTML = `${entete("Révision", "Réviser")}
     <div class="carte carte-heros"><div class="etiq">🗓️ À revoir aujourd'hui</div>
       <h3>${dues.length ? `${dues.length} question${dues.length > 1 ? "s" : ""} t'attend${dues.length > 1 ? "ent" : ""}` : "Rien à revoir aujourd'hui 🎉"}</h3>
@@ -250,7 +249,6 @@ async function vueRevision(zone, route) {
     ${titreSection("Aujourd'hui", "☀️", "#FF9500")}
     <div class="tuiles">
       ${tuile({ href: "#/revision/erreurs", titre: "Mes erreurs", detail: nbErr ? `${nbErr} à reprendre` : "Rien à reprendre", icone: "↩︎", couleur: "#FF3B30" })}
-      ${tuile({ href: estPremium() ? "#/revision/difficiles" : null, id: "t-diff", titre: "Liste à réviser", detail: nbDiff ? `${nbDiff} médicament${nbDiff > 1 ? "s" : ""} difficile${nbDiff > 1 ? "s" : ""}` : "Médicaments difficiles", icone: "🔖", couleur: "#FF9500", libre: estPremium() })}
     </div>
     ${titreSection("Apprendre", "📖")}
     <div class="tuiles">
@@ -267,7 +265,6 @@ async function vueRevision(zone, route) {
       ${tuile({ href: estPremium() ? "#/revision/calculatrice" : null, id: "t-calc", titre: "Calculatrice de doses", detail: "Poids, clairance, perfusion", icone: "🧮", couleur: "#FF9500", libre: estPremium() })}
       ${tuile({ href: "#/revision/notes", titre: "Mes notes", detail: "Tes notes sur les leçons", icone: "📝", couleur: "#FF9500" })}
     </div>`;
-  $("#t-diff")?.addEventListener("click", () => paywall("La liste à réviser"));
   $("#t-glo")?.addEventListener("click", () => paywall("Le glossaire"));
   $("#t-voies")?.addEventListener("click", () => paywall("Les voies d'administration"));
   $("#t-calc")?.addEventListener("click", () => paywall("La calculatrice de doses"));
