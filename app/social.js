@@ -205,6 +205,7 @@ async function vueDuel(zone, code) {
       <td>${esc(s.prenom)}${s.user_id === moi ? " (toi)" : ""}</td><td style="text-align:right;font-weight:800">${fmtPoints(ptsDuel(s))}/${s.total}</td></tr>`).join("")}</table>`
       : '<div class="vide">Personne n\'a encore joué.</div>'}</div>`;
   $("#du-partager").addEventListener("click", () => partager(messageDuel(duel), lienDuel(duel.code)));
+  if (mien && scores.length >= 2) verifierFinDuel(duel.id).catch(() => {});
   $("#du-jouer")?.addEventListener("click", async () => {
     let qs;
     try { qs = ordreDuel(await questionsDuel(duel), duel); } catch (e) { return e.message.includes("Premium") ? paywall("Ce duel") : toast(e.message); }
@@ -213,7 +214,7 @@ async function vueDuel(zone, code) {
         const { error } = await sb.from("duel_scores").insert({ duel_id: duel.id, prenom: monPrenom(), score: Math.min(Math.max(bonnes, 0), total), total,
           points: Math.min(Math.max(points ?? bonnes, 0), total), detail: detail?.slice(0, 20) ?? null });
         if (error) toast(String(error.code) === "23505" ? "Tu as déjà joué ce duel." : "Score non enregistré, réessaie.");
-        else toast("Score enregistré ✓");
+        else { toast("Score enregistré ✓"); setTimeout(() => verifierFinDuel(duel.id).catch(() => {}), 400); }
       } });
   });
 }
