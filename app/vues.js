@@ -440,7 +440,7 @@ function vueProfil(zone, route) {
     ${groupe("Premium", [
       ligneReglage({ id: "pr-premium2", ic: picto("star"), c: "#FFCC00", titre: etat.finAcces ? "Premium actif" : joursEssai() ? "Essai gratuit en cours" : etat.premium ? "Premium actif" : "Passer à Premium", valeur: etat.finAcces ? `jusqu'au ${etat.finAcces.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}` : joursEssai() ? `${joursEssai()} j restants` : etat.premium ? "✓" : "", chevron: true }),
       ligneReglage({ id: "pr-promo", ic: picto("ticket"), c: "#AF52DE", titre: "J'ai un code promo" })
-    ].join(""), etat.premium ? "" : "Premium s'achète dans l'appli iPhone et se retrouve automatiquement ici, avec le même compte.")}
+    ].join(""), etat.premium ? "" : "Premium s'achète ici, sur le site (paiement unique, sans abonnement), ou dans l'appli iPhone : il se retrouve partout avec le même compte.")}
     ${groupe("Aide et infos", [
       ligneReglage({ href: "mailto:contact@pharmakix.fr", ic: picto("mail"), c: "#007AFF", titre: "Nous contacter" }),
       ligneReglage({ id: "pr-signaler", ic: picto("alert"), c: "#FF9500", titre: "Signaler une erreur" }),
