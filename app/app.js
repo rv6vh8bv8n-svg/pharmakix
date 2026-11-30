@@ -629,10 +629,26 @@ async function vueErreurs(zone) {
 
 /* ---------------------------------------------------------------- Profil */
 
+/* ---------------------------------------------------------------- Notation (barème de fac)
+   QRM : une erreur = une proposition cochée à tort ou oubliée.
+   0 erreur = 1 point · 1 erreur = 0,5 · 2 erreurs = 0,2 · plus de 2 erreurs = 0.
+   QCM à une seule réponse : 1 point si juste, 0 sinon. */
+function erreursQuestion(q, choix) {
+  const b = new Set(q.bonnes);
+  return q.reponses.reduce((n, _, k) => n + (b.has(k) !== choix.has(k) ? 1 : 0), 0);
+}
+function pointsQuestion(q, choix) {
+  const e = erreursQuestion(q, choix);
+  if (q.type !== "qrm") return e === 0 ? 1 : 0;
+  return e === 0 ? 1 : e === 1 ? 0.5 : e === 2 ? 0.2 : 0;
+}
+const fmtPoints = (x) => (Math.round(x * 100) / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+const libellePoints = (x) => `${fmtPoints(x)} point${x > 1 ? "s" : ""}`;
+
 /* ---------------------------------------------------------------- Série de QCM */
 function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours, onReponse }) {
   if (!questions.length) return toast("Aucune question disponible.");
-  const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, ratees: [], termine: false };
+  const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, points: 0, ratees: [], termine: false };
   const couche = $("#couche");
   const fermer = () => { couche.innerHTML = ""; document.body.style.overflow = ""; envoyerSuivi(); rendre(); };
   document.body.style.overflow = "hidden";
@@ -640,9 +656,10 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
   const affiche = () => {
     const q = s.liste[s.i];
     if (s.termine) {
-      const pct = Math.round((s.justes / s.liste.length) * 100);
+      const pct = Math.round((s.points / s.liste.length) * 100);
       couche.innerHTML = `<div class="plein" style="--teinte:${couleur}"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>${esc(titre)}</b></div>
-        <div class="plein-corps resultat"><div class="score">${s.justes}/${s.liste.length}</div><h2>${pct >= 80 ? "Excellent !" : pct >= 50 ? "Bien joué" : "Continue, ça rentre !"}</h2>
+        <div class="plein-corps resultat"><div class="score">${fmtPoints(s.points)}/${s.liste.length}</div><h2>${pct >= 80 ? "Excellent !" : pct >= 50 ? "Bien joué" : "Continue, ça rentre !"}</h2>
+          <p style="color:var(--doux)">${s.justes} question${s.justes > 1 ? "s" : ""} sans faute · barème de fac : 1 erreur = 0,5 point, 2 erreurs = 0,2, au-delà 0.</p>
           <p style="color:var(--doux)">Les questions ratées sont ajoutées à « Mes erreurs » et reviendront demain.</p>
           <div class="actions-serie" style="justify-content:center">${s.ratees.length ? '<button class="bouton petit" id="refaire">Refaire mes erreurs</button>' : ""}
             <button class="bouton petit secondaire" id="x2">Terminer</button></div></div></div>`;
@@ -673,7 +690,8 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
     }));
     if (s.valide) {
       const juste = s.dernierJuste;
-      $("#corr").innerHTML = `<div class="correction ${juste ? "ok" : "ko"}"><b>${juste ? "Bonne réponse ✓" : "Pas tout à fait"}</b>
+      const nbErr = s.dernieresErreurs, pts = s.derniersPoints;
+      $("#corr").innerHTML = `<div class="correction ${juste ? "ok" : "ko"}"><b>${juste ? "Bonne réponse ✓ · 1 point" : qrm ? `${nbErr} erreur${nbErr > 1 ? "s" : ""} · ${libellePoints(pts)}` : "Pas tout à fait · 0 point"}</b>
         ${juste ? "" : `<div>Réponse${q.bonnes.length > 1 ? "s" : ""} : ${q.bonnes.map((b) => lettres[b]).join(", ")}</div>`}
         ${q.explication ? (localStorage.getItem("explicationAuToucher") === "1"
           ? `<div style="margin-top:6px"><button class="lien-bouton" id="voir-expl">Voir l'explication</button><div id="expl" class="cache">${esc(q.explication)}</div></div>`
@@ -686,9 +704,10 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
       $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length); finDeSerie(s.justes, s.liste.length); } affiche(); };
     } else {
       $("#valider").onclick = () => {
-        const bonnes = new Set(q.bonnes);
-        const juste = s.choix.size === bonnes.size && [...s.choix].every((k) => bonnes.has(k));
-        s.valide = true; s.dernierJuste = juste;
+        const nbErr = erreursQuestion(q, s.choix);
+        const juste = nbErr === 0;
+        s.valide = true; s.dernierJuste = juste; s.dernieresErreurs = nbErr; s.derniersPoints = pointsQuestion(q, s.choix);
+        s.points += s.derniersPoints;
         if (juste) s.justes += 1; else s.ratees.push(q);
         (onReponse || noter)(q, juste);
         noterSemaine(juste);

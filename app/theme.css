@@ -419,3 +419,4 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
 .disc-ligne input { flex: 1; min-width: 0; }
 .disc-ligne .bouton { width: auto; flex: none; }
 .disc-cible { font-size: 13px; color: var(--doux); }
+.corr.partiel summary span { color: #C77700; font-weight: 900; }

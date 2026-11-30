@@ -95,7 +95,9 @@ function passerExamen(questions, { titre, chrono }) {
     rendu = true;
     clearInterval(minuterie);
     const justes = questions.filter((_, k) => estJuste(k)).length;
-    const note = (justes / questions.length) * 20;
+    const pts = questions.map((q, k) => pointsQuestion(q, reponses[k]));
+    const total = pts.reduce((a, b) => a + b, 0);
+    const note = (total / questions.length) * 20;
     const duree = Math.round((Date.now() - debut) / 1000);
     questions.forEach((q, k) => { noter(q, estJuste(k)); noterSemaine(estJuste(k)); });
     envoyerSuivi();
@@ -104,15 +106,16 @@ function passerExamen(questions, { titre, chrono }) {
     localStorage.setItem("examens", JSON.stringify(histo.slice(0, 20)));
     mesurer("examen_termine", { questions: questions.length, note: Math.round(note * 10) / 10 });
     const parUe = {};
-    questions.forEach((q, k) => { const x = (parUe[q.ue_id] ||= { n: 0, j: 0 }); x.n++; if (estJuste(k)) x.j++; });
+    questions.forEach((q, k) => { const x = (parUe[q.ue_id] ||= { n: 0, j: 0 }); x.n++; x.j += pts[k]; });
     couche.innerHTML = `<div class="plein examen" style="--teinte:#5856D6"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>${esc(titre)}</b></div>
       <div class="plein-corps"><div class="resultat"><div class="score">${nf(note, 1)}<small style="font-size:28px">/20</small></div>
         <h2>${note >= 14 ? "Excellent, tu es prêt(e) !" : note >= 10 ? "C'est validé, continue comme ça" : "Encore un peu de travail : ça va venir"}</h2>
-        <p class="gris">${justes} bonne${justes > 1 ? "s" : ""} réponse${justes > 1 ? "s" : ""} sur ${questions.length} · ${fmt(duree * 1000)}</p></div>
+        <p class="gris">${fmtPoints(total)} point${total > 1 ? "s" : ""} sur ${questions.length} · ${justes} question${justes > 1 ? "s" : ""} sans faute · ${fmt(duree * 1000)}</p>
+        <p class="gris" style="font-size:13px">Barème de fac : 1 erreur = 0,5 point, 2 erreurs = 0,2, au-delà 0 (QCM à une réponse : tout ou rien).</p></div>
         <div class="carte">${Object.entries(parUe).map(([id, x]) => { const u = ueParId(id); const p = Math.round((x.j / x.n) * 100);
-          return `<div class="barre-matiere"><span>${esc(u?.nom || "")}</span><div class="barre-prog"><span style="width:${p}%;background:${teinte(u)}"></span></div><b>${x.j}/${x.n}</b></div>`; }).join("")}</div>
+          return `<div class="barre-matiere"><span>${esc(u?.nom || "")}</span><div class="barre-prog"><span style="width:${p}%;background:${teinte(u)}"></span></div><b>${fmtPoints(x.j)}/${x.n}</b></div>`; }).join("")}</div>
         <h3 style="margin:22px 0 10px">Correction</h3>
-        <div class="correction-liste">${questions.map((q, k) => `<details class="carte corr ${estJuste(k) ? "ok" : "ko"}"><summary><span>${estJuste(k) ? "✓" : "✗"}</span><b>${k + 1}.</b> ${esc(q.enonce)}</summary>
+        <div class="correction-liste">${questions.map((q, k) => `<details class="carte corr ${estJuste(k) ? "ok" : pts[k] > 0 ? "partiel" : "ko"}"><summary><span>${estJuste(k) ? "✓" : pts[k] > 0 ? fmtPoints(pts[k]) : "✗"}</span><b>${k + 1}.</b> ${esc(q.enonce)}</summary>
           <ul>${q.reponses.map((r, n) => `<li class="${q.bonnes.includes(n) ? "bonne" : reponses[k].has(n) ? "mauvaise" : ""}">${"ABCDEFGH"[n]}. ${esc(r)}${reponses[k].has(n) ? " ← ta réponse" : ""}</li>`).join("")}</ul>
           ${q.explication ? `<p class="gris">${esc(q.explication)}</p>` : ""}</details>`).join("")}</div>
         <div class="actions-serie" style="justify-content:center"><button class="bouton petit" id="x2" style="background:#5856D6">Terminer</button></div></div></div>`;
