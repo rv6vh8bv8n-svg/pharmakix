@@ -111,9 +111,8 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
 .profil-puces span { background: rgba(255,255,255,.1); font-weight: 550; border-radius: 6px; }
 .profil-puces .blanc, .profil-heros.premium .profil-puces .blanc { background: #F2C14E; color: #231500; }
 .profil-essai { background: rgba(255,255,255,.06) !important; border-radius: 10px; }
-.lr-ic { background: transparent !important; color: var(--encre); border: 1px solid var(--trait); width: 32px; height: 32px; border-radius: 8px; }
+.lr-ic { color: #FFFFFF; width: 32px; height: 32px; border-radius: 8px; }   /* pastilles colorées du profil (comme l'appli iPhone) */
 .lr-ic svg { width: 17px; height: 17px; }
-.ligne-reglage.rouge .lr-ic { color: #C8102E; border-color: color-mix(in srgb, #C8102E 30%, var(--trait)); }
 .profil-stats b { font-weight: 700; }
 
 /* Page d'un cours : la couleur de la matière reste un repère, sans effet */
