@@ -16,13 +16,17 @@ function phraseDuel(moi, lui, nom, total, graine) {
   const n = esc(nom);
   if (diff === 0) return auHasard(["Égalité parfaite : effet placebo des deux côtés.", "Match nul. Seule une revanche peut vous départager.", `${n} et toi : même dosage, même résultat.`], graine);
   if (diff > 0) {
-    if (ecart >= 0.3) return auHasard([`Tu as battu ${n} à plate couture.`, `Tu n'as fait qu'une bouchée de ${n}.`, `Tu as administré à ${n} une dose massive de défaite.`], graine);
-    if (ecart >= 0.1) return auHasard([`Victoire nette contre ${n}.`, `${n} n'a rien pu faire.`, `Tu as mis ${n} sous perfusion de défaite.`], graine);
+    if (ecart >= 0.3) return auHasard([`Tu as battu ${n} à plate couture.`, `Tu n'as fait qu'une bouchée de ${n}.`, `Tu as administré à ${n} une dose massive de défaite.`,
+      `Tu as mis ${n} en rupture de stock de bonnes réponses.`, `Demi-vie de ${n} face à toi : quelques secondes.`], graine);
+    if (ecart >= 0.1) return auHasard([`Victoire nette contre ${n}.`, `${n} n'a rien pu faire.`, `Tu as mis ${n} sous perfusion de défaite.`,
+      `Ta victoire est un princeps, ${n} n'en est que le générique.`, `Tu as délivré une défaite à ${n}, non substituable.`], graine);
     return auHasard([`Victoire au finish contre ${n} !`, `Tu as coiffé ${n} au poteau.`, "Ça s'est joué à un comprimé près, mais c'est pour toi."], graine);
   }
-  if (ecart >= 0.3) return auHasard([`${n} t'a battu à plate couture.`, `${n} n'a fait qu'une bouchée de toi.`, `${n} t'a administré une dose massive de défaite.`], graine);
-  if (ecart >= 0.1) return auHasard([`${n} a pris le dessus.`, `${n} t'a mis sous perfusion de défaite.`, `Défaite nette face à ${n}.`], graine);
-  return auHasard([`${n} t'a coiffé au poteau.`, `À ${fmtPoints(Math.abs(diff))} point près… la revanche s'impose.`, `Ça s'est joué à un comprimé près. ${n} l'emporte.`], graine);
+  if (ecart >= 0.3) return auHasard([`${n} t'a battu à plate couture.`, `${n} n'a fait qu'une bouchée de toi.`, `${n} t'a administré une dose massive de défaite.`,
+    `${n} t'a prescrit une défaite, à prendre sans eau.`, `${n} t'a fait passer sous le seuil thérapeutique.`, `Contre-indication formelle : affronter ${n} sans réviser.`], graine);
+  if (ecart >= 0.1) return auHasard([`${n} a pris le dessus.`, `${n} t'a mis sous perfusion de défaite.`, `Défaite nette face à ${n}.`,
+    `Posologie de ${n} : une victoire par duel, sans dépasser la dose.`, `Effet indésirable très fréquent quand on affronte ${n} : la défaite.`], graine);
+  return auHasard([`${n} t'a coiffé au poteau.`, `À ${fmtPoints(Math.abs(diff))} point près… la revanche s'impose.`, `Ça s'est joué à un comprimé près. ${n} l'emporte.`, "Ta revanche est disponible sans ordonnance."], graine);
 }
 
 const couleurPoint = (p) => (p >= 1 ? "#3FD18A" : p > 0 ? "#F2C14E" : "#E5484D");
