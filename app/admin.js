@@ -201,6 +201,24 @@ async function vueAdmin(zone, route, params) {
           <span><b>${adN(s.signalements_ouverts)}</b> signalement${s.signalements_ouverts > 1 ? "s" : ""} d'erreur à traiter</span>
         </div></section>
     </div>
+    <section class="carte ad-bloc" id="ad-erreurs">
+      <div class="ad-tete"><h3>Bugs rencontrés par les étudiants</h3><span class="ad-note">${adN(s.erreurs_total || 0)} occurrence${(s.erreurs_total || 0) > 1 ? "s" : ""} sur la période</span></div>
+      ${(s.erreurs || []).length ? `<div class="ad-erreurs">${s.erreurs.map((e) => `<details class="ad-erreur" data-e="${esc(e.empreinte)}">
+        <summary><b>${esc(e.message)}</b><span>${adN(e.nombre)} fois · ${adN(e.comptes)} compte${e.comptes > 1 ? "s" : ""} · ${esc(e.chemin || "")} · dernière ${new Date(e.derniere).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></summary>
+        <p class="petit-gris">${esc(e.source || "")}${e.ligne ? " ligne " + e.ligne : ""} · ${esc(e.navigateur || "")} · ${esc(e.espace || "")}</p>
+        ${e.pile ? `<pre>${esc(e.pile)}</pre>` : ""}
+        <button class="bouton petit secondaire" data-resoudre="${esc(e.empreinte)}">C'est réglé</button></details>`).join("")}</div>
+        <p class="ad-astuce">Copie-colle un bug ici dans la conversation avec Claude pour qu'il le corrige.</p>` : '<p class="ad-vide">Aucun bug signalé sur la période. 🎉</p>'}
+    </section>
     <p class="petit-gris">Mis à jour le ${new Date(s.genere_le).toLocaleString("fr-FR")}. Mesure anonyme, sans cookie : les visiteurs qui refusent le suivi dans leur navigateur et les robots ne sont pas comptés. Ton propre compte est exclu des statistiques d'inscription.</p>`;
   brancherSurvol($("#ad"));
+  $("#ad-erreurs")?.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-resoudre]");
+    if (!b) return;
+    b.disabled = true;
+    const { error } = await sb.rpc("marquer_erreur_resolue", { p_empreinte: b.dataset.resoudre });
+    if (error) { b.disabled = false; return toast("Impossible pour l'instant."); }
+    b.closest(".ad-erreur").remove();
+    toast("Bug marqué comme réglé ✓");
+  });
 }

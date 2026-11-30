@@ -31,16 +31,19 @@ function noterSemaine(juste) {
   if (juste) etat.semaine.bonnes += 1;
   enAttenteSemaine.total += 1;
   if (juste) enAttenteSemaine.bonnes += 1;
+  persisterAttente();
   clearTimeout(minuterieSemaine);
   minuterieSemaine = setTimeout(envoyerSemaine, 3000);
 }
 /* On envoie seulement les nouvelles réponses : le serveur les ajoute (l'appli fait de même) */
 async function envoyerSemaine() {
   if (!enAttenteSemaine.total || !etat.session) return;
+  if (horsLigne.demarreHorsLigne || !navigator.onLine) { persisterAttente(); return; }
   const lot = { ...enAttenteSemaine };
   enAttenteSemaine.bonnes = 0; enAttenteSemaine.total = 0;
   const { error } = await sb.rpc("ajouter_score_semaine", { p_bonnes: lot.bonnes, p_total: lot.total });
   if (error) { enAttenteSemaine.bonnes += lot.bonnes; enAttenteSemaine.total += lot.total; }
+  videAttenteSiEnvoye();
 }
 window.addEventListener("pagehide", envoyerSemaine);
 

@@ -332,3 +332,52 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
 .visite-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
 .visite-actions .lien-discret { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .visite-trou, .visite-bulle { transition: none; } }
+
+/* Bugs signalés (tableau de bord) */
+.ad-erreurs { display: grid; gap: 8px; }
+.ad-erreur { border: 1px solid var(--trait); border-radius: 12px; padding: 10px 14px; background: var(--carte); }
+.ad-erreur summary { cursor: pointer; display: grid; gap: 2px; list-style: none; }
+.ad-erreur summary::-webkit-details-marker { display: none; }
+.ad-erreur summary b { font-size: 14px; word-break: break-word; }
+.ad-erreur summary span { font-size: 12.5px; color: var(--doux); }
+.ad-erreur pre { white-space: pre-wrap; word-break: break-word; font-size: 11.5px; max-height: 220px; overflow: auto; background: var(--fond); padding: 10px; border-radius: 8px; }
+
+/* ---------------------------------------------------------------- Hors ligne */
+#bandeau-reseau { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90;
+  background: #1C2B26; color: #F4F5F1; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18); white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
+#bandeau-reseau::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #F2C14E; margin-right: 8px; vertical-align: 1px; }
+@media (max-width: 760px) { #bandeau-reseau { bottom: calc(78px + env(safe-area-inset-bottom)); } }
+
+/* ---------------------------------------------------------------- Notifications */
+.nt-etat b { font-size: 15px; }
+.nt-etat.ok b { color: var(--accent-txt); }
+.nt-etat p { margin: 6px 0 12px; }
+.nt-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.nt-actions .bouton { width: auto; }
+
+/* ---------------------------------------------------------------- Ligues */
+.lg-echelle { display: flex; gap: 8px; margin: 0 0 14px; }
+.lg-echelle span { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--carte); border: 1px solid var(--trait); opacity: .45; filter: grayscale(1); }
+.lg-echelle span.passee { opacity: .8; filter: none; }
+.lg-echelle span.actuelle { opacity: 1; filter: none; border: 2px solid var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
+.lg-prec { margin-bottom: 14px; font-size: 14px; }
+.lg-prec.lg-montee { border-color: #0D7340; }
+.lg-table { padding: 6px 0; }
+.lg-ligne { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--trait); }
+.lg-ligne:last-child { border-bottom: 0; }
+.lg-ligne.moi { background: color-mix(in srgb, #0D7340 9%, transparent); }
+.lg-ligne.moi .lg-nom { font-weight: 800; }
+.lg-rang { font-weight: 800; text-align: center; color: var(--doux); font-variant-numeric: tabular-nums; }
+.lg-ligne.monte .lg-rang { color: #0D7340; }
+.lg-ligne.descend .lg-rang { color: #C8102E; }
+.lg-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-pts { text-align: right; line-height: 1.1; }
+.lg-pts b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
+.lg-pts small { color: var(--doux); font-size: 11.5px; }
+.lg-ligne-zone { display: flex; align-items: center; gap: 10px; padding: 4px 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.lg-ligne-zone::after { content: ""; flex: 1; border-top: 1.5px dashed currentColor; opacity: .5; }
+.lg-ligne-zone.monte { color: #0D7340; }
+.lg-ligne-zone.descend { color: #C8102E; }
+:root[data-theme="sombre"] .lg-ligne-zone.monte, :root[data-theme="sombre"] .lg-ligne.monte .lg-rang { color: #3AA676; }
+.lg-vide p { color: var(--doux); }
+.lg-vide .bouton { width: auto; }

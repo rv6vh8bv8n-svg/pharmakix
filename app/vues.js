@@ -166,6 +166,7 @@ async function vueAccueil(zone) {
       <h1>${salut}${prenom ? ", " + esc(prenom) : ""} 👋</h1>
       <p class="gris">🔥 ${serie} jour${serie > 1 ? "s" : ""} de suite · ${esc(etat.profil.annee_etudes)} · semestre ${semestreEnCours()}</p></div></div>
     <div id="installer"></div>
+    <div id="invit-notif"></div>
     <div class="carte ag-accueil" id="ag-aujourdhui"><div class="squelette"></div></div>
     <div class="grille-accueil">
       <div class="carte carte-heros defi"><div class="etiq">⚡ Défi du jour</div>
@@ -180,6 +181,7 @@ async function vueAccueil(zone) {
       <a class="stat" href="#/cours/lecons"><span class="stat-ic" style="--c:#5856D6">📖</span><b>${etat.progression?.lecons_terminees.length || 0}</b><small>leçons terminées</small></a>
       <a class="stat" href="#/profil"><span class="stat-ic" style="--c:#FF9500">✓</span><b>${Object.keys(etat.suivis).length}</b><small>questions travaillées</small></a>
     </div>
+    <div id="acc-ligue"></div>
     ${carteObjectif()}
     ${derniere ? `<a class="carte continuer" href="#/cours/lecons/${encodeURIComponent(derniere.matiere)}/${encodeURIComponent(derniere.id)}">
       <span class="tuile-ic" style="--c:#0D7340">▶</span><span><small class="gris">Reprendre ta leçon</small><b>${esc(derniere.nom)}</b></span><span class="fin">›</span></a>` : ""}
@@ -190,6 +192,8 @@ async function vueAccueil(zone) {
   $("#lancer-defi").addEventListener("click", lancerDefi);
   brancherObjectif();
   remplirInstallation();
+  remplirInvitationNotif().catch(() => {});
+  remplirCarteLigue();
   setTimeout(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] in { "": 1, accueil: 1 }) lancerVisite(); }, 700);
   remplirAujourdhui().catch(() => { const b = $("#ag-aujourdhui"); if (b) b.remove(); });
   const ues = uesDeLAnnee(etat.annee, semestreEnCours());
@@ -277,7 +281,7 @@ async function vueRevision(zone, route) {
 /* ---------------------------------------------------------------- Quiz */
 function vueQuiz(zone, route) {
   const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, duels: vueDuels, amis: vueAmis, groupes: vueGroupes,
-    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen };
+    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen, ligue: vueLigue };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   zone.innerHTML = `${entete("Quiz", "S'entraîner", "Des séries rapides pour ancrer tes connaissances.")}
     ${titreSection("Cours de fac", "🎓")}
@@ -302,6 +306,7 @@ function vueQuiz(zone, route) {
     ${titreSection("Défis", "🏆", "#FF9500")}
     <div class="tuiles">
       ${tuile({ href: "#/quiz/chrono", titre: "Vrai / Faux chrono", detail: "60 secondes, un maximum de bonnes réponses", icone: "⏱️", couleur: "#FF2D55" })}
+      ${tuile({ href: "#/quiz/ligue", titre: "Ma ligue", detail: "20 étudiants, montée chaque lundi", icone: "🏆", couleur: "#C9A227" })}
       ${tuile({ href: "#/quiz/duels", titre: "Duels", detail: "Mêmes questions, le meilleur gagne", icone: "⚔️", couleur: "#FF9500" })}
       ${tuile({ href: "#/quiz/amis", titre: "Mes amis", detail: "Classement de la semaine", icone: "🫶", couleur: "#FF2D55" })}
       ${tuile({ href: "#/quiz/groupes", titre: "Groupes de TD", detail: "Révise avec ta promo", icone: "👥", couleur: "#007AFF" })}
@@ -370,7 +375,8 @@ const PICTOS = {
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
   logout: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
-  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>'
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+  bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>'
 };
 const picto = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PICTOS[n]}</svg>`;
 /* Ligne de réglage façon iPhone : icône colorée, titre, valeur ou interrupteur, chevron */
@@ -385,7 +391,7 @@ const groupe = (titre, contenu, note = "") => `<h2 class="groupe-titre">${titre}
 const TAILLES_TEXTE = [["petit", "Petit", "14px"], ["normal", "Normal", "15.5px"], ["grand", "Grand", "17.5px"], ["tres-grand", "Très grand", "19.5px"]];
 
 function vueProfil(zone, route) {
-  const sous = { modifier: vueProfilModifier, securite: vueProfilSecurite, stats: vueProfilStats, promo: vuePromo, parrainage: vueParrainage };
+  const sous = { modifier: vueProfilModifier, securite: vueProfilSecurite, stats: vueProfilStats, promo: vuePromo, parrainage: vueParrainage, notifications: vueNotifications };
   if (sous[route[0]]) return sous[route[0]](zone);
   const p = etat.profil;
   const nom = p.prenom ? p.prenom + (p.nom ? " " + p.nom : "") : "Mon profil";
@@ -413,6 +419,7 @@ function vueProfil(zone, route) {
     ${groupe("Mon compte", [
       ligneReglage({ href: "#/profil/modifier", ic: picto("user"), c: "#007AFF", titre: "Modifier mon profil" }),
       ligneReglage({ href: "#/profil/securite", ic: picto("key"), c: "#8E8E93", titre: "Mot de passe et e-mail" }),
+      ligneReglage({ href: "#/profil/notifications", ic: picto("bell"), c: "#FF3B30", titre: "Notifications" }),
       ligneReglage({ href: "#/profil/stats", ic: picto("chart"), c: "#FF9500", titre: "Statistiques et badges" }),
       ligneReglage({ href: "#/profil/promo", ic: picto("users"), c: "#5856D6", titre: "Me comparer à ma promo" }),
       ligneReglage({ href: "#/profil/parrainage", ic: ic("cadeau"), c: "#0D7340", titre: "Parrainer un ami", valeur: "+7 jours" }),

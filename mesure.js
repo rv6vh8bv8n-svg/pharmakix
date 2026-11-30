@@ -73,7 +73,32 @@
     appeler("noter_evenement", { p_session: session, p_type: type, p_details: details || {} });
   }
 
-  window.pkMesure = { page: page, evenement: evenement, session: session };
+  // Remontée des bugs : message technique seulement (aucune donnée personnelle), 10 au plus par page
+  var nbErreurs = 0;
+  function signalerErreur(message, source, ligne, pile) {
+    if (robot || local || nbErreurs >= 10 || !navigator.onLine) return;
+    if (/failed to fetch|networkerror|load failed|network request failed/i.test(String(message))) return;   // coupure réseau, pas un bug
+    nbErreurs++;
+    var corps = { p_message: String(message || "").slice(0, 300), p_source: source || null, p_ligne: ligne || null,
+      p_pile: pile ? String(pile).slice(0, 2000) : null, p_chemin: cheminCourant(), p_espace: espace, p_navigateur: navigateur, p_appareil: appareil };
+    if (typeof window.pkRpc === "function") { window.pkRpc("noter_erreur", corps); return; }
+    try {
+      fetch(URL_API + "noter_erreur", { method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: CLE, Authorization: "Bearer " + CLE }, body: JSON.stringify(corps) }).catch(function () {});
+    } catch (e) { /* rien */ }
+  }
+  window.addEventListener("error", function (e) {
+    if (!e || !e.message) return;   // ressource introuvable (image…) : ignorée
+    signalerErreur(e.message, e.filename, e.lineno, e.error && e.error.stack);
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    var r = e && e.reason;
+    var msg = r && (r.message || (typeof r === "string" ? r : ""));
+    if (!msg || /fetch|network|load failed|abort/i.test(msg)) return;   // coupures réseau : pas des bugs
+    signalerErreur("Promesse rejetée : " + msg, null, null, r && r.stack);
+  });
+
+  window.pkMesure = { page: page, evenement: evenement, session: session, erreur: signalerErreur };
   if (espace === "app") window.addEventListener("hashchange", page);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", page); else page();
 })();

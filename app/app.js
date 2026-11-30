@@ -120,7 +120,7 @@ async function chargerDonnees() {
   if (Date.now() - creeLe < 3600e3) mesurer("inscription", { espace: "site", parrainage: !!codeParrainEnAttente() });
   if (codeParrainEnAttente()) appliquerParrainage().catch(() => {});
   const [profil, premium, ues, resumes, flash, suivis, acces, admin] = await Promise.all([
-    sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte, emails_ok").eq("id", uid).maybeSingle(),
+    sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte, emails_ok, notif_rappel, notif_heure, notif_social").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),
     sb.from("ue").select("*").order("ordre"),
     sb.rpc("liste_cours_questions"),
@@ -142,6 +142,9 @@ async function chargerDonnees() {
   etat.suivis = {};
   for (const s of suivis) etat.suivis[s.cle] = s;
   if (!etat.annee) etat.annee = numeroAnnee(etat.profil.annee_etudes);
+  // réponses données hors ligne lors d'une visite précédente
+  reprendreAttente();
+  if (enAttente.size) setTimeout(envoyerSuivi, 1500);
 }
 
 /* Lit toutes les lignes d'une requête, par paquets de 1000 */
@@ -162,8 +165,16 @@ const cacheQuestions = {};
 async function questionsDuCours(ue, partie, cours) {
   const k = `${ue}-${partie}-${cours}`;
   if (!cacheQuestions[k]) {
-    const qs = await chargerTout(() => sb.from("questions_cours").select(COLONNES_Q)
-      .eq("ue_id", ue).eq("partie_ordre", partie).eq("cours_ordre", cours).order("id"));
+    let qs = null;
+    if (!horsLigne.demarreHorsLigne && navigator.onLine) {
+      try {
+        qs = await chargerTout(() => sb.from("questions_cours").select(COLONNES_Q)
+          .eq("ue_id", ue).eq("partie_ordre", partie).eq("cours_ordre", cours).order("id"));
+        garderQuestions(k, qs);
+      } catch (e) { if (!estReseauKo(e)) throw e; }
+    }
+    if (!qs) qs = await questionsHorsLigne(k);
+    if (!qs) { toast("Ce cours n'est pas encore disponible hors ligne."); throw new Error("hors ligne"); }
     qs.forEach((q) => (etat.questionsConnues[q.cle] = q));
     cacheQuestions[k] = qs;
   }
@@ -171,10 +182,14 @@ async function questionsDuCours(ue, partie, cours) {
 }
 async function questionsParCles(cles) {
   const manque = cles.filter((c) => !etat.questionsConnues[c]);
-  for (let i = 0; i < manque.length; i += 100) {
+  for (let i = 0; i < manque.length && navigator.onLine && !horsLigne.demarreHorsLigne; i += 100) {
     const { data } = await sb.from("questions_cours").select(COLONNES_Q).in("cle", manque.slice(i, i + 100));
     (data || []).forEach((q) => (etat.questionsConnues[q.cle] = q));
   }
+  // hors ligne : on cherche dans les cours gardés sur l'appareil
+  const encore = cles.filter((c) => !etat.questionsConnues[c]);
+  const coursManquants = new Set(encore.map((c) => etat.suivis[c] && cleCours(etat.suivis[c])).filter(Boolean));
+  for (const k of coursManquants) (await questionsHorsLigne(k) || []).forEach((q) => (etat.questionsConnues[q.cle] ||= q));
   return cles.map((c) => etat.questionsConnues[c]).filter(Boolean);
 }
 
@@ -202,19 +217,23 @@ function noter(q, juste) {
   etat.suivis[q.cle] = s;
   etat.questionsConnues[q.cle] = q;
   enAttente.add(q.cle);
+  persisterAttente();
   clearTimeout(minuterieEnvoi);
   minuterieEnvoi = setTimeout(envoyerSuivi, 2500);
 }
 
 async function envoyerSuivi() {
   if (!enAttente.size || !etat.session) return;
+  if (horsLigne.demarreHorsLigne || !navigator.onLine) { persisterAttente(); return; }
   const cles = [...enAttente];
   enAttente.clear();
   const lignes = cles.map((c) => { const { user_id, ...s } = etat.suivis[c]; return { ...s, user_id: etat.session.user.id }; });
   const { error } = await sb.from("suivi_cours").upsert(lignes, { onConflict: "user_id,cle" });
   if (error) cles.forEach((c) => enAttente.add(c));
+  videAttenteSiEnvoye();
 }
 window.addEventListener("pagehide", envoyerSuivi);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && etat.pret) sauverCopieCompte(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyerSuivi(); });
 
 const nombreDues = () => Object.values(etat.suivis).filter(estDue).length;
@@ -735,8 +754,16 @@ async function ouvrirFlashcards(r, couleur) {
 
 /* ---------------------------------------------------------------- Démarrage */
 function demarrer() {
-sb.auth.onAuthStateChange((evenement, session) => {
+sb.auth.onAuthStateChange(async (evenement, session) => {
   const avant = etat.session?.user?.id;
+  if (!session && evenement === "INITIAL_SESSION") {
+    // Pas de session au lancement : si c'est le réseau qui manque, on démarre avec la copie locale
+    const reseauOk = navigator.onLine && await fetch(SUPABASE_URL + "/auth/v1/health", { headers: { apikey: SUPABASE_CLE } }).then((r) => r.ok, () => false);
+    if (!reseauOk && await demarrerHorsLigne()) {
+      const essai = setInterval(() => fetch(SUPABASE_URL + "/auth/v1/health", { headers: { apikey: SUPABASE_CLE } }).then((r) => { if (r.ok) { clearInterval(essai); location.reload(); } }, () => {}), 20000);
+      return;
+    }
+  }
   etat.session = session;
   if (!session) {
     etat.pret = false;
@@ -751,13 +778,18 @@ sb.auth.onAuthStateChange((evenement, session) => {
   rendre();
   // Hors du rappel : Supabase recommande de ne pas attendre d'autres appels à l'intérieur
   setTimeout(async () => {
-    try { await chargerDonnees(); await chargerExtras(); } catch (e) { console.error(e); toast("Certaines données n'ont pas pu être chargées."); }
+    let charge = false;
+    try { await chargerDonnees(); await chargerExtras(); charge = true; } catch (e) {
+      if (estReseauKo(e) && await restaurerCopieCompte(session.user.id)) { reprendreAttente(); majBandeauReseau(); }
+      else { console.error(e); window.pkMesure?.erreur?.("Chargement : " + (e?.message || e), "app.js", null, e?.stack); toast("Certaines données n'ont pas pu être chargées."); }
+    }
     etat.profil = etat.profil || { prenom: "", nom: "", annee_etudes: "", faculte: "" };
     etat.progression = etat.progression || { lecons_terminees: [], medicaments_difficiles: [], fiches_apprises: [], medicaments_rates: [], streak_jours: 1 };
     etat.notes = etat.notes || {};
     etat.pret = true;
     if (!location.hash) location.hash = "#/accueil";
     rendre();
+    if (charge) { sauverCopieCompte(); setTimeout(prechargerAnnee, 4000); }
   }, 0);
 });
 }
