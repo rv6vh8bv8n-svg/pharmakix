@@ -4,7 +4,7 @@
 "use strict";
 
 const DIVISIONS = [
-  { nom: "Placebo", ic: "💊", c: "#8E8E93" },
+  { nom: "Placebo", ic: "💊", c: "#E0457B" },
   { nom: "Générique", ic: "🧪", c: "#30B0C7" },
   { nom: "Princeps", ic: "⚗️", c: "#0D7340" },
   { nom: "Blockbuster", ic: "💎", c: "#5856D6" },
@@ -41,7 +41,7 @@ async function vueLigue(zone) {
   const pied = `<p class="petit-gris">Le classement compte tes bonnes réponses de la semaine, du lundi au dimanche. Tu apparais sous ton pseudo, ou comme « Étudiant anonyme » si tu n'en as pas (<a href="#/profil/modifier">choisir un pseudo</a>).</p>`;
 
   if (!L?.inscrit) {
-    zone.innerHTML = `${retour}${entete("Défis", `${d.ic} Ligue ${d.nom}`, "Réponds à une question pour entrer dans ta ligue de la semaine.", d.c)}
+    zone.innerHTML = `${retour}${entete("Défis", `<span class="lg-ic-titre" style="color:${d.c}">${d.ic}</span> Ligue ${d.nom}`, "Réponds à une question pour entrer dans ta ligue de la semaine.", d.c)}
       ${echelle}${bandeauPrec}
       <div class="carte lg-vide"><b>Tu n'as pas encore joué cette semaine.</b>
         <p>Dès ta première réponse, tu rejoins un groupe de 20 étudiants de ta division. Le dimanche soir, les premiers montent, les derniers descendent.</p>
@@ -51,7 +51,7 @@ async function vueLigue(zone) {
   }
   const lignes = L.membres || [];
   const zoneMontee = L.montee, zoneDescente = L.n - L.descente;
-  zone.innerHTML = `${retour}${entete("Défis", `${d.ic} Ligue ${d.nom}`, `${L.n} étudiant${L.n > 1 ? "s" : ""} dans ton groupe · ${tempsRestant(L.fin)}`, d.c)}
+  zone.innerHTML = `${retour}${entete("Défis", `<span class="lg-ic-titre" style="color:${d.c}">${d.ic}</span> Ligue ${d.nom}`, `${L.n} étudiant${L.n > 1 ? "s" : ""} dans ton groupe · ${tempsRestant(L.fin)}`, d.c)}
     ${echelle}${bandeauPrec}
     <div class="carte lg-table">${lignes.map((m) => {
       const zoneCls = m.rang <= zoneMontee && L.division < 5 ? "monte" : L.descente && m.rang > zoneDescente && L.division > 1 ? "descend" : "";
