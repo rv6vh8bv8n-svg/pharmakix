@@ -120,7 +120,7 @@ async function chargerDonnees() {
   if (Date.now() - creeLe < 3600e3) mesurer("inscription", { espace: "site", parrainage: !!codeParrainEnAttente() });
   if (codeParrainEnAttente()) appliquerParrainage().catch(() => {});
   const [profil, premium, ues, resumes, flash, suivis, acces, admin] = await Promise.all([
-    sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte").eq("id", uid).maybeSingle(),
+    sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte, emails_ok").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),
     sb.from("ue").select("*").order("ordre"),
     sb.rpc("liste_cours_questions"),

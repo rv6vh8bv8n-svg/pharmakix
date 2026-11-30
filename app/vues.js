@@ -520,6 +520,8 @@ function vueProfilModifier(zone) {
     </div>
     <div class="carte formulaire" style="margin-top:14px" id="p-etudes">${selecteurEtudes(p.annee_etudes, p.faculte)}
       <p class="petit-gris">Ton année sert à t'ouvrir les bons cours, à tirer le défi du jour et à te classer avec ta promo.</p></div>
+    <label class="pm-consentement" style="margin-top:14px"><input type="checkbox" id="p-emails"${p.emails_ok === false ? "" : " checked"}>
+      <span><b>Recevoir les emails de PharmaKix</b><br>Conseils pour bien démarrer, rappel avant la fin de ton essai, questions à revoir. Jamais plus d'un par jour.</span></label>
     <button class="bouton gros" id="p-ok" style="max-width:320px;margin-top:16px;--c:var(--vert)">Enregistrer</button>`;
   brancherSelecteurEtudes($("#p-etudes"), valeurs);
   const FORMAT_PSEUDO = /^[A-Za-z0-9_.\-À-ÿ]{3,20}$/;
@@ -539,7 +541,7 @@ function vueProfilModifier(zone) {
   $("#p-ok").addEventListener("click", async () => {
     const pseudo = $("#p-pseudo").value.trim() || null;
     if (!(await verifierPseudo(pseudo || ""))) { $("#p-pseudo").focus(); return toast("Choisis un autre pseudo."); }
-    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), pseudo, annee_etudes: valeurs.annee, faculte: valeurs.faculte };
+    const maj = { prenom: $("#p-prenom").value.trim(), nom: $("#p-nom").value.trim(), pseudo, annee_etudes: valeurs.annee, faculte: valeurs.faculte, emails_ok: $("#p-emails").checked };
     const { error } = await sb.from("profils").update(maj).eq("id", etat.session.user.id);
     if (error?.code === "23505") { aide("✗ Ce pseudo vient d'être pris", "ko"); return toast("Ce pseudo est déjà pris."); }
     if (error?.code === "23514") { aide("3 à 20 caractères, uniquement lettres, chiffres, _ . -", "ko"); return toast("Format de pseudo invalide."); }

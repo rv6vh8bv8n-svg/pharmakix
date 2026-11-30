@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr" class="anime">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Se désinscrire des emails — PharmaKix</title>
+  <meta name="description" content="Ne plus recevoir les emails de PharmaKix.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d7340">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="polices/Archivo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="pharmakix.css">
+</head>
+<body>
+
+<a class="evitement" href="#principal">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque-lien" href="index.html" aria-label="PharmaKix, accueil">
+      <img src="logo.svg" alt="" width="28" height="28">
+      PharmaKix
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="fonctionnalites.html">Notice</a>
+      <a href="tarifs.html">Tarifs</a>
+      <a href="aide.html">Aide</a>
+      <a class="nav-connexion" href="app/">Se connecter</a>
+    </nav>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="introuvable">
+    <div class="conteneur">
+      <div class="tiroir-vide">
+        <p class="ref">Emails PharmaKix</p>
+        <h1 id="ds-titre">Ne plus recevoir nos emails ?</h1>
+        <p id="ds-texte">Tu ne recevras plus les conseils, les rappels de fin d'essai ni les relances. Les emails indispensables à ton compte (mot de passe, reçu de paiement) continueront d'arriver.</p>
+        <p><button class="comprime" id="ds-ok" type="button">Me désinscrire</button></p>
+        <p id="ds-apres" hidden><a class="comprime" href="index.html">Revenir à l'accueil</a></p>
+        <div class="poignee" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var d = new URLSearchParams(location.search).get("d") || "";
+  var bouton = document.getElementById("ds-ok");
+  function fin(titre, texte) {
+    document.getElementById("ds-titre").textContent = titre;
+    document.getElementById("ds-texte").textContent = texte;
+    bouton.parentNode.hidden = true;
+    document.getElementById("ds-apres").hidden = false;
+  }
+  if (!/^[0-9a-f-]{36}\.[0-9a-f]{32}$/.test(d)) {
+    fin("Lien incomplet", "Ce lien de désinscription n'est pas valide. Tu peux aussi décocher « Recevoir les emails » dans ton profil PharmaKix, ou écrire à contact@pharmakix.fr.");
+    return;
+  }
+  bouton.addEventListener("click", function () {
+    bouton.disabled = true; bouton.textContent = "Un instant…";
+    fetch("https://urbicovkidlvdwiicvyn.supabase.co/functions/v1/emails-auto", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ d: d })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; }).then(function (ok) {
+      if (ok) fin("C'est fait.", "Tu ne recevras plus nos emails. Tu peux les réactiver quand tu veux dans ton profil PharmaKix.");
+      else { bouton.disabled = false; bouton.textContent = "Réessayer"; }
+    });
+  });
+})();
+</script>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="haut">
+      <nav aria-label="Pages du site et informations légales">
+        <a href="fonctionnalites.html">Notice</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="aide.html">Aide</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="conditions.html">Conditions générales</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="mailto:contact@pharmakix.fr">contact@pharmakix.fr</a>
+      </nav>
+      <p class="code2d impression">
+        <svg viewBox="0 0 18 18" shape-rendering="crispEdges" role="img" aria-label="Code Datamatrix vers pharmakix.fr"><rect x="0" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="17" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="0" y="12" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="1" y="16" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="0" y="17" width="1" height="1"/><rect x="1" y="17" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/></svg>
+        <span>Scanne ce code pour ouvrir le site sur ton téléphone. Lot 2026 — © 2026 PharmaKix</span>
+      </p>
+    </div>
+    <p class="avert">PharmaKix est un outil de révision destiné aux étudiants. Il ne remplace ni ton cours, ni l'avis d'un professionnel de santé, ni les sources officielles (RCP, Thésaurus de l'ANSM).</p>
+  </div>
+</footer>
+
+<script src="/mesure.js" defer></script>
+</body>
+</html>
