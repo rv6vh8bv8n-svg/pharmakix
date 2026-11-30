@@ -46,9 +46,10 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
 
 /* Tuiles : icône au trait sur fond neutre */
 .tuile { border-radius: 12px; padding: 14px 16px; }
-.tuile-ic, .stat-ic { background: transparent !important; border: 1px solid var(--trait); color: var(--encre); font-size: 20px; }
-.tuile-ic { width: 40px; height: 40px; border-radius: 10px; }
-.tuile:hover .tuile-ic { border-color: var(--trait-fort); color: var(--accent-txt); }
+.stat-ic { background: transparent !important; border: 1px solid var(--trait); color: var(--encre); font-size: 20px; }
+/* tuiles (quiz, révision…) : pastille teintée de la couleur de la rubrique */
+.tuile-ic { width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--c); }
+:root[data-theme="sombre"] .tuile-ic { background: color-mix(in srgb, var(--c) 24%, transparent); color: color-mix(in srgb, var(--c) 75%, white); }
 .tuile-txt b { font-weight: 650; font-size: 15px; }
 .stat .stat-ic { width: 32px; height: 32px; border-radius: 8px; font-size: 16px; }
 .stat b { font-weight: 750; letter-spacing: -0.02em; }
