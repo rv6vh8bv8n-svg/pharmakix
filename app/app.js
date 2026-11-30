@@ -438,36 +438,7 @@ async function lancerDefi() {
 
 /* ---------------------------------------------------------------- Cours */
 
-function vueMatiere(zone, ueId, classement) {
-  const u = ueParId(ueId);
-  if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
-  if (classement) return vueClassement(zone, u);
-  const cours = etat.resumes.filter((r) => r.ue_id === ueId).sort((a, b) => a.partie_ordre - b.partie_ordre || a.cours_ordre - b.cours_ordre);
-  const parties = [...new Map(cours.map((r) => [r.partie_ordre, r.partie])).entries()];
-  const t = teinte(u);
-  const total = cours.reduce((s, r) => s + r.nb_qcm + r.nb_qrm, 0);
-  const ligneCours = (r) => {
-    const b = bilanCours(r);
-    const verrou = r.premium && !etat.premium;
-    return `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${t}">${r.cours_ordre}</span>
-      <span style="flex:1;min-width:0"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions${b.faites ? ` · ${b.pct} % faites` : ""}</div></span>
-      ${verrou ? '<span class="etiquette premium">Premium</span>' : r.premium ? "" : '<span class="etiquette">Gratuit</span>'}</a>`;
-  };
-  zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a>
-    <div class="entete-page"><div class="sur" style="color:${t}">${u.annee}<sup>e</sup> année · Semestre ${u.semestre}</div><h1>${esc(u.nom)}</h1>
-      <p>${cours.length} cours · ${total} questions</p></div>
-    <div class="outils" style="margin-bottom:18px"><a class="carte outil" href="#/cours/${ueId}/classement"><span class="ic">🏆</span><span><h3>Classement</h3><p>Les meilleurs de la matière</p></span></a>
-      <button class="carte outil" id="serie-matiere"><span class="ic">🎯</span><span><h3>Série mélangée</h3><p>20 questions de toute la matière</p></span></button></div>
-    ${parties.map(([o, nom]) => `${nom ? `<div class="titre-section">${esc(nom)}</div>` : ""}<div class="carte sans-pad liste-cours">${cours.filter((r) => r.partie_ordre === o).map(ligneCours).join("")}</div>`).join("")}`;
-  $("#serie-matiere").addEventListener("click", async () => {
-    const accessibles = cours.filter((r) => etat.premium || !r.premium);
-    toast("Préparation de la série…");
-    let qs = [];
-    for (const r of accessibles) qs = qs.concat(await questionsDuCours(r.ue_id, r.partie_ordre, r.cours_ordre));
-    if (!qs.length) return toast("Aucune question accessible.");
-    lancerSerie({ titre: u.nom, questions: melanger(qs).slice(0, 20), couleur: t, nomCours: u.nom });
-  });
-}
+/* vueMatiere : voir annales.js (page de la matière en parcours) */
 
 async function vuePageCours(zone, ueId, partie, coursOrdre) {
   const u = ueParId(ueId);

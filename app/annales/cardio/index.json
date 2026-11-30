@@ -1,0 +1,105 @@
+{
+ "titre": "Annales corrigées",
+ "ue": 7,
+ "sessions": [
+  {
+   "id": "juin-2025",
+   "titre": "Juin 2025",
+   "annee": 2025,
+   "questions": 20,
+   "disciplines": [
+    "Physiologie",
+    "Chimie thérapeutique",
+    "Pharmacologie",
+    "Hématologie",
+    "Thérapeutique (HTA, dyslipidémies)",
+    "Physiopathologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2024",
+   "titre": "Décembre 2024",
+   "annee": 2024,
+   "questions": 32,
+   "disciplines": [
+    "Physiologie",
+    "Chimie thérapeutique",
+    "Pharmacologie",
+    "Hématologie",
+    "Thérapeutique (HTA, dyslipidémies)",
+    "Physiopathologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "mai-2024",
+   "titre": "Mai 2024",
+   "annee": 2024,
+   "questions": 27,
+   "disciplines": [
+    "Chimie thérapeutique",
+    "Pharmacologie",
+    "Physiologie",
+    "Hématologie",
+    "Thérapeutique (HTA, dyslipidémies)",
+    "Physiopathologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2023",
+   "titre": "Décembre 2023",
+   "annee": 2023,
+   "questions": 38,
+   "disciplines": [
+    "Chimie thérapeutique et thérapeutique",
+    "Physiopathologie",
+    "Hématologie",
+    "Physiologie",
+    "Pharmacologie et chimie thérapeutique"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2023",
+   "titre": "Juin 2023",
+   "annee": 2023,
+   "questions": 24,
+   "disciplines": [
+    "Chimie thérapeutique",
+    "Pharmacologie",
+    "Thérapeutique (HTA)",
+    "Physiologie",
+    "Pharmacologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2022",
+   "titre": "Décembre 2022",
+   "annee": 2022,
+   "questions": 39,
+   "disciplines": [
+    "Infarctus : prise en charge en urgence",
+    "Facteurs de risque : lipides et HTA",
+    "Chimie thérapeutique et pharmacologie du traitement de sortie",
+    "Insuffisance cardiaque"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2022",
+   "titre": "Juin 2022",
+   "annee": 2022,
+   "questions": 24,
+   "disciplines": [
+    "Médicaments cardiovasculaires",
+    "HTA et dyslipidémie",
+    "Anticoagulants"
+   ],
+   "gratuit": true
+  }
+ ],
+ "total": 204
+}

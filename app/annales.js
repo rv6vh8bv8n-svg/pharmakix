@@ -1,0 +1,265 @@
+/* PharmaKix web — annales corrigées d'une matière, et parcours de la matière.
+   Les sessions sont des fichiers statiques (app/annales/<dossier>/). Les sessions Premium sont chiffrées :
+   la clé n'est rendue qu'aux abonnés par la fonction SQL cle_annales(). */
+"use strict";
+
+// Matières qui ont des annales corrigées : ue_id → dossier
+const ANNALES = { 7: "cardio" };
+
+// Chapitres d'une matière : regroupent les cours par thème, dans un ordre de révision logique
+const CHAPITRES = {
+  7: [
+    { titre: "Les bases : physiologie du cœur et des vaisseaux", cours: [1, 2, 3] },
+    { titre: "HTA et antihypertenseurs", cours: [4, 21, 10, 13, 27] },
+    { titre: "Bêtabloquants", cours: [5, 6, 11, 12] },
+    { titre: "Diurétiques et système rénine-angiotensine", cours: [7, 14, 8, 17, 18] },
+    { titre: "Inhibiteurs calciques", cours: [15, 16, 26] },
+    { titre: "Insuffisance cardiaque", cours: [9, 19, 20, 28] },
+    { titre: "Athérosclérose et maladie coronaire", cours: [24, 22, 25, 29, 33] },
+    { titre: "Troubles du rythme", cours: [34, 35] },
+    { titre: "Thromboses et antithrombotiques", cours: [23, 30, 31] },
+    { titre: "AVC", cours: [36, 37] },
+    { titre: "Lipides", cours: [32, 39] },
+    { titre: "HTAP", cours: [40] }
+  ]
+};
+// Cours de QCM d'annales (rangés avec les annales plutôt qu'avec les cours)
+const COURS_ANNALES = { 7: [38] };
+
+const cacheAnnales = {};
+async function indexAnnales(dossier) {
+  if (!cacheAnnales[dossier]) {
+    const r = await fetch(`annales/${dossier}/index.json`);
+    if (!r.ok) throw new Error("annales");
+    cacheAnnales[dossier] = await r.json();
+  }
+  return cacheAnnales[dossier];
+}
+
+let cleAnnalesPromesse = null;
+async function cleAnnales() {
+  if (!cleAnnalesPromesse) cleAnnalesPromesse = (async () => {
+    const { data, error } = await sb.rpc("cle_annales");
+    if (error || !data) { cleAnnalesPromesse = null; return null; }
+    const brut = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+    return crypto.subtle.importKey("raw", brut, "AES-GCM", false, ["decrypt"]);
+  })();
+  return cleAnnalesPromesse;
+}
+async function dechiffrer({ iv, data }) {
+  const cle = await cleAnnales();
+  if (!cle) throw new Error("premium");
+  const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: b(iv) }, cle, b(data));
+}
+
+// Questions dont la correction a été ouverte : suivi local de la progression
+const vuesAnnales = () => { try { return JSON.parse(localStorage.getItem("pk_annales_vues") || "{}"); } catch { return {}; } };
+function marquerVue(k) {
+  const v = vuesAnnales(); if (v[k]) return;
+  v[k] = 1; try { localStorage.setItem("pk_annales_vues", JSON.stringify(v)); } catch {}
+}
+const nbVues = (sid) => Object.keys(vuesAnnales()).filter((k) => k.startsWith(sid + "-")).length;
+
+/* ---------------------------------------------------------------- Liste des sessions */
+async function vueAnnales(zone, ueId, route) {
+  const u = ueParId(ueId), dossier = ANNALES[ueId];
+  if (!u || !dossier) { zone.innerHTML = '<div class="vide">Pas encore d\'annales pour cette matière.</div>'; return; }
+  if (route[0]) return vueSessionAnnale(zone, u, dossier, route[0]);
+  const t = teinte(u);
+  zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a><div class="vide">Chargement des annales…</div>`;
+  let I;
+  try { I = await indexAnnales(dossier); } catch { zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a><div class="carte vide">Annales indisponibles${horsLigne.actif ? " hors ligne" : ""}.</div>`; return; }
+  const annees = [...new Set(I.sessions.map((s) => s.annee))];
+  const qcm = (COURS_ANNALES[ueId] || []).map((o) => etat.resumes.find((r) => r.ue_id === ueId && r.cours_ordre === o)).filter(Boolean);
+  zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a>
+    ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
+    <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p>
+      <button class="bouton secondaire petit" id="ann-pdf">${ic("document")} Tout en PDF</button></div>
+    ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
+      const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
+      const verrou = !s.gratuit && !etat.premium;
+      return `<a class="carte ann-session" href="#/cours/${ueId}/annales/${s.id}" style="--c:${t}">
+        <span class="ann-session-t"><b>${esc(s.titre)}</b>${s.gratuit && !etat.premium ? '<span class="etiquette">Gratuit</span>' : verrou ? '<span class="etiquette premium">Premium</span>' : ""}</span>
+        <small>${s.questions} questions · ${s.disciplines.map(esc).join(", ")}</small>
+        <span class="barre-prog"><span style="width:${pct}%;background:${t}"></span></span>
+        <small class="gris">${vu ? `${vu} / ${s.questions} corrections lues` : "Pas encore commencée"}</small></a>`;
+    }).join("")}</div>`).join("")}
+    ${qcm.length ? `${titreSection("QCM d'annales", "🎯", t)}<div class="carte sans-pad liste-cours">${qcm.map((r) => `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${t}">${r.cours_ordre}</span><span style="flex:1"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions</div></span><span class="fin">›</span></a>`).join("")}</div>` : ""}`;
+  $("#ann-pdf").addEventListener("click", () => telechargerPdfAnnales(dossier, u.nom));
+}
+
+async function telechargerPdfAnnales(dossier, nom) {
+  if (!etat.premium) return paywall("Les annales en PDF");
+  toast("Préparation du PDF…");
+  try {
+    const r = await fetch(`annales/${dossier}/annales.pdf.enc`);
+    const octets = await dechiffrer(await r.json());
+    const url = URL.createObjectURL(new Blob([octets], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `Annales corrigées ${nom} - PharmaKix.pdf`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch { toast("Le PDF n'a pas pu être préparé. Réessaie dans un instant."); }
+}
+
+/* ---------------------------------------------------------------- Une session */
+async function vueSessionAnnale(zone, u, dossier, sid) {
+  const t = teinte(u);
+  const retour = `<a class="retour" href="#/cours/${u.id}/annales">‹ Annales</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Chargement…</div>`;
+  let I, S, html;
+  try {
+    I = await indexAnnales(dossier);
+    S = I.sessions.find((s) => s.id === sid);
+    if (!S) throw new Error("introuvable");
+    if (!S.gratuit && !etat.premium) {
+      zone.innerHTML = `${retour}${entete(`Annales · ${esc(u.nom)}`, esc(S.titre), `${S.questions} questions corrigées`, t)}
+        <div class="carte lanceur-reglages verrouille" style="text-align:center"><span class="gros-cadenas">🔒</span><h3>Session Premium</h3>
+        <p class="gris">La session de ${esc(I.sessions.find((s) => s.gratuit)?.titre || "découverte")} est offerte. Toutes les autres annales corrigées sont incluses dans Premium.</p>
+        <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`;
+      $("#pw").addEventListener("click", () => paywall("Les annales corrigées"));
+      return;
+    }
+    const f = await (await fetch(`annales/${dossier}/${sid}.json`)).json();
+    html = f.clair ? f.clair.html : JSON.parse(new TextDecoder().decode(await dechiffrer(f.chiffre))).html;
+  } catch (e) {
+    zone.innerHTML = `${retour}<div class="carte vide">${e.message === "premium" ? "Cette session est réservée à Premium." : "Session indisponible pour l'instant."}</div>`;
+    return;
+  }
+  const idx = I.sessions.findIndex((s) => s.id === sid);
+  const prec = I.sessions[idx + 1], suiv = I.sessions[idx - 1];
+  zone.innerHTML = `${retour}${entete(`Annales · ${esc(u.nom)}`, esc(S.titre), `${S.questions} questions · ${S.disciplines.map(esc).join(", ")}`, t)}
+    <div class="ann-barre"><span id="ann-compte"></span><button class="bouton secondaire petit" id="ann-tout">Tout afficher</button></div>
+    <div class="ann" style="--c:${t}">${html}</div>
+    <div class="ann-nav">${prec ? `<a class="bouton secondaire" href="#/cours/${u.id}/annales/${prec.id}">‹ ${esc(prec.titre)}</a>` : "<span></span>"}
+      ${suiv ? `<a class="bouton secondaire" href="#/cours/${u.id}/annales/${suiv.id}">${esc(suiv.titre)} ›</a>` : ""}</div>`;
+  const majCompte = () => { $("#ann-compte").textContent = `${nbVues(sid)} / ${S.questions} corrections lues`; };
+  const ouvrir = (art, ouvert = true) => {
+    const rep = art.querySelector(".ann-rep"), btn = art.querySelector(".ann-voir");
+    rep.hidden = !ouvert; btn.textContent = ouvert ? "Masquer la correction" : "Voir la correction";
+    art.classList.toggle("ouverte", ouvert);
+    if (ouvert) marquerVue(art.dataset.k);
+  };
+  zone.querySelectorAll(".ann-q").forEach((art) => art.querySelector(".ann-voir").addEventListener("click", () => { ouvrir(art, art.querySelector(".ann-rep").hidden); majCompte(); }));
+  let tout = false;
+  $("#ann-tout").addEventListener("click", () => {
+    tout = !tout;
+    zone.querySelectorAll(".ann-q").forEach((art) => ouvrir(art, tout));
+    $("#ann-tout").textContent = tout ? "Tout masquer" : "Tout afficher";
+    majCompte();
+  });
+  majCompte();
+  mesurer("annales_session", { ue: u.id, session: sid });
+}
+
+/* ---------------------------------------------------------------- Page d'une matière : un parcours */
+function vueMatiere(zone, ueId, classement) {
+  const u = ueParId(ueId);
+  if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
+  if (classement) return vueClassement(zone, u);
+  const t = teinte(u);
+  const tous = etat.resumes.filter((r) => r.ue_id === ueId).sort((a, b) => a.partie_ordre - b.partie_ordre || a.cours_ordre - b.cours_ordre);
+  const horsCours = new Set(COURS_ANNALES[ueId] || []);
+  const cours = tous.filter((r) => !horsCours.has(r.cours_ordre));
+  const total = tous.reduce((s, r) => s + r.nb_qcm + r.nb_qrm, 0);
+  const bilans = new Map(tous.map((r) => [r, bilanCours(r)]));
+  const faites = [...bilans.values()].reduce((s, b) => s + b.faites, 0);
+  const pctMatiere = total ? Math.round((faites / total) * 100) : 0;
+  const aAnnales = !!ANNALES[ueId];
+
+  const ligneCours = (r) => {
+    const b = bilans.get(r);
+    const verrou = r.premium && !etat.premium;
+    return `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${b.pct >= 100 ? "#34C759" : t}">${b.pct >= 100 ? "✓" : r.cours_ordre}</span>
+      <span style="flex:1;min-width:0"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions${b.faites ? ` · ${b.pct} % faites` : ""}</div></span>
+      ${verrou ? '<span class="etiquette premium">Premium</span>' : r.premium ? "" : '<span class="etiquette">Gratuit</span>'}</a>`;
+  };
+  // Chapitres thématiques si la matière en a, sinon les parties de la fac
+  let groupes;
+  const ch = CHAPITRES[ueId];
+  if (ch) {
+    const parOrdre = new Map(cours.map((r) => [r.cours_ordre, r]));
+    const pris = new Set();
+    groupes = ch.map((c) => ({ titre: c.titre, cours: c.cours.map((o) => { pris.add(o); return parOrdre.get(o); }).filter(Boolean) }));
+    const reste = cours.filter((r) => !pris.has(r.cours_ordre));
+    if (reste.length) groupes.push({ titre: "Autres cours", cours: reste });
+    groupes = groupes.filter((g) => g.cours.length);
+  } else {
+    const parties = [...new Map(cours.map((r) => [r.partie_ordre, r.partie])).entries()];
+    groupes = parties.map(([o, nom]) => ({ titre: nom || "Cours", cours: cours.filter((r) => r.partie_ordre === o) }));
+  }
+  const ouvertParDefaut = groupes.length > 1 ? groupes.findIndex((g) => g.cours.some((r) => bilans.get(r).pct < 100)) : 0;
+  const blocGroupe = (g, i) => {
+    const tot = g.cours.reduce((s, r) => s + bilans.get(r).total, 0), fa = g.cours.reduce((s, r) => s + bilans.get(r).faites, 0);
+    const pct = tot ? Math.round((fa / tot) * 100) : 0;
+    if (groupes.length === 1) return `<div class="carte sans-pad liste-cours">${g.cours.map(ligneCours).join("")}</div>`;
+    return `<details class="carte sans-pad chapitre" ${i === ouvertParDefaut ? "open" : ""} style="--c:${t}">
+      <summary><span class="chap-num">${i + 1}</span><span class="chap-t"><b>${esc(g.titre)}</b><small>${g.cours.length} cours · ${pct} % fait</small></span>
+        <span class="chap-prog"><span style="width:${pct}%"></span></span><span class="chap-chevron">›</span></summary>
+      <div class="liste-cours">${g.cours.map(ligneCours).join("")}</div></details>`;
+  };
+  const etape = (n, ic, titre, detail, attrs) => `<a class="etape" ${attrs} style="--c:${t}"><span class="etape-n">${n}</span><span class="etape-ic">${ic}</span><b>${titre}</b><small>${detail}</small></a>`;
+
+  zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a>
+    <div class="entete-page"><div class="sur" style="color:${t}">${u.annee}<sup>e</sup> année · Semestre ${u.semestre}</div><h1>${esc(u.nom)}</h1>
+      <p>${cours.length} cours · ${total} questions${aAnnales ? " · annales corrigées" : ""} · ${pctMatiere} % fait</p></div>
+    <div class="parcours">
+      ${etape(1, "📖", "Apprendre", `${cours.length} cours, fiches et flashcards`, 'href="#" data-va="m-apprendre"')}
+      ${etape(2, "🎯", "S'entraîner", "Séries de questions sur toute la matière", 'href="#" data-va="m-entrainer"')}
+      ${aAnnales ? etape(3, "📝", "Annales", "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
+      ${etape(aAnnales ? 4 : 3, "🏆", "Se mesurer", "Examen blanc et classement", 'href="#" data-va="m-mesurer"')}
+    </div>
+
+    <h2 class="m-titre" id="m-apprendre"><span style="background:${t}">1</span>Apprendre le cours</h2>
+    <p class="m-aide">Les cours sont rangés par chapitre. Dans chaque cours : les QCM, la fiche PDF et les flashcards.</p>
+    ${groupes.map(blocGroupe).join("")}
+    <div id="m-supports"></div>
+
+    <h2 class="m-titre" id="m-entrainer"><span style="background:${t}">2</span>S'entraîner</h2>
+    <div class="outils">
+      <button class="carte outil" id="serie-matiere"><span class="ic">🎯</span><span><h3>Série mélangée</h3><p>20 questions de toute la matière</p></span></button>
+      <a class="carte outil" href="#/revision/erreurs"><span class="ic">↩︎</span><span><h3>Mes erreurs</h3><p>Reprendre les questions ratées</p></span></a>
+    </div>
+
+    ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">3</span>Annales corrigées</h2>
+    <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">📝</span>
+      <span><b>Les sujets d'examen, corrigés</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
+
+    <h2 class="m-titre" id="m-mesurer"><span style="background:${t}">${aAnnales ? 4 : 3}</span>Se mesurer</h2>
+    <div class="outils">
+      <a class="carte outil" href="#/quiz/examen"><span class="ic">📝</span><span><h3>Examen blanc</h3><p>Chronométré, correction à la fin</p></span></a>
+      <a class="carte outil" href="#/cours/${ueId}/classement"><span class="ic">🏆</span><span><h3>Classement</h3><p>Les meilleurs de la matière</p></span></a>
+    </div>`;
+
+  zone.querySelectorAll("[data-va]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); document.getElementById(a.dataset.va)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  $("#serie-matiere").addEventListener("click", async () => {
+    const accessibles = tous.filter((r) => etat.premium || !r.premium);
+    toast("Préparation de la série…");
+    let qs = [];
+    for (const r of accessibles) qs = qs.concat(await questionsDuCours(r.ue_id, r.partie_ordre, r.cours_ordre));
+    if (!qs.length) return toast("Aucune question accessible.");
+    lancerSerie({ titre: u.nom, questions: melanger(qs).slice(0, 20), couleur: t, nomCours: u.nom });
+  });
+  if (aAnnales) indexAnnales(ANNALES[ueId]).then((I) => {
+    const a = [...new Set(I.sessions.map((s) => s.annee))];
+    const info = $("#m-ann-info");
+    if (info) info.textContent = `${I.sessions.length} sessions · ${I.total} questions · ${a.at(-1)} à ${a[0]}`;
+  }).catch(() => {});
+  // Supports PDF de la matière (cours_pdf)
+  sb.from("cours_pdf").select("id,titre,description,chemin,pages,premium").eq("ue_id", ueId).order("ordre").then(({ data }) => {
+    const boite = $("#m-supports");
+    if (!boite || !data?.length) return;
+    boite.innerHTML = `${titreSection("Supports PDF", "📄", t)}<div class="carte sans-pad liste-cours">${data.map((d) => `<a href="#" data-pdf="${esc(d.chemin)}" data-prem="${d.premium ? 1 : 0}">
+      <span class="num" style="background:${t}">${ic("document")}</span><span style="flex:1;min-width:0"><div class="t">${esc(d.titre)}</div><div class="s">${esc(d.description || "")}${d.pages ? ` · ${d.pages} pages` : ""}</div></span>
+      ${d.premium && !etat.premium ? '<span class="etiquette premium">Premium</span>' : ""}</a>`).join("")}</div>`;
+    boite.querySelectorAll("[data-pdf]").forEach((a) => a.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (a.dataset.prem === "1" && !etat.premium) return paywall("Les supports PDF");
+      const { data: s } = await sb.storage.from("cours").createSignedUrl(a.dataset.pdf, 3600);
+      if (s?.signedUrl) window.open(s.signedUrl, "_blank", "noopener"); else toast("Support indisponible pour l'instant.");
+    }));
+  }).catch(() => {});
+}

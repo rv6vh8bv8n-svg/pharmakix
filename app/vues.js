@@ -217,6 +217,7 @@ async function vueAccueil(zone) {
 function vueCours(zone, route, params) {
   if (route[0] === "lecons") return vueLecons(zone, route.slice(1));
   if (route[0] === "agenda") return vueAgenda(zone, route.slice(1), params);
+  if (route[0] && route[1] === "annales") return vueAnnales(zone, Number(route[0]), route.slice(2));
   if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
   if (route[0]) return vueMatiere(zone, Number(route[0]), route[1] === "classement");
   const annees = [...new Set(etat.ues.filter((u) => etat.resumes.some((r) => r.ue_id === u.id)).map((u) => u.annee))].sort();
