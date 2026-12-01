@@ -126,8 +126,63 @@ async function vueAnnales(zone, ueId, route) {
 }
 
 /* ---------------------------------------------------------------- Document complet */
+let lecteurDoc = null;
+function fermerLecteur() {
+  if (!lecteurDoc) return;
+  lecteurDoc.remove(); lecteurDoc = null;
+  document.body.classList.remove("doc-ouvert");
+}
+function ouvrirLecteur(html, titre, retourHash) {
+  fermerLecteur();
+  const zoomDepart = Number(localStorage.getItem("pk_doc_zoom")) || 1;
+  const o = document.createElement("div");
+  o.className = "doc-plein";
+  o.innerHTML = `<div class="doc-tete">
+      <button type="button" class="doc-fermer" aria-label="Fermer le document">‹ Annales</button>
+      <b>${esc(titre)}</b>
+      <span class="doc-outils">
+        <button type="button" class="doc-z" data-p="-1" aria-label="Réduire">A−</button>
+        <button type="button" class="doc-z" data-p="1" aria-label="Agrandir">A+</button>
+      </span>
+    </div>
+    <iframe class="doc-vue" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Annales corrigées"></iframe>`;
+  document.body.appendChild(o);
+  document.body.classList.add("doc-ouvert");
+  lecteurDoc = o;
+  const f = o.querySelector(".doc-vue");
+  let z = zoomDepart;
+  const applique = () => {
+    try { f.contentDocument.body.style.zoom = z; } catch {}
+    try { localStorage.setItem("pk_doc_zoom", String(z)); } catch {}
+  };
+  f.addEventListener("load", () => {
+    try {
+      const d = f.contentDocument;
+      d.addEventListener("contextmenu", (e) => e.preventDefault());
+      d.addEventListener("copy", (e) => e.preventDefault());
+      d.addEventListener("dragstart", (e) => e.preventDefault());
+      d.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && ["p", "s", "c"].includes(e.key.toLowerCase())) e.preventDefault(); });
+    } catch {}
+    applique();
+  });
+  f.srcdoc = html;
+  o.querySelector(".doc-fermer").onclick = () => { fermerLecteur(); location.hash = retourHash; };
+  o.querySelectorAll(".doc-z").forEach((b) => b.onclick = () => {
+    z = Math.min(2, Math.max(0.6, z + 0.1 * Number(b.dataset.p)));
+    applique();
+  });
+  const sortie = () => {
+    if (!location.hash.includes("/annales/document")) { fermerLecteur(); window.removeEventListener("hashchange", sortie); }
+  };
+  window.addEventListener("hashchange", sortie);
+  document.addEventListener("keydown", function ech(e) {
+    if (e.key === "Escape" && lecteurDoc === o) { fermerLecteur(); location.hash = retourHash; document.removeEventListener("keydown", ech); }
+  });
+}
+
 async function vueDocumentAnnale(zone, u, dossier) {
-  const t = teinte(u), retour = `<a class="retour" href="#/cours/${u.id}/annales">‹ Annales</a>`;
+  const retourHash = `#/cours/${u.id}/annales`;
+  const retour = `<a class="retour" href="${retourHash}">‹ Annales</a>`;
   zone.innerHTML = `${retour}<div class="vide">Ouverture du document…</div>`;
   if (!etat.premium) {
     zone.innerHTML = `${retour}<div class="carte vide">Le document complet est réservé aux abonnés Premium.
@@ -140,23 +195,16 @@ async function vueDocumentAnnale(zone, u, dossier) {
     if (!r.ok) throw new Error("doc");
     const d = await r.json();
     html = JSON.parse(new TextDecoder().decode(await dechiffrer(d.chiffre))).html;
-  } catch (e) {
+  } catch {
     zone.innerHTML = `${retour}<div class="carte vide">Document indisponible${horsLigne.actif ? " hors ligne" : ""}.</div>`;
     return;
   }
-  zone.innerHTML = `${retour}
-    <div class="doc-barre"><b>Document complet</b><small>Consultation en ligne uniquement</small></div>
-    <div class="doc-cadre"><iframe class="doc-vue" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Annales corrigées"></iframe></div>`;
-  const f = zone.querySelector(".doc-vue");
-  f.srcdoc = html;
-  f.addEventListener("load", () => {
-    try {
-      const d = f.contentDocument;
-      d.addEventListener("contextmenu", (e) => e.preventDefault());
-      d.addEventListener("copy", (e) => e.preventDefault());
-      d.addEventListener("dragstart", (e) => e.preventDefault());
-    } catch {}
-  });
+  zone.innerHTML = `${retour}${entete(esc(u.nom), "Document complet", "Lecture en plein écran", teinte(u))}
+    <div class="carte vide">Le document est ouvert par-dessus l'écran.
+      <p><button class="comprime" type="button" id="doc-rouvrir">Rouvrir le document</button></p></div>`;
+  const lancer = () => ouvrirLecteur(html, `Annales · ${u.nom}`, retourHash);
+  zone.querySelector("#doc-rouvrir").onclick = lancer;
+  lancer();
 }
 
 /* ---------------------------------------------------------------- Une session */
