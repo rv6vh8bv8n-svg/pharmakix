@@ -17,7 +17,7 @@ function carteMode({ titre, detail, icone, couleur, mode, bouton = "Commencer", 
 /* ---------------------------------------------------------------- Vrai / Faux chrono */
 async function vueChrono(zone) {
   const record = Number(localStorage.getItem("chronoRecord") || 0);
-  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${carteMode({ titre: "Vrai / Faux chrono", detail: "60 secondes pour enchaîner un maximum de bonnes réponses. Une erreur coûte 3 secondes.", icone: "⏱️", couleur: "#FF2D55", mode: "chrono", bouton: "Lancer le chrono", record })}`;
+  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${carteMode({ titre: "Vrai / Faux chrono", detail: "60 secondes pour enchaîner un maximum de bonnes réponses. Une erreur coûte 3 secondes et 2 points : réfléchis avant de répondre.", icone: "⏱️", couleur: "#FF2D55", mode: "chrono", bouton: "Lancer le chrono", record })}`;
   $("#jouer").addEventListener("click", async () => {
     if (!gratuitDispo("chrono")) return paywall("Une nouvelle partie");
     const qs = await contenu("vraifaux", tout("questions_vrai_faux", "enonce,bonne_reponse,explication"));
@@ -29,7 +29,7 @@ async function vueChrono(zone) {
 function partieChrono(questions) {
   const couche = $("#couche");
   document.body.style.overflow = "hidden";
-  let i = 0, points = 0, serie = 0, fin = Date.now() + 60000, minuterie, ratees = [];
+  let i = 0, points = 0, serie = 0, fin = Date.now() + 60000, minuterie, ratees = [], affichee = Date.now();
   const fermer = () => { clearInterval(minuterie); couche.innerHTML = ""; document.body.style.overflow = ""; rendre(); };
   const terminer = () => {
     clearInterval(minuterie);
@@ -42,6 +42,7 @@ function partieChrono(questions) {
     $("#x").onclick = fermer; $("#x2").onclick = fermer;
   };
   const affiche = (flash) => {
+    affichee = Date.now();
     const q = questions[i % questions.length];
     const reste = Math.max(0, Math.ceil((fin - Date.now()) / 1000));
     couche.innerHTML = `<div class="plein chrono ${flash || ""}" style="--teinte:#FF2D55">
@@ -54,9 +55,12 @@ function partieChrono(questions) {
     couche.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => repondre(b.dataset.r === "1")));
   };
   const repondre = (vrai) => {
+    // Anti-spam : il faut le temps de lire la question, sinon le clic est ignoré
+    if (Date.now() - affichee < 700) return;
     const q = questions[i % questions.length];
     const ok = vrai === q.bonne_reponse;
-    if (ok) { serie++; points += serie >= 5 ? 2 : 1; } else { serie = 0; fin -= 3000; ratees.push(q); }
+    // Une erreur coûte 3 secondes ET 2 points : répondre au hasard ne rapporte rien
+    if (ok) { serie++; points += serie >= 5 ? 2 : 1; } else { serie = 0; fin -= 3000; points = Math.max(0, points - 2); ratees.push(q); }
     i++;
     if (Date.now() >= fin) return terminer();
     affiche(ok ? "flash-ok" : "flash-ko");
