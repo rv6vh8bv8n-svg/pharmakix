@@ -175,6 +175,8 @@ async function vueAccueil(zone) {
         <button class="bouton" id="lancer-defi">${defiFait ? "Le refaire" : "Relever le défi"}</button></div>
       <div class="carte med-jour" id="med-jour"><div class="etiq vert">💊 Médicament du jour</div><div class="squelette"></div></div>
     </div>
+    <a class="carte defi-promo" href="#/quiz/duels"><span class="defi-promo-ic">⚔️</span>
+      <span class="defi-promo-t"><small>NOUVEAU · ENTRE ÉTUDIANTS</small><b>Défie un ami sur tes cours</b><span>Choisis une matière ou des cours précis : mêmes questions, le meilleur score gagne.</span></span><span class="fin">Défier ›</span></a>
     <div class="grille-stats">
       <a class="stat" href="#/revision"><span class="stat-ic" style="--c:#0D7340">🗓️</span><b>${dues}</b><small>à revoir aujourd'hui</small></a>
       <a class="stat" href="#/revision/erreurs"><span class="stat-ic" style="--c:#FF3B30">↩︎</span><b>${erreurs}</b><small>erreurs à reprendre</small></a>
@@ -186,7 +188,6 @@ async function vueAccueil(zone) {
       <span class="tuile-ic" style="--c:#0D7340">▶</span><span><small class="gris">Reprendre ta leçon</small><b>${esc(derniere.nom)}</b></span><span class="fin">›</span></a>` : ""}
     ${titreSection("Mes matières de fac", "🎓")}
     <div class="grille" id="mes-matieres"></div>
-    ${titreSection("Le saviez-vous ?", "💡", "#FF9500")}
     <div class="carte anecdote" id="anecdote"><div class="squelette"></div></div>`;
   $("#lancer-defi").addEventListener("click", lancerDefi);
   brancherObjectif();
@@ -208,8 +209,17 @@ async function vueAccueil(zone) {
   }).catch(() => {});
   contenu("anecdotes", tout("anecdotes", "titre,texte,icone,couleur", "titre")).then((a) => {
     if (!a.length || !$("#anecdote")) return;
-    const x = a[indexDuJour(a.length)];
-    $("#anecdote").innerHTML = `<h3>${esc(x.titre)}</h3><p>${esc(x.texte)}</p>`;
+    const COUL = { orange: "#FF9500", blue: "#007AFF", purple: "#AF52DE", gray: "#8E8E93", green: "#34C759", red: "#FF3B30", pink: "#FF2D55", teal: "#30B0C7", yellow: "#FFCC00", indigo: "#5856D6", mint: "#00C7BE", brown: "#A2845E" };
+    let i = indexDuJour(a.length);
+    const afficher = () => {
+      const x = a[i];
+      const c = COUL[x.couleur] || "#FF9500";
+      $("#anecdote").style.setProperty("--c", c);
+      $("#anecdote").innerHTML = `<div class="sv-tete"><span class="sv-ic">💡</span><span class="sv-etiq">Le saviez-vous ?</span><button class="sv-autre" id="sv-autre" aria-label="Autre anecdote">Une autre ↻</button></div>
+        <p class="sv-texte"><b>${esc(x.titre)}</b> ${esc(x.texte)}</p>`;
+      $("#sv-autre").addEventListener("click", () => { i = (i + 1 + Math.floor(Math.random() * (a.length - 1))) % a.length; afficher(); });
+    };
+    afficher();
   }).catch(() => {});
 }
 

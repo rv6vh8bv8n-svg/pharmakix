@@ -132,9 +132,19 @@ async function vueAgenda(zone, route, params) {
         ${decalageSemaines ? '<a class="lien-discret" href="#/cours/agenda">Revenir à cette semaine</a>' : ""}
       </div>
       <div class="ag-source">${agenda.url ? `${ic("boucle")} Synchronisé avec ta fac` : `${ic("calendrier")} Semaine type`}
-        <a class="lien-discret" href="#/cours/agenda/${agenda.url ? "synchroniser" : "modifier"}">Modifier</a></div>
+        <a class="lien-discret" href="#/cours/agenda/${agenda.url ? "synchroniser" : "modifier"}">Modifier</a>
+        <button class="ag-vider" id="ag-vider" aria-label="Supprimer mon emploi du temps" title="Supprimer mon emploi du temps">✕</button></div>
     </div>
     <div id="ag-semaine"><div class="vide">Synchronisation…</div></div>`;
+  $("#ag-vider").addEventListener("click", async () => {
+    if (!confirm("Supprimer tout ton emploi du temps ? Tu pourras repartir d'un modèle vierge.")) return;
+    const uid = etat.session.user.id;
+    const r = await Promise.all([sb.from("creneaux").delete().eq("user_id", uid), sb.from("agendas").delete().eq("user_id", uid)]);
+    if (r.some((x) => x.error)) return toast("Suppression impossible, réessaie.");
+    await chargerAgenda(true);
+    toast("Emploi du temps supprimé");
+    rendre();
+  });
   const semaine = await coursDeLaSemaine(lundi);
   if (!$("#ag-semaine")) return;
   if (semaine.erreur) {
