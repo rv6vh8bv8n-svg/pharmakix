@@ -576,3 +576,17 @@ a.carte.ann-appel { display: flex; }
 .ann { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .ann img { pointer-events: none; }
 @media print { .ann, .ann-barre, .ann-nav { display: none !important; } }
+
+/* Document complet des annales : lecture en ligne, dans un cadre isolé */
+a.carte.ann-doc { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 14px; text-decoration: none; color: inherit; }
+.ann-doc-ic { font-size: 26px; line-height: 1; }
+.ann-doc-t { flex: 1; min-width: 0; }
+.ann-doc-t b { display: block; }
+.ann-doc-t small { display: block; margin-top: 2px; color: var(--doux); font-size: 13px; }
+.ann-doc .fin { color: var(--doux); font-size: 20px; }
+.doc-barre { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 10px; }
+.doc-barre small { color: var(--doux); font-size: 12.5px; }
+.doc-cadre { border: 1px solid var(--trait, #d9e2dc); border-radius: 12px; overflow: hidden; background: #e8ece9; }
+.doc-vue { display: block; width: 100%; height: calc(100vh - 210px); min-height: 420px; border: 0; }
+@media (max-width: 760px) { .doc-vue { height: calc(100vh - 190px); } }
+@media print { .doc-cadre, .doc-barre { display: none !important; } }

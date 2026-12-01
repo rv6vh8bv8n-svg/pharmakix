@@ -97,6 +97,7 @@ const nbVues = (sid) => Object.keys(vuesAnnales()).filter((k) => k.startsWith(si
 async function vueAnnales(zone, ueId, route) {
   const u = ueParId(ueId), dossier = ANNALES[ueId];
   if (!u || !dossier) { zone.innerHTML = '<div class="vide">Pas encore d\'annales pour cette matière.</div>'; return; }
+  if (route[0] === "document") return vueDocumentAnnale(zone, u, dossier);
   if (route[0]) return vueSessionAnnale(zone, u, dossier, route[0]);
   const t = teinte(u);
   zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a><div class="vide">Chargement des annales…</div>`;
@@ -107,6 +108,11 @@ async function vueAnnales(zone, ueId, route) {
   zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a>
     ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
     <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p></div>
+    <a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
+      <span class="ann-doc-ic">📕</span>
+      <span class="ann-doc-t"><b>Ouvrir le document complet</b><small>Les ${I.sessions.length} sessions à la suite, mise en page d'origine. Consultation en ligne : pas de téléchargement.</small></span>
+      ${etat.premium ? '<span class="fin">›</span>' : '<span class="etiquette premium">Premium</span>'}
+    </a>
     ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
       const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
       const verrou = !s.gratuit && !etat.premium;
@@ -117,6 +123,40 @@ async function vueAnnales(zone, ueId, route) {
         <small class="gris">${vu ? `${vu} / ${s.questions} corrections lues` : "Pas encore commencée"}</small></a>`;
     }).join("")}</div>`).join("")}
     ${qcm.length ? `${titreSection("QCM d'annales", "🎯", t)}<div class="carte sans-pad liste-cours">${qcm.map((r) => `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${t}">${r.cours_ordre}</span><span style="flex:1"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions</div></span><span class="fin">›</span></a>`).join("")}</div>` : ""}`;
+}
+
+/* ---------------------------------------------------------------- Document complet */
+async function vueDocumentAnnale(zone, u, dossier) {
+  const t = teinte(u), retour = `<a class="retour" href="#/cours/${u.id}/annales">‹ Annales</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Ouverture du document…</div>`;
+  if (!etat.premium) {
+    zone.innerHTML = `${retour}<div class="carte vide">Le document complet est réservé aux abonnés Premium.
+      <p><a class="comprime" href="#/premium">Voir l'abonnement</a></p></div>`;
+    return;
+  }
+  let html;
+  try {
+    const r = await fetch(`annales/${dossier}/document.json`);
+    if (!r.ok) throw new Error("doc");
+    const d = await r.json();
+    html = JSON.parse(new TextDecoder().decode(await dechiffrer(d.chiffre))).html;
+  } catch (e) {
+    zone.innerHTML = `${retour}<div class="carte vide">Document indisponible${horsLigne.actif ? " hors ligne" : ""}.</div>`;
+    return;
+  }
+  zone.innerHTML = `${retour}
+    <div class="doc-barre"><b>Document complet</b><small>Consultation en ligne uniquement</small></div>
+    <div class="doc-cadre"><iframe class="doc-vue" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Annales corrigées"></iframe></div>`;
+  const f = zone.querySelector(".doc-vue");
+  f.srcdoc = html;
+  f.addEventListener("load", () => {
+    try {
+      const d = f.contentDocument;
+      d.addEventListener("contextmenu", (e) => e.preventDefault());
+      d.addEventListener("copy", (e) => e.preventDefault());
+      d.addEventListener("dragstart", (e) => e.preventDefault());
+    } catch {}
+  });
 }
 
 /* ---------------------------------------------------------------- Une session */
