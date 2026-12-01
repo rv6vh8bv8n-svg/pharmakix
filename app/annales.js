@@ -4,10 +4,29 @@
 "use strict";
 
 // Matières qui ont des annales corrigées : ue_id → dossier
-const ANNALES = { 7: "cardio" };
+const ANNALES = { 6: "infectio", 7: "cardio", 8: "biothera" };
 
 // Chapitres d'une matière : regroupent les cours par thème, dans un ordre de révision logique
 const CHAPITRES = {
+  6: [
+    { titre: "Infections respiratoires et ORL", cours: [1, 7, 4, 10] },
+    { titre: "Tuberculose et mycobactéries", cours: [2, 12] },
+    { titre: "Infections fongiques : les aspergilloses", cours: [5, 6] },
+    { titre: "Macrolides et apparentés", cours: [3, 11] },
+    { titre: "Infections du système nerveux central et oculaires", cours: [8, 9] },
+    { titre: "Diarrhées infectieuses bactériennes", cours: [14, 16, 18] },
+    { titre: "Parasitoses digestives", cours: [17, 19, 20, 24, 28] },
+    { titre: "Gastro-entérites virales", cours: [21] },
+    { titre: "Hépatites virales et atteintes hépatiques", cours: [22, 23, 29] },
+    { titre: "Antiparasitaires et nitroimidazolés", cours: [25, 26] },
+    { titre: "Infections sexuellement transmissibles", cours: [30, 27, 34, 31, 33] },
+    { titre: "Antiviraux et antirétroviraux", cours: [13, 38, 42, 43, 40] },
+    { titre: "Infections de l'immunodéprimé", cours: [32, 35] },
+    { titre: "Infections et grossesse", cours: [36, 37] },
+    { titre: "Les Herpesviridae", cours: [41] },
+    { titre: "Infectiologie à l'officine", cours: [44] },
+    { titre: "Révisions des contrôles continus", cours: [15, 39] }
+  ],
   7: [
     { titre: "Les bases : physiologie du cœur et des vaisseaux", cours: [1, 2, 3] },
     { titre: "HTA et antihypertenseurs", cours: [4, 21, 10, 13, 27] },
@@ -21,6 +40,19 @@ const CHAPITRES = {
     { titre: "AVC", cours: [36, 37] },
     { titre: "Lipides", cours: [32, 39] },
     { titre: "HTAP", cours: [40] }
+  ],
+  8: [
+    { titre: "Biomédicaments : production et biosimilaires", cours: [1, 3, 9] },
+    { titre: "Enjeux pharmacocinétiques des biothérapies", cours: [14] },
+    { titre: "Anticorps monoclonaux thérapeutiques", cours: [11, 23] },
+    { titre: "Cytokines et facteurs de croissance", cours: [24] },
+    { titre: "Immuno-intervention : les immunosuppresseurs", cours: [7, 10, 12] },
+    { titre: "Immunoglobulines humaines polyvalentes", cours: [8] },
+    { titre: "Thérapie génique : principes et vecteurs", cours: [4, 16, 18] },
+    { titre: "Thérapie génique : les applications", cours: [17, 19, 20, 21] },
+    { titre: "Thérapie génique : éthique et réglementation", cours: [6, 15, 22] },
+    { titre: "Thérapie cellulaire", cours: [25, 26, 27, 28] },
+    { titre: "Vaccination", cours: [2, 5, 13, 29] }
   ]
 };
 // Cours de QCM d'annales (rangés avec les annales plutôt qu'avec les cours)
