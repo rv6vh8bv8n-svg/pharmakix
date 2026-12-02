@@ -117,7 +117,9 @@ async function vueAdmin(zone, route, params) {
   const navigateurs = Object.entries(s.navigateurs || {}).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
   const totalApp = appareils.reduce((t, a) => t + a.n, 0);
 
-  $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment`;
+  $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment <small class="ad-voir">voir qui ›</small>`;
+  $("#ad-direct").setAttribute("role", "button"); $("#ad-direct").tabIndex = 0;
+  $("#ad-direct").onclick = fenetreEnLigne; $("#ad-direct").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fenetreEnLigne(); } };
   $("#ad").innerHTML = `
     <div class="ad-tuiles">
       ${tuileAdmin("Visiteurs", adN(s.visiteurs), `${adN(s.pages_vues)} pages vues · ${s.pages_par_visite || 0} par visite`)}
@@ -250,4 +252,38 @@ async function remplirInscrits() {
   boite.innerHTML = data.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Créé le</th><th>E-mail</th><th>Nom</th><th>Année</th></tr></thead><tbody>
     ${data.map((c) => `<tr><td>${quand(c.cree_le)}</td><td>${esc(c.email || "–")}</td><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}</td><td>${esc(c.annee_etudes || "–")}</td></tr>`).join("")}
   </tbody></table></div>` : '<p class="ad-vide">Aucun compte pour l\'instant.</p>';
+}
+
+
+/* ---------- Qui est en ligne (réservé au créateur) ---------- */
+async function fenetreEnLigne() {
+  document.querySelector(".fenetre-fond.ad-ligne")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-ligne";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>En ligne</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  let minutes = 5;
+  const heure = (d) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const depuis = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : `à ${heure(d)}`; };
+  const charger = async () => {
+    const { data, error } = await sb.rpc("en_ligne_detail", { p_minutes: minutes });
+    if (!fond.isConnected) return;
+    if (error || !data) { fond.querySelector(".fenetre").innerHTML = '<h3>En ligne</h3><p class="ad-vide">Liste indisponible pour l\'instant.</p><div class="actions-serie"><button class="bouton secondaire" id="ol-x">Fermer</button></div>'; fond.querySelector("#ol-x").onclick = () => fond.remove(); return; }
+    const anonymes = data.visiteurs.filter((v) => !v.connecte);
+    const nbConnectes = data.visiteurs.length - anonymes.length;
+    fond.querySelector(".fenetre").innerHTML = `<h3>En ligne</h3>
+      <div class="puces">${[[5, "5 min"], [30, "30 min"], [1440, "24 h"]].map(([m, l]) => `<button type="button" class="puce ${minutes === m ? "actif" : ""}" data-m="${m}">${l}</button>`).join("")}</div>
+      <h4 style="margin:6px 0">Comptes (${data.comptes.length})</h4>
+      ${data.comptes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${data.comptes.map((c) => `<tr><td><b>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "Sans nom")}</b><br><small class="petit-gris">${esc(c.email || "")}${c.annee ? " · " + esc(c.annee) : ""}</small></td><td style="text-align:right;white-space:nowrap">${depuis(c.vu_le)}</td></tr>`).join("")}</tbody></table></div>`
+        : '<p class="ad-vide">Aucun compte sur cette période.</p>'}
+      <h4 style="margin:14px 0 6px">Visiteurs non connectés (${anonymes.length})</h4>
+      ${anonymes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${anonymes.slice(0, 60).map((v) => `<tr><td>${esc(v.chemin || "–")}<br><small class="petit-gris">${esc([v.appareil, v.source].filter(Boolean).join(" · "))}</small></td><td style="text-align:right;white-space:nowrap">${depuis(v.vu_le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucun visiteur anonyme.</p>'}
+      <p class="petit-gris" style="margin:10px 0 0">${nbConnectes ? `${nbConnectes} visite${nbConnectes > 1 ? "s" : ""} de comptes connectés dans le décompte du site. ` : ""}Un compte apparaît quand l'appli est ouverte (signal toutes les 2 minutes) ou après une réponse à une question.</p>
+      <div class="actions-serie"><button class="bouton secondaire" id="ol-x">Fermer</button><button class="bouton" id="ol-r">Actualiser</button></div>`;
+    fond.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { minutes = Number(b.dataset.m); charger(); });
+    fond.querySelector("#ol-x").onclick = () => fond.remove();
+    fond.querySelector("#ol-r").onclick = charger;
+  };
+  charger();
 }

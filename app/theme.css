@@ -626,3 +626,6 @@ body.doc-ouvert { overflow: hidden; }
 .sv-texte { margin: 0; line-height: 1.55; } .sv-texte b { color: var(--encre); }
 .ag-vider { border: 0; background: color-mix(in srgb, var(--doux) 14%, transparent); color: var(--doux); width: 24px; height: 24px; border-radius: 50%; font-size: 12px; cursor: pointer; }
 .ag-vider:hover { background: #FF3B30; color: #fff; }
+
+.ad-direct[role="button"] { cursor: pointer; }
+.ad-direct .ad-voir { color: var(--accent-txt, var(--vert)); font-weight: 700; margin-left: 4px; }

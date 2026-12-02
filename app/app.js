@@ -856,6 +856,14 @@ sb.auth.onAuthStateChange(async (evenement, session) => {
     etat.progression = etat.progression || { lecons_terminees: [], medicaments_difficiles: [], fiches_apprises: [], medicaments_rates: [], streak_jours: 1 };
     etat.notes = etat.notes || {};
     etat.pret = true;
+    /* Présence : un petit signal toutes les 2 minutes tant que l'appli est ouverte (visible seulement par le créateur, dans l'admin) */
+    if (!window.__battement) {
+      window.__battement = true;
+      const battre = () => { if (document.visibilityState === "visible" && navigator.onLine && etat.session && !horsLigne.demarreHorsLigne) sb.rpc("battement").then(() => {}, () => {}); };
+      battre();
+      setInterval(battre, 120000);
+      document.addEventListener("visibilitychange", battre);
+    }
     { const pa = lireReglagesAncrage().pause; if (pa && pa.fin && new Date(pa.fin) <= new Date()) reprendreAncrages().catch(() => {}); }
     if (!location.hash) location.hash = "#/accueil";
     rendre();
