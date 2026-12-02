@@ -97,6 +97,7 @@ async function vueAdmin(zone, route, params) {
     <div class="ad-barre">
       <div class="segments">${[7, 30, 90].map((j) => `<a class="${j === jours ? "actif" : ""}" href="#/admin?j=${j}">${j} jours</a>`).join("")}</div>
       <span id="ad-direct" class="ad-direct"></span>
+      <button type="button" class="bouton secondaire ad-codes" id="ad-codes">🎁 Codes cadeau</button>
     </div>
     <div id="ad"><div class="vide">Calcul des statistiques…</div></div>`;
   const { data: s, error } = await sb.rpc("stats_admin", { p_jours: jours });
@@ -117,6 +118,7 @@ async function vueAdmin(zone, route, params) {
   const navigateurs = Object.entries(s.navigateurs || {}).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
   const totalApp = appareils.reduce((t, a) => t + a.n, 0);
 
+  $("#ad-codes").onclick = fenetreCodes;
   $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment <small class="ad-voir">voir qui ›</small>`;
   $("#ad-direct").setAttribute("role", "button"); $("#ad-direct").tabIndex = 0;
   $("#ad-direct").onclick = fenetreEnLigne; $("#ad-direct").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fenetreEnLigne(); } };
@@ -284,6 +286,47 @@ async function fenetreEnLigne() {
     fond.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { minutes = Number(b.dataset.m); charger(); });
     fond.querySelector("#ol-x").onclick = () => fond.remove();
     fond.querySelector("#ol-r").onclick = charger;
+  };
+  charger();
+}
+
+
+/* ---------- Codes cadeau : accès Premium offert, usage unique (réservé au créateur) ---------- */
+async function fenetreCodes() {
+  document.querySelector(".fenetre-fond.ad-codes-f")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-codes-f";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Codes cadeau</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  let nouveaux = [];
+  const jour = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  const copier = async (texte, bouton) => {
+    try { await navigator.clipboard.writeText(texte); bouton.textContent = "Copié ✓"; } catch { bouton.textContent = "Sélectionne et copie"; }
+  };
+  const charger = async () => {
+    const { data, error } = await sb.rpc("codes_cadeau_admin");
+    if (!fond.isConnected) return;
+    const liste = data || [];
+    fond.querySelector(".fenetre").innerHTML = `<h3>Codes cadeau</h3>
+      <p class="petit-gris">Chaque code donne un accès Premium gratuit, une seule fois. Il n'est pas compté dans le chiffre d'affaires.</p>
+      <div class="champ"><label for="cc-formule">Formule offerte</label><select id="cc-formule"><option value="annee">Année</option><option value="semestre">Semestre</option></select></div>
+      <div class="champ"><label for="cc-nb">Nombre de codes</label><input id="cc-nb" type="number" min="1" max="100" value="1"></div>
+      <div class="champ"><label for="cc-note">Pour qui ? (facultatif)</label><input id="cc-note" placeholder="ex. concours Instagram, Léa"></div>
+      <p class="petit-gris" id="cc-msg" role="status"></p>
+      ${nouveaux.length ? `<div class="cc-nouveaux"><b>Codes créés</b>${nouveaux.map((c) => `<code>${esc(c)}</code>`).join("")}<button type="button" class="bouton secondaire" id="cc-copier">Copier tout</button></div>` : ""}
+      <h4 style="margin:14px 0 6px">Historique (${liste.length})</h4>
+      ${error ? '<p class="ad-vide">Liste indisponible.</p>' : liste.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${liste.map((c) => `<tr><td><code>${esc(c.code)}</code><br><small>${c.formule === "annee" ? "Année" : "Semestre"}${c.note ? " · " + esc(c.note) : ""} · créé le ${jour(c.cree_le)}</small></td><td style="text-align:right;white-space:nowrap">${c.utilise_le ? `Utilisé le ${jour(c.utilise_le)}<br><small>${esc(c.utilise_par_email || "")}</small>` : "Disponible"}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucun code pour l\'instant.</p>'}
+      <div class="actions-serie"><button class="bouton secondaire" id="cc-x">Fermer</button><button class="bouton" id="cc-creer">Créer</button></div>`;
+    fond.querySelector("#cc-x").onclick = () => fond.remove();
+    fond.querySelector("#cc-copier")?.addEventListener("click", (e) => copier(nouveaux.join("\n"), e.target));
+    fond.querySelector("#cc-creer").onclick = async (e) => {
+      e.target.disabled = true;
+      const { data: codes, error: err } = await sb.rpc("creer_codes_cadeau", { p_formule: fond.querySelector("#cc-formule").value, p_nombre: Number(fond.querySelector("#cc-nb").value) || 1, p_note: fond.querySelector("#cc-note").value });
+      if (err || !codes) { e.target.disabled = false; fond.querySelector("#cc-msg").textContent = "Création impossible : " + (err?.message || "erreur"); return; }
+      nouveaux = codes;
+      charger();
+    };
   };
   charger();
 }

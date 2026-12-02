@@ -57,6 +57,10 @@ async function vuePremium(zone, route, params) {
       <span>J'accepte les <a href="../conditions.html" target="_blank" rel="noopener">conditions générales de vente</a>. Je demande à accéder à Premium dès le paiement et je reconnais perdre mon droit de rétractation de 14 jours une fois l'accès commencé (article L221-28, 13° du Code de la consommation).</span></label>
     <div class="offres" id="offres"><div class="carte offre squelette-offre"></div><div class="carte offre squelette-offre"></div></div>
     <p class="petit-gris paiement-note">${ic("cadenas")} Paiement sécurisé par Stripe : carte bancaire, Apple Pay ou Google Pay. Reçu envoyé par e-mail.</p>
+    <div class="carte pm-code"><b>J'ai un code cadeau</b>
+      <p class="petit-gris">Un code PharmaKix (de la forme PK-XXXX-XXXX-XXXX) donne accès à Premium sans paiement. Il ne sert qu'une seule fois.</p>
+      <form class="pm-code-form" id="pm-code-form"><input id="pm-code" placeholder="PK-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code cadeau"><button class="bouton secondaire" type="submit">Activer</button></form>
+      <p class="pm-code-msg petit-gris" id="pm-code-msg" role="status"></p></div>
     ${titreSection("Ce qui est inclus", "")}
     <div class="inclus">${AVANTAGES.map(([i, t, d]) => `<div class="inclus-ligne">${ic(i)}<div><b>${t}</b><small>${d}</small></div></div>`).join("")}</div>
     ${titreSection("Questions fréquentes", "")}
@@ -66,15 +70,34 @@ async function vuePremium(zone, route, params) {
         ["Est-ce un abonnement ?", "Non. Tu paies une fois. À la fin de la période, rien n'est prélevé : tu choisis si tu continues."],
         ["Ça marche aussi sur l'appli iPhone ?", "Oui, avec le même compte."],
         ["Et si je suis encore en essai gratuit ?", "Premium prend le relais à la fin de l'essai, pour la période en cours à ce moment-là."],
-        ["J'ai un code promo", "Saisis-le sur la page de paiement, sous le montant."],
+        ["J'ai un code promo ou un code cadeau", "Un code promo se saisit sur la page de paiement, sous le montant. Un code cadeau PharmaKix (PK-…) s'active dans le champ « J'ai un code cadeau », plus haut sur cette page."],
         ["Un problème avec un paiement ?", "Écris-nous depuis Profil, Nous contacter. On répond vite."]
       ].map(([q, r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("")}
     </div>
     <div id="pm-parrainage"></div>
     <div id="pm-achats"></div>`;
+  $("#pm-code-form").addEventListener("submit", activerCode);
   $("#pm-accord").addEventListener("change", () => $(".pm-consentement").classList.remove("a-cocher"));
   afficherOffres();
   afficherAchats();
+}
+
+async function activerCode(e) {
+  e.preventDefault();
+  const champ = $("#pm-code"), msg = $("#pm-code-msg"), bouton = e.target.querySelector("button");
+  const code = champ.value.trim();
+  if (!code) { msg.textContent = "Saisis ton code."; return; }
+  bouton.disabled = true; msg.textContent = "Vérification…";
+  const { data, error } = await sb.rpc("utiliser_code_cadeau", { p_code: code });
+  bouton.disabled = false;
+  if (error || !data) { msg.textContent = /invalide|utilis/i.test(error?.message || "") ? "Ce code est invalide ou a déjà été utilisé." : "Impossible d'activer le code pour le moment. Réessaie dans un instant."; return; }
+  const fin = new Date(data);
+  etat.finAcces = fin; etat.premium = true;
+  document.querySelectorAll(".essai-pastille, .encart-premium").forEach((x) => x.remove());
+  document.querySelectorAll(".barre-laterale small, aside small").forEach((x) => { if (/Essai|gratuite/.test(x.textContent)) x.textContent = "Premium ✦"; });
+  mesurer("code_cadeau_active", {});
+  setTimeout(confettis, 250);
+  rendre();
 }
 
 async function afficherOffres() {
@@ -108,8 +131,8 @@ async function afficherAchats() {
   if (!data?.length || !$("#pm-achats")) return;
   $("#pm-achats").innerHTML = `${titreSection("Mes achats", "")}<div class="carte sans-pad liste-cours">${data.map((a) => `
     <div class="achat"><span class="num" style="background:${a.rembourse ? "#8E8E93" : "#0D2B22"}">${ic("document")}</span>
-      <span><div class="t">Premium · ${a.formule === "annee" ? "Année" : "Semestre"} — ${(a.montant / 100).toLocaleString("fr-FR", { style: "currency", currency: a.devise.toUpperCase() })}</div>
-      <div class="s">Payé le ${dateLongue(new Date(a.cree_le))} · ${a.rembourse ? "remboursé" : `accès du ${dateLongue(new Date(a.debut))} au ${dernierJour(a.fin)}`}</div></span></div>`).join("")}</div>
+      <span><div class="t">Premium · ${a.formule === "annee" ? "Année" : "Semestre"} — ${a.montant === 0 ? "offert" : (a.montant / 100).toLocaleString("fr-FR", { style: "currency", currency: a.devise.toUpperCase() })}</div>
+      <div class="s">${a.montant === 0 ? "Activé" : "Payé"} le ${dateLongue(new Date(a.cree_le))} · ${a.rembourse ? "remboursé" : `accès du ${dateLongue(new Date(a.debut))} au ${dernierJour(a.fin)}`}</div></span></div>`).join("")}</div>
     <p class="petit-gris">Ton reçu t'a été envoyé par e-mail au moment du paiement.</p>`;
 }
 

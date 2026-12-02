@@ -629,3 +629,13 @@ body.doc-ouvert { overflow: hidden; }
 
 .ad-direct[role="button"] { cursor: pointer; }
 .ad-direct .ad-voir { color: var(--accent-txt, var(--vert)); font-weight: 700; margin-left: 4px; }
+
+/* Codes cadeau */
+.pm-code { max-width: 760px; margin: 18px 0; padding: 16px 18px; display: grid; gap: 6px; }
+.pm-code-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.pm-code-form input { flex: 1; min-width: 200px; border: 1.5px solid var(--trait); background: var(--carte); color: inherit; border-radius: 12px; padding: 12px 14px; outline: none; font: 600 15px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.pm-code-form input:focus { border-color: var(--vert); box-shadow: 0 0 0 3px rgba(14,159,91,.15); }
+.pm-code-msg { min-height: 1.2em; margin: 0; }
+.ad-codes { margin-left: auto; }
+.cc-nouveaux { display: grid; gap: 6px; margin: 8px 0; padding: 12px; border-radius: 12px; border: 1px dashed var(--vert); }
+.cc-nouveaux code, .ad-table code { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; }
