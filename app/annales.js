@@ -4,7 +4,7 @@
 "use strict";
 
 // Matières qui ont des annales corrigées : ue_id → dossier
-const ANNALES = { 6: "infectio", 7: "cardio", 8: "biothera" };
+const ANNALES = { 6: "infectio", 7: "cardio", 8: "biothera", 14: "infectio-l3", 12: "pathologies-l3" };
 
 // Chapitres d'une matière : regroupent les cours par thème, dans un ordre de révision logique
 const CHAPITRES = {
