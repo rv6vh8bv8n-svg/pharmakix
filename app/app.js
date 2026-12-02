@@ -112,7 +112,7 @@ const ICONES = {
 /* ---------------------------------------------------------------- Données */
 async function chargerDonnees() {
   const uid = etat.session.user.id;
-  // Essai gratuit : démarré à la première connexion, une seule fois par compte (30 jours, réglé côté Supabase)
+  // Essai gratuit : démarré à la première connexion, une seule fois par compte (7 jours, réglé côté Supabase)
   const essai = await sb.rpc("demarrer_essai");
   etat.finEssai = essai.data ? new Date(essai.data) : null;
   // Nouveau compte (créé il y a moins d'une heure) : étape « inscription » du parcours, comptée une fois par compte
@@ -258,7 +258,8 @@ function vueAuth() {
     const inscr = a.vue === "inscription";
     corps = `
       <h2>${inscr ? "Crée ton compte" : "Bon retour !"}</h2>
-      <p class="sous">${inscr ? "1 mois de Premium offert, sans carte bancaire." : "Connecte-toi pour retrouver tes révisions."}</p>
+      <p class="sous">${inscr ? "7 jours de Premium offerts, sans carte bancaire." : "Connecte-toi pour retrouver tes révisions."}</p>
+      <p class="sous sous-annales">📝 Avant le partiel, entraîne-toi sur les annales corrigées de toutes les années.</p>
       ${inscr && codeParrainEnAttente() ? `<div class="message info">Tu as été invité par un ami : 5 € de réduction sur ton premier achat Premium.</div>` : ""}
       <div class="onglets-auth"><button type="button" data-vue="connexion" class="${!inscr ? "actif" : ""}">Connexion</button>
         <button type="button" data-vue="inscription" class="${inscr ? "actif" : ""}">Inscription</button></div>
@@ -489,6 +490,7 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
           <button class="bouton gros" id="go" style="background:${t}"></button>
         </div>`}
     </div>
+    ${!verrou ? `<div class="raccourcis"><button class="raccourci" id="go-choix"><span>☑️</span>Mélanger avec d'autres cours ou toute la section</button></div>` : ""}
     ${!verrou && (nbErreurs || (nbJamais && b.faites)) ? `<div class="raccourcis">
       ${nbErreurs ? `<button class="raccourci" id="go-err"><span>↩︎</span>Refaire mes ${nbErreurs} erreur${nbErreurs > 1 ? "s" : ""}</button>` : ""}
       ${nbJamais && b.faites ? `<button class="raccourci" id="go-new"><span>✦</span>Les ${nbJamais} jamais faite${nbJamais > 1 ? "s" : ""}</button>` : ""}</div>` : ""}
@@ -525,6 +527,7 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
     pilules("r-nb", "nb", Number); pilules("r-type", "type"); pilules("r-ordre", "ordre");
     majBouton();
     $("#go").addEventListener("click", () => lancer((q) => reglage.type === "tous" || q.type === reglage.type, reglage.nb));
+    $("#go-choix")?.addEventListener("click", () => ouvrirSelecteurCours(ueId, [`${partie}-${coursOrdre}`]));
     $("#go-err")?.addEventListener("click", () => lancer((q) => etat.suivis[q.cle]?.en_erreur, 0, "Mes erreurs du cours"));
     $("#go-new")?.addEventListener("click", () => lancer((q) => !etat.suivis[q.cle], 0, "Questions jamais faites"));
   }

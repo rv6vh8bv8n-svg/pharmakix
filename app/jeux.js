@@ -15,12 +15,43 @@ function carteMode({ titre, detail, icone, couleur, mode, bouton = "Commencer", 
 }
 
 /* ---------------------------------------------------------------- Vrai / Faux chrono */
+/* Thèmes des questions vrai/faux → matières de fac concernées (ue.id) */
+const THEMES_VF = { cardio: [7], infectio: [6, 14], neuro: [17], metabolique: [19], immuno: [18, 8], ages: [5], toxico: [9, 16],
+  officine: [10, 34, 33, 37, 38, 39, 40], pk: [16], pathologies: [12, 11, 15, 13] };
 async function vueChrono(zone) {
   const record = Number(localStorage.getItem("chronoRecord") || 0);
-  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${carteMode({ titre: "Vrai / Faux chrono", detail: "60 secondes pour enchaîner un maximum de bonnes réponses. Une erreur coûte 3 secondes et 2 points : réfléchis avant de répondre.", icone: "⏱️", couleur: "#FF2D55", mode: "chrono", bouton: "Lancer le chrono", record })}`;
-  $("#jouer").addEventListener("click", async () => {
+  const tous = await contenu("vraifaux", tout("questions_vrai_faux", "enonce,bonne_reponse,explication,theme"));
+  const themesUe = (u) => Object.keys(THEMES_VF).filter((th) => THEMES_VF[th].includes(u.id));
+  // Les matières de ton année qui ont des questions ; sinon, toutes celles qui en ont
+  const dispo = (annee) => uesDeLAnnee(annee, 0).filter((u) => themesUe(u).some((th) => tous.some((q) => q.theme === th)));
+  let ues = dispo(etat.annee);
+  if (!ues.length) ues = dispo(0);
+  const sauve = (() => { try { return JSON.parse(localStorage.getItem("chronoMatieres") || "[]"); } catch { return []; } })();
+  const choisies = new Set(sauve.filter((id) => ues.some((u) => u.id === id)));
+  const questionsDe = () => {
+    if (!choisies.size) return tous;
+    const th = new Set(ues.filter((u) => choisies.has(u.id)).flatMap(themesUe));
+    return tous.filter((q) => th.has(q.theme));
+  };
+  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${carteMode({ titre: "Vrai / Faux chrono", detail: "60 secondes pour enchaîner un maximum de bonnes réponses. Une erreur coûte 3 secondes et 2 points : réfléchis avant de répondre.", icone: "⏱️", couleur: "#FF2D55", mode: "chrono", bouton: "Lancer le chrono", record })}
+    ${ues.length ? `<div class="carte" style="margin-top:14px"><h3 style="margin-top:0">Quelles matières ?</h3>
+      <p class="gris" style="margin-top:0">Choisis une ou plusieurs matières. Sans choix, toutes les matières sont mélangées.</p>
+      <div class="puces" id="vf-ues">${ues.map((u) => `<button class="puce" data-u="${u.id}">${esc(u.nom)}</button>`).join("")}</div>
+      <p class="petit-gris" id="vf-info"></p></div>` : ""}`;
+  const maj = () => {
+    zone.querySelectorAll("[data-u]").forEach((b) => b.classList.toggle("actif", choisies.has(Number(b.dataset.u))));
+    const info = $("#vf-info");
+    if (info) info.textContent = choisies.size ? `${questionsDe().length} affirmations dans ${choisies.size} matière${choisies.size > 1 ? "s" : ""}.` : `Toutes les matières · ${tous.length} affirmations.`;
+  };
+  zone.querySelectorAll("[data-u]").forEach((b) => b.addEventListener("click", () => {
+    const id = Number(b.dataset.u); choisies.has(id) ? choisies.delete(id) : choisies.add(id);
+    try { localStorage.setItem("chronoMatieres", JSON.stringify([...choisies])); } catch {}
+    maj();
+  }));
+  maj();
+  $("#jouer").addEventListener("click", () => {
     if (!gratuitDispo("chrono")) return paywall("Une nouvelle partie");
-    const qs = await contenu("vraifaux", tout("questions_vrai_faux", "enonce,bonne_reponse,explication"));
+    const qs = questionsDe();
     if (!qs.length) return toast("Questions indisponibles.");
     consommerGratuit("chrono");
     partieChrono(melanger(qs));

@@ -184,11 +184,16 @@ async function vueAccueil(zone) {
       <a class="stat" href="#/profil"><span class="stat-ic" style="--c:#FF9500">✓</span><b>${Object.keys(etat.suivis).length}</b><small>questions travaillées</small></a>
     </div>
     ${carteObjectif()}
-    ${derniere ? `<a class="carte continuer" href="#/cours/lecons/${encodeURIComponent(derniere.matiere)}/${encodeURIComponent(derniere.id)}">
-      <span class="tuile-ic" style="--c:#0D7340">▶</span><span><small class="gris">Reprendre ta leçon</small><b>${esc(derniere.nom)}</b></span><span class="fin">›</span></a>` : ""}
+    ${derniere && localStorage.getItem("derniereLeconMasquee") !== derniere.id ? `<div class="continuer-bloc"><a class="carte continuer" href="#/cours/lecons/${encodeURIComponent(derniere.matiere)}/${encodeURIComponent(derniere.id)}">
+      <span class="tuile-ic" style="--c:#0D7340">▶</span><span><small class="gris">Reprendre ta leçon</small><b>${esc(derniere.nom)}</b></span><span class="fin">›</span></a>
+      <button class="continuer-x" id="continuer-x" type="button" aria-label="Ne plus afficher ce rappel" title="Ne plus afficher">✕</button></div>` : ""}
     ${titreSection("Mes matières de fac", "🎓")}
     <div class="grille" id="mes-matieres"></div>
     <div class="carte anecdote" id="anecdote"><div class="squelette"></div></div>`;
+  $("#continuer-x")?.addEventListener("click", () => {
+    try { localStorage.setItem("derniereLeconMasquee", derniere.id); } catch {}
+    $(".continuer-bloc")?.remove();
+  });
   $("#lancer-defi").addEventListener("click", lancerDefi);
   brancherObjectif();
   remplirInstallation();
@@ -413,7 +418,7 @@ function vueProfil(zone, route) {
         <div><h1>${esc(nom)}</h1>${p.pseudo ? `<p><b>@${esc(p.pseudo)}</b></p>` : ""}<p>${esc(etat.session.user.email)}</p>${p.faculte ? `<p>🏛️ ${esc(p.faculte)}</p>` : ""}
           <div class="profil-puces"><span class="blanc">${joursEssai() ? "🎁 Essai gratuit" : etat.premium ? "✦ Premium" : "👤 Gratuit"}</span>${p.annee_etudes ? `<span>${esc(p.annee_etudes)}</span>` : ""}</div></div></div>
       ${joursEssai() ? `<div class="profil-essai"><b>Accès complet offert</b> encore ${joursEssai()} jour${joursEssai() > 1 ? "s" : ""}, jusqu'au ${etat.finEssai.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}.
-        <div class="barre-prog"><span style="width:${Math.max(4, (joursEssai() / 30) * 100)}%;background:white"></span></div></div>`
+        <div class="barre-prog"><span style="width:${Math.max(4, (joursEssai() / 7) * 100)}%;background:white"></span></div></div>`
         : etat.premium ? "" : `<button class="profil-premium" id="pr-premium"><span>✨ Passer à Premium</span><span>›</span></button>`}
     </div>
     <a class="profil-stats" href="#/profil/stats">

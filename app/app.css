@@ -684,3 +684,23 @@ a.bouton.petit { text-decoration: none; }
   .premium-avantage { padding: 14px; }
   .premium-avantage small { font-size: 12.5px; }
 }
+
+/* Série sur mesure : choix des cours */
+.sel-cours { display: flex; flex-direction: column; }
+.sel-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sel-rapide { display: flex; gap: 8px; margin: 8px 0 10px; flex-wrap: wrap; }
+.sel-liste { overflow-y: auto; max-height: 46vh; border: 1px solid var(--trait); border-radius: 14px; background: var(--carte); }
+.sel-groupe + .sel-groupe { border-top: 1px solid var(--trait); }
+.sel-ligne { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; cursor: pointer; }
+.sel-ligne input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--c); flex: none; }
+.sel-ligne span { display: flex; flex-direction: column; min-width: 0; }
+.sel-ligne small { color: var(--doux); font-weight: 600; }
+.sel-section { background: color-mix(in srgb, var(--c) 8%, var(--carte)); }
+.sel-cours-l { padding-left: 34px; }
+.sel-ligne.verrou { opacity: .55; cursor: not-allowed; }
+.continuer-bloc { position: relative; }
+.continuer-bloc .carte.continuer { padding-right: 78px; }
+.continuer-x { position: absolute; top: 50%; right: 44px; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--fond-doux, rgba(0,0,0,.06)); color: var(--doux); font-size: 14px; cursor: pointer; display: grid; place-items: center; }
+.continuer-x:hover { background: rgba(0,0,0,.12); }
+.continuer-bloc .carte.continuer .fin { position: absolute; right: 14px; margin: 0; }
+.sous-annales { margin-top: 6px; font-size: 13px; color: var(--doux); }

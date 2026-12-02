@@ -5,7 +5,7 @@ const ETAPES_VISITE = [
   { onglet: "cours", titre: "Les QCM de ta fac", texte: "Tous tes cours, matière par matière, avec des QCM et QRM corrigés et expliqués. Commence par la matière que tu révises en ce moment." },
   { onglet: "revision", titre: "Tes révisions du jour", texte: "Tes erreurs et les questions à revoir reviennent ici au bon moment. Dix minutes par jour suffisent pour ne plus rien oublier." },
   { onglet: "quiz", titre: "Pour varier", texte: "Examens blancs chronométrés, duels contre tes amis, cas de comptoir, interactions et calculs de doses." },
-  { cible: "#objectif", titre: "Ton objectif du jour", texte: "Choisis combien de questions tu veux faire par jour. Ton essai Premium de 30 jours a commencé : tout est ouvert." }
+  { cible: "#objectif", titre: "Ton objectif du jour", texte: "Choisis combien de questions tu veux faire par jour. Ton essai Premium de 7 jours a commencé : tout est ouvert." }
 ];
 
 // Élément visible pour une étape (menu de gauche sur ordinateur, barre du bas sur téléphone)

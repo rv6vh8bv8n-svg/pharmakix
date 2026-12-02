@@ -9,7 +9,7 @@
         var b = document.createElement("a");
         b.className = "bandeau-parrain";
         b.href = "app/?inscription=1";
-        b.innerHTML = "<b>Un ami t'invite sur PharmaKix</b> — 1 mois offert, puis 5 € de réduction sur Premium. <span>Créer mon compte →</span>";
+        b.innerHTML = "<b>Un ami t'invite sur PharmaKix</b> — 7 jours offerts, puis 5 € de réduction sur Premium. <span>Créer mon compte →</span>";
         document.body.insertBefore(b, document.body.firstChild);
       };
       if (document.body) bandeau(); else document.addEventListener("DOMContentLoaded", bandeau);
@@ -328,7 +328,7 @@
 
   function listeCours(l) {
     if (!l.cours.length) {
-      return '<h4>Sommaire</h4><p class="rien"><b>Les QCM de cette matière ne sont pas encore écrits.</b> ' +
+      return '<h4>Sommaire</h4><p class="rien"><b>Ça arrive 🚀</b> Les QCM de cette matière sont en cours d\'écriture. ' +
              "Les matières s'ajoutent au fil des semestres, à partir des cours réellement distribués en faculté. " +
              'Laisse ton adresse et tu sauras quand celle-ci arrive.</p>' +
              '<p class="actions"><a class="comprime" href="#sortie" data-ferme-livre>Préviens-moi à la sortie</a></p>';
@@ -360,7 +360,7 @@
     retour = bouton;
     titre.textContent = l.nom;
     sousTitre.innerHTML = ord(l.annee) + " année, semestre " + l.semestre +
-      (l.cours.length ? " — " + l.cours.length + " cours, " + nf(l.nbQ) + " questions" : " — en préparation");
+      (l.cours.length ? " — " + l.cours.length + " cours, " + nf(l.nbQ) + " questions" : " — ça arrive 🚀");
 
     var gauche = '<div class="page-gauche" style="--teinte-livre: ' + l.couleur + '">' +
       '<div class="bandeau"></div>' +

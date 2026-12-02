@@ -128,6 +128,11 @@ async function vueAdmin(zone, route, params) {
       ${tuileAdmin("Essais gratuits", adN(s.essais_en_cours), `en cours · ${adN(s.essais_termines)} terminés`)}
     </div>
 
+    <section class="carte ad-bloc" id="ad-inscrits">
+      <div class="ad-tete"><h3>Derniers comptes créés</h3><span class="ad-note" id="ad-inscrits-note">Chargement…</span></div>
+      <div id="ad-inscrits-liste"></div>
+    </section>
+
     <section class="carte ad-bloc">
       <div class="ad-tete"><h3>Visiteurs par jour</h3>
         <span class="ad-legende"><i style="background:${C.a}"></i>Site vitrine <i style="background:${C.b}"></i>Espace étudiant</span></div>
@@ -216,6 +221,10 @@ async function vueAdmin(zone, route, params) {
     </section>
     <p class="petit-gris">Mis à jour le ${new Date(s.genere_le).toLocaleString("fr-FR")}. Mesure anonyme, sans cookie : les visiteurs qui refusent le suivi dans leur navigateur et les robots ne sont pas comptés. Ton propre compte est exclu des statistiques d'inscription.</p>`;
   brancherSurvol($("#ad"));
+  remplirInscrits().catch(() => {});
+  // La liste se rafraîchit toute seule tant que la page est ouverte
+  clearInterval(window.__adInscrits);
+  window.__adInscrits = setInterval(() => { if (!$("#ad-inscrits")) return clearInterval(window.__adInscrits); remplirInscrits().catch(() => {}); }, 60000);
   remplirModeration().catch(() => {});
   $("#ad-erreurs")?.addEventListener("click", async (ev) => {
     const b = ev.target.closest("[data-resoudre]");
@@ -226,4 +235,19 @@ async function vueAdmin(zone, route, params) {
     b.closest(".ad-erreur").remove();
     toast("Bug marqué comme réglé ✓");
   });
+}
+
+
+/* ---------- Liste des comptes créés : mail, nom, année ---------- */
+async function remplirInscrits() {
+  const boite = $("#ad-inscrits-liste");
+  if (!boite) return;
+  const { data, error } = await sb.rpc("inscrits_recents", { p_limite: 100 });
+  if (!$("#ad-inscrits-liste")) return;
+  if (error || !Array.isArray(data)) { boite.innerHTML = '<p class="ad-vide">Liste indisponible pour l\'instant.</p>'; $("#ad-inscrits-note").textContent = ""; return; }
+  $("#ad-inscrits-note").textContent = `${adN(data.length)} derniers · mise à jour automatique`;
+  const quand = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  boite.innerHTML = data.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Créé le</th><th>E-mail</th><th>Nom</th><th>Année</th></tr></thead><tbody>
+    ${data.map((c) => `<tr><td>${quand(c.cree_le)}</td><td>${esc(c.email || "–")}</td><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}</td><td>${esc(c.annee_etudes || "–")}</td></tr>`).join("")}
+  </tbody></table></div>` : '<p class="ad-vide">Aucun compte pour l\'instant.</p>';
 }

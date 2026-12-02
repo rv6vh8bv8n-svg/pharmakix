@@ -325,6 +325,7 @@ function vueMatiere(zone, ueId, classement) {
     <h2 class="m-titre" id="m-entrainer"><span style="background:${t}">2</span>S'entraîner</h2>
     <div class="outils">
       <button class="carte outil" id="serie-matiere"><span class="ic">🎯</span><span><h3>Série mélangée</h3><p>20 questions de toute la matière</p></span></button>
+      <button class="carte outil" id="serie-mesure"><span class="ic">☑️</span><span><h3>Choisir mes cours</h3><p>Un cours, plusieurs, une section ou toute la matière</p></span></button>
       <a class="carte outil" href="#/revision/erreurs"><span class="ic">↩︎</span><span><h3>Mes erreurs</h3><p>Reprendre les questions ratées</p></span></a>
     </div>
 
@@ -341,6 +342,7 @@ function vueMatiere(zone, ueId, classement) {
   zone.querySelectorAll("[data-va]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault(); document.getElementById(a.dataset.va)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
+  $("#serie-mesure").addEventListener("click", () => ouvrirSelecteurCours(ueId));
   $("#serie-matiere").addEventListener("click", async () => {
     const accessibles = tous.filter((r) => etat.premium || !r.premium);
     toast("Préparation de la série…");
@@ -368,4 +370,90 @@ function vueMatiere(zone, ueId, classement) {
       if (s?.signedUrl) window.open(s.signedUrl, "_blank", "noopener"); else toast("Support indisponible pour l'instant.");
     }));
   }).catch(() => {});
+}
+
+/* ---------------------------------------------------------------- Série sur mesure : un cours, plusieurs, une section ou toute la matière */
+function groupesMatiere(ueId) {
+  const horsCours = new Set(COURS_ANNALES[ueId] || []);
+  const cours = etat.resumes.filter((r) => r.ue_id === ueId && !horsCours.has(r.cours_ordre))
+    .sort((a, b) => a.partie_ordre - b.partie_ordre || a.cours_ordre - b.cours_ordre);
+  const ch = CHAPITRES[ueId];
+  if (ch) {
+    const parOrdre = new Map(cours.map((r) => [r.cours_ordre, r]));
+    const pris = new Set();
+    const g = ch.map((c) => ({ titre: c.titre, cours: c.cours.map((o) => { pris.add(o); return parOrdre.get(o); }).filter(Boolean) }));
+    const reste = cours.filter((r) => !pris.has(r.cours_ordre));
+    if (reste.length) g.push({ titre: "Autres cours", cours: reste });
+    return g.filter((x) => x.cours.length);
+  }
+  const parties = [...new Map(cours.map((r) => [r.partie_ordre, r.partie])).entries()];
+  return parties.map(([o, nom]) => ({ titre: nom || "Cours", cours: cours.filter((r) => r.partie_ordre === o) }));
+}
+
+function ouvrirSelecteurCours(ueId, preselection = []) {
+  const u = ueParId(ueId);
+  if (!u) return;
+  const t = teinte(u);
+  const groupes = groupesMatiere(ueId);
+  const accessible = (r) => etat.premium || !r.premium;
+  const cle = (r) => `${r.partie_ordre}-${r.cours_ordre}`;
+  const choisis = new Set(preselection.map(String));
+  let nb = Number(localStorage.getItem("serieMesureNb") || 20);
+  const nbQ = (r) => r.nb_qcm + r.nb_qrm;
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond";
+  fond.innerHTML = `<div class="fenetre fenetre-large sel-cours" style="--c:${t}">
+    <div class="sel-tete"><h3>S'entraîner sur ${esc(u.nom)}</h3><button class="bouton discret" id="sc-x" aria-label="Fermer">✕</button></div>
+    <p class="gris" style="margin-top:0">Coche un cours, plusieurs cours, une section entière ou toute la matière.</p>
+    <div class="sel-rapide"><button class="puce" id="sc-tout">Toute la matière</button><button class="puce" id="sc-rien">Tout décocher</button></div>
+    <div class="sel-liste">${groupes.map((g, i) => `<div class="sel-groupe">
+      <label class="sel-ligne sel-section"><input type="checkbox" data-g="${i}"><span><b>${esc(g.titre)}</b><small>${g.cours.length} cours · ${g.cours.reduce((s, r) => s + nbQ(r), 0)} questions</small></span></label>
+      ${g.cours.map((r) => `<label class="sel-ligne sel-cours-l ${accessible(r) ? "" : "verrou"}"><input type="checkbox" data-c="${cle(r)}" ${accessible(r) ? "" : "disabled"}><span><b>${esc(r.cours)}</b><small>${nbQ(r)} questions${accessible(r) ? "" : " · 🔒 Premium"}</small></span></label>`).join("")}</div>`).join("")}</div>
+    <div class="reglage" style="margin-top:12px"><span class="reglage-titre">Nombre de questions</span>
+      <div class="choix-pilules" id="sc-nb">${[[10, "10"], [20, "20"], [40, "40"], [0, "Toutes"]].map(([v, n]) => `<button data-v="${v}" class="${nb === v ? "actif" : ""}">${n}</button>`).join("")}</div></div>
+    <button class="bouton gros" id="sc-go" style="background:${t};margin-top:14px" disabled>Choisis au moins un cours</button></div>`;
+  document.body.appendChild(fond);
+  const caseC = (k) => fond.querySelector(`[data-c="${k}"]`);
+  const maj = () => {
+    fond.querySelectorAll("[data-c]").forEach((c) => { c.checked = choisis.has(c.dataset.c); });
+    fond.querySelectorAll("[data-g]").forEach((c) => {
+      const g = groupes[Number(c.dataset.g)].cours.filter(accessible);
+      const n = g.filter((r) => choisis.has(cle(r))).length;
+      c.checked = g.length > 0 && n === g.length; c.indeterminate = n > 0 && n < g.length; c.disabled = !g.length;
+    });
+    const sel = groupes.flatMap((g) => g.cours).filter((r) => choisis.has(cle(r)) && accessible(r));
+    const total = sel.reduce((s, r) => s + nbQ(r), 0);
+    const bouton = fond.querySelector("#sc-go");
+    bouton.disabled = !sel.length;
+    bouton.textContent = sel.length ? `Commencer · ${nb ? Math.min(nb, total) : total} question${(nb ? Math.min(nb, total) : total) > 1 ? "s" : ""} (${sel.length} cours)` : "Choisis au moins un cours";
+  };
+  const fermer = () => fond.remove();
+  fond.addEventListener("click", (e) => { if (e.target === fond) fermer(); });
+  fond.querySelector("#sc-x").onclick = fermer;
+  fond.querySelector("#sc-tout").onclick = () => { groupes.flatMap((g) => g.cours).filter(accessible).forEach((r) => choisis.add(cle(r))); maj(); };
+  fond.querySelector("#sc-rien").onclick = () => { choisis.clear(); maj(); };
+  fond.querySelectorAll("[data-c]").forEach((c) => c.addEventListener("change", () => { c.checked ? choisis.add(c.dataset.c) : choisis.delete(c.dataset.c); maj(); }));
+  fond.querySelectorAll("[data-g]").forEach((c) => c.addEventListener("change", () => {
+    groupes[Number(c.dataset.g)].cours.filter(accessible).forEach((r) => (c.checked ? choisis.add(cle(r)) : choisis.delete(cle(r))));
+    maj();
+  }));
+  fond.querySelectorAll("#sc-nb button").forEach((b) => b.addEventListener("click", () => {
+    nb = Number(b.dataset.v); localStorage.setItem("serieMesureNb", nb);
+    fond.querySelectorAll("#sc-nb button").forEach((x) => x.classList.toggle("actif", x === b)); maj();
+  }));
+  fond.querySelector("#sc-go").addEventListener("click", async () => {
+    const sel = groupes.flatMap((g) => g.cours).filter((r) => choisis.has(cle(r)) && accessible(r));
+    if (!sel.length) return;
+    const bouton = fond.querySelector("#sc-go"); bouton.disabled = true; bouton.textContent = "Préparation…";
+    let qs = [];
+    try { for (const r of sel) qs = qs.concat(await questionsDuCours(r.ue_id, r.partie_ordre, r.cours_ordre)); }
+    catch { bouton.disabled = false; return maj(); }
+    if (!qs.length) { toast("Aucune question accessible."); return maj(); }
+    qs = melanger(qs);
+    fermer();
+    const toute = groupes.every((g) => g.cours.filter(accessible).every((r) => choisis.has(cle(r))));
+    const titre = sel.length === 1 ? sel[0].cours : toute ? u.nom : `${u.nom} · ${sel.length} cours`;
+    lancerSerie({ titre, questions: nb ? qs.slice(0, nb) : qs, couleur: t, nomCours: titre, melanger: false });
+  });
+  maj();
 }
