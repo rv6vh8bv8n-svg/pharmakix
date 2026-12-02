@@ -83,7 +83,7 @@ function paywall(nom = "Cette fonction") {
 const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">🔒</span>');
 
 /* ---------------------------------------------------------------- Rendu et navigation */
-const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["profil", "Profil"]];
+const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["annales", "Annales"], ["profil", "Profil"]];
 
 function rendre() {
   const racine = $("#racine");
@@ -97,7 +97,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -135,7 +135,7 @@ function coquille(onglet) {
         ${joursEssai() ? `<a class="essai-pastille" href="#/premium" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : !etat.premium ? `<a class="essai-pastille premium-pastille" href="#/premium">Premium</a>` : ""}
         <span class="flamme" title="Jours de suite">🔥 ${p.streak_jours || 1}</span></div>
       <div class="principal-contenu"></div></main>
-    <nav class="barre-bas">${ONGLETS.map((l) => lien(l, "")).join("")}</nav></div>`;
+    <nav class="barre-bas">${ONGLETS.map((l) => lien(l, l[0] === "annales" ? "nav-annales" : "")).join("")}</nav></div>`;
 }
 function brancherCoquille() {
   $("#form-recherche").addEventListener("submit", (e) => {

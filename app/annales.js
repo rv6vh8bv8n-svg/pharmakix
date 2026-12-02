@@ -93,6 +93,19 @@ function marquerVue(k) {
 }
 const nbVues = (sid) => Object.keys(vuesAnnales()).filter((k) => k.startsWith(sid + "-")).length;
 
+/* ---------------------------------------------------------------- Toutes les annales (onglet ordinateur / tablette) */
+async function vueToutesAnnales(zone) {
+  const ues = Object.keys(ANNALES).map(ueParId).filter(Boolean);
+  const infos = await Promise.all(ues.map((u) => indexAnnales(ANNALES[u.id]).catch(() => null)));
+  const annees = [...new Set(ues.map((u) => u.annee))].sort((a, b) => (a === etat.annee ? -1 : b === etat.annee ? 1 : a - b));
+  zone.innerHTML = `<div class="entete-page"><h1>Annales corrigées</h1><p class="sous">Entraîne-toi sur les sujets des années passées, avec la correction détaillée de chaque question.</p></div>
+    ${annees.map((a) => `${titreSection(`${a}${a === 1 ? "re" : "e"} année${a === etat.annee ? " · ton année" : ""}`, "📝", "#0E9F5B")}<div class="ann-liste">${ues.filter((u) => u.annee === a).map((u) => {
+      const I = infos[ues.indexOf(u)];
+      return `<a class="carte ann-matiere" href="#/cours/${u.id}/annales" style="--c:${teinte(u)}"><b>${esc(u.nom)}</b>
+        <small>${I ? `${I.sessions.length} sessions · ${I.total} questions` : "Annales corrigées"}</small></a>`;
+    }).join("")}</div>`).join("")}`;
+}
+
 /* ---------------------------------------------------------------- Liste des sessions */
 async function vueAnnales(zone, ueId, route) {
   const u = ueParId(ueId), dossier = ANNALES[ueId];
