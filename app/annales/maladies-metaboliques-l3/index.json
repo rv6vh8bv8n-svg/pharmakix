@@ -1,0 +1,194 @@
+{
+ "titre": "Annales corrigées",
+ "ue": 19,
+ "total": 240,
+ "sessions": [
+  {
+   "id": "juin-2026",
+   "titre": "Juin 2026",
+   "annee": 2026,
+   "questions": 12,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2025",
+   "titre": "Décembre 2025",
+   "annee": 2025,
+   "questions": 12,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2025",
+   "titre": "Juin 2025",
+   "annee": 2025,
+   "questions": 12,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2024",
+   "titre": "Décembre 2024",
+   "annee": 2024,
+   "questions": 14,
+   "disciplines": [
+    "Maladies métaboliques"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2024",
+   "titre": "Juin 2024",
+   "annee": 2024,
+   "questions": 11,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2023",
+   "titre": "Décembre 2023",
+   "annee": 2023,
+   "questions": 18,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2023",
+   "titre": "Juin 2023",
+   "annee": 2023,
+   "questions": 18,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Enzymopathies",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2022",
+   "titre": "Décembre 2022",
+   "annee": 2022,
+   "questions": 15,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2022",
+   "titre": "Juin 2022",
+   "annee": 2022,
+   "questions": 14,
+   "disciplines": [
+    "Nutrition",
+    "Maladies métaboliques"
+   ],
+   "gratuit": true
+  },
+  {
+   "id": "decembre-2021",
+   "titre": "Décembre 2021",
+   "annee": 2021,
+   "questions": 15,
+   "disciplines": [
+    "Nutrition",
+    "Maladies métaboliques"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2021",
+   "titre": "Juin 2021",
+   "annee": 2021,
+   "questions": 18,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2020",
+   "titre": "Décembre 2020",
+   "annee": 2020,
+   "questions": 10,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2019",
+   "titre": "Décembre 2019",
+   "annee": 2019,
+   "questions": 16,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2019",
+   "titre": "Juin 2019",
+   "annee": 2019,
+   "questions": 19,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Pharmacologie",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2018",
+   "titre": "Décembre 2018",
+   "annee": 2018,
+   "questions": 17,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2018",
+   "titre": "Juin 2018",
+   "annee": 2018,
+   "questions": 7,
+   "disciplines": [
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2017",
+   "titre": "Décembre 2017",
+   "annee": 2017,
+   "questions": 12,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  }
+ ]
+}
