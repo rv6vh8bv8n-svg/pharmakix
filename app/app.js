@@ -120,7 +120,7 @@ async function chargerDonnees() {
   if (Date.now() - creeLe < 3600e3) mesurer("inscription", { espace: "site", parrainage: !!codeParrainEnAttente() });
   if (codeParrainEnAttente()) appliquerParrainage().catch(() => {});
   const [profil, premium, ues, resumes, flash, suivis, acces, admin] = await Promise.all([
-    sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte, emails_ok, notif_rappel, notif_heure, notif_social").eq("id", uid).maybeSingle(),
+    sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte, emails_ok, notif_rappel, notif_heure, notif_social, ancrage").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),
     sb.from("ue").select("*").order("ordre"),
     sb.rpc("liste_cours_questions"),
@@ -193,8 +193,80 @@ async function questionsParCles(cles) {
   return cles.map((c) => etat.questionsConnues[c]).filter(Boolean);
 }
 
+/* ---------------------------------------------------------------- Ancrages : réglages de l'étudiant */
+const PRESETS_DELAIS = {
+  serre: { nom: "Rapproché", jours: [1, 2, 4, 8, 15] },
+  standard: { nom: "Standard", jours: DELAIS },
+  espace: { nom: "Espacé", jours: [2, 5, 12, 25, 45] }
+};
+const REGLAGES_DEFAUT = { max: 10, delais: DELAIS, pause: null };   // max : nouveaux ancrages par jour (0 = sans limite)
+function lireReglagesAncrage() {
+  let r = etat.profil?.ancrage;
+  if (!r) { try { r = JSON.parse(localStorage.getItem("pk_ancrage") || "null"); } catch { r = null; } }
+  r = r && typeof r === "object" ? r : {};
+  const jours = Array.isArray(r.delais) ? r.delais.map(Number).filter((n) => n >= 1 && n <= 365).slice(0, 8) : [];
+  return {
+    max: Number.isInteger(r.max) && r.max >= 0 && r.max <= 200 ? r.max : REGLAGES_DEFAUT.max,
+    delais: jours.length ? jours : DELAIS,
+    pause: r.pause && r.pause.debut ? { debut: r.pause.debut, fin: r.pause.fin || null } : null
+  };
+}
+const delaisAncrage = () => lireReglagesAncrage().delais;
+async function enregistrerReglagesAncrage(r) {
+  etat.profil = etat.profil || {};
+  etat.profil.ancrage = r;
+  try { localStorage.setItem("pk_ancrage", JSON.stringify(r)); } catch { /* rien */ }
+  if (etat.session) {
+    const { error } = await sb.from("profils").update({ ancrage: r }).eq("id", etat.session.user.id);
+    if (error) return false;
+  }
+  return true;
+}
+const enPause = () => { const p = lireReglagesAncrage().pause; return !!p && (!p.fin || new Date(p.fin) > new Date()); };
+
+/* Fin de pause : on décale les échéances de la durée de la pause pour ne pas retrouver une avalanche */
+async function reprendreAncrages() {
+  const r = lireReglagesAncrage();
+  if (!r.pause) return;
+  const fin = r.pause.fin && new Date(r.pause.fin) < new Date() ? new Date(r.pause.fin) : new Date();
+  const decalage = Math.max(0, fin - new Date(r.pause.debut));
+  if (decalage > 0) {
+    for (const s of Object.values(etat.suivis)) {
+      if (s.niveau >= 0 && s.echeance) { s.echeance = new Date(new Date(s.echeance).getTime() + decalage).toISOString(); enAttente.add(s.cle); }
+    }
+    persisterAttente();
+    envoyerSuivi();
+  }
+  await enregistrerReglagesAncrage({ ...r, pause: null });
+}
+
+/* Ancrages du jour : toutes les révisions déjà en cours + les nouveaux, les plus ratés d'abord (0, puis 0,2, puis 0,5), dans la limite du jour */
+function ancragesDuJour() {
+  const r = lireReglagesAncrage();
+  if (r.pause && (!r.pause.fin || new Date(r.pause.fin) > new Date())) return [];
+  const dues = Object.values(etat.suivis).filter(estDue);
+  const revisions = dues.filter((s) => s.niveau > 0);
+  const nouveaux = dues.filter((s) => s.niveau === 0);
+  const aujourdhui = new Date().toLocaleDateString("sv-SE");
+  let jour;
+  try { jour = JSON.parse(localStorage.getItem("pk_anc_jour") || "null"); } catch { jour = null; }
+  if (!jour || jour.date !== aujourdhui) jour = { date: aujourdhui, cles: [] };
+  const admis = new Set(jour.cles);
+  const restant = r.max === 0 ? Infinity : Math.max(0, r.max - admis.size);
+  const file = nouveaux.filter((s) => !admis.has(s.cle))
+    .sort((a, b) => (a.points ?? 0) - (b.points ?? 0) || new Date(a.echeance) - new Date(b.echeance));
+  const ajoutes = file.slice(0, restant);
+  if (ajoutes.length) {
+    ajoutes.forEach((s) => admis.add(s.cle));
+    try { localStorage.setItem("pk_anc_jour", JSON.stringify({ date: aujourdhui, cles: [...admis] })); } catch { /* rien */ }
+  }
+  const retenus = nouveaux.filter((s) => admis.has(s.cle));
+  return [...revisions, ...retenus];
+}
+const ancragesEnAttente = () => Object.values(etat.suivis).filter((s) => estDue(s) && s.niveau === 0).length - ancragesDuJour().filter((s) => s.niveau === 0).length;
+
 /* ---------------------------------------------------------------- Suivi (révision espacée) */
-function noter(q, juste) {
+function noter(q, juste, points) {
   const maintenant = new Date().toISOString();
   const s = etat.suivis[q.cle] || {
     cle: q.cle, question_id: q.id, ue_id: q.ue_id, partie_ordre: q.partie_ordre, cours_ordre: q.cours_ordre,
@@ -209,10 +281,10 @@ function noter(q, juste) {
     if (s.en_erreur) { s.de_suite += 1; if (s.de_suite >= OBJECTIF_ERREURS) { s.en_erreur = false; s.de_suite = 0; } }
     if (estDue(s)) {
       s.niveau += 1;
-      if (s.niveau >= DELAIS.length) { s.niveau = -1; s.echeance = null; } else s.echeance = dansJours(DELAIS[s.niveau]);
+      if (s.niveau >= delaisAncrage().length) { s.niveau = -1; s.echeance = null; } else s.echeance = dansJours(delaisAncrage()[s.niveau]);
     }
   } else {
-    s.en_erreur = true; s.de_suite = 0; s.niveau = 0; s.echeance = dansJours(DELAIS[0]);
+    s.en_erreur = true; s.de_suite = 0; s.niveau = 0; s.echeance = dansJours(delaisAncrage()[0]); s.points = Number.isFinite(points) ? points : 0;
   }
   etat.suivis[q.cle] = s;
   etat.questionsConnues[q.cle] = q;
@@ -236,7 +308,7 @@ window.addEventListener("pagehide", envoyerSuivi);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && etat.pret) sauverCopieCompte(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyerSuivi(); });
 
-const nombreDues = () => Object.values(etat.suivis).filter(estDue).length;
+const nombreDues = () => ancragesDuJour().length;
 const nombreErreurs = () => Object.values(etat.suivis).filter((s) => s.en_erreur).length;
 function bilanCours(r) {
   const lignes = Object.values(etat.suivis).filter((s) => s.ue_id === r.ue_id && s.partie_ordre === r.partie_ordre && s.cours_ordre === r.cours_ordre);
@@ -684,7 +756,7 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         s.points += s.derniersPoints;
         s.detail.push(s.derniersPoints);
         if (juste) s.justes += 1; else s.ratees.push(q);
-        (onReponse || noter)(q, juste);
+        (onReponse || noter)(q, juste, s.derniersPoints);
         noterSemaine(juste);
         if (!juste) etat.serieSansFaute = false;
         affiche();
@@ -784,6 +856,7 @@ sb.auth.onAuthStateChange(async (evenement, session) => {
     etat.progression = etat.progression || { lecons_terminees: [], medicaments_difficiles: [], fiches_apprises: [], medicaments_rates: [], streak_jours: 1 };
     etat.notes = etat.notes || {};
     etat.pret = true;
+    { const pa = lireReglagesAncrage().pause; if (pa && pa.fin && new Date(pa.fin) <= new Date()) reprendreAncrages().catch(() => {}); }
     if (!location.hash) location.hash = "#/accueil";
     rendre();
     if (charge) { sauverCopieCompte(); setTimeout(prechargerAnnee, 4000); ecouterDuels(); ecouterDefis(); setTimeout(() => duelsTerminesEnAttente().catch(() => {}), 2500); setTimeout(() => defisEnAttente().catch(() => {}), 4500); }

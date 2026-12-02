@@ -99,7 +99,7 @@ function passerExamen(questions, { titre, chrono }) {
     const total = pts.reduce((a, b) => a + b, 0);
     const note = (total / questions.length) * 20;
     const duree = Math.round((Date.now() - debut) / 1000);
-    questions.forEach((q, k) => { noter(q, estJuste(k)); noterSemaine(estJuste(k)); });
+    questions.forEach((q, k) => { noter(q, estJuste(k), pts[k]); noterSemaine(estJuste(k)); });
     envoyerSuivi();
     const histo = JSON.parse(localStorage.getItem("examens") || "[]");
     histo.unshift({ date: new Date().toISOString(), titre, nb: questions.length, note, duree });

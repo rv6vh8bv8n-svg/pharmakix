@@ -704,3 +704,12 @@ a.bouton.petit { text-decoration: none; }
 .continuer-x:hover { background: rgba(0,0,0,.12); }
 .continuer-bloc .carte.continuer .fin { position: absolute; right: 14px; margin: 0; }
 .sous-annales { margin-top: 6px; font-size: 13px; color: var(--doux); }
+
+/* Ancrages : réglages dans la carte verte */
+.carte-ancrage { position: relative; }
+.reglage-ancrage { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 12px; border: 0; background: rgba(255,255,255,.14); color: white; font-size: 19px; cursor: pointer; }
+.reglage-ancrage:hover { background: rgba(255,255,255,.24); }
+.carte-ancrage .etiq, .carte-ancrage h3, .carte-ancrage p { padding-right: 46px; }
+.fenetre-anc { max-width: 520px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.fenetre-anc small { display: block; margin-top: 2px; }
+.fenetre-anc .puces { margin-bottom: 8px; }

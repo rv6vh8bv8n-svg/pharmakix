@@ -255,13 +255,19 @@ async function vueRevision(zone, route) {
     fiches: vueFichesPratiques, calculatrice: vueCalculatrice, notes: vueNotes,
     structures: vueStructures, voies: vueVoies };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
-  const dues = Object.values(etat.suivis).filter(estDue);
+  const dues = ancragesDuJour();
+  const attente = ancragesEnAttente();
+  const pause = enPause();
+  const regl = lireReglagesAncrage();
   const nbErr = nombreErreurs();
   zone.innerHTML = `${entete("Révision", "Réviser")}
-    <div class="carte carte-heros"><div class="etiq">🗓️ À revoir aujourd'hui</div>
-      <h3>${dues.length ? `${dues.length} question${dues.length > 1 ? "s" : ""} t'attend${dues.length > 1 ? "ent" : ""}` : "Rien à revoir aujourd'hui 🎉"}</h3>
-      <p>${dues.length ? "Révision espacée : chaque bonne réponse repousse la question (1, 3, 7, 14 puis 30 jours)." : "Les questions ratées reviennent ici au bon moment."}</p>
-      ${dues.length ? '<button class="bouton" id="revoir">Commencer</button>' : ""}</div>
+    <div class="carte carte-heros carte-ancrage"><button class="reglage-ancrage" id="reglage-anc" aria-label="Réglages des ancrages" title="Réglages des ancrages">⚙️</button>
+      <div class="etiq">🗓️ À revoir aujourd'hui</div>
+      <h3>${pause ? "Ancrages en pause ⏸️" : dues.length ? `${dues.length} question${dues.length > 1 ? "s" : ""} t'attend${dues.length > 1 ? "ent" : ""}` : "Rien à revoir aujourd'hui 🎉"}</h3>
+      <p>${pause ? `Tes révisions reprennent ${regl.pause.fin ? "le " + new Date(regl.pause.fin).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) : "quand tu les relances"}, avec les dates décalées d'autant.`
+        : dues.length ? `Révision espacée : chaque bonne réponse repousse la question (${regl.delais.join(", ")} jours).${attente > 0 ? ` ${attente} autre${attente > 1 ? "s" : ""} en attente : la limite de ${regl.max} nouveaux par jour est atteinte.` : ""}`
+        : "Les questions ratées reviennent ici au bon moment."}</p>
+      ${!pause && dues.length ? '<button class="bouton" id="revoir">Commencer</button>' : ""}${pause ? '<button class="bouton" id="reprendre-anc">Reprendre maintenant</button>' : ""}</div>
     ${titreSection("Aujourd'hui", "☀️", "#FF9500")}
     <div class="tuiles">
       ${tuile({ href: "#/revision/erreurs", titre: "Mes erreurs", detail: nbErr ? `${nbErr} à reprendre` : "Rien à reprendre", icone: "↩︎", couleur: "#FF3B30" })}
@@ -284,10 +290,67 @@ async function vueRevision(zone, route) {
   $("#t-glo")?.addEventListener("click", () => paywall("Le glossaire"));
   $("#t-voies")?.addEventListener("click", () => paywall("Les voies d'administration"));
   $("#t-calc")?.addEventListener("click", () => paywall("La calculatrice de doses"));
+  $("#reglage-anc")?.addEventListener("click", () => fenetreReglagesAncrage(() => vueRevision(zone, route)));
+  $("#reprendre-anc")?.addEventListener("click", async () => { await reprendreAncrages(); toast("Révisions relancées ✓"); vueRevision(zone, route); });
   $("#revoir")?.addEventListener("click", async () => {
     const qs = await questionsParCles(dues.map((s) => s.cle));
     lancerSerie({ titre: "À revoir", questions: melanger(qs).slice(0, 30), couleur: "#0D7340" });
   });
+}
+
+/* Réglages des ancrages : nombre de nouveaux par jour, fréquence de retour, pause (vacances) */
+function fenetreReglagesAncrage(apres) {
+  const r = lireReglagesAncrage();
+  const MAXS = [5, 10, 20, 30, 50, 0];
+  let max = r.max;
+  let delais = [...r.delais];
+  const idPreset = () => Object.entries(PRESETS_DELAIS).find(([, p]) => p.jours.join() === delais.join())?.[0] || "perso";
+  const demain = new Date(Date.now() + 864e5).toLocaleDateString("sv-SE");
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond";
+  const dessiner = () => {
+    fond.innerHTML = `<div class="fenetre fenetre-anc"><h3>Réglages des ancrages</h3>
+      <p class="petit-gris" style="margin-top:0">Une question ratée devient un ancrage : elle revient à intervalles réguliers jusqu'à ce qu'elle soit bien ancrée.</p>
+      <div class="champ"><label>Nouveaux ancrages par jour (maximum)</label>
+        <div class="puces">${MAXS.map((m) => `<button type="button" class="puce ${max === m ? "actif" : ""}" data-max="${m}">${m === 0 ? "Sans limite" : m}</button>`).join("")}</div>
+        <small class="petit-gris">Quand il y en a trop, les questions les plus ratées passent en premier : 0 point, puis 0,2, puis 0,5. Les autres attendent le lendemain.</small></div>
+      <div class="champ"><label>Fréquence de retour</label>
+        <div class="puces">${Object.entries(PRESETS_DELAIS).map(([k, p]) => `<button type="button" class="puce ${idPreset() === k ? "actif" : ""}" data-preset="${k}">${p.nom}</button>`).join("")}<button type="button" class="puce ${idPreset() === "perso" ? "actif" : ""}" data-preset="perso">Personnalisé</button></div>
+        <input id="anc-delais" value="${delais.join(", ")}" placeholder="1, 3, 7, 14, 30" inputmode="numeric" ${idPreset() === "perso" ? "" : "readonly"}>
+        <small class="petit-gris">Jours entre chaque révision, séparés par des virgules. Avec ${delais.join(", ")}, la question revient après ${delais[0]} jour${delais[0] > 1 ? "s" : ""}, puis ${delais.slice(1).map((d) => d + " j").join(", ") || "plus jamais"}.</small></div>
+      <div class="champ"><label>Pause (vacances)</label>
+        ${r.pause ? `<p class="petit-gris" style="margin:0">En pause depuis le ${new Date(r.pause.debut).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}${r.pause.fin ? `, reprise le ${new Date(r.pause.fin).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : ""}.</p>
+          <button type="button" class="bouton petit" id="anc-reprendre">Reprendre maintenant</button>`
+        : `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="date" id="anc-fin" min="${demain}" style="max-width:190px"><button type="button" class="bouton petit secondaire" id="anc-pause">Mettre en pause</button></div>
+          <small class="petit-gris">Choisis la date de reprise (ou laisse vide pour relancer toi-même). Rien ne s'accumule pendant la pause : les dates sont décalées d'autant.</small>`}</div>
+      <div class="actions-serie"><button class="bouton secondaire" id="anc-annuler">Annuler</button><button class="bouton" id="anc-ok">Enregistrer</button></div></div>`;
+    fond.querySelectorAll("[data-max]").forEach((b) => b.onclick = () => { max = Number(b.dataset.max); dessiner(); });
+    fond.querySelectorAll("[data-preset]").forEach((b) => b.onclick = () => {
+      const k = b.dataset.preset;
+      if (k !== "perso") delais = [...PRESETS_DELAIS[k].jours];
+      dessiner();
+      if (k === "perso") { const i = fond.querySelector("#anc-delais"); i.removeAttribute("readonly"); i.focus(); }
+    });
+    fond.querySelector("#anc-delais").addEventListener("change", (e) => {
+      const l = e.target.value.split(/[\s,;]+/).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 365).slice(0, 8);
+      if (l.length) delais = l;
+      dessiner();
+    });
+    fond.querySelector("#anc-annuler").onclick = () => fond.remove();
+    fond.querySelector("#anc-reprendre")?.addEventListener("click", async () => { await reprendreAncrages(); fond.remove(); toast("Révisions relancées ✓"); apres?.(); });
+    fond.querySelector("#anc-pause")?.addEventListener("click", async () => {
+      const fin = fond.querySelector("#anc-fin").value;
+      const ok = await enregistrerReglagesAncrage({ ...lireReglagesAncrage(), max, delais, pause: { debut: new Date().toISOString(), fin: fin ? new Date(fin + "T04:00:00").toISOString() : null } });
+      fond.remove(); toast(ok ? "Révisions en pause ⏸️" : "Enregistré sur cet appareil seulement."); apres?.();
+    });
+    fond.querySelector("#anc-ok").onclick = async () => {
+      const ok = await enregistrerReglagesAncrage({ ...lireReglagesAncrage(), max, delais });
+      fond.remove(); toast(ok ? "Réglages enregistrés ✓" : "Enregistré sur cet appareil seulement."); apres?.();
+    };
+  };
+  dessiner();
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
 }
 
 /* ---------------------------------------------------------------- Quiz */
