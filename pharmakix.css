@@ -2056,3 +2056,26 @@ p:last-child { margin-bottom: 0; }
   .atout { grid-column: span 2; }
   .atout:nth-child(n+4) { grid-column: span 3; }
 }
+
+/* Mode sombre (téléphones) : le livre ouvert restait crème alors que le texte devenait clair, les cours étaient illisibles */
+@media (prefers-color-scheme: dark) {
+  .ouvrage { background: var(--papier); box-shadow: 0 1.6rem 3rem rgba(0,0,0,0.5), 0 0 0 1px var(--trait); }
+  .feuille-gauche { background: linear-gradient(90deg, var(--carton-creux), var(--papier)); border-right-color: var(--trait); }
+  .ouvrage .feuille-gauche { box-shadow: inset -18px 0 26px -18px rgba(0,0,0,0.5); }
+  .ouvrage .feuille-droite { box-shadow: inset 18px 0 26px -18px rgba(0,0,0,0.5); }
+}
+@media (prefers-color-scheme: dark) {
+  .pages { background: var(--papier); box-shadow: 0 1.4rem 2.6rem rgba(0,0,0,0.5); }
+  .page-gauche { background: linear-gradient(90deg, var(--carton-creux), var(--papier)); border-right-color: var(--trait); }
+  .pages .page-gauche { box-shadow: inset -14px 0 22px -14px rgba(0,0,0,0.5); }
+  .pages .page-droite { box-shadow: inset 14px 0 22px -14px rgba(0,0,0,0.5); }
+  .questions details { background: linear-gradient(170deg, var(--carton-creux), var(--papier)); border-color: var(--trait); box-shadow: 0 2px 3px rgba(0,0,0,0.35); }
+  .questions details[open] { background: var(--carton-creux); }
+  .atout-visuel { color: #0b1f18; }
+}
+@media (prefers-color-scheme: dark) {
+  .atouts { background: #0d2b22; color: #fff; }
+  .nav a.nav-connexion { color: #04221a; }
+  .f-droite, .f-gauche { color: #04221a; }
+  .f-droite .barres rect { fill: #04221a; }
+}
