@@ -356,13 +356,14 @@ function fenetreReglagesAncrage(apres) {
 /* ---------------------------------------------------------------- Quiz */
 function vueQuiz(zone, route) {
   const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, duels: vueDuels, amis: vueAmis, groupes: vueGroupes,
-    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen, ligue: vueLigue };
+    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen, ligue: vueLigue, tp: vueTP };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   zone.innerHTML = `${entete("Quiz", "S'entraîner", "Des séries rapides pour ancrer tes connaissances.")}
     ${titreSection("Cours de fac", "🎓")}
     <div class="tuiles">
       ${tuile({ id: "q-annee", titre: "Série de mon année", detail: `20 questions · ${etat.annee ? etat.annee + "e année" : "toutes les années"}`, icone: "🎯", couleur: "#0D7340" })}
       ${tuile({ id: "q-defi", titre: "Défi du jour", detail: "5 questions, les mêmes pour tous", icone: "⚡", couleur: "#FF9500" })}
+      ${tuile({ href: "#/quiz/tp", titre: "Photos de TP", detail: "Ectoparasites : identifie sur lame", icone: "🔬", couleur: "#0E9F5B" })}
       ${tuile({ href: "#/quiz/examen", titre: "Examen blanc", detail: "Chronométré, correction à la fin", icone: "📝", couleur: "#5856D6" })}
       ${tuile({ id: "q-faibles", titre: "Mes points faibles", detail: "Les cours où tu rates le plus", icone: "📉", couleur: "#FF3B30" })}
     </div>
