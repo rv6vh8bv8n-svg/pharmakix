@@ -706,3 +706,6 @@ body.doc-ouvert { overflow: hidden; }
 }
 
 .tp-actions a.bouton{text-decoration:none;display:flex;align-items:center;justify-content:center}
+
+.tp-piege-carte{margin-top:16px;padding:14px 18px}
+.tp-piege-carte p{margin:6px 0 0;color:var(--doux)}

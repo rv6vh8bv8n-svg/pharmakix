@@ -97,7 +97,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueAnnalesOnglet, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -364,6 +364,7 @@ function vueQuiz(zone, route) {
       ${tuile({ id: "q-annee", titre: "Série de mon année", detail: `20 questions · ${etat.annee ? etat.annee + "e année" : "toutes les années"}`, icone: "🎯", couleur: "#0D7340" })}
       ${tuile({ id: "q-defi", titre: "Défi du jour", detail: "5 questions, les mêmes pour tous", icone: "⚡", couleur: "#FF9500" })}
       ${tuile({ href: "#/quiz/tp", titre: "Photos de TP", detail: "Ectoparasites : identifie sur lame", icone: "🔬", couleur: "#0E9F5B" })}
+      ${tuile({ href: "#/annales/tp-infectio", titre: "TP partiel infectiologie", detail: "Endoparasites : identifie sur lame", icone: "🧫", couleur: "#0E9F5B" })}
       ${tuile({ href: "#/quiz/examen", titre: "Examen blanc", detail: "Chronométré, correction à la fin", icone: "📝", couleur: "#5856D6" })}
       ${tuile({ id: "q-faibles", titre: "Mes points faibles", detail: "Les cours où tu rates le plus", icone: "📉", couleur: "#FF3B30" })}
     </div>
