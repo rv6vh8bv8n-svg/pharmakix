@@ -1,6 +1,6 @@
 /* PharmaKix — TP partiel d'infectiologie : identifier un endoparasite sur lame (séance 2 du TP de parasitologie).
-   Section temporaire, rangée sous l'onglet Annales : route #/annales/tp-infectio.
-   Pour la retirer : supprimer ce fichier, sa balise dans index.html, la carte dans annales.js et la tuile dans vues.js. */
+   Section temporaire, rangée sous l'onglet Annales : route #/tp-infectio.
+   Pour la retirer : supprimer ce fichier, sa balise dans index.html, le lien du menu, la route et la tuile dans vues.js. */
 
 const TPE_GRATUITS = ["brucei", "leishmania"];
 const TPE_GENRES = ["Trypanosoma brucei", "Leishmania", "Plasmodium falciparum", "Plasmodium vivax", "Plasmodium ovale", "Plasmodium malariae", "Loa loa", "Wuchereria bancrofti"];
@@ -68,29 +68,22 @@ function tpeNoter(f, r) {
   return { lignes, aTort, max: lignes.length, bons, score: Math.max(0, bons - aTort.length) };
 }
 
-/* ---------------------------------------------------------------- Routage de l'onglet Annales */
-function vueAnnalesOnglet(zone, route) {
-  if (route[0] === "tp-infectio") return vueTPEndo(zone, route.slice(1));
-  return vueToutesAnnales(zone);
-}
-
 const TPE = { rep: {}, valide: {} };
 
 function vueTPEndo(zone, route) {
   const f = route[0] ? tpeFiche(route[0]) : null;
   if (!f) return tpeListeVue(zone);
-  if (!tpeAcces(f)) { paywall("Les photos de TP"); location.hash = "#/annales/tp-infectio"; return; }
+  if (!tpeAcces(f)) { paywall("Les photos de TP"); location.hash = "#/tp-infectio"; return; }
   mesurer("tp_endo_vue", { id: f.id });
   return tpePhotoVue(zone, f);
 }
 
 function tpeListeVue(zone) {
   const scores = tpScores();
-  zone.innerHTML = `<a class="retour" href="#/annales">‹ Annales</a>
-    ${entete("TP partiel infectiologie", "Parasitologie · endoparasites", "Séance 2 du TP : observe la lame, repère toutes les caractéristiques, puis identifie le parasite comme au partiel.")}
+  zone.innerHTML = `${entete("TP partiel infectiologie", "Parasitologie · endoparasites", "Séance 2 du TP : observe la lame, repère toutes les caractéristiques, puis identifie le parasite comme au partiel.")}
     <div class="tp-liste">${TPE_FICHES.map((f) => {
       const s = scores[tpeCle(f)]; const ferme = !tpeAcces(f);
-      return `<a class="carte tp-carte" href="#/annales/tp-infectio/${f.id}" ${ferme ? 'data-ferme="1"' : ""}>
+      return `<a class="carte tp-carte" href="#/tp-infectio/${f.id}" ${ferme ? 'data-ferme="1"' : ""}>
         <img src="${TP_DOSSIER}${f.imgs[0].src}" alt="" loading="lazy">
         <span class="tp-carte-t"><b>${esc(f.genre)}${f.maladie === "Neuropaludisme" ? " · neuropaludisme" : f.maladie === "Paludisme – accès simple" ? " · accès simple" : ""}</b>
           <small>${s ? `Meilleur score : ${s.s} / ${s.m}` : "Pas encore essayé"}</small></span>
@@ -106,7 +99,7 @@ function tpePhotoVue(zone, f) {
   const valide = !!TPE.valide[f.id];
   const props = tpePropositions(f);
   const suivante = (() => { const i = TPE_FICHES.findIndex((g) => g.id === f.id); return TPE_FICHES.slice(i + 1).concat(TPE_FICHES.slice(0, i)).find(tpeAcces); })();
-  const liste = "#/annales/tp-infectio";
+  const liste = "#/tp-infectio";
   const barre = `<div class="tp-barre"><span class="petit-gris">Endoparasites</span><div class="tp-progres"><i style="width:${(f.n / TPE_FICHES.length) * 100}%"></i></div><span class="petit-gris"><b>Photo ${f.n}</b> sur ${TPE_FICHES.length}</span></div>`;
 
   const photos = `<div class="tp-photos n1">${f.imgs.map((im, k) => `

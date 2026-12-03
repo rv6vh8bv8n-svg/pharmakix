@@ -99,8 +99,6 @@ async function vueToutesAnnales(zone) {
   const infos = await Promise.all(ues.map((u) => indexAnnales(ANNALES[u.id]).catch(() => null)));
   const annees = [...new Set(ues.map((u) => u.annee))].sort((a, b) => (a === etat.annee ? -1 : b === etat.annee ? 1 : a - b));
   zone.innerHTML = `<div class="entete-page"><h1>Annales corrigées</h1><p class="sous">Entraîne-toi sur les sujets des années passées, avec la correction détaillée de chaque question.</p></div>
-    ${titreSection("TP partiel infectiologie", "🔬", "#0E9F5B")}<div class="ann-liste"><a class="carte ann-matiere" href="#/annales/tp-infectio" style="--c:#0E9F5B"><b>TP partiel infectiologie</b>
-        <small>Parasitologie · photos de lames à identifier (endoparasites)</small></a></div>
     ${annees.map((a) => `${titreSection(`${a}${a === 1 ? "re" : "e"} année${a === etat.annee ? " · ton année" : ""}`, "📝", "#0E9F5B")}<div class="ann-liste">${ues.filter((u) => u.annee === a).map((u) => {
       const I = infos[ues.indexOf(u)];
       return `<a class="carte ann-matiere" href="#/cours/${u.id}/annales" style="--c:${teinte(u)}"><b>${esc(u.nom)}</b>
