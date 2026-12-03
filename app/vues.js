@@ -120,7 +120,8 @@ function coquille(onglet) {
   return `<div class="appli">
     <aside class="barre-laterale"><a class="logo" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
       ${ONGLETS.map((l) => lien(l, "nav-lien")).join("")}
-      <a class="nav-lien nav-tp ${onglet === "tp-infectio" ? "actif" : ""}" href="#/tp-infectio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>TP partiel infectio</span></a>
+      ${tpPourMoi() ? `<a class="nav-lien nav-tp ${onglet === "tp-infectio" ? "actif" : ""}" href="#/tp-infectio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>TP partiel infectio</span></a>` : ""}
+
       ${etat.admin ? `<a class="nav-lien ${onglet === "admin" ? "actif" : ""}" href="#/admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></a>` : ""}
       ${!etat.finAcces ? `<a class="encart-premium" href="#/premium">
         <span class="encart-sur">${joursEssai() ? `Essai gratuit · ${joursEssai()} j restant${joursEssai() > 1 ? "s" : ""}` : "Version gratuite"}</span>
@@ -364,7 +365,6 @@ function vueQuiz(zone, route) {
     <div class="tuiles">
       ${tuile({ id: "q-annee", titre: "Série de mon année", detail: `20 questions · ${etat.annee ? etat.annee + "e année" : "toutes les années"}`, icone: "🎯", couleur: "#0D7340" })}
       ${tuile({ id: "q-defi", titre: "Défi du jour", detail: "5 questions, les mêmes pour tous", icone: "⚡", couleur: "#FF9500" })}
-      ${tuile({ href: "#/tp-infectio", titre: "TP partiel infectio", detail: "Ectoparasites et endoparasites sur lame", icone: "🔬", couleur: "#0E9F5B" })}
       ${tuile({ href: "#/quiz/examen", titre: "Examen blanc", detail: "Chronométré, correction à la fin", icone: "📝", couleur: "#5856D6" })}
       ${tuile({ id: "q-faibles", titre: "Mes points faibles", detail: "Les cours où tu rates le plus", icone: "📉", couleur: "#FF3B30" })}
     </div>

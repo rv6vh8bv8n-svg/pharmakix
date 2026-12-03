@@ -2,6 +2,9 @@
    Section temporaire, rangée sous l'onglet Annales : route #/tp-infectio/endo.
    Pour la retirer : supprimer ce fichier, sa balise dans index.html, le lien du menu, la route et la tuile dans vues.js. */
 
+/* La rubrique n'est visible que pour les étudiants ayant indiqué la 3e année dans leur profil */
+const tpPourMoi = () => numeroAnnee(etat.profil?.annee_etudes) === 3;
+
 const TPE_GRATUITS = ["brucei", "leishmania"];
 const TPE_GENRES = ["Trypanosoma brucei", "Leishmania", "Plasmodium falciparum", "Plasmodium vivax", "Plasmodium ovale", "Plasmodium malariae", "Loa loa", "Wuchereria bancrofti"];
 const TPE_MALADIES = ["Trypanosomose humaine africaine", "Leishmanioses", "Paludisme", "Paludisme – accès simple", "Neuropaludisme", "Loase", "Filariose lymphatique"];
@@ -159,12 +162,13 @@ function tpePhotoVue(zone, f) {
 
 /* ---------------------------------------------------------------- Rubrique « TP partiel infectio » : ecto + endo */
 function vueTPInfectio(zone, route) {
+  if (!tpPourMoi()) { location.hash = "#/accueil"; return; }
   if (route[0] === "ecto") return vueTP(zone, route.slice(1));
   if (route[0] === "endo") return vueTPEndo(zone, route.slice(1));
   const sc = tpScores();
   const fait = (ids, cle) => ids.filter((id) => sc[cle(id)]).length;
   const nEcto = fait(TP_FICHES.map((f) => f.id), (id) => id), nEndo = fait(TPE_FICHES.map((f) => f.id), (id) => "e-" + id);
-  zone.innerHTML = `${entete("TP partiel infectiologie", "Parasitologie", "Entraîne-toi à identifier les parasites sur lame, comme au partiel : repère les caractéristiques, puis donne le genre, la maladie et le vecteur.")}
+  zone.innerHTML = `<a class="retour" href="#/cours/14">‹ Infectiologie</a>${entete("TP partiel infectiologie", "Parasitologie", "Entraîne-toi à identifier les parasites sur lame, comme au partiel : repère les caractéristiques, puis donne le genre, la maladie et le vecteur.")}
     <div class="tp-liste tp-hub">
       <a class="carte tp-carte tp-hub-carte" href="#/tp-infectio/ecto"><img src="${TP_DOSSIER}${TP_FICHES[0].imgs[0].src}" alt="" loading="lazy">
         <span class="tp-carte-t"><b>Ectoparasites</b><small>Séance 1 · ${TP_FICHES.length} photos · ${nEcto} essayée${nEcto > 1 ? "s" : ""}</small></span></a>

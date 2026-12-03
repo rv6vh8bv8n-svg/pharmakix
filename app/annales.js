@@ -328,6 +328,7 @@ function vueMatiere(zone, ueId, classement) {
       ${etape(2, "🎯", "S'entraîner", "Séries de questions sur toute la matière", 'href="#" data-va="m-entrainer"')}
       ${aAnnales ? etape(3, "📝", "Annales", "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
       ${etape(aAnnales ? 4 : 3, "🏆", "Se mesurer", "Examen blanc et classement", 'href="#" data-va="m-mesurer"')}
+      ${ueId === 14 && tpPourMoi() ? etape(aAnnales ? 5 : 4, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
     </div>
 
     <h2 class="m-titre" id="m-apprendre"><span style="background:${t}">1</span>Apprendre le cours</h2>
