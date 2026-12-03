@@ -282,7 +282,7 @@ async function vueDuel(zone, code) {
     <div class="carte carte-heros orange duel-tete"><div><div class="etiq">Duel · ${duel.questions.length} questions</div><h3>${esc(duel.titre)}</h3>
       <p>Une seule tentative : ton premier score compte.</p></div>
       <div class="code-duel"><small>CODE DU DUEL</small><b>${duel.code}</b></div></div>
-    <div class="actions-serie">${mien ? `<div class="carte" style="flex:1;margin:0"><b>Ta manche : ${fmtPoints(ptsDuel(mien))}/${mien.total}</b> <span class="gris">— attends que tes amis jouent la leur !</span></div>`
+    <div class="actions-serie">${mien ? `<div class="carte" style="margin:0"><b>Ta manche : ${fmtPoints(ptsDuel(mien))}/${mien.total}</b> <span class="gris">— attends que tes amis jouent la leur !</span></div>`
       : `<button class="bouton gros" id="du-jouer" style="background:#FF9500;--c:#FF9500">▶ Jouer ma manche</button>`}
       <button class="bouton secondaire" id="du-partager" style="max-width:260px">📤 Envoyer à un ami</button></div>
     ${titreSection("Classement", "🏆", "#FF9500")}

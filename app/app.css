@@ -192,7 +192,10 @@ a.carte:hover, button.carte:hover { transform: translateY(-2px); box-shadow: 0 6
 .correction.ok { background: var(--vert-pale); }
 .correction.ko { background: var(--rouge-pale); }
 .correction b { display: block; margin-bottom: 4px; }
-.actions-serie { display: flex; gap: 10px; margin-top: 22px; }
+.actions-serie { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.actions-serie > .carte { flex: 1 1 240px; min-width: 0; }
+.actions-serie > .bouton { flex: 1 1 200px; }
+@media (max-width: 560px) { .actions-serie > .bouton { max-width: none !important; } }
 .resultat { text-align: center; padding-top: 30px; }
 .resultat .score { font-size: 64px; font-weight: 900; color: var(--teinte, var(--vert)); }
 

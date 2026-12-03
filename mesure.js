@@ -78,6 +78,9 @@
   function signalerErreur(message, source, ligne, pile) {
     if (robot || local || nbErreurs >= 10 || !navigator.onLine) return;
     if (/failed to fetch|networkerror|load failed|network request failed/i.test(String(message))) return;   // coupure réseau, pas un bug
+    // Scripts injectés par le navigateur ou ses extensions (portefeuilles crypto, lecteur, bridges), pas du code PharmaKix
+    if (/window\.ethereum|__firefox__|SCDynimacBridge|skipping view transition|ResizeObserver loop/i.test(String(message))) return;
+    if (pile && !/pharmakix\.fr/.test(String(source || "")) && /^(chrome|moz|safari)-extension:/.test(String(source || ""))) return;
     nbErreurs++;
     var corps = { p_message: String(message || "").slice(0, 300), p_source: source || null, p_ligne: ligne || null,
       p_pile: pile ? String(pile).slice(0, 2000) : null, p_chemin: cheminCourant(), p_espace: espace, p_navigateur: navigateur, p_appareil: appareil };
