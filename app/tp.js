@@ -117,18 +117,18 @@ const TP = { rep: {}, valide: {} };
 function vueTP(zone, route) {
   const f = route[0] ? tpFiche(route[0]) : null;
   if (!f) return tpListeVue(zone);
-  if (!tpAcces(f)) { paywall("Les photos de TP"); location.hash = "#/quiz/tp"; return; }
+  if (!tpAcces(f)) { paywall("Les photos de TP"); location.hash = "#/tp-infectio/ecto"; return; }
   mesurer("tp_vue", { id: f.id });
   return tpPhotoVue(zone, f);
 }
 
 function tpListeVue(zone) {
   const scores = tpScores();
-  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>
+  zone.innerHTML = `<a class="retour" href="#/tp-infectio">‹ TP partiel infectio</a>
     ${entete("Photos de TP", "Identifier un parasite sur lame", "Ectoparasites : observe la photo, repère toutes les caractéristiques, puis identifie le parasite comme à l'examen.")}
     <div class="tp-liste">${TP_FICHES.map((f) => {
       const s = scores[f.id]; const ferme = !tpAcces(f);
-      return `<a class="carte tp-carte" href="#/quiz/tp/${f.id}" ${ferme ? 'data-ferme="1"' : ""}>
+      return `<a class="carte tp-carte" href="#/tp-infectio/ecto/${f.id}" ${ferme ? 'data-ferme="1"' : ""}>
         <img src="${TP_DOSSIER}${f.imgs[0].src}" alt="" loading="lazy">
         <span class="tp-carte-t"><b>Photo ${f.n}</b>
           <small>${s ? `Meilleur score : ${s.s} / ${s.m}` : "Pas encore essayé"}</small></span>
@@ -166,7 +166,7 @@ function tpPhotoVue(zone, f) {
         <div class="tp-pastilles">${props.map((c) => `<button type="button" class="tp-pastille ${r.chars.includes(c) ? "actif" : ""}" data-car="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>
       <div class="tp-bloc"><div class="tp-q">${r.corps === "non" ? "4" : "3"}. Le parasite</div>
         <div class="tp-selects">${select("genre", "Genre et espèce", TP_GENRES)}${select("pv", "Pathogène ou vecteur", TP_PV)}${select("maladie", "Maladie", TP_MALADIES)}${select("agent", "Agent transmis (si vecteur)", TP_AGENTS)}</div></div>
-      <div class="tp-actions"><a class="bouton secondaire" href="#/quiz/tp">Revenir à la liste</a><button type="button" class="bouton" id="tp-valider">Valider mes réponses</button></div>
+      <div class="tp-actions"><a class="bouton secondaire" href="#/tp-infectio/ecto">Revenir à la liste</a><button type="button" class="bouton" id="tp-valider">Valider mes réponses</button></div>
     </div>`;
   } else {
     const n = tpNoter(f, r);
@@ -186,11 +186,11 @@ function tpPhotoVue(zone, f) {
       ${(f.pins || []).length ? `<div class="tp-bloc"><div class="tp-q">Repères sur la photo</div>${f.pins.map((p, i) => `<div class="tp-ligne"><span class="tp-num">${i + 1}</span><span>${esc(p.t)}</span></div>`).join("")}</div>` : ""}
       <div class="tp-piege"><div class="sur-titre">À retenir</div><div>${esc(f.retenir)}</div></div>
       <div class="tp-actions"><button type="button" class="bouton secondaire" id="tp-refaire">Refaire</button>
-        ${suivante ? `<a class="bouton" href="#/quiz/tp/${suivante.id}">Photo suivante</a>` : `<a class="bouton" href="#/quiz/tp">Retour à la liste</a>`}</div>
+        ${suivante ? `<a class="bouton" href="#/tp-infectio/ecto/${suivante.id}">Photo suivante</a>` : `<a class="bouton" href="#/tp-infectio/ecto">Retour à la liste</a>`}</div>
     </div>`;
   }
 
-  zone.innerHTML = `<a class="retour" href="#/quiz/tp">‹ Photos de TP</a>${barre}<div class="tp-grille"><div class="tp-colonne-photo">${photos}<p class="petit-gris">Touche une photo pour l'agrandir.</p></div>${droite}</div>`;
+  zone.innerHTML = `<a class="retour" href="#/tp-infectio/ecto">‹ Ectoparasites</a>${barre}<div class="tp-grille"><div class="tp-colonne-photo">${photos}<p class="petit-gris">Touche une photo pour l'agrandir.</p></div>${droite}</div>`;
 
   const redessiner = () => tpPhotoVue(zone, f);
   zone.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => tpAgrandir(f.imgs[Number(b.dataset.zoom)])));

@@ -1,5 +1,5 @@
 /* PharmaKix — TP partiel d'infectiologie : identifier un endoparasite sur lame (séance 2 du TP de parasitologie).
-   Section temporaire, rangée sous l'onglet Annales : route #/tp-infectio.
+   Section temporaire, rangée sous l'onglet Annales : route #/tp-infectio/endo.
    Pour la retirer : supprimer ce fichier, sa balise dans index.html, le lien du menu, la route et la tuile dans vues.js. */
 
 const TPE_GRATUITS = ["brucei", "leishmania"];
@@ -73,7 +73,7 @@ const TPE = { rep: {}, valide: {} };
 function vueTPEndo(zone, route) {
   const f = route[0] ? tpeFiche(route[0]) : null;
   if (!f) return tpeListeVue(zone);
-  if (!tpeAcces(f)) { paywall("Les photos de TP"); location.hash = "#/tp-infectio"; return; }
+  if (!tpeAcces(f)) { paywall("Les photos de TP"); location.hash = "#/tp-infectio/endo"; return; }
   mesurer("tp_endo_vue", { id: f.id });
   return tpePhotoVue(zone, f);
 }
@@ -83,14 +83,14 @@ function tpeListeVue(zone) {
   zone.innerHTML = `${entete("TP partiel infectiologie", "Parasitologie · endoparasites", "Séance 2 du TP : observe la lame, repère toutes les caractéristiques, puis identifie le parasite comme au partiel.")}
     <div class="tp-liste">${TPE_FICHES.map((f) => {
       const s = scores[tpeCle(f)]; const ferme = !tpeAcces(f);
-      return `<a class="carte tp-carte" href="#/tp-infectio/${f.id}" ${ferme ? 'data-ferme="1"' : ""}>
+      return `<a class="carte tp-carte" href="#/tp-infectio/endo/${f.id}" ${ferme ? 'data-ferme="1"' : ""}>
         <img src="${TP_DOSSIER}${f.imgs[0].src}" alt="" loading="lazy">
         <span class="tp-carte-t"><b>${esc(f.genre)}${f.maladie === "Neuropaludisme" ? " · neuropaludisme" : f.maladie === "Paludisme – accès simple" ? " · accès simple" : ""}</b>
           <small>${s ? `Meilleur score : ${s.s} / ${s.m}` : "Pas encore essayé"}</small></span>
         ${ferme ? '<span class="etiquette premium">Premium</span>' : s && s.s === s.m ? '<span class="etiquette">Réussi</span>' : ""}</a>`;
     }).join("")}</div>
     <div class="carte tp-piege-carte"><b>Microfilaires (Loa loa, Wuchereria)</b><p>Mise au point au x10 en queue de frottis, recherche des microfilaires à l'objectif x10, puis confirmation au x100 avec huile à immersion.</p></div>
-    <p class="petit-gris">Chaque case cochée à tort retire un point. Tu cherches aussi les ectoparasites ? <a href="#/quiz/tp">Photos de TP : ectoparasites</a>. Sources : fiches du TP de parasitologie, séance 2.</p>`;
+    <p class="petit-gris">Chaque case cochée à tort retire un point. Sources : fiches du TP de parasitologie, séance 2.</p>`;
   zone.querySelectorAll("[data-ferme]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); paywall("Les photos de TP"); }));
 }
 
@@ -99,7 +99,7 @@ function tpePhotoVue(zone, f) {
   const valide = !!TPE.valide[f.id];
   const props = tpePropositions(f);
   const suivante = (() => { const i = TPE_FICHES.findIndex((g) => g.id === f.id); return TPE_FICHES.slice(i + 1).concat(TPE_FICHES.slice(0, i)).find(tpeAcces); })();
-  const liste = "#/tp-infectio";
+  const liste = "#/tp-infectio/endo";
   const barre = `<div class="tp-barre"><span class="petit-gris">Endoparasites</span><div class="tp-progres"><i style="width:${(f.n / TPE_FICHES.length) * 100}%"></i></div><span class="petit-gris"><b>Photo ${f.n}</b> sur ${TPE_FICHES.length}</span></div>`;
 
   const photos = `<div class="tp-photos n1">${f.imgs.map((im, k) => `
@@ -155,4 +155,21 @@ function tpePhotoVue(zone, f) {
     mesurer("tp_endo_valide", { id: f.id, score: n.score, max: n.max });
     redessiner(); window.scrollTo(0, 0);
   };
+}
+
+/* ---------------------------------------------------------------- Rubrique « TP partiel infectio » : ecto + endo */
+function vueTPInfectio(zone, route) {
+  if (route[0] === "ecto") return vueTP(zone, route.slice(1));
+  if (route[0] === "endo") return vueTPEndo(zone, route.slice(1));
+  const sc = tpScores();
+  const fait = (ids, cle) => ids.filter((id) => sc[cle(id)]).length;
+  const nEcto = fait(TP_FICHES.map((f) => f.id), (id) => id), nEndo = fait(TPE_FICHES.map((f) => f.id), (id) => "e-" + id);
+  zone.innerHTML = `${entete("TP partiel infectiologie", "Parasitologie", "Entraîne-toi à identifier les parasites sur lame, comme au partiel : repère les caractéristiques, puis donne le genre, la maladie et le vecteur.")}
+    <div class="tp-liste tp-hub">
+      <a class="carte tp-carte tp-hub-carte" href="#/tp-infectio/ecto"><img src="${TP_DOSSIER}${TP_FICHES[0].imgs[0].src}" alt="" loading="lazy">
+        <span class="tp-carte-t"><b>Ectoparasites</b><small>Séance 1 · ${TP_FICHES.length} photos · ${nEcto} essayée${nEcto > 1 ? "s" : ""}</small></span></a>
+      <a class="carte tp-carte tp-hub-carte" href="#/tp-infectio/endo"><img src="${TP_DOSSIER}${TPE_FICHES[0].imgs[0].src}" alt="" loading="lazy">
+        <span class="tp-carte-t"><b>Endoparasites</b><small>Séance 2 · ${TPE_FICHES.length} photos · ${nEndo} essayée${nEndo > 1 ? "s" : ""}</small></span></a>
+    </div>
+    <p class="petit-gris">Chaque case cochée à tort retire un point. Sources : fiches du TP de parasitologie (UE31-01 Infectiologie 1).</p>`;
 }
