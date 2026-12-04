@@ -269,7 +269,7 @@ async function ficheCompte(email) {
   fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Compte</h3><p class="petit-gris">Chargement…</p></div>';
   fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
   document.body.appendChild(fond);
-  const { data: d, error } = await sb.rpc("inscrit_fiche", { p_email: email });
+  const [{ data: d, error }, { data: tps }] = await Promise.all([sb.rpc("inscrit_fiche", { p_email: email }), sb.rpc("inscrit_temps", { p_email: email })]);
   if (!fond.isConnected) return;
   const f = fond.querySelector(".fenetre");
   const fermer = '<div class="actions-serie"><button class="bouton secondaire" id="fi-x">Fermer</button></div>';
@@ -283,6 +283,9 @@ async function ficheCompte(email) {
   const q1 = somme(1, "questions"), q7 = somme(7, "questions"), q30 = somme(30, "questions");
   const b7 = somme(7, "bonnes"), jours7 = (d.activite || []).filter((x) => (new Date(auj) - new Date(x.jour)) / 864e5 < 7 && x.questions > 0).length;
   const jours30 = (d.activite || []).filter((x) => x.questions > 0).length;
+  const secJour = new Map((tps?.jours || []).map((x) => [String(x.jour).slice(0, 10), x.secondes]));
+  const duree = (s) => { s = Math.round(s || 0); if (s < 60) return s ? "< 1 min" : "0 min"; const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? `${h} h ${String(m).padStart(2, "0")}` : `${m} min`; };
+  const tempsSur = (n) => [...secJour].filter(([j]) => (new Date(auj) - new Date(j)) / 864e5 < n).reduce((s, [, v]) => s + v, 0);
   const stat = (n, l) => `<div class="carte" style="padding:10px;text-align:center;flex:1 1 110px"><b style="font-size:1.25rem">${n}</b><br><small class="petit-gris">${l}</small></div>`;
   const abo = d.abonnement?.actif ? `Premium actif${d.abonnement.expiration ? " jusqu'au " + jour(d.abonnement.expiration) : ""}` : d.essai && new Date(d.essai.fin) > new Date() ? `Essai jusqu'au ${jour(d.essai.fin)}` : d.essai ? `Essai terminé le ${jour(d.essai.fin)}` : "Gratuit";
   const NOMS = { inscription: "Inscription", premium_vu: "A vu la page Premium", premiere_question: "Première question", partage: "Partage", agenda_configure: "Agenda configuré", paiement_debute: "Paiement commencé" };
@@ -292,11 +295,13 @@ async function ficheCompte(email) {
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${stat(q1, "questions aujourd'hui")}${stat(q7, "questions sur 7 jours")}${stat(q30, "questions sur 30 jours")}${stat(g.total_questions ?? 0, "questions au total")}</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${stat(`${jours7}/7`, "jours actifs (7 j)")}${stat(jours30, "jours actifs (30 j)")}${stat(g.streak ?? 0, "jours d'affilée")}${stat(q7 ? Math.round((b7 / q7) * 100) + " %" : "–", "réussite (7 j)")}</div>
     <p class="petit-gris" style="margin:0 0 4px">Créé le ${date(p.cree_le)} · dernière connexion ${il(p.derniere_connexion)} · vu ${il(p.vu_le)} · dernière réponse ${il(d.derniere_reponse)}</p>
-    <p class="petit-gris" style="margin:0 0 10px">Temps passé sur le site : non mesuré pour l'instant (la base enregistre les réponses et les jours d'activité, pas la durée).</p>
+    <h4 style="margin:10px 0 4px">Temps passé sur le site</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px">${stat(duree(tempsSur(1)), "aujourd'hui")}${stat(duree(tempsSur(7)), "7 derniers jours")}${stat(duree(tempsSur(30)), "30 derniers jours")}</div>
+    <p class="petit-gris" style="margin:0 0 10px">${tps?.depuis ? `Mesuré depuis le ${jour(tps.depuis)}, application ouverte et visible (précision d'environ 2 minutes).` : "Mesure en place depuis aujourd'hui : rien d'enregistré pour ce compte avant."}</p>
     <h4 style="margin:10px 0 4px">Matières travaillées</h4>
     ${(d.cours || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Matière</th><th>Questions</th><th>Réussite</th><th>Vu</th></tr></thead><tbody>${d.cours.map((c) => `<tr><td>${esc(c.ue)}</td><td>${c.questions}</td><td>${c.tentatives ? Math.round((c.reussites / c.tentatives) * 100) : 0} %</td><td>${il(c.maj)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune question répondue.</p>'}
     <h4 style="margin:12px 0 4px">14 derniers jours</h4>
-    ${(d.activite || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.activite.slice(0, 14).map((x) => `<tr><td>${jour(x.jour)}</td><td>${x.questions} questions</td><td>${x.questions ? Math.round((x.bonnes / x.questions) * 100) : 0} % réussite</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune activité sur 30 jours.</p>'}
+    ${(d.activite || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.activite.slice(0, 14).map((x) => `<tr><td>${jour(x.jour)}</td><td>${x.questions} questions</td><td>${x.questions ? Math.round((x.bonnes / x.questions) * 100) : 0} % réussite</td><td style="text-align:right">${secJour.has(String(x.jour).slice(0, 10)) ? duree(secJour.get(String(x.jour).slice(0, 10))) : "–"}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune activité sur 30 jours.</p>'}
     <h4 style="margin:12px 0 4px">Actions récentes</h4>
     ${(d.evenements || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.evenements.map((x) => `<tr><td>${esc(NOMS[x.type] || x.type)}</td><td style="text-align:right">${date(x.le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Rien d\'enregistré.</p>'}
     ${fermer}`;
