@@ -213,6 +213,9 @@ async function vueAdmin(zone, route, params) {
     <section class="carte ad-bloc">
       <div class="ad-tete"><h3>Discussions</h3><span class="ad-note">${adN(s.discussions_messages || 0)} message${(s.discussions_messages || 0) > 1 ? "s" : ""} sur la période · ${adN(s.discussions_signales || 0)} signalé${(s.discussions_signales || 0) > 1 ? "s" : ""}</span></div>
       <div id="ad-moderation" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
+      <div class="ad-tete" style="margin-top:14px"><h3>Questions et messages des étudiants</h3><span id="ad-disc-note" class="ad-note"></span></div>
+      <div class="puces" id="ad-disc-tri"><button type="button" class="puce actif" data-t="recent">Plus récents</button><button type="button" class="puce" data-t="likes">👍 Les plus likés</button></div>
+      <div id="ad-disc" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
     </section>
     <section class="carte ad-bloc" id="ad-erreurs">
       <div class="ad-tete"><h3>Bugs rencontrés par les étudiants</h3><span class="ad-note">${adN(s.erreurs_total || 0)} occurrence${(s.erreurs_total || 0) > 1 ? "s" : ""} sur la période</span></div>
@@ -230,6 +233,12 @@ async function vueAdmin(zone, route, params) {
   clearInterval(window.__adInscrits);
   window.__adInscrits = setInterval(() => { if (!$("#ad-inscrits")) return clearInterval(window.__adInscrits); remplirInscrits().catch(() => {}); }, 60000);
   remplirModeration().catch(() => {});
+  remplirDiscussions("recent").catch(() => {});
+  $("#ad-disc-tri")?.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-t]"); if (!b) return;
+    document.querySelectorAll("#ad-disc-tri .puce").forEach((x) => x.classList.toggle("actif", x === b));
+    remplirDiscussions(b.dataset.t).catch(() => {});
+  });
   $("#ad-erreurs")?.addEventListener("click", async (ev) => {
     const b = ev.target.closest("[data-resoudre]");
     if (!b) return;
@@ -241,6 +250,25 @@ async function vueAdmin(zone, route, params) {
   });
 }
 
+
+/* ---------- Toutes les questions / messages des étudiants, récents ou les plus likés ---------- */
+async function remplirDiscussions(tri) {
+  const boite = $("#ad-disc");
+  if (!boite) return;
+  boite.innerHTML = '<p class="ad-vide">Chargement…</p>';
+  const { data, error } = await sb.rpc("discussions_admin", { p_tri: tri, p_limite: 200 });
+  if (!$("#ad-disc")) return;
+  if (error || !data) { boite.innerHTML = '<p class="ad-vide">Liste indisponible pour l\'instant.</p>'; return; }
+  $("#ad-disc-note").textContent = `${adN(data.total)} message${data.total > 1 ? "s" : ""} au total · ${adN(data.total_votes)} like${data.total_votes > 1 ? "s" : ""}`;
+  const quand = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const liste = tri === "likes" ? data.liste.filter((m) => m.votes > 0) : data.liste;
+  boite.innerHTML = liste.length ? liste.map((m) => `<div class="ad-erreur">
+      <b>${m.votes > 0 ? `👍 ${m.votes} · ` : ""}${esc(m.texte)}</b>
+      <p class="petit-gris">${m.parent_id ? "Réponse" : "Message"} de ${esc(m.auteur || "–")}${m.email ? " (" + esc(m.email) + ")" : ""} · ${quand(m.cree_le)}${m.reponses ? ` · ${m.reponses} réponse${m.reponses > 1 ? "s" : ""}` : ""}${m.signalements ? ` · ⚠️ ${m.signalements} signalement${m.signalements > 1 ? "s" : ""}` : ""}${m.masque ? " · masqué" : ""}</p>
+      <p class="petit-gris">${esc(m.ue || "")}${m.cours ? " › " + esc(m.cours) : ""} — ${esc(String(m.enonce).slice(0, 140))}</p>
+      <div class="nt-actions"><a class="bouton petit secondaire" href="#/discussion/${m.question_id}">Voir la discussion</a></div></div>`).join("")
+    : `<p class="ad-vide">${tri === "likes" ? "Aucun message liké pour l'instant." : "Aucun message pour l'instant."}</p>`;
+}
 
 /* ---------- Liste des comptes créés : mail, nom, année ---------- */
 async function remplirInscrits() {
