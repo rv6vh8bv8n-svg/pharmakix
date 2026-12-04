@@ -4,7 +4,7 @@
 "use strict";
 
 // Matières qui ont des annales corrigées : ue_id → dossier
-const ANNALES = { 6: "infectio", 7: "cardio", 8: "biothera", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3" };
+const ANNALES = { 900: "csp", 6: "infectio", 7: "cardio", 8: "biothera", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3" };
 
 // Chapitres d'une matière : regroupent les cours par thème, dans un ordre de révision logique
 const CHAPITRES = {
@@ -113,19 +113,19 @@ async function vueAnnales(zone, ueId, route) {
   if (route[0] === "document") return vueDocumentAnnale(zone, u, dossier);
   if (route[0]) return vueSessionAnnale(zone, u, dossier, route[0]);
   const t = teinte(u);
-  zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a><div class="vide">Chargement des annales…</div>`;
+  zone.innerHTML = `<a class="retour" href="${ueId === UE_CSP ? "#/annales" : `#/cours/${ueId}`}">‹ ${ueId === UE_CSP ? "Annales" : esc(u.nom)}</a><div class="vide">Chargement des annales…</div>`;
   let I;
-  try { I = await indexAnnales(dossier); } catch { zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a><div class="carte vide">Annales indisponibles${horsLigne.actif ? " hors ligne" : ""}.</div>`; return; }
+  try { I = await indexAnnales(dossier); } catch { zone.innerHTML = `<a class="retour" href="${ueId === UE_CSP ? "#/annales" : `#/cours/${ueId}`}">‹ ${ueId === UE_CSP ? "Annales" : esc(u.nom)}</a><div class="carte vide">Annales indisponibles${horsLigne.actif ? " hors ligne" : ""}.</div>`; return; }
   const annees = [...new Set(I.sessions.map((s) => s.annee))];
   const qcm = (COURS_ANNALES[ueId] || []).map((o) => etat.resumes.find((r) => r.ue_id === ueId && r.cours_ordre === o)).filter(Boolean);
-  zone.innerHTML = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a>
+  zone.innerHTML = `<a class="retour" href="${ueId === UE_CSP ? "#/annales" : `#/cours/${ueId}`}">‹ ${ueId === UE_CSP ? "Annales" : esc(u.nom)}</a>
     ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
     <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p></div>
-    <a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
+    ${ueId === UE_CSP ? '<div class="carte ann-mode"><b>Corrigés proposés par PharmaKix</b><p>Les sujets du CSP sont recopiés tels qu\'ils ont été posés. Les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les toujours avec tes cours et ceux de tes enseignants.</p></div>' : `<a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
       <span class="ann-doc-ic">📕</span>
       <span class="ann-doc-t"><b>Ouvrir le document complet</b><small>Les ${I.sessions.length} sessions à la suite, mise en page d'origine. Consultation en ligne : pas de téléchargement.</small></span>
       ${etat.premium ? '<span class="fin">›</span>' : '<span class="etiquette premium">Premium</span>'}
-    </a>
+    </a>`}
     ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
       const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
       const verrou = !s.gratuit && !etat.premium;

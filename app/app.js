@@ -61,7 +61,10 @@ let minuterieEnvoi = null;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const cleCours = (r) => `${r.ue_id}-${r.partie_ordre}-${r.cours_ordre}`;
-const ueParId = (id) => etat.ues.find((u) => u.id === Number(id));
+// Matière présente seulement côté application web (pas dans la base) : le CSP de 4ᵉ année
+const UE_CSP = 900;
+const UE_VIRTUELLES = [{ id: UE_CSP, annee: 4, semestre: 1, nom: "CSP · Certificat de synthèse pharmaceutique", icone: "annales", couleur: "#7A5AF8", ordre: 99 }];
+const ueParId = (id) => etat.ues.find((u) => u.id === Number(id)) || UE_VIRTUELLES.find((u) => u.id === Number(id));
 const teinte = (ue) => (ue?.couleur ? (ue.couleur.startsWith("#") ? ue.couleur : "#" + ue.couleur) : "#0E9F5B");
 const initiales = (nom) => nom.split(/[\s,']+/).filter((m) => m.length > 2).slice(0, 2).map((m) => m[0].toUpperCase()).join("") || nom[0];
 const numeroAnnee = (t) => { const m = String(t || "").match(/[1-6]/); return m ? Number(m[0]) : 0; };

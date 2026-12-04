@@ -3,7 +3,7 @@
    - Les fichiers de l'appli sont gardés dès l'installation : PharmaKix s'ouvre même sans réseau.
    - Les appels à Supabase et à Stripe ne sont jamais mis en cache (les données hors ligne sont gérées par l'appli).
    - Notifications : affichage et ouverture de la bonne page. */
-const CACHE = "pharmakix-v20";
+const CACHE = "pharmakix-v21";
 const COQUILLE = [
   "./", "index.html", "app.css", "theme.css", "manifest.webmanifest",
   "icones.js", "app.js", "vues.js", "contenu.js", "social.js", "horsligne.js", "officine.js", "extras.js", "premium.js",
