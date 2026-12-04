@@ -121,12 +121,12 @@ async function vueAnnales(zone, ueId, route) {
   zone.innerHTML = `<a class="retour" href="${ueId === UE_CSP ? "#/annales" : `#/cours/${ueId}`}">‹ ${ueId === UE_CSP ? "Annales" : esc(u.nom)}</a>
     ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
     <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p></div>
-    ${ueId === UE_CSP ? '<div class="carte ann-mode"><b>Corrigés proposés par PharmaKix</b><p>Les sujets du CSP sont recopiés tels qu\'ils ont été posés. Les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les toujours avec tes cours et ceux de tes enseignants.</p></div>' : `<a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
+    ${ueId === UE_CSP ? '<div class="carte ann-mode"><b>Corrigés proposés par PharmaKix</b><p>Les sujets des années passées sont recopiés tels qu\'ils ont été posés. Les 50 cas cliniques d\'entraînement sont inédits : PharmaKix les a écrits sur la même structure que le CSP. Dans les deux cas, les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les toujours avec tes cours.</p></div>' : `<a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
       <span class="ann-doc-ic">📕</span>
       <span class="ann-doc-t"><b>Ouvrir le document complet</b><small>Les ${I.sessions.length} sessions à la suite, mise en page d'origine. Consultation en ligne : pas de téléchargement.</small></span>
       ${etat.premium ? '<span class="fin">›</span>' : '<span class="etiquette premium">Premium</span>'}
     </a>`}
-    ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
+    ${annees.map((a) => `${titreSection(ueId === UE_CSP && a === 2026 ? "Cas cliniques d'entraînement" : String(a), ueId === UE_CSP && a === 2026 ? "🧪" : "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
       const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
       const verrou = !s.gratuit && !etat.premium;
       return `<a class="carte ann-session" href="#/cours/${ueId}/annales/${s.id}" style="--c:${t}">
