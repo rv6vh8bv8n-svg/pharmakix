@@ -252,8 +252,55 @@ async function remplirInscrits() {
   $("#ad-inscrits-note").textContent = `${adN(data.length)} derniers · mise à jour automatique`;
   const quand = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   boite.innerHTML = data.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Créé le</th><th>E-mail</th><th>Nom</th><th>Année</th></tr></thead><tbody>
-    ${data.map((c) => `<tr><td>${quand(c.cree_le)}</td><td>${esc(c.email || "–")}</td><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}</td><td>${esc(c.annee_etudes || "–")}</td></tr>`).join("")}
+    ${data.map((c) => `<tr class="ad-clic" data-mail="${esc(c.email || "")}" tabindex="0"><td>${quand(c.cree_le)}</td><td>${esc(c.email || "–")}</td><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}</td><td>${esc(c.annee_etudes || "–")}</td></tr>`).join("")}
   </tbody></table></div>` : '<p class="ad-vide">Aucun compte pour l\'instant.</p>';
+  boite.querySelectorAll("tr[data-mail]").forEach((tr) => {
+    const ouvrir = () => tr.dataset.mail && ficheCompte(tr.dataset.mail);
+    tr.addEventListener("click", ouvrir);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") ouvrir(); });
+  });
+}
+
+/* ---------- Fiche d'un compte (clic sur une ligne) ---------- */
+async function ficheCompte(email) {
+  document.querySelector(".fenetre-fond.ad-fiche")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-fiche";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Compte</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  const { data: d, error } = await sb.rpc("inscrit_fiche", { p_email: email });
+  if (!fond.isConnected) return;
+  const f = fond.querySelector(".fenetre");
+  const fermer = '<div class="actions-serie"><button class="bouton secondaire" id="fi-x">Fermer</button></div>';
+  if (error || !d) { f.innerHTML = `<h3>Compte</h3><p class="ad-vide">Fiche indisponible pour l'instant.</p>${fermer}`; f.querySelector("#fi-x").onclick = () => fond.remove(); return; }
+  const date = (x) => x ? new Date(x).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "–";
+  const jour = (x) => x ? new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "–";
+  const il = (x) => { if (!x) return "jamais"; const m = Math.round((Date.now() - new Date(x)) / 60000); return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
+  const p = d.profil || {}, g = d.progression || {};
+  const auj = new Date().toISOString().slice(0, 10);
+  const somme = (jours, cle) => (d.activite || []).filter((x) => (new Date(auj) - new Date(x.jour)) / 864e5 < jours).reduce((s, x) => s + (x[cle] || 0), 0);
+  const q1 = somme(1, "questions"), q7 = somme(7, "questions"), q30 = somme(30, "questions");
+  const b7 = somme(7, "bonnes"), jours7 = (d.activite || []).filter((x) => (new Date(auj) - new Date(x.jour)) / 864e5 < 7 && x.questions > 0).length;
+  const jours30 = (d.activite || []).filter((x) => x.questions > 0).length;
+  const stat = (n, l) => `<div class="carte" style="padding:10px;text-align:center;flex:1 1 110px"><b style="font-size:1.25rem">${n}</b><br><small class="petit-gris">${l}</small></div>`;
+  const abo = d.abonnement?.actif ? `Premium actif${d.abonnement.expiration ? " jusqu'au " + jour(d.abonnement.expiration) : ""}` : d.essai && new Date(d.essai.fin) > new Date() ? `Essai jusqu'au ${jour(d.essai.fin)}` : d.essai ? `Essai terminé le ${jour(d.essai.fin)}` : "Gratuit";
+  const NOMS = { inscription: "Inscription", premium_vu: "A vu la page Premium", premiere_question: "Première question", partage: "Partage", agenda_configure: "Agenda configuré", paiement_debute: "Paiement commencé" };
+  f.innerHTML = `<h3>${esc([p.prenom, p.nom].filter(Boolean).join(" ") || "Sans nom")}</h3>
+    <p class="petit-gris" style="margin:0 0 8px">${esc(email)}${p.pseudo ? " · @" + esc(p.pseudo) : ""}<br>${esc([p.faculte, p.annee ? p.annee + " (année)" : "", p.specialite].filter(Boolean).join(" · ") || "Profil non renseigné")}</p>
+    <p style="margin:0 0 8px"><b>${esc(abo)}</b>${(d.achats || []).length ? ` · ${d.achats.map((x) => `${esc(x.formule)} ${(x.montant / 100).toLocaleString("fr-FR")} €${x.rembourse ? " (remboursé)" : ""}`).join(", ")}` : ""}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${stat(q1, "questions aujourd'hui")}${stat(q7, "questions sur 7 jours")}${stat(q30, "questions sur 30 jours")}${stat(g.total_questions ?? 0, "questions au total")}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${stat(`${jours7}/7`, "jours actifs (7 j)")}${stat(jours30, "jours actifs (30 j)")}${stat(g.streak ?? 0, "jours d'affilée")}${stat(q7 ? Math.round((b7 / q7) * 100) + " %" : "–", "réussite (7 j)")}</div>
+    <p class="petit-gris" style="margin:0 0 4px">Créé le ${date(p.cree_le)} · dernière connexion ${il(p.derniere_connexion)} · vu ${il(p.vu_le)} · dernière réponse ${il(d.derniere_reponse)}</p>
+    <p class="petit-gris" style="margin:0 0 10px">Temps passé sur le site : non mesuré pour l'instant (la base enregistre les réponses et les jours d'activité, pas la durée).</p>
+    <h4 style="margin:10px 0 4px">Matières travaillées</h4>
+    ${(d.cours || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Matière</th><th>Questions</th><th>Réussite</th><th>Vu</th></tr></thead><tbody>${d.cours.map((c) => `<tr><td>${esc(c.ue)}</td><td>${c.questions}</td><td>${c.tentatives ? Math.round((c.reussites / c.tentatives) * 100) : 0} %</td><td>${il(c.maj)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune question répondue.</p>'}
+    <h4 style="margin:12px 0 4px">14 derniers jours</h4>
+    ${(d.activite || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.activite.slice(0, 14).map((x) => `<tr><td>${jour(x.jour)}</td><td>${x.questions} questions</td><td>${x.questions ? Math.round((x.bonnes / x.questions) * 100) : 0} % réussite</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune activité sur 30 jours.</p>'}
+    <h4 style="margin:12px 0 4px">Actions récentes</h4>
+    ${(d.evenements || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.evenements.map((x) => `<tr><td>${esc(NOMS[x.type] || x.type)}</td><td style="text-align:right">${date(x.le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Rien d\'enregistré.</p>'}
+    ${fermer}`;
+  f.querySelector("#fi-x").onclick = () => fond.remove();
 }
 
 
