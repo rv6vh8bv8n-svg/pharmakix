@@ -63,7 +63,11 @@ const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const cleCours = (r) => `${r.ue_id}-${r.partie_ordre}-${r.cours_ordre}`;
 // Matière présente seulement côté application web (pas dans la base) : le CSP de 4ᵉ année
 const UE_CSP = 900;
-const UE_VIRTUELLES = [{ id: UE_CSP, annee: 4, semestre: 1, nom: "CSP · Certificat de synthèse pharmaceutique", icone: "annales", couleur: "#7A5AF8", ordre: 99 }];
+const UE_CSP_COURS = 901; // la matière « CSP » de l'onglet Cours (cas d'entraînement)
+const UE_VIRTUELLES = [
+  { id: UE_CSP, annee: 4, semestre: 1, nom: "CSP · Certificat de synthèse pharmaceutique", icone: "annales", couleur: "#7A5AF8", ordre: 99 },
+  { id: UE_CSP_COURS, annee: 4, semestre: 1, nom: "CSP", icone: "annales", couleur: "#7A5AF8", ordre: 99 }
+];
 const ueParId = (id) => etat.ues.find((u) => u.id === Number(id)) || UE_VIRTUELLES.find((u) => u.id === Number(id));
 const teinte = (ue) => (ue?.couleur ? (ue.couleur.startsWith("#") ? ue.couleur : "#" + ue.couleur) : "#0E9F5B");
 const initiales = (nom) => nom.split(/[\s,']+/).filter((m) => m.length > 2).slice(0, 2).map((m) => m[0].toUpperCase()).join("") || nom[0];
@@ -477,6 +481,9 @@ function uesDeLAnnee(annee, semestre) {
   return etat.ues.filter((u) => avecCours.has(u.id) && (!annee || u.annee === annee) && (!semestre || u.semestre === semestre));
 }
 function carteMatiere(u) {
+  if (u.id === UE_CSP_COURS) return `<a class="carte" href="#/cours/${u.id}" style="--teinte:${teinte(u)}"><div class="ligne">
+    <div class="icone-matiere" style="background:${teinte(u)}">CSP</div>
+    <div><h3>${esc(u.nom)}</h3><p>7 chapitres · 50 cas cliniques</p></div></div><div class="barre-prog"><span style="width:0%;background:${teinte(u)}"></span></div></a>`;
   const cours = etat.resumes.filter((r) => r.ue_id === u.id);
   const total = cours.reduce((s, r) => s + r.nb_qcm + r.nb_qrm, 0);
   const faites = Object.values(etat.suivis).filter((s) => s.ue_id === u.id).length;

@@ -728,3 +728,5 @@ a.bouton.petit { text-decoration: none; }
 .fenetre-anc { max-width: 520px; max-height: calc(100vh - 32px); overflow-y: auto; }
 .fenetre-anc small { display: block; margin-top: 2px; }
 .fenetre-anc .puces { margin-bottom: 8px; }
+
+.ann-sem { margin: 14px 0 8px; font-size: 14px; color: var(--gris, #6b7280); font-weight: 700; }

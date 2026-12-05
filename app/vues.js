@@ -243,7 +243,7 @@ function vueCours(zone, route, params) {
     ${ongletsCours("fac")}
     <div class="puces">${annees.map((a) => `<button class="puce ${a === choix ? "actif" : ""}" data-a="${a}">${a}<sup>e</sup> année</button>`).join("")}
       <button class="puce ${!choix ? "actif" : ""}" data-a="0">Toutes</button></div>
-    ${choix ? sems.map((x) => `${titreSection(`Semestre ${x.s}`, x.s === semestreEnCours() ? "📍" : "📅")}<div class="grille">${x.ues.map(carteMatiere).join("")}</div>`).join("") || '<div class="vide">Pas encore de matière pour cette année.</div>'
+    ${choix ? [1, 2].map((s) => ({ s, ues: [...uesDeLAnnee(choix, s), ...(choix === 4 ? [ueParId(UE_CSP_COURS)] : [])] })).filter((x) => x.ues.length).map((x) => `${titreSection(`Semestre ${x.s}`, x.s === semestreEnCours() ? "📍" : "📅")}<div class="grille">${x.ues.map(carteMatiere).join("")}</div>`).join("") || '<div class="vide">Pas encore de matière pour cette année.</div>'
       : `<div class="grille">${uesDeLAnnee(0, 0).map(carteMatiere).join("")}</div>`}`;
   zone.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
     etat.annee = Number(b.dataset.a); localStorage.setItem("coursAnnee", etat.annee); rendre();
