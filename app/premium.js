@@ -117,7 +117,7 @@ async function afficherOffres() {
       <div class="offre-nom">${OFFRES[cle].nom}</div>
       ${reduction ? `<div class="offre-prix"><s>${OFFRES[cle].prix}</s> ${((OFFRES[cle].centimes - reduction) / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}</div><div class="offre-parrain">−5 € grâce au parrainage${parr.parrain ? " de " + esc(parr.parrain) : ""}</div>` : `<div class="offre-prix">${OFFRES[cle].prix}</div>`}
       <div class="offre-dates">Accès jusqu'au <b>${dernierJour(o.fin)}</b></div>
-      ${cle === "annee" ? '<div class="offre-detail">Les deux semestres pour 39,99 € au lieu de 49,98 €.</div>' : jours < 45 ? `<div class="offre-detail attention">Il reste ${jours} jours sur ce semestre.</div>` : `<div class="offre-detail">Le semestre en cours, jusqu'aux partiels.</div>`}
+      ${cle === "annee" ? '<div class="offre-detail">Les deux semestres pour 39,99 € au lieu de 49,98 €.</div>' : `<div class="offre-detail">Le semestre en cours, jusqu'aux partiels.</div>`}
       <button class="bouton ${mis ? "" : "secondaire"}" data-formule="${cle}">Choisir ${OFFRES[cle].nom.toLowerCase()}</button>
     </div>`;
   zone.classList.toggle("une", !anneeUtile);
