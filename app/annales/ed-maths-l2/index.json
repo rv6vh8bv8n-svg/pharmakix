@@ -1,7 +1,7 @@
 {
  "titre": "ED MATHS",
  "ue": 24,
- "total": 29,
+ "total": 50,
  "sessions": [
   {
    "id": "ed-1",
@@ -18,7 +18,29 @@
   },
   {
    "id": "ed-2",
-   "titre": "ED 2 · Tests du khi-deux",
+   "titre": "ED 2 · Régression linéaire et test apparié",
+   "annee": 2026,
+   "questions": 6,
+   "disciplines": [
+    "Régression linéaire",
+    "Échantillons appariés"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "ed-3",
+   "titre": "ED 3 · Moyennes appariées et analyse de variance",
+   "annee": 2026,
+   "questions": 4,
+   "disciplines": [
+    "Échantillons appariés",
+    "Analyse de variance"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "ed-khi2",
+   "titre": "ED Test du khi-deux",
    "annee": 2026,
    "questions": 14,
    "disciplines": [
@@ -26,6 +48,30 @@
     "Conformité",
     "Homogénéité",
     "Ajustement à une loi"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "ed-5",
+   "titre": "ED 5 · Corrélation, régression et dosage",
+   "annee": 2026,
+   "questions": 5,
+   "disciplines": [
+    "Corrélation et régression",
+    "Régression linéaire"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "ed-6",
+   "titre": "ED 6 · Analyse de variance, proportion et essai de deux médicaments",
+   "annee": 2026,
+   "questions": 6,
+   "disciplines": [
+    "Analyse de variance",
+    "Échantillons appariés",
+    "Conformité d'une proportion",
+    "Tests multiples"
    ],
    "gratuit": false
   }
