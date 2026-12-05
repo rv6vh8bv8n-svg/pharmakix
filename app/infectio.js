@@ -140,18 +140,14 @@ async function infFicheVue(zone, id) {
       <button class="bouton petit ${fav ? "" : "secondaire"}" id="inf-fav">${fav ? "⭐ Dans mes favoris" : "☆ Ajouter aux favoris"}</button>
       <a class="bouton petit secondaire" href="#/revision/infectio/quisuisje">🕵️ Qui suis-je ?</a>
       ${comp.map((x) => `<a class="bouton petit secondaire" href="#/revision/infectio/comparer/${x.id}">⚖️ ${esc(x.titre.length > 28 ? x.titre.slice(0, 27) + "…" : x.titre)}</a>`).join("")}</div>
-    ${infBloc("👁️", "En un coup d'œil", `<div class="tableau-defile"><table class="md-table"><tbody>${Object.entries(f.traits).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${enLigne(v)}</td></tr>`).join("")}</tbody></table></div>`)}
-    <div class="grille-fiche">${f.sections.map((s) => infBloc("📘", esc(s.titre), md(s.lignes.map((l) => "- " + l).join("\n")))).join("")}</div>
-    <div class="grille-fiche">
-      ${infBloc("🎯", "À retenir pour l'examen", md(f.retenir.map((l) => "- " + l).join("\n")))}
-      ${infBloc("🚧", "Pièges et confusions", md(f.pieges.map((l) => "- " + l).join("\n")), "alerte")}</div>
+    <div class="inf-pdf" id="inf-pdf"><p class="petit-gris">Chargement de la fiche…</p></div>
     <div class="carte bloc-fiche" id="inf-entrainement"><h3>🏋️ S'entraîner sur cette fiche</h3><p class="petit-gris">Chargement des questions…</p></div>
-    ${infBloc("⚠️", "Ce qui manque ou reste à vérifier", md(f.incertain.map((l) => "- " + l).join("\n")), "alerte")}
     <div class="carte bloc-fiche"><h3>🔎 Sources et validation</h3><div class="md"><ul>${f.sources.map((s) => `<li>${esc(s)}</li>`).join("")}<li>Mise à jour : ${new Date(f.maj).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</li>
       <li>${f.validation === "a_valider" ? "Relecture scientifique par un enseignant ou un référentiel : <b>à faire</b>. Les recommandations thérapeutiques évoluent : vérifie toujours celles en vigueur." : "Relue et validée."}</li></ul></div>
       <button class="lien-bouton" id="inf-signaler">Signaler une erreur sur cette fiche</button></div>`;
   $("#inf-fav").addEventListener("click", () => { infBasculerFavori(id); infFicheVue(zone, id); });
   $("#inf-signaler").addEventListener("click", () => signaler({ enonce: `[Fiche infectiologie] ${f.nom}`, ue_id: f.cours[0]?.ue ?? null }, `Infectiologie · ${f.nom}`));
+  infPdf(f);
   infEntrainement(f);
 }
 
@@ -256,4 +252,41 @@ function infComparatifs(zone, id) {
     <div class="carte sans-pad liste-cours">${INF.comp.map((t, i) => `<a href="#/revision/infectio/comparer/${t.id}" data-lib="${estPremium() || i === 0 ? "" : "1"}"><span class="num" style="background:#0D7340">⚖️</span>
       <span style="flex:1;min-width:0"><div class="t">${esc(t.titre)}</div><div class="s">${esc(t.intro)}</div></span>${cadenas(estPremium() || i === 0)}</a>`).join("")}</div>`;
   zone.querySelectorAll('[data-lib="1"]').forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); paywall("Ce comparatif"); }));
+}
+
+/* ---------------------------------------------------------------- Fiche PDF : lecture seule, sans téléchargement */
+// Les pages sont des images dessinées dans l'appli, marquées au nom de l'étudiant (e-mail + date). Pas de lien de téléchargement,
+// clic droit et impression bloqués ; les pages des fiches Premium sont chiffrées et déchiffrées sur l'appareil de l'abonné.
+// Limite assumée : rien n'empêche une capture d'écran, d'où le filigrane qui identifie le compte.
+async function infImagePage(f, i) {
+  if (f.gratuit) return (await fetch(`infectio/pages/${f.id}/${i}.jpg`)).blob();
+  const enc = await (await fetch(`infectio/pages/${f.id}/${i}.json`)).json();
+  return new Blob([await dechiffrer(enc)], { type: "image/jpeg" });
+}
+async function infPdf(f) {
+  const boite = $("#inf-pdf");
+  if (!boite) return;
+  const mail = etat.session?.user?.email || "PharmaKix";
+  const jour = new Date().toLocaleDateString("fr-FR");
+  boite.oncontextmenu = (e) => e.preventDefault();
+  boite.ondragstart = (e) => e.preventDefault();
+  boite.innerHTML = "";
+  try {
+    for (let i = 1; i <= (f.pages || 1); i++) {
+      const img = await createImageBitmap(await infImagePage(f, i));
+      if (!boite.isConnected) return;
+      const cv = document.createElement("canvas");
+      cv.width = img.width; cv.height = img.height; cv.className = "inf-page";
+      const g = cv.getContext("2d");
+      g.drawImage(img, 0, 0);
+      g.save(); g.globalAlpha = 0.11; g.fillStyle = "#1B2430"; g.font = `bold ${Math.round(img.width / 38)}px sans-serif`; g.textAlign = "center";
+      g.translate(img.width / 2, img.height / 2); g.rotate(-Math.PI / 6);
+      for (let y = -img.height; y <= img.height; y += img.height / 5) g.fillText(`${mail} · ${jour}`, 0, y);
+      g.restore();
+      boite.appendChild(cv);
+    }
+    boite.insertAdjacentHTML("beforeend", '<p class="petit-gris">Fiche en lecture seule, réservée à ton compte. Merci de ne pas la diffuser.</p>');
+  } catch (e) {
+    boite.innerHTML = `<p class="petit-gris">${e.message === "premium" ? "Cette fiche est réservée aux abonnés Premium." : "Fiche indisponible pour le moment (connexion ?)."}</p>`;
+  }
 }

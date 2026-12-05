@@ -47,7 +47,8 @@
    "partielle": false,
    "resume": "Cocci à Gram positif en amas, seul staphylocoque β-hémolytique ; porteurs nasaux fréquents, intoxication alimentaire rapide, SARM par PLP modifiée.",
    "maj": "2026-12-05",
-   "maladies": "Intoxication alimentaire, surinfection (grippe), endocardite"
+   "maladies": "Intoxication alimentaire, surinfection (grippe), endocardite",
+   "pages": 2
   },
   {
    "id": "escherichia-coli",
@@ -72,7 +73,8 @@
    "partielle": false,
    "resume": "Entérobactérie responsable des infections urinaires, des méningites néonatales (K1) et de diarrhées par six pathovars, dont ECEH et le SHU.",
    "maj": "2026-12-05",
-   "maladies": "Infections urinaires, bactériémies, méningite néonatale, diarrhées, SHU"
+   "maladies": "Infections urinaires, bactériémies, méningite néonatale, diarrhées, SHU",
+   "pages": 2
   },
   {
    "id": "salmonella",
@@ -97,7 +99,8 @@
    "partielle": false,
    "resume": "Bacille à Gram négatif lactose négatif : gastro-entérites (Enteritidis, œufs mal cuits) et fièvres typhoïde et paratyphoïde (Typhi, Paratyphi).",
    "maj": "2026-12-05",
-   "maladies": "Gastro-entérite, fièvres typhoïde et paratyphoïde"
+   "maladies": "Gastro-entérite, fièvres typhoïde et paratyphoïde",
+   "pages": 2
   },
   {
    "id": "mycobacterium-tuberculosis",
@@ -121,7 +124,8 @@
    "partielle": false,
    "resume": "Bacille de Koch, transmis par inhalation ; diagnostic par Ziehl-Neelsen et culture lente ; maladie à déclaration obligatoire avec isolement.",
    "maj": "2026-12-05",
-   "maladies": "Tuberculose pulmonaire (cavernes), formes latentes"
+   "maladies": "Tuberculose pulmonaire (cavernes), formes latentes",
+   "pages": 2
   },
   {
    "id": "helicobacter-pylori",
@@ -142,7 +146,8 @@
    "partielle": false,
    "resume": "Bacille spiralé micro-aérophile de l'estomac, uréase positif ; gastrite chronique, ulcère, cancer gastrique ; traitement : IPP et antibiotiques 10 à 14 jours.",
    "maj": "2026-12-05",
-   "maladies": "Gastrite chronique, ulcère, cancer gastrique, MALT"
+   "maladies": "Gastrite chronique, ulcère, cancer gastrique, MALT",
+   "pages": 2
   },
   {
    "id": "clostridioides-difficile",
@@ -163,7 +168,8 @@
    "partielle": false,
    "resume": "Bacille sporulé anaérobie : diarrhées post-antibiotiques et colites pseudomembraneuses ; toxines A et B ; spores résistantes aux solutions hydro-alcooliques.",
    "maj": "2026-12-05",
-   "maladies": "Diarrhée post-antibiotique, colite pseudomembraneuse"
+   "maladies": "Diarrhée post-antibiotique, colite pseudomembraneuse",
+   "pages": 2
   },
   {
    "id": "plasmodium",
@@ -187,7 +193,8 @@
    "partielle": true,
    "resume": "Protozoaire transmis par l'anophèle femelle ; schizogonie hépatique puis sanguine chez l'homme ; accès pernicieux à P. falciparum.",
    "maj": "2026-12-05",
-   "maladies": "Paludisme simple, accès pernicieux (neuropaludisme)"
+   "maladies": "Paludisme simple, accès pernicieux (neuropaludisme)",
+   "pages": 2
   },
   {
    "id": "toxoplasma-gondii",
@@ -208,7 +215,8 @@
    "partielle": false,
    "resume": "Protozoaire intracellulaire dont le chat est l'hôte définitif ; danger de la toxoplasmose congénitale et de la réactivation chez l'immunodéprimé.",
    "maj": "2026-12-05",
-   "maladies": "Toxoplasmose congénitale, cérébrale et oculaire (immunodéprimé)"
+   "maladies": "Toxoplasmose congénitale, cérébrale et oculaire (immunodéprimé)",
+   "pages": 2
   },
   {
    "id": "candida-albicans",
@@ -231,7 +239,8 @@
    "partielle": false,
    "resume": "Levure commensale devenue pathogène sur terrain favorisant : candidoses vulvo-vaginales, buccales, œsophagiennes et profondes ; biofilm sur cathéter.",
    "maj": "2026-12-05",
-   "maladies": "Candidoses vulvo-vaginales, buccales, œsophagiennes, profondes"
+   "maladies": "Candidoses vulvo-vaginales, buccales, œsophagiennes, profondes",
+   "pages": 2
   },
   {
    "id": "aspergillus-fumigatus",
@@ -254,7 +263,8 @@
    "partielle": false,
    "resume": "Moisissure inhalée : colonisation banale, mais aspergilloses allergiques (ABPA, asthme, alvéolite) ou invasive (API) chez le neutropénique.",
    "maj": "2026-12-05",
-   "maladies": "API, ABPA, asthme aspergillaire, alvéolite allergique, balle fongique"
+   "maladies": "API, ABPA, asthme aspergillaire, alvéolite allergique, balle fongique",
+   "pages": 2
   },
   {
    "id": "virus-hepatite-b",
@@ -277,7 +287,8 @@
    "partielle": false,
    "resume": "Virus enveloppé à ADN très infectieux (100 fois le VIH) ; chronicité de 90 % chez le nouveau-né ; pas de guérison au stade chronique ; vaccin obligatoire chez le nouveau-né.",
    "maj": "2026-12-05",
-   "maladies": "Hépatite aiguë, chronique, fulminante"
+   "maladies": "Hépatite aiguë, chronique, fulminante",
+   "pages": 2
   },
   {
    "id": "vih",
@@ -301,7 +312,8 @@
    "partielle": false,
    "resume": "Rétrovirus à ARN rétro-transcrit puis intégré dans les lymphocytes T CD4+ : réservoir viral ; traitement antirétroviral qui rend la charge virale indétectable.",
    "maj": "2026-12-05",
-   "maladies": "Infection par le VIH, sida"
+   "maladies": "Infection par le VIH, sida",
+   "pages": 2
   },
   {
    "id": "virus-influenza",
@@ -325,7 +337,8 @@
    "partielle": false,
    "resume": "Virus à ARN enveloppé : hémagglutinine et neuraminidase, sauts antigéniques par réassortiment, vaccin annuel à 60 à 70 % d'efficacité.",
    "maj": "2026-12-05",
-   "maladies": "Grippe saisonnière, surinfections bactériennes"
+   "maladies": "Grippe saisonnière, surinfections bactériennes",
+   "pages": 2
   }
  ]
 }

@@ -727,3 +727,8 @@ body.doc-ouvert { overflow: hidden; }
 .comp-ligne .comp-t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
 .comp-ligne .comp-barre { height: 10px; border-radius: 99px; background: var(--trait); overflow: hidden; margin: 6px 0 2px; }
 .comp-ligne .comp-barre span { display: block; height: 100%; border-radius: 99px; }
+
+/* Fiches d'infectiologie en lecture seule */
+.inf-pdf { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 18px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.inf-page { width: 100%; max-width: 820px; height: auto; border-radius: 6px; box-shadow: 0 2px 14px rgba(0,0,0,.18); background: #fff; pointer-events: none; }
+@media print { .inf-pdf { display: none !important; } }
