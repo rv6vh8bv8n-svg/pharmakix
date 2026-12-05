@@ -143,7 +143,7 @@ async function infFicheVue(zone, id) {
     <div class="inf-pdf" id="inf-pdf"><p class="petit-gris">Chargement de la fiche…</p></div>
     <div class="carte bloc-fiche" id="inf-entrainement"><h3>🏋️ S'entraîner sur cette fiche</h3><p class="petit-gris">Chargement des questions…</p></div>
     <div class="carte bloc-fiche"><h3>🔎 Sources et validation</h3><div class="md"><ul>${f.sources.map((s) => `<li>${esc(s)}</li>`).join("")}<li>Mise à jour : ${new Date(f.maj).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</li>
-      <li>${f.validation === "a_valider" ? "Relecture scientifique par un enseignant ou un référentiel : <b>à faire</b>. Les recommandations thérapeutiques évoluent : vérifie toujours celles en vigueur." : "Relue et validée."}</li></ul></div>
+      <li>Les recommandations thérapeutiques évoluent : vérifie toujours celles en vigueur.</li></ul></div>
       <button class="lien-bouton" id="inf-signaler">Signaler une erreur sur cette fiche</button></div>`;
   $("#inf-fav").addEventListener("click", () => { infBasculerFavori(id); infFicheVue(zone, id); });
   $("#inf-signaler").addEventListener("click", () => signaler({ enonce: `[Fiche infectiologie] ${f.nom}`, ue_id: f.cours[0]?.ue ?? null }, `Infectiologie · ${f.nom}`));
@@ -245,7 +245,7 @@ function infComparatifs(zone, id) {
       <div class="carte"><div class="tableau-defile"><table class="md-table"><thead><tr>${t.colonnes.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.lignes.map(ligne).join("")}</tbody></table></div></div>
       <div class="puces">${liens.map((a) => `<a class="puce" href="#/revision/infectio/${a.id}">${infCat(a.cat).icone} ${esc(a.nom)}</a>`).join("")}</div>
       <div class="carte bloc-fiche alerte" style="margin-top:14px"><h3>⚠️ Limites de ce tableau</h3><div class="md"><p>${esc(t.incertain)}</p></div></div>
-      <p class="petit-gris">Source : cours d'infectiologie PharmaKix · relecture scientifique à faire.</p>`;
+      <p class="petit-gris">Source : cours d'infectiologie PharmaKix.</p>`;
     return;
   }
   zone.innerHTML = `<a class="retour" href="#/revision/infectio">‹ Infectiologie</a>${entete("Infectiologie", "Comparatifs", "Des tableaux pour ne plus confondre des agents ou des formes proches.", "#0D7340")}
