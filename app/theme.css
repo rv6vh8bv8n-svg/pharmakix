@@ -718,3 +718,12 @@ body.doc-ouvert { overflow: hidden; }
 .ann-tab th { background: color-mix(in srgb, var(--c, #1C8FA6) 12%, var(--carte)); font-weight: 650; }
 .ann-tab td:first-child, .ann-tab th:first-child { text-align: left; font-weight: 600; }
 .ann sub { font-size: .72em; }
+
+/* Cas pratiques réussis à 100 % : la tuile passe au vert */
+.tuile.complet { background: color-mix(in srgb, #0D7340 14%, var(--carte)); border-color: #0D7340; }
+.tuile.complet .tuile-ic { background: #0D7340; color: #fff; }
+.dictee-saisie { width: 100%; box-sizing: border-box; font-size: 20px; padding: 14px; text-align: center; border-radius: 12px; border: 1.5px solid var(--trait); background: var(--carte); color: var(--encre); }
+.comp-ligne { margin: 0 0 14px; }
+.comp-ligne .comp-t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.comp-ligne .comp-barre { height: 10px; border-radius: 99px; background: var(--trait); overflow: hidden; margin: 6px 0 2px; }
+.comp-ligne .comp-barre span { display: block; height: 100%; border-radius: 99px; }

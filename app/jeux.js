@@ -126,7 +126,7 @@ async function vueCasPratiques(zone, route) {
   const [nom, ic, coul] = type === "ordonnance" ? ["Analyse d'ordonnances", "📋", "#5856D6"] : ["Cas de comptoir", "💬", "#30B0C7"];
   zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${entete("Comptoir", `${ic} ${nom}`, `${cas.length} cas · ${Object.keys(faits).filter((k) => cas.some((c) => c.id === k)).length} faits`, coul)}
     ${themes.map((t) => `${titreSection(esc(t), "•", coul)}<div class="tuiles">${cas.filter((c) => c.theme === t).map((c) =>
-      tuile({ href: `#/quiz/cas/${type}/${encodeURIComponent(c.id)}`, titre: esc(c.titre), detail: faits[c.id] != null ? `Fait · ${faits[c.id]} %` : (c.gratuit ? "Gratuit" : "À faire"), icone: faits[c.id] != null ? "✅" : ic, couleur: coul, libre: c.gratuit || estPremium() })).join("")}</div>`).join("")}`;
+      tuile({ href: `#/quiz/cas/${type}/${encodeURIComponent(c.id)}`, titre: esc(c.titre), detail: faits[c.id] === 100 ? "Réussi · 100 %" : faits[c.id] != null ? `Fait · ${faits[c.id]} %` : (c.gratuit ? "Gratuit" : "À faire"), icone: faits[c.id] != null ? "✅" : ic, couleur: coul, libre: c.gratuit || estPremium(), classe: faits[c.id] === 100 ? "complet" : "" })).join("")}</div>`).join("")}`;
   zone.querySelectorAll(".tuile").forEach((a) => { if (a.querySelector(".cadenas")) a.addEventListener("click", (e) => { e.preventDefault(); paywall("Ce cas pratique"); }); });
 }
 
@@ -144,11 +144,11 @@ function jouerCas(c) {
       <ol>${(k.ordonnance.lignes || []).map((l, i) => `<li data-l="${i}">${esc(l)}</li>`).join("")}</ol>${k.ordonnance.mentions ? `<small>${esc(k.ordonnance.mentions)}</small>` : ""}</div>` : ""}`;
   const affiche = () => {
     if (e >= etapes.length) {
-      const pct = etapes.length ? Math.round((justes / etapes.length) * 100) : 100;
+      const pct = !etapes.length || justes >= etapes.length - 1e-9 ? 100 : Math.min(99, Math.round((justes / etapes.length) * 100));
       const faits = JSON.parse(localStorage.getItem("casFaits") || "{}");
-      faits[c.id] = pct; localStorage.setItem("casFaits", JSON.stringify(faits));
+      faits[c.id] = Math.max(faits[c.id] ?? 0, pct); localStorage.setItem("casFaits", JSON.stringify(faits));
       couche.innerHTML = `<div class="plein" style="--teinte:${coul}"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>${esc(c.titre)}</b></div>
-        <div class="plein-corps"><div class="resultat"><div class="score">${justes}/${etapes.length}</div><h2>${pct >= 80 ? "Bravo, réflexes de pro !" : "Bien travaillé"}</h2></div>
+        <div class="plein-corps"><div class="resultat"><div class="score">${Math.round(justes * 10) / 10}/${etapes.length}</div><h2>${pct === 100 ? "Sans faute, la tuile passe au vert !" : pct >= 80 ? "Bravo, réflexes de pro !" : "Bien travaillé"}</h2></div>
         ${k.a_retenir?.length ? `<div class="carte a-retenir"><h3>📌 À retenir</h3><ul>${k.a_retenir.map((x) => `<li>${enLigne(x)}</li>`).join("")}</ul></div>` : ""}
         <div class="actions-serie" style="justify-content:center"><button class="bouton petit" id="x2" style="background:${coul}">Terminer</button></div></div></div>`;
       $("#x").onclick = fermer; $("#x2").onclick = fermer;
@@ -172,7 +172,7 @@ function jouerCas(c) {
           if (valide) cls = bonnes.has(i) ? "juste" : choix.has(i) ? "faux" : "";
           return `<button data-k="${i}" class="${cls}" ${valide ? "disabled" : ""}><span class="lettre">${lignes ? i + 1 : "ABCDEFGH"[place]}</span><span>${esc(o)}</span></button>`;
         }).join("")}</div>
-        ${valide ? `<div class="correction ${s_ok() ? "ok" : "ko"}"><b>${s_ok() ? "Bonne réponse ✓" : "Pas tout à fait"}</b>${et.explication ? `<div>${esc(et.explication)}</div>` : ""}</div>` : ""}
+        ${valide ? `<div class="correction ${s_ok() ? "ok" : "ko"}"><b>${s_ok() ? "Bonne réponse ✓" : pts() > 0 ? `Presque : ${Math.round(pts() * 100)} % des points` : "Pas tout à fait"}</b>${et.explication ? `<div>${esc(et.explication)}</div>` : ""}</div>` : ""}
         <div class="actions-serie">${valide ? `<button class="bouton" id="suivant" style="background:${coul}">${e + 1 < etapes.length ? "Étape suivante" : "Voir le bilan"}</button>`
           : `<button class="bouton" id="valider" style="background:${coul}" ${choix.size || (lignes && !bonnes.size) ? "" : "disabled"}>Valider</button>`}</div></div></div>`;
     $("#x").onclick = () => { if (confirm("Quitter ce cas ?")) fermer(); };
@@ -181,9 +181,11 @@ function jouerCas(c) {
       if (bonnes.size > 1 || lignes) choix.has(n) ? choix.delete(n) : choix.add(n); else choix = new Set([n]);
       affiche();
     }));
-    $("#valider")?.addEventListener("click", () => { valide = true; if (s_ok()) justes++; affiche(); });
+    $("#valider")?.addEventListener("click", () => { valide = true; justes += pts(); affiche(); });
     $("#suivant")?.addEventListener("click", () => { e++; choix = new Set(); valide = false; ordre = null; affiche(); couche.querySelector(".plein").scrollTop = 0; });
     function s_ok() { return choix.size === bonnes.size && [...choix].every((x) => bonnes.has(x)); }
+    // Points partiels : chaque bonne réponse cochée rapporte, chaque mauvaise en retire
+    function pts() { if (!bonnes.size) return choix.size ? 0 : 1; const b = [...choix].filter((x) => bonnes.has(x)).length, m = choix.size - b; return Math.max(0, (b - m) / bonnes.size); }
   };
   affiche();
 }
@@ -237,6 +239,128 @@ async function vuePrinceps(zone) {
       return qMed(m, `Quel nom commercial correspond à ${m.nom} ?`, opts.map((x) => x.noms_commerciaux[0]), opts.indexOf(m), `${m.nom} : ${m.noms_commerciaux.join(", ")}.`);
     });
     lancerSerie({ titre: "Princeps ↔ DCI", questions: qs, couleur: "#AF52DE", onReponse: noterMedicament });
+  });
+}
+
+/* ---------------------------------------------------------------- Dictée de DCI */
+const normDci = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+function distanceTexte(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// DCI acceptées : le nom sans sa précision (« crème », « collyre »…) et un éventuel synonyme entre parenthèses
+function reponsesDci(m) {
+  const base = m.nom.replace(/\s*\([^)]*\)/g, "").trim();
+  const syn = [...m.nom.matchAll(/\(([^)]*)\)/g)].map((x) => x[1]).filter((x) => !/crème|pommade|collyre|patch|implant|voie|gel|spray|inhal|injectable|sirop|oral|cutan|local/i.test(x));
+  return [base, ...syn];
+}
+// 1 = exact, 0,5 = une petite faute d'orthographe, 0 = faux
+function noterSaisie(saisie, acceptees) {
+  const n = normDci(saisie);
+  if (!n) return 0;
+  let meilleur = 0;
+  for (const a of acceptees.map(normDci)) {
+    if (n === a) return 1;
+    const tol = a.length >= 10 ? 2 : a.length >= 6 ? 1 : 0;
+    if (tol && distanceTexte(n, a) <= tol) meilleur = 0.5;
+  }
+  return meilleur;
+}
+async function vueDictee(zone) {
+  const rec = JSON.parse(localStorage.getItem("dicteeStats") || '{"points":0,"total":0}');
+  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${carteMode({ titre: "Dictée de DCI", detail: "Écris la DCI à partir du nom commercial, et inversement : aucun choix proposé, comme sur une vraie ordonnance. Une petite faute d'orthographe vaut la moitié des points. 10 questions.", icone: "✍️", couleur: "#AF52DE", mode: "dictee", record: rec.total ? `${Math.round((rec.points / rec.total) * 100)} % de réussite au total` : "" })}`;
+  $("#jouer").addEventListener("click", async () => {
+    if (!gratuitDispo("dictee")) return paywall("Une nouvelle série");
+    const meds = (await chargerMedicaments()).filter((m) => m.noms_commerciaux?.length && !/[+\/]/.test(m.nom) && m.nom.length <= 30);
+    if (meds.length < 10) return toast("Pas assez de médicaments disponibles.");
+    consommerGratuit("dictee");
+    const qs = melanger(meds).slice(0, 10).map((m, i) => i % 2 === 0
+      ? { m, sens: "dci", enonce: m.noms_commerciaux[0], consigne: "Quelle est la DCI ?", acceptees: reponsesDci(m), affiche: reponsesDci(m)[0] }
+      : { m, sens: "princeps", enonce: reponsesDci(m)[0], consigne: "Donne un nom commercial", acceptees: m.noms_commerciaux, affiche: m.noms_commerciaux.join(", ") });
+    jouerDictee(qs);
+  });
+}
+function jouerDictee(qs) {
+  const couche = $("#couche"), coul = "#AF52DE";
+  document.body.style.overflow = "hidden";
+  let i = 0, points = 0, valide = false, indice = false, note = 0, saisie = "";
+  const rates = [];
+  const fermer = () => { couche.innerHTML = ""; document.body.style.overflow = ""; location.hash = "#/quiz/dictee"; };
+  const affiche = () => {
+    if (i >= qs.length) {
+      const st = JSON.parse(localStorage.getItem("dicteeStats") || '{"points":0,"total":0}');
+      st.points += points; st.total += qs.length; localStorage.setItem("dicteeStats", JSON.stringify(st));
+      const pct = Math.round((points / qs.length) * 100);
+      couche.innerHTML = `<div class="plein" style="--teinte:${coul}"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>Dictée de DCI</b></div>
+        <div class="plein-corps"><div class="resultat"><div class="score">${Math.round(points * 10) / 10}/${qs.length}</div><h2>${pct === 100 ? "Sans faute !" : pct >= 70 ? "Beau réflexe" : "À retravailler"}</h2></div>
+        ${rates.length ? `<div class="carte a-retenir"><h3>À revoir</h3><ul>${rates.map((r) => `<li><b>${esc(r.enonce)}</b> → ${esc(r.affiche)}</li>`).join("")}</ul></div>` : ""}
+        <div class="actions-serie" style="justify-content:center"><button class="bouton petit" id="x2" style="background:${coul}">Terminer</button></div></div></div>`;
+      $("#x").onclick = fermer; $("#x2").onclick = fermer;
+      return;
+    }
+    const q = qs[i];
+    const aide = indice ? `${esc(q.affiche.slice(0, 1))}… (${q.affiche.split(",")[0].length} lettres)` : "";
+    couche.innerHTML = `<div class="plein" style="--teinte:${coul}">
+      <div class="plein-entete"><button class="bouton discret" id="x">✕</button><div class="prog"><span style="width:${(i / qs.length) * 100}%"></span></div><b>${i + 1}/${qs.length}</b></div>
+      <div class="plein-corps"><span class="etiquette" style="background:color-mix(in srgb, ${coul} 15%, transparent);color:${coul}">${q.sens === "dci" ? "Nom commercial → DCI" : "DCI → nom commercial"}</span>
+        <h2 style="margin:10px 0 4px">${esc(q.enonce)}</h2><p class="petit-gris" style="margin:0 0 14px">${q.consigne}</p>
+        <input id="dic" class="dictee-saisie" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Écris ta réponse" value="${esc(saisie)}" ${valide ? "disabled" : ""}>
+        ${indice && !valide ? `<p class="petit-gris" style="text-align:center;margin-top:8px">Indice : ${aide}</p>` : ""}
+        ${valide ? `<div class="correction ${note === 1 ? "ok" : "ko"}" style="margin-top:12px"><b>${note === 1 ? "Exact ✓" : note > 0 ? "Presque, attention à l'orthographe" : "Pas tout à fait"}</b><div>Réponse : ${esc(q.affiche)}</div></div>` : ""}
+        <div class="actions-serie">${valide ? `<button class="bouton" id="suivant" style="background:${coul}">${i + 1 < qs.length ? "Suivant" : "Voir le bilan"}</button>`
+          : `<button class="bouton secondaire" id="indice" ${indice ? "disabled" : ""}>Indice (moitié des points)</button><button class="bouton" id="valider" style="background:${coul}">Valider</button>`}</div></div></div>`;
+    $("#x").onclick = () => { if (confirm("Quitter cette série ?")) fermer(); };
+    const champ = $("#dic");
+    if (!valide) champ.focus();
+    champ.addEventListener("input", () => { saisie = champ.value; });
+    champ.addEventListener("keydown", (e) => { if (e.key === "Enter") (valide ? $("#suivant") : $("#valider"))?.click(); });
+    $("#indice")?.addEventListener("click", () => { saisie = champ.value; indice = true; affiche(); });
+    $("#valider")?.addEventListener("click", () => {
+      saisie = champ.value;
+      if (!normDci(saisie)) { champ.focus(); return; }
+      note = noterSaisie(saisie, q.acceptees);
+      points += note * (indice ? 0.5 : 1);
+      if (note < 1) { rates.push(q); if (note === 0) noterMedicament({ med: q.m.nom }, false); }
+      valide = true; affiche();
+    });
+    $("#suivant")?.addEventListener("click", () => { i++; valide = false; indice = false; note = 0; saisie = ""; affiche(); couche.querySelector(".plein").scrollTop = 0; });
+  };
+  affiche();
+}
+
+/* ---------------------------------------------------------------- Profil de compétences */
+async function vueCompetences(zone) {
+  zone.innerHTML = '<a class="retour" href="#/quiz">‹ Quiz</a><div class="vide">Chargement…</div>';
+  const cas = await contenu("cas", tout("cas_pratiques", "*", "ordre"));
+  const faits = JSON.parse(localStorage.getItem("casFaits") || "{}");
+  const dic = JSON.parse(localStorage.getItem("dicteeStats") || '{"points":0,"total":0}');
+  const groupes = {};
+  cas.forEach((c) => { const k = `${c.type}|${c.theme}`; (groupes[k] ||= { type: c.type, theme: c.theme, cas: [] }).cas.push(c); });
+  const lignes = Object.values(groupes).map((g) => {
+    const f = g.cas.filter((c) => faits[c.id] != null);
+    return { ...g, faits: f.length, moy: f.length ? Math.round(f.reduce((t, c) => t + faits[c.id], 0) / f.length) : null };
+  });
+  const commence = lignes.filter((l) => l.moy != null).sort((a, b) => a.moy - b.moy);
+  const adecouvrir = lignes.filter((l) => l.moy == null);
+  const couleur = (v) => (v >= 80 ? "#0D7340" : v >= 50 ? "#FF9500" : "#E5484D");
+  const ligne = (nom, v, sous) => `<div class="comp-ligne"><div class="comp-t"><b>${esc(nom)}</b><span>${v != null ? v + " %" : "–"}</span></div>
+    <div class="comp-barre"><span style="width:${v ?? 0}%;background:${couleur(v ?? 0)}"></span></div><small class="gris">${sous}</small></div>`;
+  const nomType = (t) => (t === "ordonnance" ? "Ordonnance" : "Comptoir");
+  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${entete("Comptoir", "🧭 Mon profil de compétences", "Ta moyenne par thème sur les ordonnances et les cas de comptoir.", "#0D7340")}
+    ${commence.length || dic.total ? "" : '<div class="carte vide">Fais quelques cas pratiques pour voir ton profil apparaître.</div>'}
+    ${commence.length ? `<div class="carte"><h3 style="margin-top:0">Du plus faible au plus solide</h3>${commence.map((l) => ligne(`${l.theme} · ${nomType(l.type)}`, l.moy, `${l.faits} / ${l.cas.length} cas faits`)).join("")}</div>` : ""}
+    ${dic.total ? `<div class="carte">${ligne("Dictée de DCI", Math.round((dic.points / dic.total) * 100), `${dic.total} noms écrits`)}</div>` : ""}
+    ${adecouvrir.length ? `<div class="carte"><h3 style="margin-top:0">À découvrir</h3><p class="gris" style="margin:0">${adecouvrir.map((l) => `${esc(l.theme)} (${nomType(l.type)})`).join(" · ")}</p></div>` : ""}
+    ${commence.some((l) => l.moy < 100) ? '<div class="actions-serie" style="justify-content:center"><button class="bouton" id="refaire" style="background:#0D7340">Refaire mes points faibles</button></div>' : ""}`;
+  $("#refaire")?.addEventListener("click", () => {
+    for (const l of commence.filter((x) => x.moy < 100)) {
+      const dispo = l.cas.filter((c) => (c.gratuit || estPremium()) && faits[c.id] !== 100);
+      if (dispo.length) { const c = dispo.sort((a, b) => (faits[a.id] ?? -1) - (faits[b.id] ?? -1))[0]; location.hash = `#/quiz/cas/${c.type}/${encodeURIComponent(c.id)}`; return; }
+    }
+    toast("Aucun cas à refaire dans ton accès actuel.");
   });
 }
 

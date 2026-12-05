@@ -147,8 +147,8 @@ function brancherCoquille() {
 }
 
 /* Composants communs */
-const tuile = ({ href, id, titre, detail, icone, couleur, libre = true }) =>
-  `<${href ? `a href="${href}"` : `button type="button" ${id ? `id="${id}"` : ""}`} class="tuile" style="--c:${couleur}">
+const tuile = ({ href, id, titre, detail, icone, couleur, libre = true, classe = "" }) =>
+  `<${href ? `a href="${href}"` : `button type="button" ${id ? `id="${id}"` : ""}`} class="tuile ${classe}" style="--c:${couleur}">
     <span class="tuile-ic">${icone}</span><span class="tuile-txt"><b>${titre}</b><small>${detail}</small></span>${cadenas(libre)}</${href ? "a" : "button"}>`;
 const titreSection = (texte, icone, couleur = "var(--accent-txt)") => `<h2 class="section-titre" style="--c:${couleur}"><span>${icone}</span>${texte}</h2>`;
 const entete = (sur, titre, texte = "", couleur) => `<div class="entete-page"><div class="sur" ${couleur ? `style="color:${couleur}"` : ""}>${sur}</div><h1>${titre}</h1>${texte ? `<p>${texte}</p>` : ""}</div>`;
@@ -356,7 +356,7 @@ function fenetreReglagesAncrage(apres) {
 
 /* ---------------------------------------------------------------- Quiz */
 function vueQuiz(zone, route) {
-  const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, duels: vueDuels, amis: vueAmis, groupes: vueGroupes,
+  const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, dictee: vueDictee, competences: vueCompetences, duels: vueDuels, amis: vueAmis, groupes: vueGroupes,
     officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen, ligue: vueLigue, tp: vueTP };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   zone.innerHTML = `${entete("Quiz", "S'entraîner", "Des séries rapides pour ancrer tes connaissances.")}
@@ -371,6 +371,7 @@ function vueQuiz(zone, route) {
     <div class="tuiles">
       ${tuile({ href: "#/quiz/cas/ordonnance", titre: "Analyse d'ordonnances", detail: "Repère ce qui pose problème", icone: "📋", couleur: "#5856D6" })}
       ${tuile({ href: "#/quiz/cas/comptoir", titre: "Cas de comptoir", detail: "Conseiller, orienter", icone: "💬", couleur: "#30B0C7" })}
+      ${tuile({ href: "#/quiz/competences", titre: "Mon profil de compétences", detail: "Tes points forts et tes points faibles", icone: "🧭", couleur: "#0D7340" })}
     </div>
     ${titreSection("Officine", "🏥", "#D9404D")}
     <div class="tuiles">${Object.entries(MODES).map(([k, m]) => tuile({ href: `#/quiz/officine/${k}`, titre: m.titre, detail: m.accroche, icone: m.icone, couleur: m.couleur })).join("")}</div>
@@ -378,6 +379,7 @@ function vueQuiz(zone, route) {
     <div class="tuiles">
       ${tuile({ href: "#/quiz/medicaments", titre: "Trouver…", detail: "Classe, indication, mécanisme", icone: "🔎", couleur: "#0D7340" })}
       ${tuile({ href: "#/quiz/princeps", titre: "Princeps ↔ DCI", detail: "Doliprane → paracétamol", icone: "🔁", couleur: "#AF52DE" })}
+      ${tuile({ href: "#/quiz/dictee", titre: "Dictée de DCI", detail: "Écris la DCI, sans choix proposé", icone: "✍️", couleur: "#AF52DE" })}
     </div>
     ${titreSection("Défis", "🏆", "#FF9500")}
     <div class="tuiles">
