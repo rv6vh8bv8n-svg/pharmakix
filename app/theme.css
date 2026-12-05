@@ -710,3 +710,11 @@ body.doc-ouvert { overflow: hidden; }
 .tp-piege-carte{margin-top:16px;padding:14px 18px}
 .tp-piege-carte p{margin:6px 0 0;color:var(--doux)}
 .ad-clic{cursor:pointer}.ad-clic:hover td,.ad-clic:focus td{background:rgba(14,159,91,.08)}
+
+/* Tableaux des corrections d'ED (contingence, effectifs théoriques) */
+.ann-tab { overflow-x: auto; margin: 8px 0 12px; -webkit-overflow-scrolling: touch; }
+.ann-tab table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
+.ann-tab th, .ann-tab td { border: 1px solid var(--trait); padding: 6px 10px; text-align: center; white-space: nowrap; }
+.ann-tab th { background: color-mix(in srgb, var(--c, #1C8FA6) 12%, var(--carte)); font-weight: 650; }
+.ann-tab td:first-child, .ann-tab th:first-child { text-align: left; font-weight: 600; }
+.ann sub { font-size: .72em; }

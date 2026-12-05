@@ -1,0 +1,33 @@
+{
+ "titre": "ED MATHS",
+ "ue": 24,
+ "total": 29,
+ "sessions": [
+  {
+   "id": "ed-1",
+   "titre": "ED 1 · Estimation, Fisher et Student",
+   "annee": 2026,
+   "questions": 15,
+   "disciplines": [
+    "Méthode",
+    "Estimation",
+    "Comparaison de deux échantillons",
+    "Conformité"
+   ],
+   "gratuit": true
+  },
+  {
+   "id": "ed-2",
+   "titre": "ED 2 · Tests du khi-deux",
+   "annee": 2026,
+   "questions": 14,
+   "disciplines": [
+    "Méthode",
+    "Conformité",
+    "Homogénéité",
+    "Ajustement à une loi"
+   ],
+   "gratuit": false
+  }
+ ]
+}

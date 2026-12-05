@@ -4,7 +4,10 @@
 "use strict";
 
 // Matières qui ont des annales corrigées : ue_id → dossier
-const ANNALES = { 900: "csp", 901: "csp-cas", 6: "infectio", 7: "cardio", 8: "biothera", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3" };
+const ANNALES = { 900: "csp", 901: "csp-cas", 6: "infectio", 7: "cardio", 8: "biothera", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3", 24: "ed-maths-l2" };
+// Matières dont la rubrique est un corrigé d'ED (travaux dirigés) et non des annales : mêmes fichiers, autres libellés
+const ED_UES = new Set([24]);
+const libSection = (ueId) => (ED_UES.has(ueId) ? "ED MATHS" : "Annales");
 
 // Chapitres d'une matière : regroupent les cours par thème, dans un ordre de révision logique
 const CHAPITRES = {
@@ -97,7 +100,7 @@ const nbVues = (sid) => Object.keys(vuesAnnales()).filter((k) => k.startsWith(si
 
 /* ---------------------------------------------------------------- Toutes les annales (onglet ordinateur / tablette) */
 async function vueToutesAnnales(zone) {
-  const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS).map(ueParId).filter(Boolean);
+  const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS && !ED_UES.has(id)).map(ueParId).filter(Boolean);
   const infos = await Promise.all(ues.map((u) => indexAnnales(ANNALES[u.id]).catch(() => null)));
   const annees = [...new Set(ues.map((u) => u.annee))].sort((a, b) => (a === etat.annee ? -1 : b === etat.annee ? 1 : a - b));
   // Le CSP court sur toute l'année : il apparaît au semestre 1 et au semestre 2
@@ -125,6 +128,21 @@ async function vueAnnales(zone, ueId, route) {
   zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a><div class="vide">Chargement des annales…</div>`;
   let I;
   try { I = await indexAnnales(dossier); } catch { zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a><div class="carte vide">Annales indisponibles${horsLigne.actif ? " hors ligne" : ""}.</div>`; return; }
+  if (ED_UES.has(ueId)) {
+    zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a>
+    ${entete(esc(u.nom), "ED MATHS", "Corrections détaillées des travaux dirigés de statistiques", t)}
+    <div class="carte ann-mode"><b>Comment s'en servir</b><p>Cherche l'exercice avant de regarder : pose les hypothèses, fais les calculs, puis ouvre la correction pour comparer chaque étape. Les corrections sont rédigées par PharmaKix à partir de la méthode du cours : vérifie-les avec tes cours.</p></div>
+    <div class="ann-sessions">${I.sessions.map((s) => {
+      const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
+      const verrou = !s.gratuit && !etat.premium;
+      return `<a class="carte ann-session" href="#/cours/${ueId}/annales/${s.id}" style="--c:${t}">
+        <span class="ann-session-t"><b>${esc(s.titre)}</b>${s.gratuit && !etat.premium ? '<span class="etiquette">Gratuit</span>' : verrou ? '<span class="etiquette premium">Premium</span>' : ""}</span>
+        <small>${s.questions} points corrigés · ${s.disciplines.map(esc).join(", ")}</small>
+        <span class="barre-prog"><span style="width:${pct}%;background:${t}"></span></span>
+        <small class="gris">${vu ? `${vu} / ${s.questions} corrections lues` : "Pas encore commencé"}</small></a>`;
+    }).join("")}</div>`;
+    return;
+  }
   const annees = [...new Set(I.sessions.map((s) => s.annee))];
   const qcm = (COURS_ANNALES[ueId] || []).map((o) => etat.resumes.find((r) => r.ue_id === ueId && r.cours_ordre === o)).filter(Boolean);
   zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a>
@@ -232,7 +250,7 @@ async function vueDocumentAnnale(zone, u, dossier) {
 /* ---------------------------------------------------------------- Une session */
 async function vueSessionAnnale(zone, u, dossier, sid) {
   const t = teinte(u);
-  const retour = u.id === UE_CSP_COURS ? `<a class="retour" href="#/cours/${u.id}">‹ ${esc(u.nom)}</a>` : `<a class="retour" href="#/cours/${u.id}/annales">‹ Annales</a>`;
+  const retour = u.id === UE_CSP_COURS ? `<a class="retour" href="#/cours/${u.id}">‹ ${esc(u.nom)}</a>` : `<a class="retour" href="#/cours/${u.id}/annales">‹ ${libSection(u.id)}</a>`;
   zone.innerHTML = `${retour}<div class="vide">Chargement…</div>`;
   let I, S, html;
   try {
@@ -240,11 +258,11 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
     S = I.sessions.find((s) => s.id === sid);
     if (!S) throw new Error("introuvable");
     if (!S.gratuit && !etat.premium) {
-      zone.innerHTML = `${retour}${entete(`${u.id === UE_CSP_COURS ? "Cours" : "Annales"} · ${esc(u.nom)}`, esc(S.titre), `${S.questions} questions corrigées`, t)}
-        <div class="carte lanceur-reglages verrouille" style="text-align:center"><span class="gros-cadenas">🔒</span><h3>Session Premium</h3>
-        <p class="gris">La session de ${esc(I.sessions.find((s) => s.gratuit)?.titre || "découverte")} est offerte. Toutes les autres annales corrigées sont incluses dans Premium.</p>
+      zone.innerHTML = `${retour}${entete(`${u.id === UE_CSP_COURS ? "Cours" : libSection(u.id)} · ${esc(u.nom)}`, esc(S.titre), `${S.questions} points corrigés`, t)}
+        <div class="carte lanceur-reglages verrouille" style="text-align:center"><span class="gros-cadenas">🔒</span><h3>${ED_UES.has(u.id) ? "ED Premium" : "Session Premium"}</h3>
+        <p class="gris">${esc(I.sessions.find((s) => s.gratuit)?.titre || "La première session")} est offerte. ${ED_UES.has(u.id) ? "Les autres corrections d'ED" : "Toutes les autres annales corrigées"} sont incluses dans Premium.</p>
         <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`;
-      $("#pw").addEventListener("click", () => paywall("Les annales corrigées"));
+      $("#pw").addEventListener("click", () => paywall(ED_UES.has(u.id) ? "Les corrections d'ED" : "Les annales corrigées"));
       return;
     }
     const f = await (await fetch(`annales/${dossier}/${sid}.json`)).json();
@@ -254,8 +272,9 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
     return;
   }
   const idx = I.sessions.findIndex((s) => s.id === sid);
-  const prec = I.sessions[idx + 1], suiv = I.sessions[idx - 1];
-  zone.innerHTML = `${retour}${entete(`${u.id === UE_CSP_COURS ? "Cours" : "Annales"} · ${esc(u.nom)}`, esc(S.titre), `${S.questions} questions · ${S.disciplines.map(esc).join(", ")}`, t)}
+  const ed = ED_UES.has(u.id);   // ED : ordre naturel (ED 1, ED 2) ; annales : de la plus récente à la plus ancienne
+  const prec = ed ? I.sessions[idx - 1] : I.sessions[idx + 1], suiv = ed ? I.sessions[idx + 1] : I.sessions[idx - 1];
+  zone.innerHTML = `${retour}${entete(`${u.id === UE_CSP_COURS ? "Cours" : libSection(u.id)} · ${esc(u.nom)}`, esc(S.titre), `${S.questions} ${ed ? "points corrigés" : "questions"} · ${S.disciplines.map(esc).join(", ")}`, t)}
     <div class="ann-barre"><span id="ann-compte"></span><button class="bouton secondaire petit" id="ann-tout">Tout afficher</button></div>
     <div class="ann" style="--c:${t}">${html}</div>
     <div class="ann-nav">${prec ? `<a class="bouton secondaire" href="#/cours/${u.id}/annales/${prec.id}">‹ ${esc(prec.titre)}</a>` : "<span></span>"}
@@ -352,11 +371,11 @@ function vueMatiere(zone, ueId, classement) {
 
   zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a>
     <div class="entete-page"><div class="sur" style="color:${t}">${u.annee}<sup>e</sup> année · Semestre ${u.semestre}</div><h1>${esc(u.nom)}</h1>
-      <p>${cours.length} cours · ${total} questions${aAnnales ? " · annales corrigées" : ""} · ${pctMatiere} % fait</p></div>
+      <p>${cours.length} cours · ${total} questions${aAnnales ? (ED_UES.has(ueId) ? " · ED MATHS corrigés" : " · annales corrigées") : ""} · ${pctMatiere} % fait</p></div>
     <div class="parcours">
       ${etape(1, "📖", "Apprendre", `${cours.length} cours, fiches et flashcards`, 'href="#" data-va="m-apprendre"')}
       ${etape(2, "🎯", "S'entraîner", "Séries de questions sur toute la matière", 'href="#" data-va="m-entrainer"')}
-      ${aAnnales ? etape(3, "📝", "Annales", "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
+      ${aAnnales ? (ED_UES.has(ueId) ? etape(3, "📐", "ED MATHS", "Les ED de maths, corrigés pas à pas", `href="#/cours/${ueId}/annales"`) : etape(3, "📝", "Annales", "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`)) : ""}
       ${etape(aAnnales ? 4 : 3, "🏆", "Se mesurer", "Examen blanc et classement", 'href="#" data-va="m-mesurer"')}
       ${ueId === 14 && tpPourMoi() ? etape(aAnnales ? 5 : 4, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
     </div>
@@ -373,9 +392,9 @@ function vueMatiere(zone, ueId, classement) {
       <a class="carte outil" href="#/revision/erreurs"><span class="ic">↩︎</span><span><h3>Mes erreurs</h3><p>Reprendre les questions ratées</p></span></a>
     </div>
 
-    ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">3</span>Annales corrigées</h2>
-    <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">📝</span>
-      <span><b>Les sujets d'examen, corrigés</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
+    ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">3</span>${ED_UES.has(ueId) ? "ED MATHS" : "Annales corrigées"}</h2>
+    <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">${ED_UES.has(ueId) ? "📐" : "📝"}</span>
+      <span><b>${ED_UES.has(ueId) ? "Les ED de maths, corrigés pas à pas" : "Les sujets d'examen, corrigés"}</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
 
     <h2 class="m-titre" id="m-mesurer"><span style="background:${t}">${aAnnales ? 4 : 3}</span>Se mesurer</h2>
     <div class="outils">
@@ -398,7 +417,7 @@ function vueMatiere(zone, ueId, classement) {
   if (aAnnales) indexAnnales(ANNALES[ueId]).then((I) => {
     const a = [...new Set(I.sessions.map((s) => s.annee))];
     const info = $("#m-ann-info");
-    if (info) info.textContent = `${I.sessions.length} sessions · ${I.total} questions · ${a.at(-1)} à ${a[0]}`;
+    if (info) info.textContent = ED_UES.has(ueId) ? `${I.sessions.length} ED · ${I.total} points corrigés · méthode, calculs et conclusion` : `${I.sessions.length} sessions · ${I.total} questions · ${a.at(-1)} à ${a[0]}`;
   }).catch(() => {});
   // Supports PDF de la matière (cours_pdf)
   sb.from("cours_pdf").select("id,titre,description,chemin,pages,premium").eq("ue_id", ueId).order("ordre").then(({ data }) => {
