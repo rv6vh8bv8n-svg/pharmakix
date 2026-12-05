@@ -3,11 +3,11 @@
    - Les fichiers de l'appli sont gardés dès l'installation : PharmaKix s'ouvre même sans réseau.
    - Les appels à Supabase et à Stripe ne sont jamais mis en cache (les données hors ligne sont gérées par l'appli).
    - Notifications : affichage et ouverture de la bonne page. */
-const CACHE = "pharmakix-v27";
+const CACHE = "pharmakix-v28";
 const COQUILLE = [
   "./", "index.html", "app.css", "theme.css", "manifest.webmanifest",
   "icones.js", "app.js", "vues.js", "contenu.js", "social.js", "horsligne.js", "officine.js", "extras.js", "premium.js",
-  "agenda.js", "parrainage.js", "visite.js", "admin.js", "installer.js", "ligue.js", "notifications.js", "discussions.js", "duelresultat.js", "defipopup.js", "annales.js", "tp.js", "tpendo.js", "jeux.js",
+  "agenda.js", "parrainage.js", "visite.js", "admin.js", "installer.js", "ligue.js", "notifications.js", "discussions.js", "duelresultat.js", "defipopup.js", "annales.js", "tp.js", "tpendo.js", "jeux.js", "infectio.js", "infectio/index.json", "infectio/comparatifs.json", "infectio/fiches/aspergillus-fumigatus.json", "infectio/fiches/candida-albicans.json", "infectio/fiches/clostridioides-difficile.json", "infectio/fiches/escherichia-coli.json", "infectio/fiches/helicobacter-pylori.json", "infectio/fiches/mycobacterium-tuberculosis.json", "infectio/fiches/plasmodium.json", "infectio/fiches/salmonella.json", "infectio/fiches/staphylococcus-aureus.json", "infectio/fiches/toxoplasma-gondii.json", "infectio/fiches/vih.json", "infectio/fiches/virus-hepatite-b.json", "infectio/fiches/virus-influenza.json",
   "../mesure.js", "../favicon.svg", "../polices/archivo.css", "../polices/Archivo-Regular.woff2", "../polices/Archivo-Medium.woff2",
   "../polices/Archivo-SemiBold.woff2", "../polices/Archivo-Bold.woff2", "../polices/Archivo-ExtraBold.woff2", "../polices/Archivo-Black.woff2",
   "../polices/ArchivoCondensed-Black.woff2", "../icones/icone-192.png"

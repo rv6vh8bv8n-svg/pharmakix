@@ -1,0 +1,109 @@
+{
+ "id": "salmonella",
+ "nom": "Salmonella",
+ "alias": [
+  "salmonelle",
+  "salmonellose",
+  "typhoïde",
+  "Typhi",
+  "Enteritidis",
+  "TIAC"
+ ],
+ "cat": "bacteries",
+ "sous": "Entérobactéries (bacilles à Gram négatif)",
+ "famille": "Enterobacteriaceae",
+ "genre": "Salmonella",
+ "annees": [
+  3,
+  4
+ ],
+ "gratuit": false,
+ "partielle": false,
+ "resume": "Bacille à Gram négatif lactose négatif : gastro-entérites (Enteritidis, œufs mal cuits) et fièvres typhoïde et paratyphoïde (Typhi, Paratyphi).",
+ "traits": {
+  "Type": "Bacille à Gram négatif, mobile, lactose négatif",
+  "Réservoir / source": "Animaux (gastro-entérites) ; Homme (Typhi)",
+  "Transmission": "Aliments contaminés (œufs mal cuits), eau",
+  "Maladies": "Gastro-entérite, fièvres typhoïde et paratyphoïde",
+  "Diagnostic": "Culture sur milieu ordinaire ; lactose négatif",
+  "Traitement / prévention": "Hygiène, dépistage des porteurs ; vaccin typhoïde non obligatoire"
+ },
+ "indices": [
+  "Bacille à Gram négatif très mobile, sans spore ni capsule, lactose négatif",
+  "Gastro-entérite après des œufs mal cuits, incubation de 10 à 48 heures",
+  "Antigène Vi : fièvres typhoïde et paratyphoïde"
+ ],
+ "sections": [
+  {
+   "titre": "Identification",
+   "lignes": [
+    "Deux espèces : *S. bongori* et *S. enterica* ; cette dernière a 6 sous-espèces, dont **enterica**, principalement pathogène pour l'homme.",
+    "**S. Typhi** (uniquement chez l'Homme) et **S. Paratyphi** (quasi exclusivement) : fièvres typhoïde et paratyphoïde.",
+    "**S. Enteritidis, S. Typhimurium, S. Choleraesuis** : parasites des animaux, responsables de gastro-entérites."
+   ]
+  },
+  {
+   "titre": "Morphologie et microbiologie",
+   "lignes": [
+    "Bacille à Gram négatif **très mobile**, sans spore ni capsule.",
+    "Culture facile sur milieu ordinaire ; particularité : **lactose négatif**.",
+    "Parasite du tube digestif de l'Homme, mais ne fait **pas** partie de la flore intestinale."
+   ]
+  },
+  {
+   "titre": "Transmission et épidémiologie",
+   "lignes": [
+    "Sources : eau, œufs, produits laitiers, viande, fruits de mer. En France, les **œufs mal cuits** sont le risque principal.",
+    "La fièvre typhoïde diminue en France (contrôle de l'eau potable) ; les TIAC augmentent (multiplication des plats préparés)."
+   ]
+  },
+  {
+   "titre": "Physiopathologie",
+   "lignes": [
+    "Endotoxines : le **LPS**, poison électif du système sympathique ; le lipide A provoque la libération de cytokines responsables du choc septique.",
+    "Antigène **Vi** chez S. Typhi et S. Paratyphi."
+   ]
+  },
+  {
+   "titre": "Clinique",
+   "lignes": [
+    "**Gastro-entérite** par aliments contaminés ; souche la plus impliquée : S. Enteritidis. **Incubation de 10 à 48 h**, plus lente que *S. aureus*. Symptômes au maximum 3 jours."
+   ]
+  },
+  {
+   "titre": "Prévention",
+   "lignes": [
+    "Hygiène générale, isolement des malades, désinfection, **dépistage des porteurs** (notamment en restauration), contrôle alimentaire.",
+    "Il existe une vaccination contre la fièvre typhoïde, **non obligatoire**."
+   ]
+  }
+ ],
+ "retenir": [
+  "Lactose négatif, très mobile.",
+  "Œufs mal cuits : risque principal en France.",
+  "Incubation 10 à 48 h.",
+  "Vi = Typhi et Paratyphi."
+ ],
+ "pieges": [
+  "Incubation de *Salmonella* (10 à 48 h) vs *S. aureus* (2 à 4 h).",
+  "Les salmonelles ne font pas partie de la flore intestinale.",
+  "Typhi : uniquement chez l'Homme ; Enteritidis et Typhimurium : réservoir animal."
+ ],
+ "incertain": [
+  "Diagnostic biologique détaillé et traitement antibiotique : non couverts par les corrigés utilisés, à compléter avec le cours."
+ ],
+ "cours": [
+  {
+   "ue": 6,
+   "ordre": 14,
+   "titre": "Diarrhées infectieuses : E. coli et Salmonella",
+   "entier": false
+  }
+ ],
+ "mots": "salmonell|typhi|paratyphi|Enteritidis",
+ "sources": [
+  "Cours d'infectiologie PharmaKix (UE Infectiologie, 3e et 4e année) : corrigés détaillés des QCM"
+ ],
+ "maj": "2026-12-05",
+ "validation": "a_valider"
+}

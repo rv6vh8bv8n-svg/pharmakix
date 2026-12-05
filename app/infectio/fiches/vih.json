@@ -1,0 +1,121 @@
+{
+ "id": "vih",
+ "nom": "Virus de l'immunodéficience humaine (VIH)",
+ "alias": [
+  "VIH-1",
+  "VIH-2",
+  "HIV",
+  "sida",
+  "rétrovirus",
+  "antirétroviraux"
+ ],
+ "cat": "virus",
+ "sous": "Rétrovirus (virus à ARN)",
+ "famille": "Retroviridae",
+ "genre": "Lentivirus",
+ "annees": [
+  4
+ ],
+ "gratuit": false,
+ "partielle": false,
+ "resume": "Rétrovirus à ARN rétro-transcrit puis intégré dans les lymphocytes T CD4+ : réservoir viral ; traitement antirétroviral qui rend la charge virale indétectable.",
+ "traits": {
+  "Type": "Rétrovirus enveloppé à ARN (génome diploïde)",
+  "Réservoir / source": "ADN intégré dans les lymphocytes T CD4+",
+  "Transmission": "Sexuelle, sanguine, mère-enfant",
+  "Maladies": "Infection par le VIH, sida",
+  "Diagnostic": "ELISA puis test de confirmation ; PCR",
+  "Traitement / prévention": "Antirétroviraux (virostatiques) ; charge virale indétectable"
+ },
+ "indices": [
+  "Génome ARN diploïde de 10 000 nucléotides, rétro-transcrit en ADN intégré",
+  "Charge virale indétectable : pas de transmission",
+  "Détection du génome par PCR plus précoce que celle de la protéine p24"
+ ],
+ "sections": [
+  {
+   "titre": "Virologie",
+   "lignes": [
+    "Particule d'environ **100 nm** ; génome de 10 000 nucléotides codant 10 gènes ; **génome diploïde** (deux copies d'ARN) ; capside de forme non conventionnelle (décrite comme trapézoïdale dans le cours).",
+    "L'ARN est rétro-transcrit par la **transcriptase inverse** en ADN, puis **intégré** au génome de la cellule hôte.",
+    "**VIH-1** : responsable de la pandémie. **VIH-2** : surtout en Afrique subsaharienne et de l'Ouest ; environ 1 % des infections en France."
+   ]
+  },
+  {
+   "titre": "Variabilité et résistances",
+   "lignes": [
+    "La transcriptase inverse commet environ **une erreur par cycle de réplication** : génération spontanée de mutants, dont certains ont une sensibilité diminuée aux traitements."
+   ]
+  },
+  {
+   "titre": "Réservoirs",
+   "lignes": [
+    "Sous forme d'**ADN intégré dans les lymphocytes T CD4+**, le virus est à l'abri : aucun antirétroviral n'est virucide (ce sont des **virostatiques**).",
+    "Notion de sanctuaires anatomiques : génital, système nerveux central, intestinal."
+   ]
+  },
+  {
+   "titre": "Transmission",
+   "lignes": [
+    "Sexuelle (beaucoup plus fréquente au niveau anal), sanguine (devenue rare en France grâce aux seringues disponibles), **mère-enfant** : surtout pendant l'accouchement ; avec une charge virale indétectable, il n'y a pas de transmission."
+   ]
+  },
+  {
+   "titre": "Diagnostic",
+   "lignes": [
+    "Dépistage par **ELISA**, obligatoire, toujours suivi d'un deuxième prélèvement et d'un test de confirmation.",
+    "**PCR** du génome : plus précoce que la détection de p24 (amplification) ; utile en cas de contamination très récente et pour le suivi de la charge virale.",
+    "Enfant né de mère séropositive : PCR dans la 1re semaine, puis aux 1er, 3e et 6e mois ; AZT préventif."
+   ]
+  },
+  {
+   "titre": "Traitement",
+   "lignes": [
+    "Objectifs primaires : bloquer la réplication et l'infection de nouvelles cellules. Secondaires : remonter les CD4 (≥ 500/mm³), réduire l'activation immunitaire et le réservoir.",
+    "**Succès virologique** (charge virale indétectable) plus fréquent que le **succès immunologique** (remontée des CD4).",
+    "France : environ 100 000 personnes suivies, 90 % sous antirétroviral avec une charge virale indétectable."
+   ]
+  },
+  {
+   "titre": "Épidémiologie en France",
+   "lignes": [
+    "La séropositivité fait l'objet d'une **déclaration obligatoire** anonymisée."
+   ]
+  }
+ ],
+ "retenir": [
+  "Rétro-transcription puis intégration : réservoir CD4.",
+  "Virostatiques, non virucides.",
+  "ELISA + confirmation.",
+  "Indétectable = non transmissible."
+ ],
+ "pieges": [
+  "La PCR détecte le génome avant l'antigène p24.",
+  "Succès virologique ≠ succès immunologique.",
+  "« Indétectable » ne veut pas dire « nulle »."
+ ],
+ "incertain": [
+  "Classes d'antirétroviraux (INTI, INNTI, IP, etc.) et stratégies thérapeutiques : détaillées dans d'autres cours, à ajouter.",
+  "Prévention (PrEP, PEP) : non reprise ici."
+ ],
+ "cours": [
+  {
+   "ue": 6,
+   "ordre": 31,
+   "titre": "IST : le VIH",
+   "entier": true
+  },
+  {
+   "ue": 6,
+   "ordre": 33,
+   "titre": "VIH : traitement et prévention",
+   "entier": true
+  }
+ ],
+ "mots": "VIH|rétro|antirétroviral|p24|CD4",
+ "sources": [
+  "Cours d'infectiologie PharmaKix (UE Infectiologie, 3e et 4e année) : corrigés détaillés des QCM"
+ ],
+ "maj": "2026-12-05",
+ "validation": "a_valider"
+}

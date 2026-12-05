@@ -1,0 +1,331 @@
+{
+ "maj": "2026-12-05",
+ "categories": [
+  {
+   "id": "bacteries",
+   "nom": "Bactéries",
+   "icone": "🦠",
+   "couleur": "#D9404D"
+  },
+  {
+   "id": "virus",
+   "nom": "Virus",
+   "icone": "🧬",
+   "couleur": "#1D7AF2"
+  },
+  {
+   "id": "parasites",
+   "nom": "Parasites",
+   "icone": "🪱",
+   "couleur": "#7A5AF8"
+  },
+  {
+   "id": "champignons",
+   "nom": "Champignons",
+   "icone": "🍄",
+   "couleur": "#2E9E6B"
+  }
+ ],
+ "agents": [
+  {
+   "id": "staphylococcus-aureus",
+   "nom": "Staphylococcus aureus",
+   "alias": [
+    "staphylocoque doré",
+    "S. aureus",
+    "SARM",
+    "staph"
+   ],
+   "cat": "bacteries",
+   "sous": "Cocci à Gram positif",
+   "famille": "Staphylococcaceae",
+   "genre": "Staphylococcus",
+   "annees": [
+    3
+   ],
+   "gratuit": true,
+   "partielle": false,
+   "resume": "Cocci à Gram positif en amas, seul staphylocoque β-hémolytique ; porteurs nasaux fréquents, intoxication alimentaire rapide, SARM par PLP modifiée.",
+   "maj": "2026-12-05",
+   "maladies": "Intoxication alimentaire, surinfection (grippe), endocardite"
+  },
+  {
+   "id": "escherichia-coli",
+   "nom": "Escherichia coli",
+   "alias": [
+    "E. coli",
+    "colibacille",
+    "ECEH",
+    "EHEC",
+    "ECEP",
+    "ECET"
+   ],
+   "cat": "bacteries",
+   "sous": "Entérobactéries (bacilles à Gram négatif)",
+   "famille": "Enterobacteriaceae",
+   "genre": "Escherichia",
+   "annees": [
+    3,
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Entérobactérie responsable des infections urinaires, des méningites néonatales (K1) et de diarrhées par six pathovars, dont ECEH et le SHU.",
+   "maj": "2026-12-05",
+   "maladies": "Infections urinaires, bactériémies, méningite néonatale, diarrhées, SHU"
+  },
+  {
+   "id": "salmonella",
+   "nom": "Salmonella",
+   "alias": [
+    "salmonelle",
+    "salmonellose",
+    "typhoïde",
+    "Typhi",
+    "Enteritidis",
+    "TIAC"
+   ],
+   "cat": "bacteries",
+   "sous": "Entérobactéries (bacilles à Gram négatif)",
+   "famille": "Enterobacteriaceae",
+   "genre": "Salmonella",
+   "annees": [
+    3,
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Bacille à Gram négatif lactose négatif : gastro-entérites (Enteritidis, œufs mal cuits) et fièvres typhoïde et paratyphoïde (Typhi, Paratyphi).",
+   "maj": "2026-12-05",
+   "maladies": "Gastro-entérite, fièvres typhoïde et paratyphoïde"
+  },
+  {
+   "id": "mycobacterium-tuberculosis",
+   "nom": "Mycobacterium tuberculosis",
+   "alias": [
+    "bacille de Koch",
+    "BK",
+    "tuberculose",
+    "BAAR",
+    "complexe tuberculosis"
+   ],
+   "cat": "bacteries",
+   "sous": "Mycobactéries",
+   "famille": "Mycobacteriaceae",
+   "genre": "Mycobacterium",
+   "annees": [
+    3,
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Bacille de Koch, transmis par inhalation ; diagnostic par Ziehl-Neelsen et culture lente ; maladie à déclaration obligatoire avec isolement.",
+   "maj": "2026-12-05",
+   "maladies": "Tuberculose pulmonaire (cavernes), formes latentes"
+  },
+  {
+   "id": "helicobacter-pylori",
+   "nom": "Helicobacter pylori",
+   "alias": [
+    "H. pylori",
+    "ulcère gastroduodénal",
+    "gastrite"
+   ],
+   "cat": "bacteries",
+   "sous": "Bacilles à Gram négatif spiralés",
+   "famille": "Helicobacteraceae",
+   "genre": "Helicobacter",
+   "annees": [
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Bacille spiralé micro-aérophile de l'estomac, uréase positif ; gastrite chronique, ulcère, cancer gastrique ; traitement : IPP et antibiotiques 10 à 14 jours.",
+   "maj": "2026-12-05",
+   "maladies": "Gastrite chronique, ulcère, cancer gastrique, MALT"
+  },
+  {
+   "id": "clostridioides-difficile",
+   "nom": "Clostridioides difficile",
+   "alias": [
+    "C. difficile",
+    "colite pseudomembraneuse",
+    "clone 027"
+   ],
+   "cat": "bacteries",
+   "sous": "Bacilles à Gram positif anaérobies sporulés",
+   "famille": "Peptostreptococcaceae",
+   "genre": "Clostridioides",
+   "annees": [
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Bacille sporulé anaérobie : diarrhées post-antibiotiques et colites pseudomembraneuses ; toxines A et B ; spores résistantes aux solutions hydro-alcooliques.",
+   "maj": "2026-12-05",
+   "maladies": "Diarrhée post-antibiotique, colite pseudomembraneuse"
+  },
+  {
+   "id": "plasmodium",
+   "nom": "Plasmodium",
+   "alias": [
+    "paludisme",
+    "malaria",
+    "P. falciparum",
+    "falciparum",
+    "anophèle",
+    "P. knowlesi"
+   ],
+   "cat": "parasites",
+   "sous": "Protozoaires (apicomplexés)",
+   "famille": "Apicomplexa",
+   "genre": "Plasmodium",
+   "annees": [
+    3
+   ],
+   "gratuit": false,
+   "partielle": true,
+   "resume": "Protozoaire transmis par l'anophèle femelle ; schizogonie hépatique puis sanguine chez l'homme ; accès pernicieux à P. falciparum.",
+   "maj": "2026-12-05",
+   "maladies": "Paludisme simple, accès pernicieux (neuropaludisme)"
+  },
+  {
+   "id": "toxoplasma-gondii",
+   "nom": "Toxoplasma gondii",
+   "alias": [
+    "toxoplasmose",
+    "toxo",
+    "toxoplasme"
+   ],
+   "cat": "parasites",
+   "sous": "Protozoaires (apicomplexés)",
+   "famille": "Apicomplexa (coccidies)",
+   "genre": "Toxoplasma",
+   "annees": [
+    4
+   ],
+   "gratuit": true,
+   "partielle": false,
+   "resume": "Protozoaire intracellulaire dont le chat est l'hôte définitif ; danger de la toxoplasmose congénitale et de la réactivation chez l'immunodéprimé.",
+   "maj": "2026-12-05",
+   "maladies": "Toxoplasmose congénitale, cérébrale et oculaire (immunodéprimé)"
+  },
+  {
+   "id": "candida-albicans",
+   "nom": "Candida albicans",
+   "alias": [
+    "candidose",
+    "levure",
+    "muguet",
+    "candidose vaginale",
+    "Candida"
+   ],
+   "cat": "champignons",
+   "sous": "Levures",
+   "famille": "Levures (ascomycètes)",
+   "genre": "Candida",
+   "annees": [
+    3
+   ],
+   "gratuit": true,
+   "partielle": false,
+   "resume": "Levure commensale devenue pathogène sur terrain favorisant : candidoses vulvo-vaginales, buccales, œsophagiennes et profondes ; biofilm sur cathéter.",
+   "maj": "2026-12-05",
+   "maladies": "Candidoses vulvo-vaginales, buccales, œsophagiennes, profondes"
+  },
+  {
+   "id": "aspergillus-fumigatus",
+   "nom": "Aspergillus fumigatus",
+   "alias": [
+    "aspergillose",
+    "aspergillome",
+    "ABPA",
+    "API",
+    "Aspergillus"
+   ],
+   "cat": "champignons",
+   "sous": "Moisissures",
+   "famille": "Moisissure (Aspergillaceae)",
+   "genre": "Aspergillus",
+   "annees": [
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Moisissure inhalée : colonisation banale, mais aspergilloses allergiques (ABPA, asthme, alvéolite) ou invasive (API) chez le neutropénique.",
+   "maj": "2026-12-05",
+   "maladies": "API, ABPA, asthme aspergillaire, alvéolite allergique, balle fongique"
+  },
+  {
+   "id": "virus-hepatite-b",
+   "nom": "Virus de l'hépatite B (VHB)",
+   "alias": [
+    "VHB",
+    "HBV",
+    "hépatite B",
+    "Ag HBs",
+    "Hepadnaviridae"
+   ],
+   "cat": "virus",
+   "sous": "Virus à ADN",
+   "famille": "Hepadnaviridae",
+   "genre": "Orthohepadnavirus",
+   "annees": [
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Virus enveloppé à ADN très infectieux (100 fois le VIH) ; chronicité de 90 % chez le nouveau-né ; pas de guérison au stade chronique ; vaccin obligatoire chez le nouveau-né.",
+   "maj": "2026-12-05",
+   "maladies": "Hépatite aiguë, chronique, fulminante"
+  },
+  {
+   "id": "vih",
+   "nom": "Virus de l'immunodéficience humaine (VIH)",
+   "alias": [
+    "VIH-1",
+    "VIH-2",
+    "HIV",
+    "sida",
+    "rétrovirus",
+    "antirétroviraux"
+   ],
+   "cat": "virus",
+   "sous": "Rétrovirus (virus à ARN)",
+   "famille": "Retroviridae",
+   "genre": "Lentivirus",
+   "annees": [
+    4
+   ],
+   "gratuit": false,
+   "partielle": false,
+   "resume": "Rétrovirus à ARN rétro-transcrit puis intégré dans les lymphocytes T CD4+ : réservoir viral ; traitement antirétroviral qui rend la charge virale indétectable.",
+   "maj": "2026-12-05",
+   "maladies": "Infection par le VIH, sida"
+  },
+  {
+   "id": "virus-influenza",
+   "nom": "Virus Influenza (grippe)",
+   "alias": [
+    "grippe",
+    "influenza",
+    "H1N1",
+    "H3N2",
+    "grippe aviaire",
+    "oseltamivir"
+   ],
+   "cat": "virus",
+   "sous": "Virus respiratoires (virus à ARN)",
+   "famille": "Orthomyxoviridae",
+   "genre": "Influenzavirus",
+   "annees": [
+    4
+   ],
+   "gratuit": true,
+   "partielle": false,
+   "resume": "Virus à ARN enveloppé : hémagglutinine et neuraminidase, sauts antigéniques par réassortiment, vaccin annuel à 60 à 70 % d'efficacité.",
+   "maj": "2026-12-05",
+   "maladies": "Grippe saisonnière, surinfections bactériennes"
+  }
+ ]
+}

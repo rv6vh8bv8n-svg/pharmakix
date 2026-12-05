@@ -1,0 +1,116 @@
+{
+ "id": "plasmodium",
+ "nom": "Plasmodium",
+ "alias": [
+  "paludisme",
+  "malaria",
+  "P. falciparum",
+  "falciparum",
+  "anophèle",
+  "P. knowlesi"
+ ],
+ "cat": "parasites",
+ "sous": "Protozoaires (apicomplexés)",
+ "famille": "Apicomplexa",
+ "genre": "Plasmodium",
+ "annees": [
+  3
+ ],
+ "gratuit": false,
+ "partielle": true,
+ "resume": "Protozoaire transmis par l'anophèle femelle ; schizogonie hépatique puis sanguine chez l'homme ; accès pernicieux à P. falciparum.",
+ "traits": {
+  "Type": "Protozoaire intra-érythrocytaire (apicomplexé)",
+  "Réservoir / source": "Homme ; vecteur : anophèle femelle",
+  "Transmission": "Piqûre d'anophèle femelle",
+  "Maladies": "Paludisme simple, accès pernicieux (neuropaludisme)",
+  "Diagnostic": "Frottis sanguin (monotone ou panaché)",
+  "Traitement / prévention": "Schizonticides érythrocytaires ; chimioprophylaxie, protection contre les piqûres"
+ },
+ "indices": [
+  "Protozoaire dont la schizogonie est hépatique puis sanguine ; reproduction sexuée chez l'anophèle",
+  "Éclatement synchrone des hématies : pic de fièvre ; hémozoïne (pigment jaune-brun)",
+  "Coma, convulsions et troubles neurologiques chez un voyageur revenant de zone d'endémie"
+ ],
+ "sections": [
+  {
+   "titre": "Cycle et transmission",
+   "lignes": [
+    "L'**homme** héberge la schizogonie (hépatique puis sanguine). L'**anophèle femelle** est le **vecteur** : seules les femelles piquent (hématophages) ; elle héberge la reproduction sexuée et la sporogonie.",
+    "Au sens historique, l'hôte définitif est celui de la reproduction sexuée (le moustique) ; le cours désigne cependant l'homme comme hôte et le moustique comme vecteur.",
+    "*P. knowlesi*, d'origine simienne, est l'espèce humaine la plus récente.",
+    "Pas de transmission interhumaine en France métropolitaine."
+   ]
+  },
+  {
+   "titre": "Physiopathologie",
+   "lignes": [
+    "Le plasmodium pénètre dans le globule rouge ; il y détoxifie l'hème en **hémozoïne** (pigment jaune-brun).",
+    "Pic de fièvre : éclatement synchrone des hématies infectées."
+   ]
+  },
+  {
+   "titre": "Clinique",
+   "lignes": [
+    "Incubation silencieuse, puis phase d'invasion avec état d'embarras gastrique fébrile.",
+    "**Primo-invasion** : sujets neufs (en zone d'endémie, souvent les enfants).",
+    "**Accès pernicieux (neuropaludisme)** : coma, convulsions, troubles neurologiques. Un frottis panaché oriente vers l'accès pernicieux."
+   ]
+  },
+  {
+   "titre": "Traitement",
+   "lignes": [
+    "Base des traitements curatifs actuels : **schizonticides érythrocytaires d'action rapide**.",
+    "Paludisme grave : le traitement antiparasitaire ne suffit pas ; il est associé à une prise en charge de réanimation.",
+    "La résistance à la chloroquine est très répandue ; ce n'est pas *Plasmodium* mais le moustique qui devient résistant aux insecticides."
+   ]
+  },
+  {
+   "titre": "Prévention",
+   "lignes": [
+    "Trois axes : protection contre les piqûres, chimioprophylaxie, et diagnostic rapide avec traitement des cas.",
+    "Chimioprophylaxie : rythme **quotidien ou hebdomadaire** selon la molécule. Les recommandations aux voyageurs sont publiées chaque année."
+   ]
+  }
+ ],
+ "retenir": [
+  "Vecteur : anophèle **femelle**.",
+  "Schizogonie hépatique puis sanguine chez l'homme.",
+  "Hémozoïne = détoxification de l'hème.",
+  "Accès pernicieux : coma, convulsions."
+ ],
+ "pieges": [
+  "Distinguer la résistance de *Plasmodium* (médicaments) et celle du moustique (insecticides).",
+  "Hôte et vecteur : l'homme héberge la schizogonie, l'anophèle la reproduction sexuée."
+ ],
+ "incertain": [
+  "Fiche **partielle** : les corrigés utilisés sont courts. Espèces, durées d'incubation, formes cliniques par espèce, molécules et posologies sont à compléter avec le cours.",
+  "Le nombre d'espèces infectant l'homme n'est pas repris : à vérifier avec le cours."
+ ],
+ "cours": [
+  {
+   "ue": 14,
+   "ordre": 25,
+   "titre": "Le paludisme",
+   "entier": true
+  },
+  {
+   "ue": 14,
+   "ordre": 26,
+   "titre": "Les médicaments antipaludiques",
+   "entier": true
+  },
+  {
+   "ue": 14,
+   "ordre": 27,
+   "titre": "Prévention et traitement du paludisme",
+   "entier": true
+  }
+ ],
+ "mots": "plasmodium|paludisme|falciparum|anophèle|pernicieux|antipaludique",
+ "sources": [
+  "Cours d'infectiologie PharmaKix (UE Infectiologie, 3e et 4e année) : corrigés détaillés des QCM"
+ ],
+ "maj": "2026-12-05",
+ "validation": "a_valider"
+}

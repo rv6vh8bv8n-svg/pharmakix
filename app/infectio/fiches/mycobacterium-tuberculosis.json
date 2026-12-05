@@ -1,0 +1,135 @@
+{
+ "id": "mycobacterium-tuberculosis",
+ "nom": "Mycobacterium tuberculosis",
+ "alias": [
+  "bacille de Koch",
+  "BK",
+  "tuberculose",
+  "BAAR",
+  "complexe tuberculosis"
+ ],
+ "cat": "bacteries",
+ "sous": "Mycobactéries",
+ "famille": "Mycobacteriaceae",
+ "genre": "Mycobacterium",
+ "annees": [
+  3,
+  4
+ ],
+ "gratuit": false,
+ "partielle": false,
+ "resume": "Bacille de Koch, transmis par inhalation ; diagnostic par Ziehl-Neelsen et culture lente ; maladie à déclaration obligatoire avec isolement.",
+ "traits": {
+  "Type": "Mycobactérie (BAAR), croissance lente",
+  "Réservoir / source": "Homme ; 1/3 de la population mondiale infectée",
+  "Transmission": "Inhalation",
+  "Maladies": "Tuberculose pulmonaire (cavernes), formes latentes",
+  "Diagnostic": "Ziehl-Neelsen, culture Löwenstein-Jensen, PCR, test interféron γ",
+  "Traitement / prévention": "Quadrithérapie ; BCG (M. bovis) ; déclaration à l'ARS"
+ },
+ "indices": [
+  "BAAR : coloration de Ziehl-Neelsen, colonies en chou-fleur sur Löwenstein-Jensen",
+  "Toux avec hémoptysie, fièvre vespérale, sueurs nocturnes, amaigrissement depuis plus de 3 semaines",
+  "Maladie à déclaration obligatoire à l'ARS, avec isolement et prise en charge à 100 %"
+ ],
+ "sections": [
+  {
+   "titre": "Identification",
+   "lignes": [
+    "Complexe *tuberculosis* : *M. tuberculosis* (bacille de Koch), *M. bovis*, *M. africanum*.",
+    "Hors complexe : *M. leprae* (bacille de Hansen, lèpre) ; *M. avium* est une mycobactérie **atypique opportuniste** de l'immunodéprimé.",
+    "Le **BCG** est dérivé de *M. bovis*."
+   ]
+  },
+  {
+   "titre": "Microbiologie",
+   "lignes": [
+    "Temps de génération d'environ **20 heures** : il faut environ 40 jours pour obtenir une colonie à partir d'une seule bactérie.",
+    "Milieu de Löwenstein-Jensen : colonies **en chou-fleur** (verre brisé : *Legionella* ; œuf sur le plat : mycoplasmes).",
+    "Laboratoire de niveau **P3**. Le gène **ITS1** est spécifique de *M. tuberculosis* ; le 16S rRNA, commun à toutes les bactéries, ne donne l'espèce qu'après séquençage."
+   ]
+  },
+  {
+   "titre": "Épidémiologie",
+   "lignes": [
+    "Un tiers de la population mondiale est infecté, surtout dans les pays en développement.",
+    "Incidence mondiale stable (environ 130 pour 100 000) depuis 1997, notamment à cause des tuberculoses associées au sida.",
+    "Contextes évocateurs : immunodépression, âge > 75 ans, dénutrition, profession sanitaire et sociale, prison ou foyer, sujet contact, migration ou précarité."
+   ]
+  },
+  {
+   "titre": "Physiopathologie",
+   "lignes": [
+    "Contamination par **inhalation** ; un nombre extrêmement faible de bacilles atteint un lobe pulmonaire. Cette première infection (**chancre d'inoculation**) entraîne un afflux de monocytes et de macrophages."
+   ]
+  },
+  {
+   "titre": "Clinique",
+   "lignes": [
+    "Forme pulmonaire avec cavernes : toux avec hémoptysie, douleurs thoraciques, dyspnée, amaigrissement, **fièvre vespérale**, sueurs nocturnes, fatigue intense, sur plus de 3 semaines."
+   ]
+  },
+  {
+   "titre": "Diagnostic",
+   "lignes": [
+    "Suspicion : **examen direct avec coloration de Ziehl-Neelsen** (pas de Gram), en urgence, pour isoler, traiter et déclarer à l'ARS.",
+    "La présence de BAAR **ne permet pas d'affirmer** qu'il s'agit de *M. tuberculosis*.",
+    "Pour lever l'isolement : **3 examens** de crachats successifs négatifs.",
+    "Culture : environ 3 semaines en milieu solide, signal en 1 semaine en milieu liquide ; elle permet l'antibiogramme.",
+    "PCR et séquençage : très rapides, mais moins sensibles que la culture et sans colonie pour tester les antibiotiques.",
+    "**Tuberculose latente** : test à l'**interféron gamma**, méthode de référence, obligatoire avant une greffe."
+   ]
+  },
+  {
+   "titre": "Traitement",
+   "lignes": [
+    "Quadrithérapie au départ.",
+    "La rifampicine inhibe la transcription en bloquant l'ARN polymérase."
+   ]
+  },
+  {
+   "titre": "Prévention et prise en charge",
+   "lignes": [
+    "Maladie à **déclaration obligatoire** (ARS), isolement du patient, prise en charge à **100 %** par l'Assurance Maladie.",
+    "Le BCG (*M. bovis*) ne permet pas l'éradication, mais évite des complications chez le sujet vacciné qui contracte la maladie."
+   ]
+  }
+ ],
+ "retenir": [
+  "Ziehl-Neelsen (pas Gram) en urgence.",
+  "BAAR ≠ forcément *M. tuberculosis*.",
+  "3 crachats négatifs pour lever l'isolement.",
+  "Latente : test à l'interféron γ.",
+  "Déclaration obligatoire + 100 %."
+ ],
+ "pieges": [
+  "Piège classique : « BAAR = tuberculose ».",
+  "Distomatose pulmonaire : diagnostic différentiel important (voyageur d'Asie, toux, hémoptysies).",
+  "*M. leprae* et *M. avium* n'appartiennent pas au complexe tuberculosis."
+ ],
+ "incertain": [
+  "Le corrigé donne une définition de MDR et XDR peu précise (MDR : plus de trois traitements inefficaces ; XDR : aucun traitement) : vérifier avec les définitions du cours avant de les apprendre.",
+  "Mécanisme de l'éthambutol : la formulation du corrigé est à vérifier avec le cours ; il n'est pas repris ici.",
+  "Schéma thérapeutique détaillé (molécules, durées) : à compléter avec le cours « Les antituberculeux »."
+ ],
+ "cours": [
+  {
+   "ue": 6,
+   "ordre": 2,
+   "titre": "Les mycobactéries",
+   "entier": false
+  },
+  {
+   "ue": 6,
+   "ordre": 12,
+   "titre": "Les antituberculeux",
+   "entier": true
+  }
+ ],
+ "mots": "tubercul|BK\\b|BAAR|mycobact|BCG|Ziehl|MDR|XDR|rifampicine",
+ "sources": [
+  "Cours d'infectiologie PharmaKix (UE Infectiologie, 3e et 4e année) : corrigés détaillés des QCM"
+ ],
+ "maj": "2026-12-05",
+ "validation": "a_valider"
+}

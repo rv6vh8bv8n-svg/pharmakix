@@ -252,7 +252,7 @@ function vueCours(zone, route, params) {
 
 /* ---------------------------------------------------------------- Révision */
 async function vueRevision(zone, route) {
-  const sous = { erreurs: vueErreurs, medicaments: vueMedicaments, memos: vueMemos, schemas: vueSchemas, glossaire: vueGlossaire,
+  const sous = { erreurs: vueErreurs, infectio: vueInfectio, medicaments: vueMedicaments, memos: vueMemos, schemas: vueSchemas, glossaire: vueGlossaire,
     fiches: vueFichesPratiques, calculatrice: vueCalculatrice, notes: vueNotes,
     structures: vueStructures, voies: vueVoies };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
@@ -276,6 +276,7 @@ async function vueRevision(zone, route) {
     ${titreSection("Apprendre", "📖")}
     <div class="tuiles">
       ${tuile({ href: "#/revision/medicaments", titre: "Fiches médicaments", detail: "Mécanismes, posologies…", icone: "💊", couleur: "#0D7340" })}
+      ${tuile({ href: "#/revision/infectio", titre: "Infectiologie", detail: "Bactéries, virus, parasites, champignons", icone: "🦠", couleur: "#D9404D" })}
       ${tuile({ href: "#/revision/memos", titre: "Mémos", detail: "Astuces pour retenir", icone: "🧠", couleur: "#AF52DE" })}
       ${tuile({ href: "#/revision/schemas", titre: "Schémas et tableaux", detail: "Pour visualiser", icone: "📊", couleur: "#30B0C7" })}
       ${tuile({ href: "#/revision/structures", titre: "Structures chimiques", detail: "Reconnaître une molécule", icone: "⬡", couleur: "#5856D6" })}
