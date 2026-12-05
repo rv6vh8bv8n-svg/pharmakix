@@ -1,5 +1,5 @@
 /* PharmaKix web — parrainage : le filleul a 5 € de réduction sur son premier achat,
-   le parrain gagne 7 jours de Premium quand son filleul a répondu à 10 questions. */
+   le parrain gagne 7 jours de Premium quand son filleul prend un abonnement Premium. */
 "use strict";
 
 const lienParrainage = (code) => `https://pharmakix.fr/?p=${code}`;
@@ -31,7 +31,7 @@ async function vueParrainage(zone) {
     <div class="carte pa-heros">
       <div class="pa-offres">
         <div><span class="pa-sur">Ton ami</span><b>5 € de réduction</b><small>sur son premier achat Premium, en plus de ses 7 jours d'essai offerts</small></div>
-        <div><span class="pa-sur">Toi</span><b>7 jours de Premium</b><small>offerts dès qu'il a répondu à 10 questions</small></div>
+        <div><span class="pa-sur">Toi</span><b>7 jours de Premium</b><small>offerts dès que ton ami prend un abonnement Premium</small></div>
       </div>
       <label class="pa-lien"><span>Ton lien</span><input id="pa-lien" readonly value="${esc(lien)}"></label>
       <div class="pa-actions">
@@ -43,14 +43,14 @@ async function vueParrainage(zone) {
     </div>
     <div class="ad-tuiles pa-chiffres">
       ${tuileAdmin("Amis invités", String(p.filleuls), "inscrits avec ton lien")}
-      ${tuileAdmin("Parrainages validés", String(p.valides), "ont répondu à 10 questions")}
+      ${tuileAdmin("Parrainages validés", String(p.valides), "ont pris un abonnement")}
       ${tuileAdmin("Jours gagnés", String(p.jours_gagnes), p.bonus_fin ? `Premium offert jusqu'au ${new Date(new Date(p.bonus_fin).getTime() - 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : "7 jours par ami")}
     </div>
     ${titreSection("Comment ça marche", "")}
     <ol class="pa-etapes">
       <li><b>Partage ton lien</b> à tes amis de promo, sur ton groupe de classe ou en story.</li>
       <li><b>Ton ami crée son compte</b> avec ce lien : il a 7 jours d'essai, puis 5 € de réduction sur son premier achat Premium. Vous devenez amis dans PharmaKix.</li>
-      <li><b>Il répond à 10 questions</b> : tu gagnes 7 jours de Premium, qui s'ajoutent à la suite de ton essai ou de ton accès en cours.</li>
+      <li><b>Il prend un abonnement Premium</b> : tu gagnes 7 jours de Premium, qui s'ajoutent à la suite de ton essai ou de ton accès en cours.</li>
     </ol>
     <p class="petit-gris">Jusqu'à 20 parrainages récompensés par compte. Le lien fonctionne pour un nouveau compte, créé dans les 48 heures après l'arrivée sur le site. Détails dans les <a href="../conditions.html" target="_blank" rel="noopener">conditions générales</a>.</p>`;
   $("#pa-partager").onclick = () => { mesurer("partage", { parrainage: true }); partager(MESSAGE_PARRAINAGE, lien); };
@@ -59,5 +59,5 @@ async function vueParrainage(zone) {
 
 // Petit encart réutilisable (page Premium, amis…)
 function encartParrainage() {
-  return `<a class="carte pa-encart" href="#/profil/parrainage">${ic("cadeau")}<span class="txt"><b>Invite un ami, gagne 7 jours de Premium</b><small>Il a 5 € de réduction sur son premier achat.</small></span><span class="fin">›</span></a>`;
+  return `<a class="carte pa-encart" href="#/profil/parrainage">${ic("cadeau")}<span class="txt"><b>Invite un ami, gagne 7 jours de Premium</b><small>Dès qu'il prend un abonnement. Il a 5 € de réduction sur son premier achat.</small></span><span class="fin">›</span></a>`;
 }
