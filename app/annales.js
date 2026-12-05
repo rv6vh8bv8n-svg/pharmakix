@@ -300,6 +300,18 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
     if (ouvert) marquerVue(art.dataset.k);
   };
   zone.querySelectorAll(".ann-q").forEach((art) => art.querySelector(".ann-voir").addEventListener("click", () => { ouvrir(art, art.querySelector(".ann-rep").hidden); majCompte(); }));
+  zone.querySelectorAll(".ann-q").forEach((art) => {
+    const rep = art.querySelector(".ann-rep");
+    const bloc = document.createElement("div");
+    bloc.style.marginTop = "10px";
+    bloc.innerHTML = '<button type="button" class="lien-bouton">Signaler une erreur</button>';
+    rep.appendChild(bloc);
+    bloc.querySelector("button").addEventListener("click", () => {
+      const num = art.querySelector(".ann-num")?.textContent || "";
+      const enonce = (art.querySelector(".ann-enonce")?.textContent || "").trim();
+      signaler({ enonce: `[${S.titre} · ${num}] ${enonce}`, ue_id: u.id }, `${u.nom} · ${S.titre}`);
+    });
+  });
   let tout = false;
   $("#ann-tout").addEventListener("click", () => {
     tout = !tout;
