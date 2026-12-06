@@ -1,0 +1,1 @@
+Fichiers chiffrés temporaires pour l'import de contenu dans Supabase. Supprimés après import. Ne pas fusionner.

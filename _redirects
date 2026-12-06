@@ -1,6 +1,0 @@
-# Une seule adresse officielle : pharmakix.fr (sans www)
-https://www.pharmakix.fr/*  https://pharmakix.fr/:splat  301!
-http://www.pharmakix.fr/*   https://pharmakix.fr/:splat  301!
-
-# Netlify : toute adresse inconnue tombe sur la page 404
-/*   /404.html   404
