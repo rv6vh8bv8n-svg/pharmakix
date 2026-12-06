@@ -1,0 +1,2925 @@
+[
+ {
+  "id": "cpt-levothyrox-fer",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Du fer et du calcium sous Levothyrox",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 32 ans, enceinte de 4 mois",
+   "contexte": "Elle prend de la lévothyroxine chaque matin pour une hypothyroïdie. Sa sage-femme vient de lui prescrire du fer, et elle prend aussi du calcium. Elle avale tout ensemble au petit-déjeuner.",
+   "demande": "Je prends tout le matin d'un coup, c'est plus simple. Ça pose problème ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le fer et le calcium diminuent l'absorption de la lévothyroxine",
+      "La lévothyroxine diminue l'absorption du fer",
+      "Aucun, ce sont des minéraux naturels",
+      "Le calcium est contre-indiqué pendant la grossesse"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "Les sels de fer et de calcium forment des complexes avec la lévothyroxine dans l'intestin : le traitement devient moins efficace."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Prendre la lévothyroxine à jeun, avec de l'eau, et espacer le fer et le calcium d'au moins 2 heures",
+      "Garder chaque jour les mêmes horaires de prise",
+      "Arrêter le fer",
+      "Doubler la dose de lévothyroxine"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Un écart régulier d'au moins 2 heures suffit ; la régularité permet au médecin d'ajuster la dose."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les besoins en hormones thyroïdiennes augmentent pendant la grossesse",
+      "Une hypothyroïdie mal équilibrée peut nuire au développement du fœtus",
+      "Sa TSH doit être surveillée régulièrement",
+      "La lévothyroxine est contre-indiquée pendant la grossesse"
+     ],
+     "question": "Pourquoi est-ce particulièrement important pendant sa grossesse ?",
+     "explication": "La dose de lévothyroxine est souvent augmentée dès le début de la grossesse ; il ne faut surtout pas l'arrêter."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les pansements gastriques et antiacides",
+      "Certains compléments alimentaires contenant du fer ou du calcium",
+      "Le café pris en même temps",
+      "Le paracétamol"
+     ],
+     "question": "Quels autres produits diminuent aussi l'absorption de la lévothyroxine ?",
+     "explication": "D'une manière générale, la lévothyroxine se prend seule, à jeun, à heure fixe."
+    }
+   ],
+   "a_retenir": [
+    "Lévothyroxine à jeun, seule, à heure fixe",
+    "Fer, calcium, antiacides : au moins 2 heures d'écart",
+    "Grossesse : besoins augmentés, ne jamais arrêter",
+    "Surveillance de la TSH"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)",
+    "Base de données publique des médicaments : RCP de la lévothyroxine"
+   ]
+  }
+ },
+ {
+  "id": "cpt-cipro-antiacide",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un pansement gastrique et un antibiotique",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 55 ans",
+   "contexte": "Il a une ordonnance de ciprofloxacine pour une infection urinaire compliquée. Il a souvent des brûlures d'estomac et prend un antiacide après chaque repas.",
+   "demande": "Je peux continuer mon pansement pour l'estomac avec l'antibiotique ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Les antiacides (aluminium, magnésium, calcium) diminuent fortement l'absorption de la ciprofloxacine",
+      "La ciprofloxacine abîme l'estomac",
+      "Aucun problème",
+      "L'antiacide augmente la toxicité de l'antibiotique"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "Les cations forment des chélates avec les fluoroquinolones : l'antibiotique devient moins efficace."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Prendre la ciprofloxacine au moins 2 heures avant ou 4 heures après l'antiacide",
+      "Faire de même avec le fer, le zinc et le calcium",
+      "Prendre les deux en même temps pour protéger l'estomac",
+      "Arrêter l'antibiotique s'il a des brûlures"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Le respect de ces intervalles garantit l'efficacité du traitement."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Douleurs ou gonflement d'un tendon, surtout le tendon d'Achille",
+      "Fourmillements, engourdissements",
+      "Photosensibilisation",
+      "Une coloration bleue des dents"
+     ],
+     "question": "Quels effets indésirables des fluoroquinolones doit-il connaître ?",
+     "explication": "Ces effets peuvent être invalidants et durables : il faut arrêter et consulter dès les premiers signes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Un âge de plus de 60 ans",
+      "Un traitement par corticoïdes en même temps",
+      "Une insuffisance rénale ou une greffe d'organe",
+      "Le fait d'être une femme jeune et sportive occasionnelle"
+     ],
+     "question": "Quels facteurs augmentent le risque d'atteinte des tendons ?",
+     "explication": "L'ANSM recommande d'éviter l'association corticoïdes + fluoroquinolones."
+    }
+   ],
+   "a_retenir": [
+    "Fluoroquinolone + antiacide, fer, calcium, zinc : espacer",
+    "FQ 2 h avant ou 4 h après",
+    "Tendinopathie : arrêter et consulter",
+    "Risque majoré : > 60 ans, corticoïdes, insuffisance rénale"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)",
+    "ANSM : fluoroquinolones, effets indésirables et restrictions d'utilisation (2019)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-tendinopathie-fq",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Une douleur au talon sous antibiotique",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 72 ans",
+   "contexte": "Il prend de la lévofloxacine depuis 5 jours pour une pneumonie, et de la prednisolone pour une BPCO. Depuis hier, il a mal au talon droit en marchant.",
+   "demande": "J'ai dû forcer au jardin, vous avez une crème anti-inflammatoire ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une tendinopathie d'Achille due à la fluoroquinolone",
+      "Une simple courbature",
+      "Une crise de goutte",
+      "Une épine calcanéenne ancienne"
+     ],
+     "question": "Qu'évoques-tu ?",
+     "explication": "Une douleur tendineuse sous fluoroquinolone doit faire penser à l'effet indésirable avant tout."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Son âge",
+      "La corticothérapie associée",
+      "La pneumonie elle-même",
+      "Le jardinage"
+     ],
+     "question": "Quels facteurs de risque présente-t-il ?",
+     "explication": "L'ANSM signale un risque majoré chez le sujet âgé et en cas de corticoïdes associés."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je lui conseille de contacter son médecin aujourd'hui pour arrêter la fluoroquinolone et la remplacer",
+      "Je lui conseille de mettre le tendon au repos",
+      "Je délivre une crème et il continue l'antibiotique",
+      "Je lui conseille de courir pour assouplir le tendon"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "La poursuite du traitement expose à la rupture du tendon, parfois bilatérale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Oui, jusqu'à plusieurs mois après l'arrêt du traitement",
+      "Non, jamais après l'arrêt",
+      "Seulement chez l'enfant",
+      "Seulement avec les collyres"
+     ],
+     "question": "Ces atteintes peuvent-elles survenir après l'arrêt ?",
+     "explication": "Les effets musculo-squelettiques et neurologiques des fluoroquinolones peuvent apparaître tardivement et durer longtemps."
+    }
+   ],
+   "a_retenir": [
+    "Douleur tendineuse sous fluoroquinolone = arrêt et avis médical",
+    "Risque : > 60 ans, corticoïdes",
+    "Mise au repos du tendon",
+    "Effets possibles même après l'arrêt"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : fluoroquinolones, risque d'effets indésirables invalidants et restrictions d'utilisation (2019)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-cu-inducteur",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Une pilule du lendemain sous antiépileptique",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 24 ans",
+   "contexte": "Elle a eu un rapport non protégé il y a 20 heures. Elle est traitée par carbamazépine pour une épilepsie et n'a pas d'autre contraception.",
+   "demande": "Je voudrais la pilule du lendemain, s'il vous plaît.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "La carbamazépine est un inducteur enzymatique qui diminue l'efficacité des contraceptifs hormonaux, y compris d'urgence",
+      "La pilule du lendemain est contre-indiquée chez les épileptiques",
+      "Aucun problème",
+      "La carbamazépine augmente l'effet de la pilule"
+     ],
+     "question": "Qu'est-ce qui pose problème ?",
+     "explication": "Les inducteurs enzymatiques (carbamazépine, phénytoïne, rifampicine, millepertuis…) accélèrent le métabolisme des hormones."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le dispositif intra-utérin au cuivre, posé dans les 5 jours",
+      "L'ulipristal acétate",
+      "Une pilule œstroprogestative en double dose",
+      "Attendre les règles"
+     ],
+     "question": "Quelle est la méthode d'urgence la plus efficace dans sa situation ?",
+     "explication": "Le DIU au cuivre n'est pas affecté par les inducteurs et reste la méthode d'urgence la plus efficace."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Le lévonorgestrel peut être donné à dose doublée (3 mg), en suivant les recommandations",
+      "L'ulipristal n'est pas recommandé avec un inducteur enzymatique",
+      "Une dose habituelle de lévonorgestrel suffit",
+      "Il faut prendre de l'ulipristal et du lévonorgestrel ensemble"
+     ],
+     "question": "Si la pose du DIU n'est pas possible rapidement ?",
+     "explication": "La HAS ne recommande pas d'associer ulipristal et lévonorgestrel ; avec un inducteur, la dose de lévonorgestrel est doublée."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Utiliser des préservatifs jusqu'aux règles suivantes",
+      "Faire un test de grossesse en cas de retard de règles",
+      "Voir un médecin ou une sage-femme pour une contraception compatible avec son traitement (DIU par exemple)",
+      "Prendre une pilule œstroprogestative classique sans précaution"
+     ],
+     "question": "Que lui conseilles-tu ensuite ?",
+     "explication": "Les contraceptions hormonales orales sont peu fiables sous inducteur ; un DIU est souvent proposé."
+    }
+   ],
+   "a_retenir": [
+    "Inducteurs enzymatiques : baisse d'efficacité des contraceptifs hormonaux",
+    "Urgence : DIU au cuivre en priorité",
+    "Sinon lévonorgestrel à dose doublée ; pas d'ulipristal",
+    "Préservatifs jusqu'aux règles ; contraception adaptée ensuite"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : contraception d'urgence, fiche mémo (mise à jour 2019)",
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-ulipristal-pilule",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Reprendre sa pilule après la pilule du lendemain",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 21 ans",
+   "contexte": "Elle a oublié 3 comprimés de sa pilule œstroprogestative en 2e semaine de plaquette et a eu un rapport hier. Tu lui délivres de l'ulipristal acétate.",
+   "demande": "Et ma pilule, je la reprends quand ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Jusqu'à 120 heures (5 jours), le plus tôt possible",
+      "Jusqu'à 24 heures",
+      "Jusqu'à 72 heures seulement",
+      "Jusqu'à 10 jours"
+     ],
+     "question": "Jusqu'à quand l'ulipristal peut-il être pris après le rapport ?",
+     "explication": "Le lévonorgestrel se prend jusqu'à 72 heures, l'ulipristal jusqu'à 120 heures ; dans les deux cas, plus c'est tôt, mieux c'est."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Au moins 5 jours après la prise d'ulipristal",
+      "Immédiatement, le soir même",
+      "Seulement après les prochaines règles, en arrêtant tout d'ici là",
+      "Elle ne peut plus jamais prendre de pilule"
+     ],
+     "question": "Quand reprendre sa pilule ?",
+     "explication": "Les progestatifs pris trop tôt peuvent diminuer l'efficacité de l'ulipristal."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Utiliser des préservatifs jusqu'aux règles suivantes",
+      "Faire un test de grossesse si les règles ont plus de 7 jours de retard",
+      "Reprendre la pilule et ne rien ajouter"
+     ],
+     "question": "Que doit-elle faire en attendant ?",
+     "explication": "La protection n'est assurée qu'après plusieurs jours de reprise de la pilule."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "La contraception d'urgence hormonale est délivrable sans ordonnance",
+      "Elle est gratuite pour toutes les femmes en pharmacie, sans ordonnance",
+      "Il faut parler de la prévention des infections sexuellement transmissibles",
+      "Elle doit être prise régulièrement comme méthode de contraception"
+     ],
+     "question": "Qu'est-ce qui est vrai pour la délivrance en officine ?",
+     "explication": "Depuis 2023, la contraception d'urgence est gratuite en pharmacie pour toutes, sans prescription. Ce n'est pas une contraception régulière."
+    }
+   ],
+   "a_retenir": [
+    "Ulipristal : jusqu'à 120 h ; lévonorgestrel : jusqu'à 72 h",
+    "Reprendre la pilule au moins 5 jours après l'ulipristal",
+    "Préservatifs jusqu'aux règles suivantes",
+    "Contraception d'urgence gratuite en pharmacie, sans ordonnance"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : contraception d'urgence, dispensation en officine",
+    "EMA : RCP d'ellaOne (ulipristal acétate)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-ipp-clopidogrel",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un antiacide sous clopidogrel",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 63 ans",
+   "contexte": "Il prend du clopidogrel depuis un infarctus il y a 6 mois. Il a des brûlures d'estomac depuis quelque temps.",
+   "demande": "Je voudrais de l'oméprazole, c'est en vente libre, non ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "L'oméprazole (et l'ésoméprazole) diminue l'activation du clopidogrel : association déconseillée",
+      "L'oméprazole augmente le risque de saignement du clopidogrel",
+      "Aucun problème",
+      "Le clopidogrel est contre-indiqué en cas de reflux"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "Le clopidogrel est une prodrogue activée par le CYP2C19, que l'oméprazole inhibe."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une moindre efficacité du clopidogrel, avec un risque d'accident cardiovasculaire",
+      "Une hémorragie",
+      "Une hypoglycémie",
+      "Une insuffisance rénale"
+     ],
+     "question": "Quel est le risque ?",
+     "explication": "L'effet antiagrégant diminue : le risque de récidive augmente."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je ne délivre pas d'oméprazole et je lui conseille d'en parler à son médecin, qui pourra choisir un autre IPP (pantoprazole par exemple) si nécessaire",
+      "Je lui donne des conseils hygiéno-diététiques contre le reflux",
+      "Je délivre l'oméprazole en espaçant les prises de 12 heures"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Espacer les prises ne supprime pas l'interaction. Sous antiagrégant, un IPP est souvent utile : le choix revient au médecin."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des selles noires",
+      "Des vomissements de sang",
+      "Un amaigrissement ou une difficulté à avaler",
+      "Des brûlures après un repas copieux"
+     ],
+     "question": "Quels signes doivent le faire consulter rapidement ?",
+     "explication": "Sous antiagrégant, des signes de saignement digestif imposent une consultation en urgence."
+    }
+   ],
+   "a_retenir": [
+    "Clopidogrel + oméprazole/ésoméprazole : déconseillé",
+    "Mécanisme : inhibition du CYP2C19, moindre efficacité",
+    "Espacer les prises ne suffit pas",
+    "Sous antiagrégant : surveiller les signes de saignement digestif"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)",
+    "Base de données publique des médicaments : RCP du clopidogrel"
+   ]
+  }
+ },
+ {
+  "id": "cpt-aod-ains",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un anti-inflammatoire sous anticoagulant",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 69 ans",
+   "contexte": "Elle prend de l'apixaban pour une fibrillation atriale. Elle s'est fait arracher une dent ce matin et a mal.",
+   "demande": "Mon dentiste m'a dit de prendre ce que j'avais ; je voudrais de l'ibuprofène.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "L'association anticoagulant + AINS est déconseillée : risque hémorragique majoré",
+      "L'ibuprofène diminue l'effet de l'apixaban",
+      "Aucun problème si c'est moins de 3 jours",
+      "L'apixaban est contre-indiqué après une extraction"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "Les AINS ajoutent un effet antiagrégant et une toxicité digestive à l'anticoagulant."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Du paracétamol à dose adaptée",
+      "Du froid sur la joue",
+      "Si la douleur n'est pas soulagée, de recontacter son dentiste",
+      "De l'aspirine"
+     ],
+     "question": "Que lui proposes-tu ?",
+     "explication": "L'aspirine expose au même risque hémorragique que les AINS."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Mordre sur une compresse pendant 20 minutes",
+      "Ne pas rincer la bouche énergiquement",
+      "Contacter le dentiste si le saignement persiste ou reprend",
+      "Arrêter elle-même l'apixaban"
+     ],
+     "question": "Le lendemain, la gencive saigne encore. Que lui conseilles-tu ?",
+     "explication": "Le saignement local se contrôle par compression ; l'arrêt de l'anticoagulant est une décision médicale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les AINS en gel appliqués en grande quantité",
+      "Certains compléments (ginkgo, oméga-3 à forte dose)",
+      "Le millepertuis, qui diminue l'effet de nombreux anticoagulants",
+      "Le sérum physiologique"
+     ],
+     "question": "Quels autres produits en vente libre augmentent le risque de saignement sous anticoagulant ?",
+     "explication": "Avant tout conseil, il faut toujours demander si le patient prend un anticoagulant."
+    }
+   ],
+   "a_retenir": [
+    "Anticoagulant + AINS : déconseillé",
+    "Paracétamol en première intention",
+    "Saignement après extraction : compression, pas d'arrêt de l'anticoagulant sans avis",
+    "Attention aux compléments et au millepertuis"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)",
+    "Base de données publique des médicaments : RCP de l'apixaban"
+   ]
+  }
+ },
+ {
+  "id": "cpt-avk-complements",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Des compléments sous AVK",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 77 ans",
+   "contexte": "Il est traité par warfarine. Sa fille lui conseille du ginkgo pour la mémoire et du millepertuis pour le moral.",
+   "demande": "Ce sont des plantes, il n'y a pas de risque, si ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Il est contre-indiqué : il diminue l'effet de la warfarine par induction enzymatique",
+      "Il augmente l'effet de la warfarine",
+      "Il est sans effet",
+      "Il est conseillé pour réduire les saignements"
+     ],
+     "question": "Que sais-tu du millepertuis avec la warfarine ?",
+     "explication": "La baisse de l'INR expose à une thrombose ou un AVC."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Il peut augmenter le risque de saignement : à éviter sous anticoagulant",
+      "Il diminue le risque d'AVC et remplace l'anticoagulant",
+      "Il n'a aucune interaction connue",
+      "Il protège l'estomac"
+     ],
+     "question": "Et le ginkgo ?",
+     "explication": "Le ginkgo a des propriétés antiagrégantes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Ne prendre aucun médicament ou complément sans avis",
+      "Garder une alimentation équilibrée et régulière, sans supprimer les légumes verts",
+      "Avoir son carnet de suivi et faire ses INR comme prévu",
+      "Manger beaucoup de légumes verts certains jours et pas du tout d'autres jours"
+     ],
+     "question": "Quels autres conseils pour un patient sous AVK ?",
+     "explication": "Ce sont les variations brutales d'apport en vitamine K qui déséquilibrent l'INR, pas les légumes eux-mêmes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "D'en parler à son médecin, qui évaluera son humeur et pourra proposer un traitement adapté",
+      "Du millepertuis à demi-dose",
+      "Rien, c'est normal à son âge",
+      "Un somnifère en vente libre"
+     ],
+     "question": "Que proposes-tu pour son moral ?",
+     "explication": "Une tristesse durable chez une personne âgée mérite une évaluation médicale."
+    }
+   ],
+   "a_retenir": [
+    "Millepertuis + AVK : contre-indiqué (INR qui baisse)",
+    "Ginkgo : risque de saignement",
+    "Alimentation régulière en vitamine K",
+    "Aucun complément sans avis sous anticoagulant"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)",
+    "Base de données publique des médicaments : RCP de la warfarine"
+   ]
+  }
+ },
+ {
+  "id": "cpt-statine-pamplemousse",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Une cure de jus de pamplemousse",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 60 ans",
+   "contexte": "Il prend de la simvastatine pour son cholestérol. Il vient de commencer une « cure minceur » avec un grand verre de jus de pamplemousse chaque matin.",
+   "demande": "Le pamplemousse, c'est bon pour le cholestérol en plus, non ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le jus de pamplemousse inhibe le CYP3A4 et augmente fortement la concentration de simvastatine",
+      "Le pamplemousse diminue l'effet de la statine",
+      "Aucun : c'est un fruit",
+      "Le pamplemousse fait monter le cholestérol"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "L'association simvastatine + pamplemousse est déconseillée."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une atteinte musculaire, pouvant aller jusqu'à la rhabdomyolyse",
+      "Une hypoglycémie",
+      "Une toux sèche",
+      "Une prise de poids"
+     ],
+     "question": "Quel effet indésirable risque-t-il ?",
+     "explication": "Douleurs, crampes ou faiblesse musculaires sous statine doivent faire consulter ; des urines foncées sont un signe de gravité."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "D'arrêter le jus de pamplemousse",
+      "De signaler à son médecin toute douleur musculaire inexpliquée",
+      "De prendre le jus le soir et la statine le matin",
+      "D'arrêter la simvastatine"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "L'effet du pamplemousse dure plus de 24 heures : espacer ne suffit pas."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "La clarithromycine et l'érythromycine (contre-indiquées)",
+      "Certains antifongiques azolés comme l'itraconazole (contre-indiqués)",
+      "Le gemfibrozil",
+      "Le paracétamol"
+     ],
+     "question": "Quels médicaments augmentent aussi le risque musculaire avec la simvastatine ?",
+     "explication": "Les inhibiteurs puissants du CYP3A4 sont contre-indiqués avec la simvastatine."
+    }
+   ],
+   "a_retenir": [
+    "Simvastatine + pamplemousse : déconseillé",
+    "Risque : atteinte musculaire, rhabdomyolyse",
+    "Espacer ne suffit pas : arrêter le pamplemousse",
+    "Inhibiteurs du CYP3A4 (clarithromycine, azolés) contre-indiqués"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)",
+    "Base de données publique des médicaments : RCP de la simvastatine"
+   ]
+  }
+ },
+ {
+  "id": "cpt-levure-riz-rouge",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "De la levure de riz rouge en plus de la statine",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 58 ans",
+   "contexte": "Elle prend de l'atorvastatine depuis un an. Une amie lui a conseillé un complément de levure de riz rouge « naturel » pour faire encore baisser son cholestérol.",
+   "demande": "Je peux prendre les deux, c'est naturel ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "De la monacoline K, une molécule identique à la lovastatine, une statine",
+      "Des oméga-3",
+      "Des fibres uniquement",
+      "De la vitamine D"
+     ],
+     "question": "Que contient la levure de riz rouge ?",
+     "explication": "La levure de riz rouge agit comme une statine, avec les mêmes effets indésirables."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Elle cumule les effets d'une statine et augmente le risque d'atteinte musculaire et hépatique",
+      "Elle neutralise l'atorvastatine",
+      "Elle fait monter la tension",
+      "Il n'y a aucune raison"
+     ],
+     "question": "Pourquoi ne faut-il pas l'associer à son traitement ?",
+     "explication": "Les autorités sanitaires déconseillent ces compléments en association avec une statine."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les femmes enceintes ou qui allaitent",
+      "Les personnes qui ont eu des effets indésirables sous statine",
+      "Les personnes qui prennent des médicaments interagissant avec les statines",
+      "Les sportifs en bonne santé uniquement"
+     ],
+     "question": "Chez qui ces compléments sont-ils aussi déconseillés ?",
+     "explication": "Un complément alimentaire n'est pas anodin parce qu'il est vendu sans ordonnance."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Ne pas prendre ce complément",
+      "Poursuivre son traitement et ses mesures alimentaires",
+      "En parler à son médecin si son objectif de cholestérol n'est pas atteint",
+      "Remplacer sa statine par la levure de riz rouge sans avis"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "L'adaptation du traitement hypocholestérolémiant relève du médecin."
+    }
+   ],
+   "a_retenir": [
+    "Levure de riz rouge = monacoline K = lovastatine",
+    "Ne pas associer à une statine",
+    "Déconseillée pendant la grossesse et l'allaitement",
+    "Un complément alimentaire peut être actif et dangereux"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Anses : risques liés à la consommation de compléments alimentaires à base de levure de riz rouge",
+    "Règlement européen 2022/860 sur les monacolines"
+   ]
+  }
+ },
+ {
+  "id": "cpt-corticoide-diabete",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Des corticoïdes chez un diabétique",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 61 ans",
+   "contexte": "Diabétique de type 2 sous metformine, il a une ordonnance de prednisolone 40 mg pendant 5 jours pour une sinusite bloquée, prescrite par un ORL.",
+   "demande": "Il y a des précautions avec ces comprimés ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une élévation de la glycémie",
+      "Une baisse de la glycémie",
+      "Une baisse de la tension",
+      "Aucun effet en 5 jours"
+     ],
+     "question": "Quel effet des corticoïdes faut-il surveiller chez lui ?",
+     "explication": "Même une cure courte peut déséquilibrer un diabète."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Prendre le comprimé le matin, pendant le repas",
+      "Surveiller sa glycémie plus souvent pendant la cure",
+      "Contacter son médecin si ses glycémies sont très élevées ou s'il a très soif et urine beaucoup",
+      "Arrêter la metformine pendant la cure"
+     ],
+     "question": "Quels conseils lui donnes-tu ?",
+     "explication": "La prise matinale respecte le rythme naturel du cortisol et limite l'insomnie."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Non, pas pour une cure courte de quelques jours, sauf avis contraire du médecin",
+      "Oui, toujours sur un mois",
+      "Oui, il faut toujours finir par une demi-dose pendant 15 jours",
+      "Il faut arrêter dès le 2e jour"
+     ],
+     "question": "Faut-il diminuer progressivement la dose à la fin de la cure ?",
+     "explication": "La décroissance concerne les traitements prolongés."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une excitation, des troubles du sommeil",
+      "Une augmentation de l'appétit",
+      "Des brûlures d'estomac",
+      "Une perte de cheveux immédiate"
+     ],
+     "question": "Quels autres effets d'une cure courte peut-il ressentir ?",
+     "explication": "Ces effets sont transitoires et cèdent à l'arrêt."
+    }
+   ],
+   "a_retenir": [
+    "Corticoïdes : hausse de la glycémie, même en cure courte",
+    "Prise le matin, au repas",
+    "Surveiller la glycémie plus souvent",
+    "Pas de décroissance pour une cure de quelques jours"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Base de données publique des médicaments : RCP de la prednisolone"
+   ]
+  }
+ },
+ {
+  "id": "cpt-antihistaminique-conduite",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un antiallergique pour un chauffeur routier",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 45 ans, chauffeur routier",
+   "contexte": "Il fait un rhume des foins. Un collègue lui a donné une boîte de dexchlorphéniramine. Il reprend la route demain matin pour 8 heures de conduite.",
+   "demande": "Ce médicament, ça va pour conduire ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Ils sont sédatifs et peuvent diminuer la vigilance",
+      "Ils ont des effets anticholinergiques (bouche sèche, rétention urinaire, constipation)",
+      "Ils n'ont aucun effet sur la conduite",
+      "Ils sont plus efficaces que tous les autres"
+     ],
+     "question": "Que sais-tu des antihistaminiques de 1re génération comme la dexchlorphéniramine ?",
+     "explication": "Les boîtes portent un pictogramme de risque pour la conduite."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Un antihistaminique de 2e génération, moins sédatif (cétirizine, loratadine…), en restant prudent les premiers jours",
+      "Des lavages de nez et un traitement local si besoin",
+      "La dexchlorphéniramine en doublant la dose le soir",
+      "Rien : il doit arrêter de conduire pendant toute la saison"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Les antihistaminiques de 2e génération sont moins sédatifs, mais une somnolence reste possible chez certaines personnes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "L'alcool",
+      "Les autres médicaments sédatifs (somnifères, anxiolytiques, certains antitussifs)",
+      "Le manque de sommeil",
+      "Le café"
+     ],
+     "question": "Qu'est-ce qui majore le risque de somnolence ?",
+     "explication": "Les effets sédatifs s'additionnent."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Ils indiquent un niveau de risque pour la conduite, de « soyez prudent » à « ne pas conduire »",
+      "Ils indiquent que le médicament est réservé aux professionnels de la route",
+      "Ils indiquent la date de péremption",
+      "Ils n'ont aucune valeur"
+     ],
+     "question": "Que signifient les pictogrammes « conduite » sur les boîtes ?",
+     "explication": "Trois niveaux existent : jaune (prudence), orange (très prudent, avis d'un professionnel), rouge (ne pas conduire)."
+    }
+   ],
+   "a_retenir": [
+    "Antihistaminiques de 1re génération : sédatifs et anticholinergiques",
+    "Préférer la 2e génération pour un conducteur",
+    "Alcool et autres sédatifs : effets additifs",
+    "Pictogrammes : 3 niveaux de risque pour la conduite"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : médicaments et conduite automobile, pictogrammes",
+    "Base de données publique des médicaments : RCP de la dexchlorphéniramine"
+   ]
+  }
+ },
+ {
+  "id": "cpt-ramadan-diabete",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Le jeûne du ramadan sous traitement du diabète",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 55 ans",
+   "contexte": "Diabétique de type 2, il prend metformine et gliclazide. Il souhaite jeûner pendant le ramadan qui commence dans deux semaines.",
+   "demande": "Je prends mes comprimés comme d'habitude pendant le jeûne ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "L'hypoglycémie, car le gliclazide stimule la sécrétion d'insuline même sans repas",
+      "L'hyperglycémie uniquement",
+      "Aucun risque",
+      "Une toux"
+     ],
+     "question": "Quel est le principal risque pendant le jeûne avec le gliclazide ?",
+     "explication": "Les sulfamides hypoglycémiants exposent aux hypoglycémies en cas de repas sautés."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Voir son médecin avant le ramadan pour adapter les doses et les horaires de prise",
+      "Surveiller sa glycémie plus souvent, y compris pendant la journée de jeûne",
+      "Bien s'hydrater et répartir les repas entre le coucher et le lever du soleil",
+      "Prendre tous ses comprimés le matin avant l'aube, comme d'habitude"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Les horaires et les doses sont souvent modifiés (par exemple prise principale au repas du soir), selon l'avis médical."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "En cas de signes d'hypoglycémie (sueurs, tremblements, malaise) ou de glycémie basse",
+      "En cas de glycémie très élevée ou de malaise",
+      "Jamais, quoi qu'il arrive"
+     ],
+     "question": "Quand doit-il rompre le jeûne ?",
+     "explication": "La pratique religieuse prévoit des exemptions pour raison de santé ; la sécurité passe avant tout."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Du sucre ou une boisson sucrée",
+      "Son lecteur de glycémie",
+      "Un antidiarrhéique"
+     ],
+     "question": "Que doit-il avoir sur lui ?",
+     "explication": "15 g de sucre rapide corrigent une hypoglycémie modérée chez un patient conscient."
+    }
+   ],
+   "a_retenir": [
+    "Ramadan + sulfamide : risque d'hypoglycémie",
+    "Consultation avant le ramadan pour adapter le traitement",
+    "Surveillance glycémique renforcée",
+    "Rompre le jeûne en cas d'hypoglycémie ou de malaise"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Fédération française des diabétiques : diabète et ramadan",
+    "Base de données publique des médicaments : RCP du gliclazide"
+   ]
+  }
+ },
+ {
+  "id": "cpt-insuline-voyage",
+  "type": "comptoir",
+  "theme": "Voyage",
+  "titre": "Partir en voyage avec son insuline",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 34 ans, diabétique de type 1",
+   "contexte": "Elle part deux semaines au Canada. Elle a des stylos d'insuline rapide et lente et un capteur de glucose.",
+   "demande": "Comment je transporte mon insuline dans l'avion ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "En cabine, dans son bagage à main",
+      "En soute, dans la valise",
+      "Dans la soute avec une poche de glace",
+      "Peu importe"
+     ],
+     "question": "Où transporter son insuline pendant le vol ?",
+     "explication": "En soute, l'insuline risque de geler et les bagages peuvent être perdus."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une ordonnance ou un certificat médical, si possible en anglais",
+      "Le double du matériel nécessaire, réparti dans deux bagages",
+      "Du sucre et une collation à portée de main",
+      "Seulement l'insuline nécessaire pour le séjour, sans réserve"
+     ],
+     "question": "Quels documents et précautions prévoir ?",
+     "explication": "Le certificat facilite les contrôles de sécurité avec les aiguilles et le capteur."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les stylos non entamés au réfrigérateur, jamais au congélateur",
+      "Le stylo en cours à température ambiante, à l'abri de la chaleur, pendant la durée indiquée",
+      "Une trousse isotherme lors des journées chaudes",
+      "Au soleil pour la garder tiède"
+     ],
+     "question": "Comment conserver l'insuline sur place ?",
+     "explication": "L'insuline perd son efficacité si elle gèle ou chauffe."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Préparer avec son médecin l'adaptation des horaires de l'insuline lente",
+      "Surveiller sa glycémie plus souvent pendant le voyage",
+      "Arrêter l'insuline pendant le vol",
+      "Faire deux injections d'insuline lente le jour du départ par sécurité"
+     ],
+     "question": "Et le décalage horaire ?",
+     "explication": "Le décalage vers l'ouest allonge la journée ; l'adaptation se prévoit avant le départ."
+    }
+   ],
+   "a_retenir": [
+    "Insuline en cabine, jamais en soute",
+    "Certificat médical, matériel en double, sucre à portée de main",
+    "Pas de congélation ni de chaleur",
+    "Décalage horaire : plan d'adaptation prévu avec le médecin"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Fédération française des diabétiques : voyager avec son diabète",
+    "Base de données publique des médicaments : RCP des insulines"
+   ]
+  }
+ },
+ {
+  "id": "cpt-allaitement-rhume",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Un gros rhume pendant l'allaitement",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 30 ans",
+   "contexte": "Elle allaite son bébé de 3 mois. Elle a le nez bouché, mal à la gorge et tousse. Elle demande un médicament « jour et nuit » contre le rhume et un sirop à la codéine.",
+   "demande": "Il me faut quelque chose de fort, je ne dors plus.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Ils sont déconseillés : ils exposent à des effets graves et peuvent diminuer la production de lait",
+      "Ils sont parfaits pendant l'allaitement",
+      "Ils augmentent la production de lait",
+      "Ils ne passent pas dans le lait"
+     ],
+     "question": "Que penses-tu des médicaments « rhume » avec vasoconstricteur ?",
+     "explication": "L'ANSM recommande de ne plus utiliser les vasoconstricteurs oraux contre le rhume."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Elle est contre-indiquée pendant l'allaitement : risque de surdosage en morphine chez le bébé",
+      "Elle est autorisée en sirop",
+      "Elle n'a aucun effet sur le bébé",
+      "Elle est autorisée si elle allaite moins de 3 fois par jour"
+     ],
+     "question": "Et la codéine ?",
+     "explication": "Chez certaines mères (métaboliseurs rapides), la codéine est très transformée en morphine, qui passe dans le lait."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Des lavages de nez au sérum physiologique",
+      "Du paracétamol pour la douleur ou la fièvre",
+      "Du miel ou des pastilles adoucissantes pour la gorge",
+      "De bien s'hydrater et se reposer quand le bébé dort",
+      "Un antihistaminique sédatif pour dormir"
+     ],
+     "question": "Que lui proposes-tu ?",
+     "explication": "Les antihistaminiques sédatifs passent dans le lait et peuvent rendre le bébé somnolent."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Sur le site du CRAT (Centre de référence sur les agents tératogènes)",
+      "Sur les forums de parents",
+      "Il n'existe aucune source fiable",
+      "Sur la publicité du produit"
+     ],
+     "question": "Où vérifier la compatibilité d'un médicament avec l'allaitement ?",
+     "explication": "Le CRAT fait référence en France pour la grossesse et l'allaitement."
+    }
+   ],
+   "a_retenir": [
+    "Allaitement : pas de vasoconstricteur, pas de codéine",
+    "Lavage de nez, paracétamol, mesures simples",
+    "Éviter les antihistaminiques sédatifs",
+    "Vérifier sur le CRAT"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "CRAT : médicaments et allaitement",
+    "ANSM : codéine et allaitement",
+    "ANSM : vasoconstricteurs contre le rhume (2023)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-grossesse-huiles",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Des huiles essentielles pendant la grossesse",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 28 ans, enceinte de 10 semaines",
+   "contexte": "Elle a le nez bouché et un rhume depuis 3 jours. Elle préfère « les produits naturels » et demande des huiles essentielles à respirer et un baume à frotter sur la poitrine.",
+   "demande": "C'est naturel, donc ça ne peut pas faire de mal au bébé ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "La plupart des huiles essentielles sont déconseillées pendant la grossesse, surtout au premier trimestre",
+      "Naturel ne veut pas dire sans danger",
+      "Toutes les huiles essentielles sont sans risque pendant la grossesse"
+     ],
+     "question": "Que lui réponds-tu ?",
+     "explication": "Certaines huiles essentielles sont neurotoxiques ou abortives ; les données de sécurité sont insuffisantes pour la plupart."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Les baumes contenant des dérivés terpéniques (camphre, eucalyptol, menthol…) sont à éviter pendant la grossesse",
+      "Il est recommandé",
+      "Il n'y a aucun risque car il est appliqué sur la peau",
+      "Il soigne l'infection"
+     ],
+     "question": "Et le baume pectoral ?",
+     "explication": "Ces dérivés passent la barrière cutanée et peuvent avoir des effets neurologiques."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des lavages de nez au sérum physiologique",
+      "Du paracétamol si besoin",
+      "Dormir la tête un peu surélevée et bien s'hydrater",
+      "Un vasoconstricteur oral",
+      "De l'ibuprofène"
+     ],
+     "question": "Que lui proposes-tu ?",
+     "explication": "Les AINS sont à éviter pendant la grossesse sauf avis médical, et contre-indiqués à partir du 6e mois."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Si la fièvre dépasse 38 °C",
+      "Si les symptômes durent plus de 10 jours ou s'aggravent",
+      "En cas de douleur de la face ou d'essoufflement",
+      "Uniquement si le nez coule"
+     ],
+     "question": "Quand doit-elle consulter ?",
+     "explication": "Pendant la grossesse, une fièvre doit toujours faire consulter."
+    }
+   ],
+   "a_retenir": [
+    "Grossesse : pas d'huiles essentielles sans avis, surtout au 1er trimestre",
+    "Pas de baume aux dérivés terpéniques",
+    "Lavage de nez et paracétamol",
+    "Fièvre pendant la grossesse : consulter"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "CRAT : grossesse et huiles essentielles",
+    "ANSM : dérivés terpéniques, mise en garde",
+    "Anses : huiles essentielles, précautions d'emploi"
+   ]
+  }
+ },
+ {
+  "id": "cpt-terpenes-enfant",
+  "type": "comptoir",
+  "theme": "Enfant",
+  "titre": "Un baume pour la poitrine d'un bébé",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Mère d'une fille de 18 mois",
+   "contexte": "Sa fille tousse et a le nez qui coule depuis 2 jours. Elle n'a pas de fièvre et mange bien. La mère souhaite des suppositoires « pour la toux » et un baume à frotter sur la poitrine, conseillés par sa belle-mère.",
+   "demande": "Les suppositoires à l'eucalyptus, ça marchait bien chez mes neveux.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Ils sont contre-indiqués chez l'enfant de moins de 30 mois",
+      "Ils sont aussi contre-indiqués en cas d'antécédent de convulsions",
+      "Ils sont recommandés dès 6 mois",
+      "Ils n'ont aucun effet indésirable"
+     ],
+     "question": "Que sais-tu des suppositoires contenant des dérivés terpéniques ?",
+     "explication": "Les dérivés terpéniques peuvent provoquer des convulsions chez le jeune enfant ; la voie rectale peut aussi irriter la muqueuse."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Les baumes à base de camphre, eucalyptol ou menthol sont à éviter chez le jeune enfant",
+      "Ils peuvent provoquer des convulsions ou une gêne respiratoire",
+      "Ils sont sans danger car appliqués sur la peau"
+     ],
+     "question": "Et le baume à frotter ?",
+     "explication": "Il faut lire les notices : de nombreux produits sont contre-indiqués avant 30 mois ou en cas d'antécédent de convulsions."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des lavages de nez au sérum physiologique, plusieurs fois par jour",
+      "Bien faire boire l'enfant",
+      "Surélever légèrement le matelas",
+      "Un sirop antitussif",
+      "Un sirop mucolytique"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Les sirops mucolytiques et la plupart des antitussifs sont contre-indiqués avant 2 ans."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Si l'enfant respire vite ou avec difficulté",
+      "Si de la fièvre apparaît et persiste",
+      "Si l'enfant boit ou mange beaucoup moins",
+      "Si le nez coule depuis 2 jours"
+     ],
+     "question": "Quand doit-elle consulter ?",
+     "explication": "Ces signes peuvent évoquer une bronchiolite, une pneumopathie ou une otite."
+    }
+   ],
+   "a_retenir": [
+    "Dérivés terpéniques : contre-indiqués avant 30 mois et si antécédent de convulsions",
+    "Méfiance avec les baumes et les huiles essentielles chez l'enfant",
+    "Rhume : lavage de nez et hydratation",
+    "Pas de mucolytique avant 2 ans"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : suppositoires à base de dérivés terpéniques, contre-indication chez l'enfant de moins de 30 mois (2011)",
+    "ANSM : mucolytiques contre-indiqués chez le nourrisson (2010)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-paracetamol-double",
+  "type": "comptoir",
+  "theme": "Enfant",
+  "titre": "Deux paracétamols pour la même fièvre",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Père d'un garçon de 2 ans, 12 kg",
+   "contexte": "Son fils a de la fièvre depuis hier. Il lui donne du paracétamol en sirop (dose-poids) toutes les 6 heures, et sa compagne lui a mis un suppositoire « contre la fièvre » cette nuit entre deux prises.",
+   "demande": "Le suppositoire, c'était de l'Efferalgan. Ce n'est pas grave ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le sirop et le suppositoire contiennent tous les deux du paracétamol : risque de surdosage",
+      "Aucun : un suppositoire ne compte pas",
+      "Le suppositoire est inefficace",
+      "Ils s'annulent"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "Les noms commerciaux différents cachent souvent la même molécule."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "60 mg/kg par jour, répartis en 4 prises, soit environ 15 mg/kg toutes les 6 heures",
+      "100 mg/kg par jour",
+      "1 g par prise quel que soit le poids",
+      "Il n'y a pas de dose maximale"
+     ],
+     "question": "Quelle est la dose maximale de paracétamol recommandée chez l'enfant ?",
+     "explication": "Pour 12 kg, cela fait environ 720 mg par jour ; la pipette dose-poids du sirop facilite le calcul."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Ne donner qu'un seul médicament contenant du paracétamol",
+      "Noter l'heure et la dose de chaque prise",
+      "Respecter au moins 6 heures entre deux prises",
+      "Alterner paracétamol et ibuprofène systématiquement toutes les 3 heures"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "L'alternance systématique n'est pas recommandée ; le but est le confort de l'enfant, pas la normalisation de la température."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Si la fièvre dure plus de 48 heures chez un enfant de cet âge",
+      "Si l'enfant est très abattu, geignard ou difficile à réveiller",
+      "Si des taches apparaissent sur la peau ou s'il respire mal",
+      "Dès que la température dépasse 38,5 °C, même s'il joue normalement"
+     ],
+     "question": "Quand doit-il consulter ?",
+     "explication": "C'est l'état général de l'enfant qui guide, plus que le chiffre du thermomètre."
+    }
+   ],
+   "a_retenir": [
+    "Vérifier la molécule : plusieurs marques = même paracétamol",
+    "Enfant : 60 mg/kg/j, environ 15 mg/kg toutes les 6 h",
+    "Un seul produit, noter chaque prise",
+    "Consulter si fièvre > 48 h ou mauvais état général"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : paracétamol, bon usage et prévention du surdosage",
+    "HAS : prise en charge de la fièvre chez l'enfant"
+   ]
+  }
+ },
+ {
+  "id": "cpt-varicelle",
+  "type": "comptoir",
+  "theme": "Enfant",
+  "titre": "Une varicelle et de l'ibuprofène",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Mère d'une fille de 4 ans",
+   "contexte": "Sa fille a la varicelle depuis 2 jours, avec 38,8 °C. Elle a de l'ibuprofène et de l'aspirine à la maison.",
+   "demande": "Je lui donne de l'ibuprofène pour la fièvre, c'est plus efficace ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Les AINS sont à éviter en cas de varicelle : risque d'infections graves de la peau",
+      "C'est le traitement de choix",
+      "Il n'y a aucun risque",
+      "Il raccourcit la varicelle"
+     ],
+     "question": "Que lui réponds-tu au sujet de l'ibuprofène ?",
+     "explication": "Des complications cutanées bactériennes graves (fasciites) ont été décrites avec les AINS au cours de la varicelle."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Elle est contre-indiquée chez l'enfant en cas de varicelle ou de grippe : risque de syndrome de Reye",
+      "Elle est recommandée",
+      "Elle est sans risque à petite dose",
+      "Elle empêche les cicatrices"
+     ],
+     "question": "Et l'aspirine ?",
+     "explication": "Le syndrome de Reye associe une atteinte du foie et du cerveau, rare mais grave."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Du paracétamol si la fièvre gêne l'enfant",
+      "Couper les ongles courts et laver la peau à l'eau et au savon doux",
+      "Des vêtements amples en coton",
+      "Du talc et des crèmes sur les boutons"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Le talc et les crèmes favorisent la surinfection."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une fièvre qui persiste ou réapparaît après quelques jours",
+      "Une rougeur, un gonflement ou une douleur autour d'un bouton",
+      "Une toux, une gêne respiratoire, une somnolence ou des troubles de l'équilibre",
+      "Des démangeaisons"
+     ],
+     "question": "Quels signes doivent la faire consulter ?",
+     "explication": "Ce sont des signes de surinfection ou de complication."
+    }
+   ],
+   "a_retenir": [
+    "Varicelle : pas d'AINS (infections cutanées graves)",
+    "Pas d'aspirine chez l'enfant (syndrome de Reye)",
+    "Paracétamol, ongles courts, toilette douce, pas de talc",
+    "Consulter si fièvre persistante ou peau rouge et douloureuse"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : AINS et varicelle, rappel des risques",
+    "ameli : varicelle de l'enfant"
+   ]
+  }
+ },
+ {
+  "id": "cpt-pilule-tabac",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Une ordonnance de pilule périmée",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 38 ans",
+   "contexte": "Elle fume 15 cigarettes par jour. Son ordonnance de pilule œstroprogestative date d'il y a 14 mois et elle vient de finir sa dernière plaquette.",
+   "demande": "Vous pouvez me dépanner d'une boîte ? Je n'arrive pas à avoir de rendez-vous.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Il est possible si l'ordonnance date de moins d'un an, pour une durée limitée, une seule fois",
+      "Il est possible quelle que soit la date de l'ordonnance",
+      "Il est interdit dans tous les cas",
+      "Il est possible indéfiniment"
+     ],
+     "question": "Que sais-tu du dépannage de contraceptif oral par le pharmacien ?",
+     "explication": "Ici, l'ordonnance a plus d'un an : le dépannage n'est pas prévu par les textes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le tabac après 35 ans contre-indique les pilules œstroprogestatives : risque d'infarctus et de thrombose",
+      "Aucun",
+      "Le tabac diminue seulement l'efficacité de la pilule",
+      "Le risque concerne seulement les femmes de plus de 50 ans"
+     ],
+     "question": "Quel problème médical pose sa situation ?",
+     "explication": "L'association tabac, âge et œstrogènes augmente fortement le risque cardiovasculaire."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je lui explique le risque et je l'oriente rapidement vers un médecin ou une sage-femme pour changer de contraception",
+      "Je lui conseille des préservatifs en attendant",
+      "Je lui délivre trois mois de pilule sans rien dire"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Les sages-femmes peuvent aussi prescrire une contraception ; des alternatives sans œstrogène existent (progestatif seul, DIU, implant)."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Un accompagnement à l'arrêt du tabac, avec des substituts nicotiniques",
+      "L'informer que le pharmacien peut prescrire certains substituts nicotiniques remboursables",
+      "Une cigarette électronique comme méthode contraceptive"
+     ],
+     "question": "Que peux-tu lui proposer aussi ?",
+     "explication": "L'arrêt du tabac réduit fortement le risque cardiovasculaire."
+    }
+   ],
+   "a_retenir": [
+    "Tabac + plus de 35 ans : pilule œstroprogestative contre-indiquée",
+    "Dépannage seulement si ordonnance de moins d'un an",
+    "Orienter vers médecin ou sage-femme ; préservatifs en attendant",
+    "Proposer l'aide à l'arrêt du tabac"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : contraception chez la femme à risque cardiovasculaire",
+    "Code de la santé publique : dispensation exceptionnelle des contraceptifs oraux"
+   ]
+  }
+ },
+ {
+  "id": "cpt-substituts-grossesse",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Arrêter de fumer enceinte",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 27 ans, enceinte de 3 mois",
+   "contexte": "Elle fume 12 cigarettes par jour et veut arrêter. Elle a peur que les patchs soient dangereux pour le bébé.",
+   "demande": "Les patchs, c'est de la nicotine, c'est pire non ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Les substituts nicotiniques sont utilisables pendant la grossesse et bien moins nocifs que le tabac",
+      "Ils sont contre-indiqués pendant la grossesse",
+      "Il vaut mieux continuer à fumer moins",
+      "Seule la cigarette électronique est autorisée"
+     ],
+     "question": "Que lui réponds-tu ?",
+     "explication": "La fumée de tabac contient du monoxyde de carbone et des milliers de substances toxiques que les substituts n'apportent pas."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Un retard de croissance du bébé",
+      "Une grossesse extra-utérine, une fausse couche",
+      "Un accouchement prématuré",
+      "Une augmentation du poids de naissance"
+     ],
+     "question": "Quels sont les risques du tabac pendant la grossesse ?",
+     "explication": "Il n'est jamais trop tard pour arrêter : les bénéfices existent à tout moment de la grossesse."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Une dose adaptée à sa dépendance, éventuellement associée à une forme orale (gomme, pastille) en cas d'envie",
+      "Retirer le patch la nuit si elle a des troubles du sommeil ou des cauchemars",
+      "Commencer par le plus petit dosage pour protéger le bébé, même si les envies persistent"
+     ],
+     "question": "Comment utiliser les patchs ?",
+     "explication": "Un sous-dosage favorise la rechute ; l'objectif est de ne plus fumer du tout."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Sa sage-femme ou son médecin, qui peuvent prescrire les substituts remboursés",
+      "Tabac info service (39 89) pour un accompagnement",
+      "Personne : c'est à elle de gérer seule"
+     ],
+     "question": "Vers qui l'orienter aussi ?",
+     "explication": "Un accompagnement augmente les chances de réussite."
+    }
+   ],
+   "a_retenir": [
+    "Substituts nicotiniques possibles et recommandés pendant la grossesse",
+    "Le tabac : retard de croissance, prématurité, fausse couche",
+    "Dose suffisante, formes orales en plus si besoin",
+    "Tabac info service : 39 89"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : arrêt de la consommation de tabac, du dépistage individuel au maintien de l'abstinence",
+    "CRAT : substituts nicotiniques et grossesse",
+    "Tabac info service"
+   ]
+  }
+ },
+ {
+  "id": "cpt-fievre-jaune-immuno",
+  "type": "comptoir",
+  "theme": "Voyage",
+  "titre": "Un vaccin contre la fièvre jaune sous biothérapie",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 40 ans",
+   "contexte": "Il part au Sénégal dans un mois. Il est traité par adalimumab (anti-TNF) pour une maladie de Crohn. Il demande où se faire vacciner contre la fièvre jaune.",
+   "demande": "On m'a dit que le vaccin était obligatoire ou fortement conseillé là-bas.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le vaccin contre la fièvre jaune est un vaccin vivant atténué, contre-indiqué sous traitement immunosuppresseur",
+      "Aucun problème",
+      "Le vaccin est simplement moins efficace",
+      "L'adalimumab est un vaccin"
+     ],
+     "question": "Qu'est-ce qui pose problème ?",
+     "explication": "Chez une personne immunodéprimée, un vaccin vivant peut provoquer une maladie vaccinale grave."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Consulter rapidement son médecin spécialiste et un centre de vaccinations internationales",
+      "Ne pas se faire vacciner sans l'avis du spécialiste",
+      "Se faire vacciner en pharmacie dès demain",
+      "Arrêter l'adalimumab la veille du vaccin"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Le médecin évaluera le voyage ; un certificat de contre-indication peut être établi si besoin."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Dans un centre de vaccinations internationales agréé, qui délivre le certificat international",
+      "Chez n'importe quel médecin, sans certificat",
+      "Elle n'existe pas"
+     ],
+     "question": "Où se fait la vaccination contre la fièvre jaune ?",
+     "explication": "Le certificat international est exigé à l'entrée de certains pays."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Rougeole-oreillons-rubéole (ROR)",
+      "Varicelle",
+      "BCG",
+      "La grippe injectable",
+      "Le tétanos"
+     ],
+     "question": "Quels autres vaccins vivants sont concernés ?",
+     "explication": "Les vaccins inactivés restent possibles, et souvent recommandés, chez la personne immunodéprimée."
+    }
+   ],
+   "a_retenir": [
+    "Fièvre jaune = vaccin vivant",
+    "Vaccin vivant contre-indiqué sous immunosuppresseur",
+    "Avis du spécialiste et d'un centre de vaccinations internationales",
+    "Vaccins inactivés possibles"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HCSP : vaccination des personnes immunodéprimées",
+    "Santé publique France et HCSP : recommandations sanitaires aux voyageurs"
+   ]
+  }
+ },
+ {
+  "id": "cpt-alendronate",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Le comprimé pour les os",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 70 ans",
+   "contexte": "Elle commence de l'acide alendronique 70 mg une fois par semaine pour une ostéoporose. Elle explique qu'elle le prendra avec son café au lait, avant de se recoucher un peu.",
+   "demande": "C'est pratique, je le prends au petit-déjeuner ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Le matin à jeun, avec un grand verre d'eau du robinet ou faiblement minéralisée",
+      "Rester assise ou debout au moins 30 minutes après",
+      "Attendre au moins 30 minutes avant de manger, boire autre chose ou prendre d'autres médicaments",
+      "Avec son café au lait",
+      "Juste avant de se recoucher"
+     ],
+     "question": "Comment doit-elle prendre ce comprimé ?",
+     "explication": "L'absorption est très faible et diminuée par les aliments, le calcium et les boissons autres que l'eau."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le comprimé peut irriter l'œsophage et provoquer une œsophagite ou des ulcérations",
+      "Pour éviter les vertiges",
+      "Pour mieux dormir",
+      "Il n'y a aucune raison"
+     ],
+     "question": "Pourquoi ne pas s'allonger ?",
+     "explication": "Une douleur en avalant ou des brûlures derrière le sternum doivent faire consulter."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une ostéonécrose de la mâchoire : signaler le traitement au dentiste et faire un bilan dentaire",
+      "Une perte de cheveux",
+      "Une coloration des dents",
+      "Une prise de poids"
+     ],
+     "question": "Quel effet indésirable rare faut-il connaître ?",
+     "explication": "Une bonne hygiène bucco-dentaire et des soins dentaires réguliers sont recommandés."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des apports suffisants en calcium et en vitamine D, à distance du comprimé",
+      "Une activité physique régulière",
+      "Prévenir les chutes",
+      "Prendre le calcium avec le comprimé"
+     ],
+     "question": "Quels conseils associés pour ses os ?",
+     "explication": "Le calcium se prend à un autre moment de la journée."
+    }
+   ],
+   "a_retenir": [
+    "Alendronate : à jeun, grand verre d'eau, debout 30 min",
+    "Rien d'autre pendant 30 minutes",
+    "Risque d'œsophagite si mal pris",
+    "Bilan dentaire : risque d'ostéonécrose de la mâchoire"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Base de données publique des médicaments : RCP de l'acide alendronique",
+    "HAS : prise en charge de l'ostéoporose"
+   ]
+  }
+ },
+ {
+  "id": "cpt-antibiotique-pilule",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Un antibiotique et la pilule",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 25 ans",
+   "contexte": "Elle commence de l'amoxicilline pour une angine. Elle prend une pilule œstroprogestative. Depuis la première prise, elle a eu une diarrhée et a vomi 2 heures après sa pilule ce matin.",
+   "demande": "On m'a dit que les antibiotiques annulent la pilule, c'est vrai ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Non : seuls certains anti-infectieux inducteurs enzymatiques (rifampicine, rifabutine) le font",
+      "Oui, tous les antibiotiques annulent la pilule",
+      "Oui, mais seulement le premier jour",
+      "Oui, si l'antibiotique dure plus de 3 jours"
+     ],
+     "question": "L'amoxicilline diminue-t-elle l'efficacité de la pilule ?",
+     "explication": "C'est une idée reçue : l'amoxicilline n'est pas inductrice."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Des vomissements dans les 3 à 4 heures après la prise : la pilule peut ne pas avoir été absorbée",
+      "Rien",
+      "La diarrhée légère suffit toujours à annuler la pilule",
+      "La pilule a interagi avec l'amoxicilline"
+     ],
+     "question": "Mais qu'est-ce qui pose problème ce matin ?",
+     "explication": "Un vomissement précoce équivaut à un oubli de comprimé."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Reprendre un comprimé dès que possible, comme en cas d'oubli",
+      "Suivre les consignes d'oubli de sa notice ; préservatifs pendant 7 jours si besoin",
+      "Si un rapport a eu lieu dans les jours précédents, évaluer la contraception d'urgence",
+      "Arrêter l'antibiotique"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Les règles de rattrapage dépendent du moment de la plaquette et du nombre de comprimés concernés."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Le millepertuis",
+      "Certains antiépileptiques (carbamazépine, phénytoïne…)",
+      "La rifampicine",
+      "Le paracétamol",
+      "L'amoxicilline"
+     ],
+     "question": "Quels autres produits diminuent réellement l'efficacité de la pilule ?",
+     "explication": "Les inducteurs enzymatiques accélèrent l'élimination des hormones."
+    }
+   ],
+   "a_retenir": [
+    "L'amoxicilline n'annule pas la pilule",
+    "Vomissement dans les 3-4 h = oubli",
+    "Règles de rattrapage, préservatifs, contraception d'urgence si besoin",
+    "Inducteurs : millepertuis, rifampicine, certains antiépileptiques"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : contraception, fiches mémo (oubli de pilule)",
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-reglisse",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Trop de réglisse",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 66 ans",
+   "contexte": "Il est traité pour une hypertension par hydrochlorothiazide. Sa tension est mal contrôlée depuis 2 mois. Il a arrêté l'alcool et boit à la place plusieurs verres par jour d'une boisson anisée sans alcool à la réglisse, et mange des bonbons à la réglisse.",
+   "demande": "Je ne comprends pas, ma tension monte alors que j'ai arrêté l'alcool.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "La consommation importante de réglisse, qui contient de la glycyrrhizine",
+      "L'arrêt de l'alcool",
+      "Un manque de sel",
+      "Le stress uniquement"
+     ],
+     "question": "Quelle cause peux-tu évoquer ?",
+     "explication": "La glycyrrhizine a un effet proche de l'aldostérone : rétention de sodium, perte de potassium."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une hypertension artérielle",
+      "Une baisse du potassium (hypokaliémie)",
+      "Des œdèmes",
+      "Une hypoglycémie"
+     ],
+     "question": "Quels effets peut provoquer un excès de réglisse ?",
+     "explication": "Ces effets apparaissent avec une consommation régulière et importante."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Son diurétique thiazidique fait aussi baisser le potassium",
+      "Une hypokaliémie expose à des troubles du rythme cardiaque",
+      "Le diurétique annule l'effet de la réglisse"
+     ],
+     "question": "Pourquoi est-ce plus dangereux avec son traitement ?",
+     "explication": "Le risque s'aggrave avec les médicaments qui allongent le QT."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Réduire fortement ou arrêter la réglisse et les boissons qui en contiennent",
+      "En parler à son médecin, qui pourra contrôler sa kaliémie",
+      "Continuer à surveiller sa tension",
+      "Augmenter la dose de son traitement lui-même"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "La tension revient souvent à la normale après l'arrêt de la réglisse."
+    }
+   ],
+   "a_retenir": [
+    "Réglisse (glycyrrhizine) : HTA, hypokaliémie, œdèmes",
+    "Penser aux boissons anisées sans alcool et aux confiseries",
+    "Diurétique + réglisse : hypokaliémie majorée",
+    "Arrêt de la réglisse et contrôle de la kaliémie"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Anses : consommation de réglisse et risques pour la santé",
+    "Base de données publique des médicaments : RCP de l'hydrochlorothiazide"
+   ]
+  }
+ },
+ {
+  "id": "cpt-curcuma",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un complément de curcuma pour les articulations",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 64 ans",
+   "contexte": "Elle souhaite un complément de curcuma associé à du poivre (pipérine) pour son arthrose. Elle prend un anticoagulant (warfarine) et un traitement pour le cholestérol.",
+   "demande": "C'est une épice, je peux en prendre sans problème ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Des atteintes du foie (hépatites), notamment avec des produits très concentrés ou associés à la pipérine",
+      "Des fractures",
+      "Des allergies au pollen",
+      "Aucun risque connu"
+     ],
+     "question": "Quel risque grave a été signalé avec ces compléments ?",
+     "explication": "Les autorités sanitaires ont recensé des cas d'hépatites liés à des compléments à base de curcuma."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Elle augmente l'absorption du curcuma et peut modifier le métabolisme de certains médicaments",
+      "Elle neutralise le curcuma",
+      "Elle protège le foie",
+      "Elle n'a aucun effet"
+     ],
+     "question": "Pourquoi la pipérine pose-t-elle question ?",
+     "explication": "Les extraits très biodisponibles exposent à des doses bien supérieures à celles de l'alimentation."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Elle prend un anticoagulant : le curcuma peut majorer le risque de saignement",
+      "Elle prend plusieurs médicaments qui peuvent interagir",
+      "Elle a plus de 60 ans, ce qui interdit toute épice"
+     ],
+     "question": "Pourquoi est-ce déconseillé chez elle ?",
+     "explication": "Les compléments à base de curcuma sont déconseillés sous anticoagulant ou antiagrégant."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "De ne pas prendre ce complément",
+      "Pour l'arthrose : activité physique adaptée, perte de poids si besoin, paracétamol ou avis médical",
+      "De signaler à ses médecins tout complément qu'elle prend",
+      "Du curcuma à double dose sans pipérine"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Le curcuma utilisé en cuisine, aux quantités habituelles, ne pose pas de problème."
+    }
+   ],
+   "a_retenir": [
+    "Compléments de curcuma : cas d'hépatites signalés",
+    "Pipérine : augmente l'absorption et les interactions",
+    "Déconseillés sous anticoagulant ou antiagrégant",
+    "Toujours signaler ses compléments alimentaires"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Anses : compléments alimentaires contenant du curcuma, risques d'atteintes hépatiques (2022)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-vitamine-d-bebe",
+  "type": "comptoir",
+  "theme": "Enfant",
+  "titre": "Deux produits de vitamine D pour un bébé",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Mère d'un garçon de 4 mois",
+   "contexte": "Le pédiatre a prescrit de la vitamine D en gouttes (médicament). Elle a aussi acheté sur internet un complément alimentaire « vitamines A, D, E, K » très concentré qu'elle donne en plus « pour renforcer ».",
+   "demande": "J'ai pris le plus dosé, c'est mieux pour ses os, non ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un surdosage en vitamine D, avec une hypercalcémie pouvant atteindre les reins",
+      "Une carence en vitamine D",
+      "Aucun : la vitamine D est naturelle",
+      "Une allergie"
+     ],
+     "question": "Quel est le risque ?",
+     "explication": "Des cas graves d'hypercalcémie ont été rapportés chez des nourrissons après la prise de compléments alimentaires."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Associer plusieurs produits contenant de la vitamine D",
+      "Utiliser un complément très concentré (certains contiennent plusieurs milliers d'UI par goutte)",
+      "Remplacer le médicament prescrit par un complément",
+      "Donner la vitamine D toujours à la même heure"
+     ],
+     "question": "Quelles erreurs favorisent ce risque ?",
+     "explication": "Les autorités sanitaires recommandent de privilégier les médicaments, de contrôler les doses et de ne jamais cumuler les produits."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Arrêter le complément alimentaire et ne garder que le médicament prescrit",
+      "Respecter la dose prescrite par le pédiatre",
+      "Contacter le pédiatre pour signaler les doses déjà données",
+      "Donner le complément un jour sur deux"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Le pédiatre jugera si un contrôle est nécessaire."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des vomissements, une perte d'appétit",
+      "Une soif importante, des urines abondantes",
+      "Une stagnation du poids, une irritabilité",
+      "Des pleurs le soir sans autre signe"
+     ],
+     "question": "Quels signes peuvent évoquer un surdosage ?",
+     "explication": "Ces signes doivent faire consulter rapidement."
+    }
+   ],
+   "a_retenir": [
+    "Vitamine D du nourrisson : privilégier le médicament prescrit",
+    "Ne jamais cumuler plusieurs produits",
+    "Compléments très concentrés : risque d'hypercalcémie",
+    "Vomissements, soif, urines abondantes : consulter"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : vitamine D chez l'enfant, recourir aux médicaments et non aux compléments alimentaires (2021)",
+    "Anses : vitamine D, privilégier les médicaments chez les nourrissons (2023)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-gouttes-otiques",
+  "type": "comptoir",
+  "theme": "Enfant",
+  "titre": "Des gouttes pour une oreille qui coule",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Père d'une fille de 6 ans",
+   "contexte": "Elle a eu très mal à l'oreille cette nuit avec de la fièvre. Ce matin, la douleur a diminué mais un liquide jaunâtre s'écoule de l'oreille. Il a des gouttes auriculaires anesthésiantes à la maison.",
+   "demande": "Je peux lui mettre les gouttes qu'on avait pour la dernière otite ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le tympan s'est probablement perforé, ce qui a soulagé la douleur",
+      "L'otite est guérie",
+      "C'est du cérumen",
+      "C'est une allergie"
+     ],
+     "question": "Que signifie cet écoulement ?",
+     "explication": "Dans l'otite moyenne aiguë, le pus peut perforer le tympan : la douleur diminue brutalement."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Elles sont contre-indiquées en cas de perforation du tympan, même suspectée",
+      "Elles sont recommandées",
+      "Elles soignent la perforation",
+      "Elles sont sans risque car locales"
+     ],
+     "question": "Que penses-tu des gouttes anesthésiantes ?",
+     "explication": "Avec un tympan perforé, le produit atteint l'oreille moyenne et peut être toxique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Consulter un médecin rapidement pour examiner l'oreille",
+      "Du paracétamol si elle a mal ou de la fièvre",
+      "Nettoyer doucement l'écoulement à l'extérieur, sans rien mettre dans le conduit",
+      "Mettre un coton-tige dans le conduit pour assécher"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Le médecin décidera d'un éventuel traitement antibiotique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les gouttes anesthésiantes ou antiseptiques non adaptées",
+      "Les cônes ou bougies d'oreille",
+      "Les solutions cérumenolytiques",
+      "Aucun produit n'est concerné"
+     ],
+     "question": "Quels produits auriculaires sont contre-indiqués en cas de perforation ?",
+     "explication": "Il faut toujours vérifier l'intégrité du tympan avant tout produit dans l'oreille."
+    }
+   ],
+   "a_retenir": [
+    "Écoulement après une otite douloureuse = perforation probable",
+    "Gouttes auriculaires contre-indiquées si perforation",
+    "Consultation médicale, paracétamol",
+    "Rien dans le conduit"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Base de données publique des médicaments : RCP des gouttes auriculaires (contre-indications)",
+    "ameli : otite moyenne aiguë de l'enfant"
+   ]
+  }
+ },
+ {
+  "id": "cpt-dermocorticoide-mycose",
+  "type": "comptoir",
+  "theme": "Peau et yeux",
+  "titre": "Une crème à la cortisone sur une plaque qui s'étend",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 30 ans",
+   "contexte": "Il a une plaque rouge sur la cuisse, ronde, qui démange, avec une bordure plus rouge et un centre plus clair. Il met depuis 10 jours une crème à l'hydrocortisone achetée ici, mais la plaque s'agrandit.",
+   "demande": "La crème ne marche pas, vous avez plus fort ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une mycose de la peau (dermatophytie), aggravée par la cortisone",
+      "Un eczéma qui résiste",
+      "Un psoriasis",
+      "Une piqûre d'insecte"
+     ],
+     "question": "Qu'évoques-tu ?",
+     "explication": "Une lésion annulaire qui s'étend avec une bordure active évoque une dermatophytie."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Les dermocorticoïdes diminuent les défenses locales et favorisent l'extension des infections",
+      "Elle est trop peu dosée",
+      "Elle est périmée",
+      "Elle n'a aucun effet"
+     ],
+     "question": "Pourquoi la crème à la cortisone l'aggrave-t-elle ?",
+     "explication": "Les dermocorticoïdes sont contre-indiqués sur les infections cutanées (mycose, herpès, impétigo)."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Arrêter la crème à la cortisone",
+      "Un antifongique local adapté, en respectant la durée",
+      "Consulter si les lésions sont nombreuses ou ne s'améliorent pas",
+      "Une crème plus forte à la cortisone"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Un avis médical permet de confirmer le diagnostic, parfois par un prélèvement."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Sur une acné ou une rosacée",
+      "Sur un bouton de fièvre",
+      "Sur une plaie infectée",
+      "Sur une piqûre d'insecte qui démange"
+     ],
+     "question": "Dans quels autres cas l'hydrocortisone en vente libre est-elle à éviter ?",
+     "explication": "L'hydrocortisone faiblement dosée convient sur une piqûre ou un eczéma localisé, sur une courte durée."
+    }
+   ],
+   "a_retenir": [
+    "Lésion ronde qui s'étend avec bordure active = mycose",
+    "Dermocorticoïde contre-indiqué sur une infection cutanée",
+    "Arrêter la cortisone, antifongique local",
+    "Pas de cortisone sur acné, rosacée, herpès"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Base de données publique des médicaments : RCP de l'hydrocortisone crème"
+   ]
+  }
+ },
+ {
+  "id": "cpt-tabac-clozapine",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Arrêter de fumer sous clozapine",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 35 ans",
+   "contexte": "Il est traité par clozapine pour une schizophrénie. Il fume 30 cigarettes par jour et a décidé d'arrêter net, avec des patchs. Il vient en chercher.",
+   "demande": "Les patchs, ça ne change rien à mon traitement, si ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le tabac accélère l'élimination de la clozapine ; à l'arrêt, sa concentration peut fortement augmenter",
+      "Les patchs diminuent l'effet de la clozapine",
+      "La nicotine est contre-indiquée avec la clozapine",
+      "Aucun problème"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "Ce sont les goudrons de la fumée (hydrocarbures) qui induisent le CYP1A2, pas la nicotine."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Non : l'effet vient de la fumée, pas de la nicotine",
+      "Oui, totalement",
+      "Oui, s'il prend le plus fort dosage",
+      "Oui, s'il les garde la nuit"
+     ],
+     "question": "Les patchs empêchent-ils cette interaction ?",
+     "explication": "La substitution nicotinique ne compense pas la disparition de l'induction enzymatique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "J'encourage son arrêt du tabac et je lui délivre les substituts",
+      "Je préviens son psychiatre ou je lui conseille de le faire avant l'arrêt, pour adapter la dose et contrôler la clozapinémie",
+      "Je lui déconseille d'arrêter de fumer"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "L'arrêt du tabac est bénéfique ; il doit simplement être accompagné médicalement."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une somnolence importante",
+      "Une hypersalivation, des vertiges, un cœur qui bat vite",
+      "Des convulsions",
+      "Une meilleure concentration"
+     ],
+     "question": "Quels signes de surdosage en clozapine doit-il connaître ?",
+     "explication": "Ces signes imposent de contacter rapidement son médecin."
+    }
+   ],
+   "a_retenir": [
+    "Tabac (fumée) = inducteur du CYP1A2",
+    "Arrêt du tabac : hausse de la clozapine, de l'olanzapine",
+    "Les patchs ne compensent pas",
+    "Prévenir le psychiatre pour adapter la dose"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses (dernière version 2023)",
+    "Base de données publique des médicaments : RCP de la clozapine"
+   ]
+  }
+ },
+ {
+  "id": "cpt-dopage",
+  "type": "comptoir",
+  "theme": "Prévention et bien-être",
+  "titre": "Un rhume avant une compétition",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 22 ans, athlète de haut niveau",
+   "contexte": "Elle a un rhume et une compétition dans 3 jours avec possibilité de contrôle antidopage. Elle souhaite un comprimé contre le rhume avec pseudoéphédrine et un complément « boost énergie » acheté en ligne.",
+   "demande": "Il me faut quelque chose d'efficace pour être en forme samedi.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Elle figure sur la liste des substances interdites en compétition au-delà d'un certain seuil urinaire",
+      "Elle est autorisée sans limite",
+      "Elle est interdite seulement hors compétition",
+      "Elle n'est pas détectable"
+     ],
+     "question": "Que sais-tu de la pseudoéphédrine pour une sportive contrôlée ?",
+     "explication": "La liste de l'Agence mondiale antidopage est mise à jour chaque année."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Certains compléments contiennent des substances interdites non déclarées sur l'étiquette",
+      "La sportive reste responsable de tout ce qu'elle consomme",
+      "Les compléments ne peuvent jamais contenir de substances interdites"
+     ],
+     "question": "Et le complément alimentaire acheté en ligne ?",
+     "explication": "Il existe une norme (NF V94-001) pour les compléments destinés aux sportifs, garantissant l'absence de substances dopantes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des lavages de nez au sérum physiologique",
+      "Du paracétamol si besoin",
+      "De vérifier tout médicament auprès de son médecin du sport ou sur les outils de l'AFLD",
+      "Un comprimé avec vasoconstricteur à demi-dose"
+     ],
+     "question": "Que lui conseilles-tu pour son rhume ?",
+     "explication": "Des médicaments du rhume, mais aussi certains corticoïdes ou bronchodilatateurs, peuvent poser problème."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Son médecin peut demander une autorisation d'usage à des fins thérapeutiques (AUT)",
+      "Elle doit arrêter le sport",
+      "Elle peut le prendre sans rien dire",
+      "Le pharmacien délivre une autorisation"
+     ],
+     "question": "Si elle a besoin d'un traitement interdit pour raison médicale ?",
+     "explication": "L'AUT doit être demandée dans les règles, en général avant l'utilisation."
+    }
+   ],
+   "a_retenir": [
+    "Pseudoéphédrine : interdite en compétition au-delà d'un seuil",
+    "Compléments en ligne : contamination possible",
+    "Vérifier les médicaments (AFLD, médecin du sport)",
+    "Traitement indispensable : demande d'AUT"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Agence française de lutte contre le dopage (AFLD) : médicaments et sportifs",
+    "Agence mondiale antidopage : liste des interdictions"
+   ]
+  }
+ },
+ {
+  "id": "cpt-paracetamol-cumul",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Trois médicaments contre l'état grippal",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Homme, 48 ans, 62 kg",
+   "contexte": "Il a un état grippal. Il prend depuis 2 jours du paracétamol 1 g trois fois par jour, plus un sachet « état grippal » le soir et un comprimé « rhume jour et nuit » dans la journée. Il boit trois à quatre verres de vin par jour.",
+   "demande": "Je prends un peu de tout pour que ça passe plus vite.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Les trois produits contiennent probablement du paracétamol : risque de surdosage",
+      "Aucun, ils agissent sur des symptômes différents",
+      "Ils s'annulent entre eux",
+      "Seul le vin pose problème"
+     ],
+     "question": "Quel est le problème ?",
+     "explication": "De nombreux médicaments contre le rhume ou l'état grippal contiennent du paracétamol."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une consommation régulière d'alcool",
+      "Un faible poids",
+      "Le jeûne ou la dénutrition",
+      "Le fait de boire beaucoup d'eau"
+     ],
+     "question": "Quels facteurs augmentent le risque de toxicité du paracétamol pour le foie ?",
+     "explication": "Dans ces situations, la dose maximale doit être réduite."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Ne prendre qu'un seul produit contenant du paracétamol",
+      "Ne pas dépasser 3 g par jour sans avis médical, et moins chez lui",
+      "Espacer les prises d'au moins 4 à 6 heures",
+      "Prendre un quatrième produit pour la toux contenant aussi du paracétamol"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "Les boîtes portent un message d'alerte sur le risque pour le foie en cas de surdosage."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Des nausées, des vomissements, des douleurs du côté droit du ventre dans les jours qui suivent",
+      "Une jaunisse",
+      "Une amélioration de la fièvre"
+     ],
+     "question": "Quels signes d'alerte surveiller ?",
+     "explication": "Un surdosage peut rester silencieux au début : en cas de doute, il faut contacter un médecin ou un centre antipoison sans attendre les signes."
+    }
+   ],
+   "a_retenir": [
+    "Lire les compositions : le paracétamol est partout",
+    "Un seul produit contenant du paracétamol",
+    "Adulte : pas plus de 3 g par jour sans avis médical, moins si alcool ou faible poids",
+    "Surdosage parfois silencieux au début : agir vite"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : paracétamol et risque pour le foie, messages d'alerte sur les boîtes"
+   ]
+  }
+ },
+ {
+  "id": "cpt-metformine-contraste",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un scanner avec produit de contraste",
+  "niveau": 3,
+  "contenu": {
+   "patient": "Femme, 70 ans",
+   "contexte": "Diabétique de type 2 sous metformine, elle a un scanner avec injection de produit de contraste iodé après-demain. Personne ne lui a parlé de son traitement.",
+   "demande": "Je dois faire quelque chose de spécial avec mes médicaments ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une acidose lactique si le produit de contraste altère la fonction rénale",
+      "Une hypoglycémie sévère",
+      "Une allergie croisée",
+      "Aucun risque"
+     ],
+     "question": "Quel risque fait courir la metformine avec un produit de contraste iodé ?",
+     "explication": "La metformine est éliminée par le rein : son accumulation expose à l'acidose lactique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Arrêter la metformine au moment de l'injection",
+      "La reprendre au plus tôt 48 heures après, si la fonction rénale est stable",
+      "Bien s'hydrater",
+      "L'arrêter définitivement",
+      "Doubler la dose le jour du scanner"
+     ],
+     "question": "Quelle est la conduite habituelle ?",
+     "explication": "Les modalités sont précisées par le prescripteur ou le radiologue, selon la fonction rénale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je lui conseille de signaler son traitement au radiologue et à son médecin pour avoir des consignes précises",
+      "Je lui dis de ne rien changer",
+      "Je lui conseille d'arrêter tous ses médicaments une semaine",
+      "Je lui conseille d'annuler le scanner"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le pharmacien sécurise le parcours en faisant circuler l'information."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "En cas de déshydratation aiguë (vomissements, diarrhée sévères)",
+      "Avant une anesthésie générale ou une chirurgie importante",
+      "En cas d'infection grave ou d'insuffisance respiratoire",
+      "Pendant un rhume sans fièvre"
+     ],
+     "question": "Dans quelles autres situations faut-il suspendre temporairement la metformine ?",
+     "explication": "Ce sont des situations à risque d'acidose lactique."
+    }
+   ],
+   "a_retenir": [
+    "Metformine + produit de contraste iodé : risque d'acidose lactique",
+    "Arrêt à l'injection, reprise après 48 h si rein stable",
+    "Signaler le traitement au radiologue",
+    "Suspendre aussi en cas de déshydratation, chirurgie, infection grave"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : metformine, rappel des règles de bon usage",
+    "Base de données publique des médicaments : RCP de la metformine"
+   ]
+  }
+ }
+]
