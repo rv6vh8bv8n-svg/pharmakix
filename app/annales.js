@@ -1,0 +1,547 @@
+/* PharmaKix web — annales corrigées d'une matière, et parcours de la matière.
+   Les sessions sont des fichiers statiques (app/annales/<dossier>/). Les sessions Premium sont chiffrées :
+   la clé n'est rendue qu'aux abonnés par la fonction SQL cle_annales(). */
+"use strict";
+
+// Matières qui ont des annales corrigées : ue_id → dossier
+const ANNALES = { 900: "csp", 901: "csp-cas", 6: "infectio", 7: "cardio", 8: "biothera", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3", 24: "ed-maths-l2" };
+// Matières dont la rubrique est un corrigé d'ED (travaux dirigés) et non des annales : mêmes fichiers, autres libellés
+const ED_UES = new Set([24]);
+const libSection = (ueId) => (ED_UES.has(ueId) ? "ED & annales" : "Annales");
+
+// Chapitres d'une matière : regroupent les cours par thème, dans un ordre de révision logique
+const CHAPITRES = {
+  6: [
+    { titre: "Infections respiratoires et ORL", cours: [1, 7, 4, 10] },
+    { titre: "Tuberculose et mycobactéries", cours: [2, 12] },
+    { titre: "Infections fongiques : les aspergilloses", cours: [5, 6] },
+    { titre: "Macrolides et apparentés", cours: [3, 11] },
+    { titre: "Infections du système nerveux central et oculaires", cours: [8, 9] },
+    { titre: "Diarrhées infectieuses bactériennes", cours: [14, 16, 18] },
+    { titre: "Parasitoses digestives", cours: [17, 19, 20, 24, 28] },
+    { titre: "Gastro-entérites virales", cours: [21] },
+    { titre: "Hépatites virales et atteintes hépatiques", cours: [22, 23, 29] },
+    { titre: "Antiparasitaires et nitroimidazolés", cours: [25, 26] },
+    { titre: "Infections sexuellement transmissibles", cours: [30, 27, 34, 31, 33] },
+    { titre: "Antiviraux et antirétroviraux", cours: [13, 38, 42, 43, 40] },
+    { titre: "Infections de l'immunodéprimé", cours: [32, 35] },
+    { titre: "Infections et grossesse", cours: [36, 37] },
+    { titre: "Les Herpesviridae", cours: [41] },
+    { titre: "Infectiologie à l'officine", cours: [44] },
+    { titre: "Révisions des contrôles continus", cours: [15, 39] }
+  ],
+  7: [
+    { titre: "Les bases : physiologie du cœur et des vaisseaux", cours: [1, 2, 3] },
+    { titre: "HTA et antihypertenseurs", cours: [4, 21, 10, 13, 27] },
+    { titre: "Bêtabloquants", cours: [5, 6, 11, 12] },
+    { titre: "Diurétiques et système rénine-angiotensine", cours: [7, 14, 8, 17, 18] },
+    { titre: "Inhibiteurs calciques", cours: [15, 16, 26] },
+    { titre: "Insuffisance cardiaque", cours: [9, 19, 20, 28] },
+    { titre: "Athérosclérose et maladie coronaire", cours: [24, 22, 25, 29, 33] },
+    { titre: "Troubles du rythme", cours: [34, 35] },
+    { titre: "Thromboses et antithrombotiques", cours: [23, 30, 31] },
+    { titre: "AVC", cours: [36, 37] },
+    { titre: "Lipides", cours: [32, 39] },
+    { titre: "HTAP", cours: [40] }
+  ],
+  8: [
+    { titre: "Biomédicaments : production et biosimilaires", cours: [1, 3, 9] },
+    { titre: "Enjeux pharmacocinétiques des biothérapies", cours: [14] },
+    { titre: "Anticorps monoclonaux thérapeutiques", cours: [11, 23] },
+    { titre: "Cytokines et facteurs de croissance", cours: [24] },
+    { titre: "Immuno-intervention : les immunosuppresseurs", cours: [7, 10, 12] },
+    { titre: "Immunoglobulines humaines polyvalentes", cours: [8] },
+    { titre: "Thérapie génique : principes et vecteurs", cours: [4, 16, 18] },
+    { titre: "Thérapie génique : les applications", cours: [17, 19, 20, 21] },
+    { titre: "Thérapie génique : éthique et réglementation", cours: [6, 15, 22] },
+    { titre: "Thérapie cellulaire", cours: [25, 26, 27, 28] },
+    { titre: "Vaccination", cours: [2, 5, 13, 29] }
+  ]
+};
+// Cours de QCM d'annales (rangés avec les annales plutôt qu'avec les cours)
+const COURS_ANNALES = { 7: [38] };
+
+const lienRetour = (id) => (id === UE_CSP ? "#/annales" : id === UE_CSP_COURS ? `#/cours/${id}` : `#/cours/${id}`);
+const libRetour = (u) => (u.id === UE_CSP ? "Annales" : esc(u.nom));
+const cacheAnnales = {};
+async function indexAnnales(dossier) {
+  if (!cacheAnnales[dossier]) {
+    const r = await fetch(`annales/${dossier}/index.json`);
+    if (!r.ok) throw new Error("annales");
+    cacheAnnales[dossier] = await r.json();
+  }
+  return cacheAnnales[dossier];
+}
+
+let cleAnnalesPromesse = null;
+async function cleAnnales() {
+  if (!cleAnnalesPromesse) cleAnnalesPromesse = (async () => {
+    const { data, error } = await sb.rpc("cle_annales");
+    if (error || !data) { cleAnnalesPromesse = null; return null; }
+    const brut = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+    return crypto.subtle.importKey("raw", brut, "AES-GCM", false, ["decrypt"]);
+  })();
+  return cleAnnalesPromesse;
+}
+async function dechiffrer({ iv, data }) {
+  const cle = await cleAnnales();
+  if (!cle) throw new Error("premium");
+  const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: b(iv) }, cle, b(data));
+}
+
+// Questions dont la correction a été ouverte : suivi local de la progression
+const vuesAnnales = () => { try { return JSON.parse(localStorage.getItem("pk_annales_vues") || "{}"); } catch { return {}; } };
+function marquerVue(k) {
+  const v = vuesAnnales(); if (v[k]) return;
+  v[k] = 1; try { localStorage.setItem("pk_annales_vues", JSON.stringify(v)); } catch {}
+}
+const nbVues = (sid) => Object.keys(vuesAnnales()).filter((k) => k.startsWith(sid + "-")).length;
+
+/* ---------------------------------------------------------------- Toutes les annales (onglet ordinateur / tablette) */
+async function vueToutesAnnales(zone) {
+  const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS && !ED_UES.has(id)).map(ueParId).filter(Boolean);
+  const infos = await Promise.all(ues.map((u) => indexAnnales(ANNALES[u.id]).catch(() => null)));
+  const annees = [...new Set(ues.map((u) => u.annee))].sort((a, b) => (a === etat.annee ? -1 : b === etat.annee ? 1 : a - b));
+  // Le CSP court sur toute l'année : il apparaît au semestre 1 et au semestre 2
+  const dansSemestre = (u, sem) => (u.id === UE_CSP ? true : u.semestre === sem);
+  const carte = (u) => {
+    const I = infos[ues.indexOf(u)];
+    return `<a class="carte ann-matiere" href="#/cours/${u.id}/annales" style="--c:${teinte(u)}"><b>${esc(u.nom)}</b>
+        <small>${I ? `${I.sessions.length} sessions · ${I.total} questions` : "Annales corrigées"}</small></a>`;
+  };
+  zone.innerHTML = `<div class="entete-page"><h1>Annales corrigées</h1><p class="sous">Entraîne-toi sur les sujets des années passées, avec la correction détaillée de chaque question.</p></div>
+    ${annees.map((a) => `${titreSection(`${a}${a === 1 ? "re" : "e"} année${a === etat.annee ? " · ton année" : ""}`, "📝", "#0E9F5B")}${[1, 2].map((sem) => {
+      const l = ues.filter((u) => u.annee === a && dansSemestre(u, sem));
+      return l.length ? `<h3 class="ann-sem">Semestre ${sem}</h3><div class="ann-liste">${l.map(carte).join("")}</div>` : "";
+    }).join("")}`).join("")}`;
+}
+
+/* ---------------------------------------------------------------- Liste des sessions */
+async function vueAnnales(zone, ueId, route) {
+  if (ueId === UE_CSP_COURS && !route[0]) { location.hash = `#/cours/${ueId}`; return; }
+  const u = ueParId(ueId), dossier = ANNALES[ueId];
+  if (!u || !dossier) { zone.innerHTML = '<div class="vide">Pas encore d\'annales pour cette matière.</div>'; return; }
+  if (route[0] === "document") return vueDocumentAnnale(zone, u, dossier);
+  if (route[0]) return vueSessionAnnale(zone, u, dossier, route[0]);
+  const t = teinte(u);
+  zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a><div class="vide">Chargement des annales…</div>`;
+  let I;
+  try { I = await indexAnnales(dossier); } catch { zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a><div class="carte vide">Annales indisponibles${horsLigne.actif ? " hors ligne" : ""}.</div>`; return; }
+  if (ED_UES.has(ueId)) {
+    const INTRO = {
+      "ED MATHS": "Corrections détaillées des travaux dirigés de statistiques : pose les hypothèses, fais les calculs, puis compare chaque étape.",
+      "Biophysique": "Annales de biophysique corrigées, de la plus récente à la plus ancienne. Les questions sont reformulées à partir des corrigés.",
+      "Chimie analytique": "Annales de chimie analytique corrigées, avec un formulaire à connaître. Les questions sont reformulées à partir des corrigés."
+    };
+    const rubs = I.rubriques || [...new Set(I.sessions.map((s) => s.rubrique || "ED MATHS"))];
+    const carte = (s) => {
+      const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
+      const verrou = !s.gratuit && !etat.premium;
+      return `<a class="carte ann-session" href="#/cours/${ueId}/annales/${s.id}" style="--c:${t}">
+        <span class="ann-session-t"><b>${esc(s.titre)}</b>${s.gratuit && !etat.premium ? '<span class="etiquette">Gratuit</span>' : verrou ? '<span class="etiquette premium">Premium</span>' : ""}</span>
+        <small>${s.questions} ${s.rubrique === "ED MATHS" || !s.rubrique ? "points corrigés" : "questions"} · ${s.disciplines.map(esc).join(", ")}</small>
+        <span class="barre-prog"><span style="width:${pct}%;background:${t}"></span></span>
+        <small class="gris">${vu ? `${vu} / ${s.questions} corrections lues` : "Pas encore commencé"}</small></a>`;
+    };
+    zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a>
+    ${entete(esc(u.nom), "ED & annales", "Corrections détaillées : ED de maths, biophysique et chimie analytique", t)}
+    <div class="carte ann-mode"><b>Comment s'en servir</b><p>Cherche la réponse avant de regarder, puis ouvre la correction pour comparer chaque étape. Les corrections sont rédigées par PharmaKix : vérifie-les avec tes cours.</p></div>
+    ${rubs.map((r) => `<h2 class="m-titre" style="margin-top:18px">${esc(r)}</h2><p class="gris" style="margin:2px 0 10px">${esc(INTRO[r] || "")}</p>
+      <div class="ann-sessions">${I.sessions.filter((s) => (s.rubrique || "ED MATHS") === r).map(carte).join("")}</div>`).join("")}`;
+    return;
+  }
+  const annees = [...new Set(I.sessions.map((s) => s.annee))];
+  const qcm = (COURS_ANNALES[ueId] || []).map((o) => etat.resumes.find((r) => r.ue_id === ueId && r.cours_ordre === o)).filter(Boolean);
+  zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a>
+    ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
+    <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p></div>
+    ${ueId === UE_CSP ? '<div class="carte ann-mode"><b>Corrigés proposés par PharmaKix</b><p>Les sujets sont recopiés tels qu\'ils ont été posés. Les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les toujours avec tes cours. Pour t\'entraîner sur des cas inédits, va dans Cours > CSP.</p></div>' : `<a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
+      <span class="ann-doc-ic">📕</span>
+      <span class="ann-doc-t"><b>Ouvrir le document complet</b><small>Les ${I.sessions.length} sessions à la suite, mise en page d'origine. Consultation en ligne : pas de téléchargement.</small></span>
+      ${etat.premium ? '<span class="fin">›</span>' : '<span class="etiquette premium">Premium</span>'}
+    </a>`}
+    ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
+      const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
+      const verrou = !s.gratuit && !etat.premium;
+      return `<a class="carte ann-session" href="#/cours/${ueId}/annales/${s.id}" style="--c:${t}">
+        <span class="ann-session-t"><b>${esc(s.titre)}</b>${s.gratuit && !etat.premium ? '<span class="etiquette">Gratuit</span>' : verrou ? '<span class="etiquette premium">Premium</span>' : ""}</span>
+        <small>${s.questions} questions · ${s.disciplines.map(esc).join(", ")}</small>
+        <span class="barre-prog"><span style="width:${pct}%;background:${t}"></span></span>
+        <small class="gris">${vu ? `${vu} / ${s.questions} corrections lues` : "Pas encore commencée"}</small></a>`;
+    }).join("")}</div>`).join("")}
+    ${qcm.length ? `${titreSection("QCM d'annales", "🎯", t)}<div class="carte sans-pad liste-cours">${qcm.map((r) => `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${t}">${r.cours_ordre}</span><span style="flex:1"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions</div></span><span class="fin">›</span></a>`).join("")}</div>` : ""}`;
+}
+
+/* ---------------------------------------------------------------- Document complet */
+let lecteurDoc = null;
+function fermerLecteur() {
+  if (!lecteurDoc) return;
+  lecteurDoc.remove(); lecteurDoc = null;
+  document.body.classList.remove("doc-ouvert");
+}
+function ouvrirLecteur(html, titre, retourHash) {
+  fermerLecteur();
+  const zoomDepart = Number(localStorage.getItem("pk_doc_zoom")) || 1;
+  const o = document.createElement("div");
+  o.className = "doc-plein";
+  o.innerHTML = `<div class="doc-tete">
+      <button type="button" class="doc-fermer" aria-label="Fermer le document">‹ Annales</button>
+      <b>${esc(titre)}</b>
+      <span class="doc-outils">
+        <button type="button" class="doc-z" data-p="-1" aria-label="Réduire">A−</button>
+        <button type="button" class="doc-z" data-p="1" aria-label="Agrandir">A+</button>
+      </span>
+    </div>
+    <iframe class="doc-vue" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Annales corrigées"></iframe>`;
+  document.body.appendChild(o);
+  document.body.classList.add("doc-ouvert");
+  lecteurDoc = o;
+  const f = o.querySelector(".doc-vue");
+  let z = zoomDepart;
+  const applique = () => {
+    try { f.contentDocument.body.style.zoom = z; } catch {}
+    try { localStorage.setItem("pk_doc_zoom", String(z)); } catch {}
+  };
+  f.addEventListener("load", () => {
+    try {
+      const d = f.contentDocument;
+      d.addEventListener("contextmenu", (e) => e.preventDefault());
+      d.addEventListener("copy", (e) => e.preventDefault());
+      d.addEventListener("dragstart", (e) => e.preventDefault());
+      d.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && ["p", "s", "c"].includes(e.key.toLowerCase())) e.preventDefault(); });
+    } catch {}
+    applique();
+  });
+  f.srcdoc = html;
+  o.querySelector(".doc-fermer").onclick = () => { fermerLecteur(); location.hash = retourHash; };
+  o.querySelectorAll(".doc-z").forEach((b) => b.onclick = () => {
+    z = Math.min(2, Math.max(0.6, z + 0.1 * Number(b.dataset.p)));
+    applique();
+  });
+  const sortie = () => {
+    if (!location.hash.includes("/annales/document")) { fermerLecteur(); window.removeEventListener("hashchange", sortie); }
+  };
+  window.addEventListener("hashchange", sortie);
+  document.addEventListener("keydown", function ech(e) {
+    if (e.key === "Escape" && lecteurDoc === o) { fermerLecteur(); location.hash = retourHash; document.removeEventListener("keydown", ech); }
+  });
+}
+
+async function vueDocumentAnnale(zone, u, dossier) {
+  const retourHash = `#/cours/${u.id}/annales`;
+  const retour = `<a class="retour" href="${retourHash}">‹ Annales</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Ouverture du document…</div>`;
+  if (!etat.premium) {
+    zone.innerHTML = `${retour}<div class="carte vide">Le document complet est réservé aux abonnés Premium.
+      <p><a class="comprime" href="#/premium">Voir l'abonnement</a></p></div>`;
+    return;
+  }
+  let html;
+  try {
+    const r = await fetch(`annales/${dossier}/document.json`);
+    if (!r.ok) throw new Error("doc");
+    const d = await r.json();
+    html = JSON.parse(new TextDecoder().decode(await dechiffrer(d.chiffre))).html;
+  } catch {
+    zone.innerHTML = `${retour}<div class="carte vide">Document indisponible${horsLigne.actif ? " hors ligne" : ""}.</div>`;
+    return;
+  }
+  zone.innerHTML = `${retour}${entete(esc(u.nom), "Document complet", "Lecture en plein écran", teinte(u))}
+    <div class="carte vide">Le document est ouvert par-dessus l'écran.
+      <p><button class="comprime" type="button" id="doc-rouvrir">Rouvrir le document</button></p></div>`;
+  const lancer = () => ouvrirLecteur(html, `Annales · ${u.nom}`, retourHash);
+  zone.querySelector("#doc-rouvrir").onclick = lancer;
+  lancer();
+}
+
+/* ---------------------------------------------------------------- Une session */
+async function vueSessionAnnale(zone, u, dossier, sid) {
+  const t = teinte(u);
+  const retour = u.id === UE_CSP_COURS ? `<a class="retour" href="#/cours/${u.id}">‹ ${esc(u.nom)}</a>` : `<a class="retour" href="#/cours/${u.id}/annales">‹ ${libSection(u.id)}</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Chargement…</div>`;
+  let I, S, html;
+  try {
+    I = await indexAnnales(dossier);
+    S = I.sessions.find((s) => s.id === sid);
+    if (!S) throw new Error("introuvable");
+    if (!S.gratuit && !etat.premium) {
+      zone.innerHTML = `${retour}${entete(`${u.id === UE_CSP_COURS ? "Cours" : libSection(u.id)} · ${esc(u.nom)}`, esc(S.titre), `${S.questions} points corrigés`, t)}
+        <div class="carte lanceur-reglages verrouille" style="text-align:center"><span class="gros-cadenas">🔒</span><h3>${ED_UES.has(u.id) ? "ED Premium" : "Session Premium"}</h3>
+        <p class="gris">${esc(I.sessions.find((s) => s.gratuit && (!S.rubrique || s.rubrique === S.rubrique))?.titre || "La première session")} est offerte. ${ED_UES.has(u.id) ? "Toutes les autres corrections (ED et annales)" : "Toutes les autres annales corrigées"} sont incluses dans Premium.</p>
+        <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`;
+      $("#pw").addEventListener("click", () => paywall(ED_UES.has(u.id) ? "Les corrections d'ED et d'annales" : "Les annales corrigées"));
+      return;
+    }
+    const f = await (await fetch(`annales/${dossier}/${sid}.json`)).json();
+    html = f.clair ? f.clair.html : JSON.parse(new TextDecoder().decode(await dechiffrer(f.chiffre))).html;
+  } catch (e) {
+    zone.innerHTML = `${retour}<div class="carte vide">${e.message === "premium" ? "Cette session est réservée à Premium." : "Session indisponible pour l'instant."}</div>`;
+    return;
+  }
+  const idx = I.sessions.findIndex((s) => s.id === sid);
+  const ed = ED_UES.has(u.id);   // ED : ordre naturel (ED 1, ED 2) ; annales : de la plus récente à la plus ancienne
+  const rub = S.rubrique || "";
+  const groupe = rub ? I.sessions.filter((s) => s.rubrique === rub) : I.sessions;
+  const gi = groupe.findIndex((s) => s.id === sid);
+  const prec = rub ? groupe[gi - 1] : (ed ? I.sessions[idx - 1] : I.sessions[idx + 1]);
+  const suiv = rub ? groupe[gi + 1] : (ed ? I.sessions[idx + 1] : I.sessions[idx - 1]);
+  const unite = rub && rub !== "ED MATHS" ? "questions" : (ed ? "points corrigés" : "questions");
+  zone.innerHTML = `${retour}${entete(`${u.id === UE_CSP_COURS ? "Cours" : libSection(u.id)} · ${esc(u.nom)}`, esc(S.titre), `${S.questions} ${unite} · ${S.disciplines.map(esc).join(", ")}`, t)}
+    <div class="ann-barre"><span id="ann-compte"></span><button class="bouton secondaire petit" id="ann-tout">Tout afficher</button></div>
+    <div class="ann" style="--c:${t}">${html}</div>
+    <div class="ann-nav">${prec ? `<a class="bouton secondaire" href="#/cours/${u.id}/annales/${prec.id}">‹ ${esc(prec.titre)}</a>` : "<span></span>"}
+      ${suiv ? `<a class="bouton secondaire" href="#/cours/${u.id}/annales/${suiv.id}">${esc(suiv.titre)} ›</a>` : ""}</div>`;
+  const majCompte = () => { $("#ann-compte").textContent = `${nbVues(sid)} / ${S.questions} corrections lues`; };
+  const ouvrir = (art, ouvert = true) => {
+    const rep = art.querySelector(".ann-rep"), btn = art.querySelector(".ann-voir");
+    rep.hidden = !ouvert; btn.textContent = ouvert ? "Masquer la correction" : "Voir la correction";
+    art.classList.toggle("ouverte", ouvert);
+    if (ouvert) marquerVue(art.dataset.k);
+  };
+  zone.querySelectorAll(".ann-q").forEach((art) => art.querySelector(".ann-voir").addEventListener("click", () => { ouvrir(art, art.querySelector(".ann-rep").hidden); majCompte(); }));
+  zone.querySelectorAll(".ann-q").forEach((art) => {
+    const rep = art.querySelector(".ann-rep");
+    const bloc = document.createElement("div");
+    bloc.style.marginTop = "10px";
+    bloc.innerHTML = '<button type="button" class="lien-bouton">Signaler une erreur</button>';
+    rep.appendChild(bloc);
+    bloc.querySelector("button").addEventListener("click", () => {
+      const num = art.querySelector(".ann-num")?.textContent || "";
+      const enonce = (art.querySelector(".ann-enonce")?.textContent || "").trim();
+      signaler({ enonce: `[${S.titre} · ${num}] ${enonce}`, ue_id: u.id }, `${u.nom} · ${S.titre}`);
+    });
+  });
+  let tout = false;
+  $("#ann-tout").addEventListener("click", () => {
+    tout = !tout;
+    zone.querySelectorAll(".ann-q").forEach((art) => ouvrir(art, tout));
+    $("#ann-tout").textContent = tout ? "Tout masquer" : "Tout afficher";
+    majCompte();
+  });
+  const ann = zone.querySelector(".ann");
+  ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => ann.addEventListener(ev, (e) => e.preventDefault()));
+  majCompte();
+  mesurer("annales_session", { ue: u.id, session: sid });
+}
+
+/* ---------------------------------------------------------------- Page d'une matière : un parcours */
+async function vueMatiereCSP(zone, u) {
+  const t = teinte(u);
+  zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a><div class="vide">Chargement…</div>`;
+  let I;
+  try { I = await indexAnnales(ANNALES[u.id]); } catch { zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a><div class="carte vide">CSP indisponible${horsLigne.actif ? " hors ligne" : ""}.</div>`; return; }
+  const lu = (S) => nbVues(S.id);
+  const tot = I.sessions.reduce((n, S) => n + S.questions, 0), faites = I.sessions.reduce((n, S) => n + lu(S), 0);
+  zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a>
+    <div class="entete-page"><div class="sur" style="color:${t}">${u.annee}<sup>e</sup> année · Semestres 1 et 2</div><h1>CSP</h1>
+      <p>${I.sessions.length} chapitres · 50 cas cliniques d'entraînement · ${tot} questions · ${tot ? Math.round((faites / tot) * 100) : 0} % fait</p></div>
+    <div class="carte ann-mode"><b>Cas inédits écrits par PharmaKix</b><p>Ces cas suivent la structure du CSP (cas clinique, questions rédactionnelles, correction détaillée). Les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les avec tes cours. Les vrais sujets des années passées sont dans Annales.</p></div>
+    ${titreSection("Chapitres", "🧪", t)}
+    <div class="carte sans-pad liste-cours">${I.sessions.map((S, i) => {
+      const pct = Math.round((lu(S) / S.questions) * 100), verrou = !S.gratuit && !etat.premium;
+      return `<a href="#/cours/${u.id}/annales/${S.id}"><span class="num" style="background:${pct >= 100 ? "#34C759" : t}">${pct >= 100 ? "✓" : i + 1}</span>
+        <span style="flex:1;min-width:0"><div class="t">${esc(S.titre.replace(/^Cas cliniques · /, ""))}</div><div class="s">${S.questions} questions · ${S.disciplines.map(esc).join(", ")}${pct ? ` · ${pct} % faites` : ""}</div></span>
+        ${verrou ? '<span class="etiquette premium">Premium</span>' : S.gratuit ? '<span class="etiquette">Gratuit</span>' : ""}</a>`;
+    }).join("")}</div>`;
+}
+
+function vueMatiere(zone, ueId, classement) {
+  const u = ueParId(ueId);
+  if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
+  if (ueId === UE_CSP_COURS) return vueMatiereCSP(zone, u);
+  if (classement) return vueClassement(zone, u);
+  const t = teinte(u);
+  const tous = etat.resumes.filter((r) => r.ue_id === ueId).sort((a, b) => a.partie_ordre - b.partie_ordre || a.cours_ordre - b.cours_ordre);
+  const horsCours = new Set(COURS_ANNALES[ueId] || []);
+  const cours = tous.filter((r) => !horsCours.has(r.cours_ordre));
+  const total = tous.reduce((s, r) => s + r.nb_qcm + r.nb_qrm, 0);
+  const bilans = new Map(tous.map((r) => [r, bilanCours(r)]));
+  const faites = [...bilans.values()].reduce((s, b) => s + b.faites, 0);
+  const pctMatiere = total ? Math.round((faites / total) * 100) : 0;
+  const aAnnales = !!ANNALES[ueId];
+
+  const ligneCours = (r) => {
+    const b = bilans.get(r);
+    const verrou = r.premium && !etat.premium;
+    return `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${b.pct >= 100 ? "#34C759" : t}">${b.pct >= 100 ? "✓" : r.cours_ordre}</span>
+      <span style="flex:1;min-width:0"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions${b.faites ? ` · ${b.pct} % faites` : ""}</div></span>
+      ${verrou ? '<span class="etiquette premium">Premium</span>' : r.premium ? "" : '<span class="etiquette">Gratuit</span>'}</a>`;
+  };
+  // Chapitres thématiques si la matière en a, sinon les parties de la fac
+  let groupes;
+  const ch = CHAPITRES[ueId];
+  if (ch) {
+    const parOrdre = new Map(cours.map((r) => [r.cours_ordre, r]));
+    const pris = new Set();
+    groupes = ch.map((c) => ({ titre: c.titre, cours: c.cours.map((o) => { pris.add(o); return parOrdre.get(o); }).filter(Boolean) }));
+    const reste = cours.filter((r) => !pris.has(r.cours_ordre));
+    if (reste.length) groupes.push({ titre: "Autres cours", cours: reste });
+    groupes = groupes.filter((g) => g.cours.length);
+  } else {
+    const parties = [...new Map(cours.map((r) => [r.partie_ordre, r.partie])).entries()];
+    groupes = parties.map(([o, nom]) => ({ titre: nom || "Cours", cours: cours.filter((r) => r.partie_ordre === o) }));
+  }
+  const ouvertParDefaut = groupes.length > 1 ? groupes.findIndex((g) => g.cours.some((r) => bilans.get(r).pct < 100)) : 0;
+  const blocGroupe = (g, i) => {
+    const tot = g.cours.reduce((s, r) => s + bilans.get(r).total, 0), fa = g.cours.reduce((s, r) => s + bilans.get(r).faites, 0);
+    const pct = tot ? Math.round((fa / tot) * 100) : 0;
+    if (groupes.length === 1) return `<div class="carte sans-pad liste-cours">${g.cours.map(ligneCours).join("")}</div>`;
+    return `<details class="carte sans-pad chapitre" ${i === ouvertParDefaut ? "open" : ""} style="--c:${t}">
+      <summary><span class="chap-num">${i + 1}</span><span class="chap-t"><b>${esc(g.titre)}</b><small>${g.cours.length} cours · ${pct} % fait</small></span>
+        <span class="chap-prog"><span style="width:${pct}%"></span></span><span class="chap-chevron">›</span></summary>
+      <div class="liste-cours">${g.cours.map(ligneCours).join("")}</div></details>`;
+  };
+  const etape = (n, ic, titre, detail, attrs) => `<a class="etape" ${attrs} style="--c:${t}"><span class="etape-n">${n}</span><span class="etape-ic">${ic}</span><b>${titre}</b><small>${detail}</small></a>`;
+
+  zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a>
+    <div class="entete-page"><div class="sur" style="color:${t}">${u.annee}<sup>e</sup> année · Semestre ${u.semestre}</div><h1>${esc(u.nom)}</h1>
+      <p>${cours.length} cours · ${total} questions${aAnnales ? (ED_UES.has(ueId) ? " · ED & annales corrigés" : " · annales corrigées") : ""} · ${pctMatiere} % fait</p></div>
+    <div class="parcours">
+      ${etape(1, "📖", "Apprendre", `${cours.length} cours, fiches et flashcards`, 'href="#" data-va="m-apprendre"')}
+      ${etape(2, "🎯", "S'entraîner", "Séries de questions sur toute la matière", 'href="#" data-va="m-entrainer"')}
+      ${aAnnales ? (ED_UES.has(ueId) ? etape(3, "📐", "ED & annales", "ED de maths, biophysique, chimie analytique", `href="#/cours/${ueId}/annales"`) : etape(3, "📝", "Annales", "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`)) : ""}
+      ${etape(aAnnales ? 4 : 3, "🏆", "Se mesurer", "Examen blanc et classement", 'href="#" data-va="m-mesurer"')}
+      ${ueId === 14 && tpPourMoi() ? etape(aAnnales ? 5 : 4, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
+    </div>
+
+    <h2 class="m-titre" id="m-apprendre"><span style="background:${t}">1</span>Apprendre le cours</h2>
+    <p class="m-aide">Les cours sont rangés par chapitre. Dans chaque cours : les QCM, la fiche PDF et les flashcards.</p>
+    ${groupes.map(blocGroupe).join("")}
+    <div id="m-supports"></div>
+
+    <h2 class="m-titre" id="m-entrainer"><span style="background:${t}">2</span>S'entraîner</h2>
+    <div class="outils">
+      <button class="carte outil" id="serie-matiere"><span class="ic">🎯</span><span><h3>Série mélangée</h3><p>20 questions de toute la matière</p></span></button>
+      <button class="carte outil" id="serie-mesure"><span class="ic">☑️</span><span><h3>Choisir mes cours</h3><p>Un cours, plusieurs, une section ou toute la matière</p></span></button>
+      <a class="carte outil" href="#/revision/erreurs"><span class="ic">↩︎</span><span><h3>Mes erreurs</h3><p>Reprendre les questions ratées</p></span></a>
+    </div>
+
+    ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">3</span>${ED_UES.has(ueId) ? "ED & annales" : "Annales corrigées"}</h2>
+    <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">${ED_UES.has(ueId) ? "📐" : "📝"}</span>
+      <span><b>${ED_UES.has(ueId) ? "ED de maths, biophysique et chimie analytique, corrigés" : "Les sujets d'examen, corrigés"}</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
+
+    <h2 class="m-titre" id="m-mesurer"><span style="background:${t}">${aAnnales ? 4 : 3}</span>Se mesurer</h2>
+    <div class="outils">
+      <a class="carte outil" href="#/quiz/examen"><span class="ic">📝</span><span><h3>Examen blanc</h3><p>Chronométré, correction à la fin</p></span></a>
+      <a class="carte outil" href="#/cours/${ueId}/classement"><span class="ic">🏆</span><span><h3>Classement</h3><p>Les meilleurs de la matière</p></span></a>
+    </div>`;
+
+  zone.querySelectorAll("[data-va]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); document.getElementById(a.dataset.va)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  $("#serie-mesure").addEventListener("click", () => ouvrirSelecteurCours(ueId));
+  $("#serie-matiere").addEventListener("click", async () => {
+    const accessibles = tous.filter((r) => etat.premium || !r.premium);
+    toast("Préparation de la série…");
+    let qs = [];
+    for (const r of accessibles) qs = qs.concat(await questionsDuCours(r.ue_id, r.partie_ordre, r.cours_ordre));
+    if (!qs.length) return toast("Aucune question accessible.");
+    lancerSerie({ titre: u.nom, questions: melanger(qs).slice(0, 20), couleur: t, nomCours: u.nom });
+  });
+  if (aAnnales) indexAnnales(ANNALES[ueId]).then((I) => {
+    const a = [...new Set(I.sessions.map((s) => s.annee))];
+    const info = $("#m-ann-info");
+    if (info) info.textContent = ED_UES.has(ueId) ? `${I.sessions.length} sessions · ${I.total} questions et points corrigés` : `${I.sessions.length} sessions · ${I.total} questions · ${a.at(-1)} à ${a[0]}`;
+  }).catch(() => {});
+  // Supports PDF de la matière (cours_pdf)
+  sb.from("cours_pdf").select("id,titre,description,chemin,pages,premium").eq("ue_id", ueId).order("ordre").then(({ data }) => {
+    const boite = $("#m-supports");
+    if (!boite || !data?.length) return;
+    boite.innerHTML = `${titreSection("Supports PDF", "📄", t)}<div class="carte sans-pad liste-cours">${data.map((d) => `<a href="#" data-pdf="${esc(d.chemin)}" data-prem="${d.premium ? 1 : 0}">
+      <span class="num" style="background:${t}">${ic("document")}</span><span style="flex:1;min-width:0"><div class="t">${esc(d.titre)}</div><div class="s">${esc(d.description || "")}${d.pages ? ` · ${d.pages} pages` : ""}</div></span>
+      ${d.premium && !etat.premium ? '<span class="etiquette premium">Premium</span>' : ""}</a>`).join("")}</div>`;
+    boite.querySelectorAll("[data-pdf]").forEach((a) => a.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (a.dataset.prem === "1" && !etat.premium) return paywall("Les supports PDF");
+      const { data: s } = await sb.storage.from("cours").createSignedUrl(a.dataset.pdf, 3600);
+      if (s?.signedUrl) window.open(s.signedUrl, "_blank", "noopener"); else toast("Support indisponible pour l'instant.");
+    }));
+  }).catch(() => {});
+}
+
+/* ---------------------------------------------------------------- Série sur mesure : un cours, plusieurs, une section ou toute la matière */
+function groupesMatiere(ueId) {
+  const horsCours = new Set(COURS_ANNALES[ueId] || []);
+  const cours = etat.resumes.filter((r) => r.ue_id === ueId && !horsCours.has(r.cours_ordre))
+    .sort((a, b) => a.partie_ordre - b.partie_ordre || a.cours_ordre - b.cours_ordre);
+  const ch = CHAPITRES[ueId];
+  if (ch) {
+    const parOrdre = new Map(cours.map((r) => [r.cours_ordre, r]));
+    const pris = new Set();
+    const g = ch.map((c) => ({ titre: c.titre, cours: c.cours.map((o) => { pris.add(o); return parOrdre.get(o); }).filter(Boolean) }));
+    const reste = cours.filter((r) => !pris.has(r.cours_ordre));
+    if (reste.length) g.push({ titre: "Autres cours", cours: reste });
+    return g.filter((x) => x.cours.length);
+  }
+  const parties = [...new Map(cours.map((r) => [r.partie_ordre, r.partie])).entries()];
+  return parties.map(([o, nom]) => ({ titre: nom || "Cours", cours: cours.filter((r) => r.partie_ordre === o) }));
+}
+
+function ouvrirSelecteurCours(ueId, preselection = []) {
+  const u = ueParId(ueId);
+  if (!u) return;
+  const t = teinte(u);
+  const groupes = groupesMatiere(ueId);
+  const accessible = (r) => etat.premium || !r.premium;
+  const cle = (r) => `${r.partie_ordre}-${r.cours_ordre}`;
+  const choisis = new Set(preselection.map(String));
+  let nb = Number(localStorage.getItem("serieMesureNb") || 20);
+  const nbQ = (r) => r.nb_qcm + r.nb_qrm;
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond";
+  fond.innerHTML = `<div class="fenetre fenetre-large sel-cours" style="--c:${t}">
+    <div class="sel-tete"><h3>S'entraîner sur ${esc(u.nom)}</h3><button class="bouton discret" id="sc-x" aria-label="Fermer">✕</button></div>
+    <p class="gris" style="margin-top:0">Coche un cours, plusieurs cours, une section entière ou toute la matière.</p>
+    <div class="sel-rapide"><button class="puce" id="sc-tout">Toute la matière</button><button class="puce" id="sc-rien">Tout décocher</button></div>
+    <div class="sel-liste">${groupes.map((g, i) => `<div class="sel-groupe">
+      <label class="sel-ligne sel-section"><input type="checkbox" data-g="${i}"><span><b>${esc(g.titre)}</b><small>${g.cours.length} cours · ${g.cours.reduce((s, r) => s + nbQ(r), 0)} questions</small></span></label>
+      ${g.cours.map((r) => `<label class="sel-ligne sel-cours-l ${accessible(r) ? "" : "verrou"}"><input type="checkbox" data-c="${cle(r)}" ${accessible(r) ? "" : "disabled"}><span><b>${esc(r.cours)}</b><small>${nbQ(r)} questions${accessible(r) ? "" : " · 🔒 Premium"}</small></span></label>`).join("")}</div>`).join("")}</div>
+    <div class="reglage" style="margin-top:12px"><span class="reglage-titre">Nombre de questions</span>
+      <div class="choix-pilules" id="sc-nb">${[[10, "10"], [20, "20"], [40, "40"], [0, "Toutes"]].map(([v, n]) => `<button data-v="${v}" class="${nb === v ? "actif" : ""}">${n}</button>`).join("")}</div></div>
+    <button class="bouton gros" id="sc-go" style="background:${t};margin-top:14px" disabled>Choisis au moins un cours</button></div>`;
+  document.body.appendChild(fond);
+  const caseC = (k) => fond.querySelector(`[data-c="${k}"]`);
+  const maj = () => {
+    fond.querySelectorAll("[data-c]").forEach((c) => { c.checked = choisis.has(c.dataset.c); });
+    fond.querySelectorAll("[data-g]").forEach((c) => {
+      const g = groupes[Number(c.dataset.g)].cours.filter(accessible);
+      const n = g.filter((r) => choisis.has(cle(r))).length;
+      c.checked = g.length > 0 && n === g.length; c.indeterminate = n > 0 && n < g.length; c.disabled = !g.length;
+    });
+    const sel = groupes.flatMap((g) => g.cours).filter((r) => choisis.has(cle(r)) && accessible(r));
+    const total = sel.reduce((s, r) => s + nbQ(r), 0);
+    const bouton = fond.querySelector("#sc-go");
+    bouton.disabled = !sel.length;
+    bouton.textContent = sel.length ? `Commencer · ${nb ? Math.min(nb, total) : total} question${(nb ? Math.min(nb, total) : total) > 1 ? "s" : ""} (${sel.length} cours)` : "Choisis au moins un cours";
+  };
+  const fermer = () => fond.remove();
+  fond.addEventListener("click", (e) => { if (e.target === fond) fermer(); });
+  fond.querySelector("#sc-x").onclick = fermer;
+  fond.querySelector("#sc-tout").onclick = () => { groupes.flatMap((g) => g.cours).filter(accessible).forEach((r) => choisis.add(cle(r))); maj(); };
+  fond.querySelector("#sc-rien").onclick = () => { choisis.clear(); maj(); };
+  fond.querySelectorAll("[data-c]").forEach((c) => c.addEventListener("change", () => { c.checked ? choisis.add(c.dataset.c) : choisis.delete(c.dataset.c); maj(); }));
+  fond.querySelectorAll("[data-g]").forEach((c) => c.addEventListener("change", () => {
+    groupes[Number(c.dataset.g)].cours.filter(accessible).forEach((r) => (c.checked ? choisis.add(cle(r)) : choisis.delete(cle(r))));
+    maj();
+  }));
+  fond.querySelectorAll("#sc-nb button").forEach((b) => b.addEventListener("click", () => {
+    nb = Number(b.dataset.v); localStorage.setItem("serieMesureNb", nb);
+    fond.querySelectorAll("#sc-nb button").forEach((x) => x.classList.toggle("actif", x === b)); maj();
+  }));
+  fond.querySelector("#sc-go").addEventListener("click", async () => {
+    const sel = groupes.flatMap((g) => g.cours).filter((r) => choisis.has(cle(r)) && accessible(r));
+    if (!sel.length) return;
+    const bouton = fond.querySelector("#sc-go"); bouton.disabled = true; bouton.textContent = "Préparation…";
+    let qs = [];
+    try { for (const r of sel) qs = qs.concat(await questionsDuCours(r.ue_id, r.partie_ordre, r.cours_ordre)); }
+    catch { bouton.disabled = false; return maj(); }
+    if (!qs.length) { toast("Aucune question accessible."); return maj(); }
+    qs = melanger(qs);
+    fermer();
+    const toute = groupes.every((g) => g.cours.filter(accessible).every((r) => choisis.has(cle(r))));
+    const titre = sel.length === 1 ? sel[0].cours : toute ? u.nom : `${u.nom} · ${sel.length} cours`;
+    lancerSerie({ titre, questions: nb ? qs.slice(0, nb) : qs, couleur: t, nomCours: titre, melanger: false });
+  });
+  maj();
+}

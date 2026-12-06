@@ -1,0 +1,412 @@
+/* PharmaKix web — tableau de bord de l'éditeur (réservé aux comptes administrateurs) */
+"use strict";
+
+const ADMIN_COULEURS = () => {
+  const sombre = document.documentElement.dataset.theme === "sombre" ||
+    (document.documentElement.dataset.theme !== "clair" && matchMedia("(prefers-color-scheme: dark)").matches);
+  // Paire validée (daltonisme, contraste) pour chaque mode
+  return sombre ? { a: "#3AA676", b: "#7C8CF0" } : { a: "#0D7340", b: "#5B6AD9" };
+};
+const adN = (n) => Number(n || 0).toLocaleString("fr-FR");
+const adEuros = (c) => (Number(c || 0) / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+const adPct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+const adJourCourt = (j) => new Date(j + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+const adJourLong = (j) => new Date(j + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+
+/* ---------- Graphiques (SVG, survol au pointeur) ---------- */
+// Barres d'une série dans le temps
+function graphBarres(points, { valeur, format = adN, couleur, nom }) {
+  const L = 430, H = 160, g = 44, b = 22, h = 8;
+  const max = Math.max(1, ...points.map(valeur));
+  const pas = (L - g) / points.length, larg = Math.max(2, Math.min(28, pas - 2));
+  const graduations = [0, 0.5, 1].map((f) => Math.round(max * f));
+  const tous = Math.ceil(points.length / 5);
+  return `<div class="ad-graph" data-nom="${esc(nom)}">
+    <svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${esc(nom)}">
+      ${graduations.map((v) => { const y = H - b - ((H - b - h) * v) / max; return `<line x1="${g}" x2="${L}" y1="${y}" y2="${y}" class="ad-grille"/><text x="${g - 6}" y="${y + 4}" class="ad-axe" text-anchor="end">${format(v)}</text>`; }).join("")}
+      ${points.map((p, i) => {
+        const v = valeur(p), hb = ((H - b - h) * v) / max, x = g + i * pas + (pas - larg) / 2, y = H - b - hb;
+        return `<g class="ad-cible" data-t="${esc(adJourLong(p.jour))}" data-v="${esc(format(v))}">
+          <rect x="${g + i * pas}" y="0" width="${pas}" height="${H - b}" fill="transparent"/>
+          ${v ? `<path d="M${x},${H - b} V${y + Math.min(4, hb)} q0,-4 4,-4 h${larg - 8} q4,0 4,4 V${H - b} Z" fill="${couleur}"/>` : ""}
+        </g>${i % tous === 0 ? `<text x="${x + larg / 2}" y="${H - 6}" class="ad-axe" text-anchor="middle">${adJourCourt(p.jour)}</text>` : ""}`;
+      }).join("")}
+      <line x1="${g}" x2="${L}" y1="${H - b}" y2="${H - b}" class="ad-base"/>
+    </svg></div>`;
+}
+
+// Deux courbes (site / espace étudiant) avec réticule
+function graphCourbes(points, series) {
+  const L = 640, H = 200, g = 34, b = 22, h = 10;
+  const max = Math.max(1, ...points.flatMap((p) => series.map((s) => p[s.cle])));
+  const x = (i) => g + (points.length < 2 ? (L - g) / 2 : (i * (L - g)) / (points.length - 1));
+  const y = (v) => H - b - ((H - b - h) * v) / max;
+  const tous = Math.ceil(points.length / 7);
+  return `<div class="ad-graph ad-courbes">
+    <svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Visiteurs par jour">
+      ${[0, 0.5, 1].map((f) => { const v = Math.round(max * f); return `<line x1="${g}" x2="${L}" y1="${y(v)}" y2="${y(v)}" class="ad-grille"/><text x="${g - 6}" y="${y(v) + 4}" class="ad-axe" text-anchor="end">${adN(v)}</text>`; }).join("")}
+      ${series.map((s) => `<polyline fill="none" stroke="${s.couleur}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${points.map((p, i) => `${x(i)},${y(p[s.cle])}`).join(" ")}"/>`).join("")}
+      <line class="ad-reticule" x1="0" x2="0" y1="${h}" y2="${H - b}" style="display:none"/>
+      ${points.map((p, i) => `${i % tous === 0 ? `<text x="${x(i)}" y="${H - 6}" class="ad-axe" text-anchor="middle">${adJourCourt(p.jour)}</text>` : ""}
+        <rect class="ad-cible" x="${x(i) - (L - g) / Math.max(1, points.length - 1) / 2}" y="0" width="${(L - g) / Math.max(1, points.length - 1)}" height="${H - b}" fill="transparent"
+          data-x="${x(i)}" data-t="${esc(adJourLong(p.jour))}" data-v="${esc(series.map((s) => `${s.nom} : ${adN(p[s.cle])}`).join(" · "))}"/>`).join("")}
+      <line x1="${g}" x2="${L}" y1="${H - b}" y2="${H - b}" class="ad-base"/>
+    </svg></div>`;
+}
+
+// Barres horizontales (classements, répartitions)
+function listeBarres(lignes, { libelle, valeur, total, couleur, detail }) {
+  if (!lignes.length) return '<p class="ad-vide">Pas encore de données.</p>';
+  const max = Math.max(1, ...lignes.map(valeur));
+  return `<div class="ad-liste">${lignes.map((l) => `<div class="ad-ligne">
+    <span class="ad-lib" title="${esc(libelle(l))}">${esc(libelle(l))}</span>
+    <span class="ad-piste"><span style="width:${(100 * valeur(l)) / max}%;background:${couleur}"></span></span>
+    <span class="ad-val">${adN(valeur(l))}${total ? `<small>${adPct(valeur(l), total)} %</small>` : ""}${detail ? `<small>${detail(l)}</small>` : ""}</span></div>`).join("")}</div>`;
+}
+
+function tuileAdmin(titre, valeur, sous = "") {
+  return `<div class="ad-tuile"><span>${titre}</span><b>${valeur}</b>${sous ? `<small>${sous}</small>` : ""}</div>`;
+}
+
+function brancherSurvol(conteneur) {
+  const bulle = document.createElement("div");
+  bulle.className = "ad-bulle";
+  conteneur.appendChild(bulle);
+  conteneur.querySelectorAll(".ad-graph").forEach((gr) => {
+    const svg = gr.querySelector("svg"), ret = gr.querySelector(".ad-reticule");
+    gr.addEventListener("pointermove", (e) => {
+      const c = e.target.closest(".ad-cible");
+      if (!c) { bulle.style.display = "none"; if (ret) ret.style.display = "none"; return; }
+      bulle.innerHTML = `<b>${c.dataset.t}</b><br>${c.dataset.v}`;
+      bulle.style.display = "block";
+      const r = conteneur.getBoundingClientRect();
+      bulle.style.left = Math.min(e.clientX - r.left + 14, r.width - 220) + "px";
+      bulle.style.top = e.clientY - r.top + 14 + "px";
+      if (ret && c.dataset.x) { ret.setAttribute("x1", c.dataset.x); ret.setAttribute("x2", c.dataset.x); ret.style.display = ""; }
+    });
+    gr.addEventListener("pointerleave", () => { bulle.style.display = "none"; if (ret) ret.style.display = "none"; });
+    void svg;
+  });
+}
+
+/* ---------- Page ---------- */
+async function vueAdmin(zone, route, params) {
+  if (!etat.admin) { location.hash = "#/accueil"; return; }
+  const jours = [7, 30, 90].includes(Number(params.get("j"))) ? Number(params.get("j")) : 30;
+  zone.innerHTML = `${entete("Éditeur", "Statistiques")}
+    <div class="ad-barre">
+      <div class="segments">${[7, 30, 90].map((j) => `<a class="${j === jours ? "actif" : ""}" href="#/admin?j=${j}">${j} jours</a>`).join("")}</div>
+      <span id="ad-direct" class="ad-direct"></span>
+      <button type="button" class="bouton secondaire ad-codes" id="ad-codes">🎁 Codes cadeau</button>
+    </div>
+    <div id="ad"><div class="vide">Calcul des statistiques…</div></div>`;
+  const { data: s, error } = await sb.rpc("stats_admin", { p_jours: jours });
+  if (!$("#ad")) return;
+  if (error || !s) { $("#ad").innerHTML = '<div class="carte vide">Impossible de charger les statistiques.</div>'; return; }
+  const C = ADMIN_COULEURS();
+  const e = s.entonnoir;
+  const etapes = [
+    ["Visiteurs du site", e.visiteurs_site],
+    ["Visiteurs de l'espace étudiant", e.visiteurs_app],
+    ["Comptes créés", e.inscriptions],
+    ["Première question répondue", e.premiere_question],
+    ["Page Premium vue", e.premium_vu],
+    ["Paiement commencé", e.paiement_debute],
+    ["Paiement réussi", e.payes]
+  ];
+  const appareils = Object.entries(s.appareils || {}).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+  const navigateurs = Object.entries(s.navigateurs || {}).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+  const totalApp = appareils.reduce((t, a) => t + a.n, 0);
+
+  $("#ad-codes").onclick = fenetreCodes;
+  $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment <small class="ad-voir">voir qui ›</small>`;
+  $("#ad-direct").setAttribute("role", "button"); $("#ad-direct").tabIndex = 0;
+  $("#ad-direct").onclick = fenetreEnLigne; $("#ad-direct").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fenetreEnLigne(); } };
+  $("#ad").innerHTML = `
+    <div class="ad-tuiles">
+      ${tuileAdmin("Visiteurs", adN(s.visiteurs), `${adN(s.pages_vues)} pages vues · ${s.pages_par_visite || 0} par visite`)}
+      ${tuileAdmin("Comptes créés", adN(s.inscriptions_periode), `${adN(s.comptes_total)} au total · ${adN(s.comptes_confirmes)} confirmés`)}
+      ${tuileAdmin("Étudiants actifs", adN(s.actifs_7j), `sur 7 jours · ${adN(s.actifs_jour)} aujourd'hui · ${adN(s.actifs_30j)} sur 30 jours`)}
+      ${tuileAdmin("Chiffre d'affaires", adEuros(s.ca_periode), `${adN(s.achats_periode)} achat${s.achats_periode > 1 ? "s" : ""} · ${adEuros(s.ca_total)} au total`)}
+      ${tuileAdmin("Premium actifs", adN(s.premium_actifs), `${adN(s.acheteurs_web)} sur le site · ${adN(s.abonnes_appli)} sur l'appli`)}
+      ${tuileAdmin("Essais gratuits", adN(s.essais_en_cours), `en cours · ${adN(s.essais_termines)} terminés`)}
+    </div>
+
+    <section class="carte ad-bloc" id="ad-inscrits">
+      <div class="ad-tete"><h3>Derniers comptes créés</h3><span class="ad-note" id="ad-inscrits-note">Chargement…</span></div>
+      <div id="ad-inscrits-liste"></div>
+    </section>
+
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Visiteurs par jour</h3>
+        <span class="ad-legende"><i style="background:${C.a}"></i>Site vitrine <i style="background:${C.b}"></i>Espace étudiant</span></div>
+      ${graphCourbes(s.audience_jours, [{ cle: "site", nom: "Site", couleur: C.a }, { cle: "app", nom: "Espace étudiant", couleur: C.b }])}
+    </section>
+
+    <div class="ad-deux">
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Comptes créés par jour</h3></div>
+        ${graphBarres(s.inscriptions_jours, { valeur: (p) => p.n, couleur: C.a, nom: "Comptes créés" })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Étudiants actifs par jour</h3></div>
+        ${graphBarres(s.actifs_jours, { valeur: (p) => p.n, couleur: C.a, nom: "Étudiants actifs" })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Questions répondues par jour</h3><span class="ad-note">${adN(s.questions_total)} réponses enregistrées depuis le début</span></div>
+        ${graphBarres(s.questions_jours, { valeur: (p) => p.n, couleur: C.a, nom: "Questions répondues" })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Ventes par jour</h3></div>
+        ${graphBarres(s.ventes_jours, { valeur: (p) => p.montant, format: adEuros, couleur: C.a, nom: "Ventes" })}</section>
+    </div>
+
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Parcours sur ${jours} jours</h3><span class="ad-note">Où les étudiants s'arrêtent, de la visite au paiement</span></div>
+      <div class="ad-entonnoir">${etapes.map(([nom, n], i) => {
+        const avant = i ? etapes[i - 1][1] : null;
+        return `<div class="ad-etape"><span class="ad-lib">${nom}</span>
+          <span class="ad-piste"><span style="width:${adPct(n, Math.max(1, etapes[0][1], ...etapes.map((x) => x[1])))}%;background:${C.a}"></span></span>
+          <span class="ad-val">${adN(n)}${avant != null ? `<small>${avant ? adPct(n, avant) + " % de l'étape d'avant" : "–"}</small>` : ""}</span></div>`;
+      }).join("")}</div>
+      ${s.paywall.length ? `<h4 class="ad-sous">Ce que les comptes gratuits ont voulu ouvrir</h4>${listeBarres(s.paywall, { libelle: (l) => l.fonction || "Autre", valeur: (l) => l.n, couleur: C.a })}` : ""}
+    </section>
+
+    <div class="ad-deux">
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>D'où viennent les visiteurs</h3></div>
+        ${listeBarres(s.sources, { libelle: (l) => l.source, valeur: (l) => l.visiteurs, total: s.visiteurs, couleur: C.a })}
+        ${s.campagnes.length ? `<h4 class="ad-sous">Campagnes (liens suivis)</h4>${listeBarres(s.campagnes, { libelle: (l) => `${l.campagne}${l.source ? " · " + l.source : ""}`, valeur: (l) => l.visiteurs, couleur: C.a })}` : ""}
+        <p class="ad-astuce">Pour savoir ce que rapporte une publication, ajoute <code>?utm_source=instagram&amp;utm_campaign=rentree</code> à la fin du lien pharmakix.fr que tu partages.</p></section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Pages les plus vues</h3></div>
+        ${listeBarres(s.top_pages, { libelle: (l) => (l.espace === "app" ? "" : "") + l.chemin, valeur: (l) => l.vues, couleur: C.a, detail: (l) => `${adN(l.visiteurs)} visiteurs` })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Appareils et navigateurs</h3></div>
+        ${listeBarres(appareils, { libelle: (l) => ({ mobile: "Téléphone", tablette: "Tablette", ordinateur: "Ordinateur" })[l.k] || "Inconnu", valeur: (l) => l.n, total: totalApp, couleur: C.a })}
+        <h4 class="ad-sous">Navigateurs</h4>
+        ${listeBarres(navigateurs, { libelle: (l) => l.k, valeur: (l) => l.n, total: totalApp, couleur: C.a })}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Qui sont les inscrits</h3><span class="ad-note">tous les comptes</span></div>
+        ${listeBarres(s.par_annee, { libelle: (l) => l.annee, valeur: (l) => l.n, total: s.comptes_total, couleur: C.a })}
+        <h4 class="ad-sous">Facultés</h4>
+        ${listeBarres(s.par_faculte, { libelle: (l) => l.faculte, valeur: (l) => l.n, total: s.comptes_total, couleur: C.a })}
+        <div class="ad-mini">
+          <span><b>${adPct(s.avec_pseudo, s.comptes_total)} %</b> ont un pseudo</span>
+          <span><b>${adPct(s.avec_agenda, s.comptes_total)} %</b> ont ajouté leur emploi du temps</span>
+          <span><b>${adPct(s.avec_amis, s.comptes_total)} %</b> ont des amis</span>
+        </div></section>
+    </div>
+
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Est-ce qu'ils reviennent ?</h3><span class="ad-note">Comptes regroupés par semaine d'inscription</span></div>
+      ${s.retention.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Semaine du</th><th>Inscrits</th><th>Revenus la 1re semaine</th><th>Revenus le 1er mois</th></tr></thead><tbody>
+        ${s.retention.map((r) => `<tr><td>${adJourCourt(r.semaine)}</td><td>${adN(r.inscrits)}</td>
+          <td><span class="ad-cellule" style="--p:${adPct(r.revenus_s1, r.inscrits)}%">${adPct(r.revenus_s1, r.inscrits)} %</span> <small>(${r.revenus_s1})</small></td>
+          <td><span class="ad-cellule" style="--p:${adPct(r.revenus_m1, r.inscrits)}%">${adPct(r.revenus_m1, r.inscrits)} %</span> <small>(${r.revenus_m1})</small></td></tr>`).join("")}
+      </tbody></table></div>` : '<p class="ad-vide">Pas encore de données.</p>'}
+    </section>
+
+    <div class="ad-deux">
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Matières les plus travaillées</h3></div>
+        ${s.matieres.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Matière</th><th>Étudiants</th><th>Réponses</th><th>Réussite</th></tr></thead><tbody>
+          ${s.matieres.map((m) => `<tr><td>${esc(m.nom)} <small>${m.annee}e</small></td><td>${adN(m.etudiants)}</td><td>${adN(m.reponses)}</td><td>${m.reussite ?? "–"} %</td></tr>`).join("")}
+        </tbody></table></div>` : '<p class="ad-vide">Pas encore de données.</p>'}</section>
+      <section class="carte ad-bloc"><div class="ad-tete"><h3>Ventes</h3></div>
+        <div class="ad-mini colonne">
+          ${Object.entries(s.ca_par_formule || {}).map(([f, v]) => `<span><b>${adN(v.n)} × ${f === "annee" ? "Année" : "Semestre"}</b> ${adEuros(v.montant)}</span>`).join("") || "<span>Aucune vente pour l'instant.</span>"}
+          <span><b>${adN(s.rembourses)}</b> remboursement${s.rembourses > 1 ? "s" : ""}</span>
+          <span><b>${adPct(s.acheteurs_web, s.essais_termines + s.acheteurs_web)} %</b> des essais terminés convertis en achat</span>
+          <span><b>${adN(s.examens)}</b> examens blancs terminés sur la période</span>
+          <span><b>${adN(s.signalements_ouverts)}</b> signalement${s.signalements_ouverts > 1 ? "s" : ""} d'erreur à traiter</span>
+        </div></section>
+    </div>
+    <section class="carte ad-bloc">
+      <div class="ad-tete"><h3>Discussions</h3><span class="ad-note">${adN(s.discussions_messages || 0)} message${(s.discussions_messages || 0) > 1 ? "s" : ""} sur la période · ${adN(s.discussions_signales || 0)} signalé${(s.discussions_signales || 0) > 1 ? "s" : ""}</span></div>
+      <div id="ad-moderation" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
+      <div class="ad-tete" style="margin-top:14px"><h3>Questions et messages des étudiants</h3><span id="ad-disc-note" class="ad-note"></span></div>
+      <div class="puces" id="ad-disc-tri"><button type="button" class="puce actif" data-t="recent">Plus récents</button><button type="button" class="puce" data-t="likes">👍 Les plus likés</button></div>
+      <div id="ad-disc" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
+    </section>
+    <section class="carte ad-bloc" id="ad-erreurs">
+      <div class="ad-tete"><h3>Bugs rencontrés par les étudiants</h3><span class="ad-note">${adN(s.erreurs_total || 0)} occurrence${(s.erreurs_total || 0) > 1 ? "s" : ""} sur la période</span></div>
+      ${(s.erreurs || []).length ? `<div class="ad-erreurs">${s.erreurs.map((e) => `<details class="ad-erreur" data-e="${esc(e.empreinte)}">
+        <summary><b>${esc(e.message)}</b><span>${adN(e.nombre)} fois · ${adN(e.comptes)} compte${e.comptes > 1 ? "s" : ""} · ${esc(e.chemin || "")} · dernière ${new Date(e.derniere).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></summary>
+        <p class="petit-gris">${esc(e.source || "")}${e.ligne ? " ligne " + e.ligne : ""} · ${esc(e.navigateur || "")} · ${esc(e.espace || "")}</p>
+        ${e.pile ? `<pre>${esc(e.pile)}</pre>` : ""}
+        <button class="bouton petit secondaire" data-resoudre="${esc(e.empreinte)}">C'est réglé</button></details>`).join("")}</div>
+        <p class="ad-astuce">Copie-colle un bug ici dans la conversation avec Claude pour qu'il le corrige.</p>` : '<p class="ad-vide">Aucun bug signalé sur la période. 🎉</p>'}
+    </section>
+    <p class="petit-gris">Mis à jour le ${new Date(s.genere_le).toLocaleString("fr-FR")}. Mesure anonyme, sans cookie : les visiteurs qui refusent le suivi dans leur navigateur et les robots ne sont pas comptés. Ton propre compte est exclu des statistiques d'inscription.</p>`;
+  brancherSurvol($("#ad"));
+  remplirInscrits().catch(() => {});
+  // La liste se rafraîchit toute seule tant que la page est ouverte
+  clearInterval(window.__adInscrits);
+  window.__adInscrits = setInterval(() => { if (!$("#ad-inscrits")) return clearInterval(window.__adInscrits); remplirInscrits().catch(() => {}); }, 60000);
+  remplirModeration().catch(() => {});
+  remplirDiscussions("recent").catch(() => {});
+  $("#ad-disc-tri")?.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-t]"); if (!b) return;
+    document.querySelectorAll("#ad-disc-tri .puce").forEach((x) => x.classList.toggle("actif", x === b));
+    remplirDiscussions(b.dataset.t).catch(() => {});
+  });
+  $("#ad-erreurs")?.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-resoudre]");
+    if (!b) return;
+    b.disabled = true;
+    const { error } = await sb.rpc("marquer_erreur_resolue", { p_empreinte: b.dataset.resoudre });
+    if (error) { b.disabled = false; return toast("Impossible pour l'instant."); }
+    b.closest(".ad-erreur").remove();
+    toast("Bug marqué comme réglé ✓");
+  });
+}
+
+
+/* ---------- Toutes les questions / messages des étudiants, récents ou les plus likés ---------- */
+async function remplirDiscussions(tri) {
+  const boite = $("#ad-disc");
+  if (!boite) return;
+  boite.innerHTML = '<p class="ad-vide">Chargement…</p>';
+  const { data, error } = await sb.rpc("discussions_admin", { p_tri: tri, p_limite: 200 });
+  if (!$("#ad-disc")) return;
+  if (error || !data) { boite.innerHTML = '<p class="ad-vide">Liste indisponible pour l\'instant.</p>'; return; }
+  $("#ad-disc-note").textContent = `${adN(data.total)} message${data.total > 1 ? "s" : ""} au total · ${adN(data.total_votes)} like${data.total_votes > 1 ? "s" : ""}`;
+  const quand = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const liste = tri === "likes" ? data.liste.filter((m) => m.votes > 0) : data.liste;
+  boite.innerHTML = liste.length ? liste.map((m) => `<div class="ad-erreur">
+      <b>${m.votes > 0 ? `👍 ${m.votes} · ` : ""}${esc(m.texte)}</b>
+      <p class="petit-gris">${m.parent_id ? "Réponse" : "Message"} de ${esc(m.auteur || "–")}${m.email ? " (" + esc(m.email) + ")" : ""} · ${quand(m.cree_le)}${m.reponses ? ` · ${m.reponses} réponse${m.reponses > 1 ? "s" : ""}` : ""}${m.signalements ? ` · ⚠️ ${m.signalements} signalement${m.signalements > 1 ? "s" : ""}` : ""}${m.masque ? " · masqué" : ""}</p>
+      <p class="petit-gris">${esc(m.ue || "")}${m.cours ? " › " + esc(m.cours) : ""} — ${esc(String(m.enonce).slice(0, 140))}</p>
+      <div class="nt-actions"><a class="bouton petit secondaire" href="#/discussion/${m.question_id}">Voir la discussion</a></div></div>`).join("")
+    : `<p class="ad-vide">${tri === "likes" ? "Aucun message liké pour l'instant." : "Aucun message pour l'instant."}</p>`;
+}
+
+/* ---------- Liste des comptes créés : mail, nom, année ---------- */
+async function remplirInscrits() {
+  const boite = $("#ad-inscrits-liste");
+  if (!boite) return;
+  const { data, error } = await sb.rpc("inscrits_recents", { p_limite: 100 });
+  if (!$("#ad-inscrits-liste")) return;
+  if (error || !Array.isArray(data)) { boite.innerHTML = '<p class="ad-vide">Liste indisponible pour l\'instant.</p>'; $("#ad-inscrits-note").textContent = ""; return; }
+  $("#ad-inscrits-note").textContent = `${adN(data.length)} derniers · mise à jour automatique`;
+  const quand = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  boite.innerHTML = data.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Créé le</th><th>E-mail</th><th>Nom</th><th>Année</th></tr></thead><tbody>
+    ${data.map((c) => `<tr class="ad-clic" data-mail="${esc(c.email || "")}" tabindex="0"><td>${quand(c.cree_le)}</td><td>${esc(c.email || "–")}</td><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}</td><td>${esc(c.annee_etudes || "–")}</td></tr>`).join("")}
+  </tbody></table></div>` : '<p class="ad-vide">Aucun compte pour l\'instant.</p>';
+  boite.querySelectorAll("tr[data-mail]").forEach((tr) => {
+    const ouvrir = () => tr.dataset.mail && ficheCompte(tr.dataset.mail);
+    tr.addEventListener("click", ouvrir);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") ouvrir(); });
+  });
+}
+
+/* ---------- Fiche d'un compte (clic sur une ligne) ---------- */
+async function ficheCompte(email) {
+  document.querySelector(".fenetre-fond.ad-fiche")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-fiche";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Compte</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  const [{ data: d, error }, { data: tps }] = await Promise.all([sb.rpc("inscrit_fiche", { p_email: email }), sb.rpc("inscrit_temps", { p_email: email })]);
+  if (!fond.isConnected) return;
+  const f = fond.querySelector(".fenetre");
+  const fermer = '<div class="actions-serie"><button class="bouton secondaire" id="fi-x">Fermer</button></div>';
+  if (error || !d) { f.innerHTML = `<h3>Compte</h3><p class="ad-vide">Fiche indisponible pour l'instant.</p>${fermer}`; f.querySelector("#fi-x").onclick = () => fond.remove(); return; }
+  const date = (x) => x ? new Date(x).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "–";
+  const jour = (x) => x ? new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "–";
+  const il = (x) => { if (!x) return "jamais"; const m = Math.round((Date.now() - new Date(x)) / 60000); return m < 2 ? "à l'instant" : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
+  const p = d.profil || {}, g = d.progression || {};
+  const auj = new Date().toISOString().slice(0, 10);
+  const somme = (jours, cle) => (d.activite || []).filter((x) => (new Date(auj) - new Date(x.jour)) / 864e5 < jours).reduce((s, x) => s + (x[cle] || 0), 0);
+  const q1 = somme(1, "questions"), q7 = somme(7, "questions"), q30 = somme(30, "questions");
+  const b7 = somme(7, "bonnes"), jours7 = (d.activite || []).filter((x) => (new Date(auj) - new Date(x.jour)) / 864e5 < 7 && x.questions > 0).length;
+  const jours30 = (d.activite || []).filter((x) => x.questions > 0).length;
+  const secJour = new Map((tps?.jours || []).map((x) => [String(x.jour).slice(0, 10), x.secondes]));
+  const duree = (s) => { s = Math.round(s || 0); if (s < 60) return s ? "< 1 min" : "0 min"; const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? `${h} h ${String(m).padStart(2, "0")}` : `${m} min`; };
+  const tempsSur = (n) => [...secJour].filter(([j]) => (new Date(auj) - new Date(j)) / 864e5 < n).reduce((s, [, v]) => s + v, 0);
+  const stat = (n, l) => `<div class="carte" style="padding:10px;text-align:center;flex:1 1 110px"><b style="font-size:1.25rem">${n}</b><br><small class="petit-gris">${l}</small></div>`;
+  const abo = d.abonnement?.actif ? `Premium actif${d.abonnement.expiration ? " jusqu'au " + jour(d.abonnement.expiration) : ""}` : d.essai && new Date(d.essai.fin) > new Date() ? `Essai jusqu'au ${jour(d.essai.fin)}` : d.essai ? `Essai terminé le ${jour(d.essai.fin)}` : "Gratuit";
+  const NOMS = { inscription: "Inscription", premium_vu: "A vu la page Premium", premiere_question: "Première question", partage: "Partage", agenda_configure: "Agenda configuré", paiement_debute: "Paiement commencé" };
+  f.innerHTML = `<h3>${esc([p.prenom, p.nom].filter(Boolean).join(" ") || "Sans nom")}</h3>
+    <p class="petit-gris" style="margin:0 0 8px">${esc(email)}${p.pseudo ? " · @" + esc(p.pseudo) : ""}<br>${esc([p.faculte, p.annee ? p.annee + " (année)" : "", p.specialite].filter(Boolean).join(" · ") || "Profil non renseigné")}</p>
+    <p style="margin:0 0 8px"><b>${esc(abo)}</b>${(d.achats || []).length ? ` · ${d.achats.map((x) => `${esc(x.formule)} ${(x.montant / 100).toLocaleString("fr-FR")} €${x.rembourse ? " (remboursé)" : ""}`).join(", ")}` : ""}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${stat(q1, "questions aujourd'hui")}${stat(q7, "questions sur 7 jours")}${stat(q30, "questions sur 30 jours")}${stat(g.total_questions ?? 0, "questions au total")}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">${stat(`${jours7}/7`, "jours actifs (7 j)")}${stat(jours30, "jours actifs (30 j)")}${stat(g.streak ?? 0, "jours d'affilée")}${stat(q7 ? Math.round((b7 / q7) * 100) + " %" : "–", "réussite (7 j)")}</div>
+    <p class="petit-gris" style="margin:0 0 4px">Créé le ${date(p.cree_le)} · dernière connexion ${il(p.derniere_connexion)} · vu ${il(p.vu_le)} · dernière réponse ${il(d.derniere_reponse)}</p>
+    <h4 style="margin:10px 0 4px">Temps passé sur le site</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px">${stat(duree(tempsSur(1)), "aujourd'hui")}${stat(duree(tempsSur(7)), "7 derniers jours")}${stat(duree(tempsSur(30)), "30 derniers jours")}</div>
+    <p class="petit-gris" style="margin:0 0 10px">${tps?.depuis ? `Mesuré depuis le ${jour(tps.depuis)}, application ouverte et visible (précision d'environ 2 minutes).` : "Mesure en place depuis aujourd'hui : rien d'enregistré pour ce compte avant."}</p>
+    <h4 style="margin:10px 0 4px">Matières travaillées</h4>
+    ${(d.cours || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Matière</th><th>Questions</th><th>Réussite</th><th>Vu</th></tr></thead><tbody>${d.cours.map((c) => `<tr><td>${esc(c.ue)}</td><td>${c.questions}</td><td>${c.tentatives ? Math.round((c.reussites / c.tentatives) * 100) : 0} %</td><td>${il(c.maj)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune question répondue.</p>'}
+    <h4 style="margin:12px 0 4px">14 derniers jours</h4>
+    ${(d.activite || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.activite.slice(0, 14).map((x) => `<tr><td>${jour(x.jour)}</td><td>${x.questions} questions</td><td>${x.questions ? Math.round((x.bonnes / x.questions) * 100) : 0} % réussite</td><td style="text-align:right">${secJour.has(String(x.jour).slice(0, 10)) ? duree(secJour.get(String(x.jour).slice(0, 10))) : "–"}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune activité sur 30 jours.</p>'}
+    <h4 style="margin:12px 0 4px">Actions récentes</h4>
+    ${(d.evenements || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.evenements.map((x) => `<tr><td>${esc(NOMS[x.type] || x.type)}</td><td style="text-align:right">${date(x.le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Rien d\'enregistré.</p>'}
+    ${fermer}`;
+  f.querySelector("#fi-x").onclick = () => fond.remove();
+}
+
+
+/* ---------- Qui est en ligne (réservé au créateur) ---------- */
+async function fenetreEnLigne() {
+  document.querySelector(".fenetre-fond.ad-ligne")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-ligne";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>En ligne</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  let minutes = 5;
+  const heure = (d) => new Date(d).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const depuis = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 1 ? "à l'instant" : m < 60 ? `il y a ${m} min` : `à ${heure(d)}`; };
+  const charger = async () => {
+    const { data, error } = await sb.rpc("en_ligne_detail", { p_minutes: minutes });
+    if (!fond.isConnected) return;
+    if (error || !data) { fond.querySelector(".fenetre").innerHTML = '<h3>En ligne</h3><p class="ad-vide">Liste indisponible pour l\'instant.</p><div class="actions-serie"><button class="bouton secondaire" id="ol-x">Fermer</button></div>'; fond.querySelector("#ol-x").onclick = () => fond.remove(); return; }
+    const anonymes = data.visiteurs.filter((v) => !v.connecte);
+    const nbConnectes = data.visiteurs.length - anonymes.length;
+    fond.querySelector(".fenetre").innerHTML = `<h3>En ligne</h3>
+      <div class="puces">${[[5, "5 min"], [30, "30 min"], [1440, "24 h"]].map(([m, l]) => `<button type="button" class="puce ${minutes === m ? "actif" : ""}" data-m="${m}">${l}</button>`).join("")}</div>
+      <h4 style="margin:6px 0">Comptes (${data.comptes.length})</h4>
+      ${data.comptes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${data.comptes.map((c) => `<tr><td><b>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "Sans nom")}</b><br><small class="petit-gris">${esc(c.email || "")}${c.annee ? " · " + esc(c.annee) : ""}</small></td><td style="text-align:right;white-space:nowrap">${depuis(c.vu_le)}</td></tr>`).join("")}</tbody></table></div>`
+        : '<p class="ad-vide">Aucun compte sur cette période.</p>'}
+      <h4 style="margin:14px 0 6px">Visiteurs non connectés (${anonymes.length})</h4>
+      ${anonymes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${anonymes.slice(0, 60).map((v) => `<tr><td>${esc(v.chemin || "–")}<br><small class="petit-gris">${esc([v.appareil, v.source].filter(Boolean).join(" · "))}</small></td><td style="text-align:right;white-space:nowrap">${depuis(v.vu_le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucun visiteur anonyme.</p>'}
+      <p class="petit-gris" style="margin:10px 0 0">${nbConnectes ? `${nbConnectes} visite${nbConnectes > 1 ? "s" : ""} de comptes connectés dans le décompte du site. ` : ""}Un compte apparaît quand l'appli est ouverte (signal toutes les 2 minutes) ou après une réponse à une question.</p>
+      <div class="actions-serie"><button class="bouton secondaire" id="ol-x">Fermer</button><button class="bouton" id="ol-r">Actualiser</button></div>`;
+    fond.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { minutes = Number(b.dataset.m); charger(); });
+    fond.querySelector("#ol-x").onclick = () => fond.remove();
+    fond.querySelector("#ol-r").onclick = charger;
+  };
+  charger();
+}
+
+
+/* ---------- Codes cadeau : accès Premium offert, usage unique (réservé au créateur) ---------- */
+async function fenetreCodes() {
+  document.querySelector(".fenetre-fond.ad-codes-f")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-codes-f";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Codes cadeau</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  let nouveaux = [];
+  const jour = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  const copier = async (texte, bouton) => {
+    try { await navigator.clipboard.writeText(texte); bouton.textContent = "Copié ✓"; } catch { bouton.textContent = "Sélectionne et copie"; }
+  };
+  const charger = async () => {
+    const { data, error } = await sb.rpc("codes_cadeau_admin");
+    if (!fond.isConnected) return;
+    const liste = data || [];
+    fond.querySelector(".fenetre").innerHTML = `<h3>Codes cadeau</h3>
+      <p class="petit-gris">Chaque code donne un accès Premium gratuit, une seule fois. Il n'est pas compté dans le chiffre d'affaires.</p>
+      <div class="champ"><label for="cc-formule">Formule offerte</label><select id="cc-formule"><option value="annee">Année</option><option value="semestre">Semestre</option></select></div>
+      <div class="champ"><label for="cc-nb">Nombre de codes</label><input id="cc-nb" type="number" min="1" max="100" value="1"></div>
+      <div class="champ"><label for="cc-note">Pour qui ? (facultatif)</label><input id="cc-note" placeholder="ex. concours Instagram, Léa"></div>
+      <p class="petit-gris" id="cc-msg" role="status"></p>
+      ${nouveaux.length ? `<div class="cc-nouveaux"><b>Codes créés</b>${nouveaux.map((c) => `<code>${esc(c)}</code>`).join("")}<button type="button" class="bouton secondaire" id="cc-copier">Copier tout</button></div>` : ""}
+      <h4 style="margin:14px 0 6px">Historique (${liste.length})</h4>
+      ${error ? '<p class="ad-vide">Liste indisponible.</p>' : liste.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${liste.map((c) => `<tr><td><code>${esc(c.code)}</code><br><small>${c.formule === "annee" ? "Année" : "Semestre"}${c.note ? " · " + esc(c.note) : ""} · créé le ${jour(c.cree_le)}</small></td><td style="text-align:right;white-space:nowrap">${c.utilise_le ? `Utilisé le ${jour(c.utilise_le)}<br><small>${esc(c.utilise_par_email || "")}</small>` : "Disponible"}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucun code pour l\'instant.</p>'}
+      <div class="actions-serie"><button class="bouton secondaire" id="cc-x">Fermer</button><button class="bouton" id="cc-creer">Créer</button></div>`;
+    fond.querySelector("#cc-x").onclick = () => fond.remove();
+    fond.querySelector("#cc-copier")?.addEventListener("click", (e) => copier(nouveaux.join("\n"), e.target));
+    fond.querySelector("#cc-creer").onclick = async (e) => {
+      e.target.disabled = true;
+      const { data: codes, error: err } = await sb.rpc("creer_codes_cadeau", { p_formule: fond.querySelector("#cc-formule").value, p_nombre: Number(fond.querySelector("#cc-nb").value) || 1, p_note: fond.querySelector("#cc-note").value });
+      if (err || !codes) { e.target.disabled = false; fond.querySelector("#cc-msg").textContent = "Création impossible : " + (err?.message || "erreur"); return; }
+      nouveaux = codes;
+      charger();
+    };
+  };
+  charger();
+}

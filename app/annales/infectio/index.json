@@ -1,0 +1,128 @@
+{
+ "titre": "Annales corrigées",
+ "ue": 6,
+ "sessions": [
+  {
+   "id": "juin-2025",
+   "titre": "Juin 2025",
+   "annee": 2025,
+   "questions": 29,
+   "disciplines": [
+    "Infectiologie à l'officine",
+    "Infections ORL et bronchopulmonaires",
+    "Infections hépatiques",
+    "IST",
+    "Infections ORL et bronchopulmonaires"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2024",
+   "titre": "Décembre 2024",
+   "annee": 2024,
+   "questions": 30,
+   "disciplines": [
+    "Infectiologie à l'officine",
+    "Infections et grossesse",
+    "Infections du tube digestif",
+    "IST",
+    "Infections et immunodépression"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2024",
+   "titre": "Juin 2024",
+   "annee": 2024,
+   "questions": 26,
+   "disciplines": [
+    "Infections et grossesse",
+    "Infections ORL et bronchopulmonaires",
+    "Infections du tube digestif",
+    "Infections ORL et bronchopulmonaires",
+    "Infections et immunodépression",
+    "Infections du tube digestif"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2023",
+   "titre": "Décembre 2023",
+   "annee": 2023,
+   "questions": 31,
+   "disciplines": [
+    "Infections bronchopulmonaires",
+    "Infections du tube digestif",
+    "Infections hépatiques",
+    "IST et immunodépression",
+    "Infections du système nerveux central"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2023",
+   "titre": "Juin 2023",
+   "annee": 2023,
+   "questions": 25,
+   "disciplines": [
+    "Infections respiratoires",
+    "Infections du tube digestif",
+    "Infections de l'immunodéprimé et IST",
+    "Infections du tube digestif",
+    "Infections et grossesse"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2022",
+   "titre": "Décembre 2022",
+   "annee": 2022,
+   "questions": 33,
+   "disciplines": [
+    "IST",
+    "Infections bronchopulmonaires",
+    "Infections bronchopulmonaires",
+    "IST et immunodépression",
+    "Infections du tube digestif et hépatiques"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2022",
+   "titre": "Juin 2022",
+   "annee": 2022,
+   "questions": 26,
+   "disciplines": [
+    "Infections ORL et bronchopulmonaires",
+    "Infections du tube digestif",
+    "Infections et immunodépression",
+    "Infections du tube digestif"
+   ],
+   "gratuit": true
+  },
+  {
+   "id": "decembre-2021",
+   "titre": "Décembre 2021",
+   "annee": 2021,
+   "questions": 28,
+   "disciplines": [
+    "IST et immunodépression",
+    "Infections du système nerveux central",
+    "Infections ORL et bronchopulmonaires",
+    "Infections cutanées"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2018",
+   "titre": "Décembre 2018",
+   "annee": 2018,
+   "questions": 7,
+   "disciplines": [
+    "Infections du système nerveux central"
+   ],
+   "gratuit": false
+  }
+ ],
+ "total": 235
+}

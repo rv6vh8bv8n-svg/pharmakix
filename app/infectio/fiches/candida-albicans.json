@@ -1,0 +1,108 @@
+{
+ "id": "candida-albicans",
+ "nom": "Candida albicans",
+ "alias": [
+  "candidose",
+  "levure",
+  "muguet",
+  "candidose vaginale",
+  "Candida"
+ ],
+ "cat": "champignons",
+ "sous": "Levures",
+ "famille": "Levures (ascomycètes)",
+ "genre": "Candida",
+ "annees": [
+  3
+ ],
+ "gratuit": true,
+ "partielle": false,
+ "resume": "Levure commensale devenue pathogène sur terrain favorisant : candidoses vulvo-vaginales, buccales, œsophagiennes et profondes ; biofilm sur cathéter.",
+ "traits": {
+  "Type": "Levure, forme filamentueuse possible",
+  "Réservoir / source": "Flore commensale (digestive, vaginale)",
+  "Transmission": "Endogène ; facteurs favorisants",
+  "Maladies": "Candidoses vulvo-vaginales, buccales, œsophagiennes, profondes",
+  "Diagnostic": "Diagnostic mycologique ; endoscopie (œsophage) ; antifongigramme",
+  "Traitement / prévention": "Antifongiques (azolés) ; retrait du cathéter si infecté"
+ },
+ "indices": [
+  "Levure capable de se transformer en forme filamenteuse, adhérente (mannoprotéines)",
+  "Leucorrhées avec prurit, 3e trimestre de grossesse, pH légèrement acide",
+  "Fièvre résistante au traitement sur cathéter : biofilm, retirer le cathéter"
+ ],
+ "sections": [
+  {
+   "titre": "Pathogénicité",
+   "lignes": [
+    "1er facteur : **adhérence** (interactions hydrophobes non spécifiques et adhésines, mannoprotéines) à de nombreux supports (endothélium, cellules sanguines, fibrinogène, laminine, collagène).",
+    "**Plasticité** : la forme filamenteuse est mieux adaptée à la colonisation des organes.",
+    "**Biofilm** : maintenu par le *quorum sensing*."
+   ]
+  },
+  {
+   "titre": "Facteurs favorisants",
+   "lignes": [
+    "Superficielles : prothèse dentaire chez le sujet âgé, grossesse (candidose vulvo-vaginale), antibiothérapie large spectre, médicaments provoquant une hyposialie ou une xérostomie ; pantalons serrés et rapports traumatiques (vaginal) ; pH légèrement acide.",
+    "Profondes : corticothérapie prolongée, chimiothérapie, hémodialyse, colonisation digestive élevée."
+   ]
+  },
+  {
+   "titre": "Clinique",
+   "lignes": [
+    "**Vulvo-vaginale** : fréquente au 3e trimestre et en 2e partie du cycle ; des formes peu bruyantes existent (leucorrhées peu abondantes, prurit discret). Récidivante : plus de 4 épisodes par an (environ 10 % des cas) ; peut être un premier signe de VIH.",
+    "**Œsophagienne** : dysphagie douloureuse, douleurs rétrosternales.",
+    "**Intertrigo des grands plis** : odeur désagréable ; un diagnostic mycologique reste nécessaire pour le distinguer des dermatophytes."
+   ]
+  },
+  {
+   "titre": "Diagnostic",
+   "lignes": [
+    "Diagnostic mycologique ; endoscopie pour l'œsophage ; **antifongigramme** utile dans la candidose oro-pharyngée du VIH (résistance possible au fluconazole)."
+   ]
+  },
+  {
+   "titre": "Traitement",
+   "lignes": [
+    "Épisode aigu vulvo-vaginal : le fluconazole est évité chez la femme enceinte ; le **partenaire n'est pas traité** (non contagieux).",
+    "Candidose récidivante (variante locale) : ovules d'éconazole 1 à 2 semaines, puis clotrimazole hebdomadaire pendant 6 mois.",
+    "Fièvre sur cathéter résistante au traitement : **retirer le cathéter**."
+   ]
+  }
+ ],
+ "retenir": [
+  "Adhérence puis filamentation.",
+  "Biofilm sur cathéter : retirer le cathéter.",
+  "Partenaire non traité (non contagieux).",
+  "Fluconazole évité chez la femme enceinte."
+ ],
+ "pieges": [
+  "Un diagnostic mycologique reste nécessaire devant un intertrigo.",
+  "Candidose vaginale récidivante : penser au VIH."
+ ],
+ "incertain": [
+  "Antifongiques systémiques, posologies et résistances : détaillés dans les cours d'antifongiques, non repris ici.",
+  "Épidémiologie des candidoses invasives : non couverte par les corrigés utilisés."
+ ],
+ "cours": [
+  {
+   "ue": 14,
+   "ordre": 20,
+   "titre": "Les candidoses",
+   "entier": true
+  },
+  {
+   "ue": 14,
+   "ordre": 21,
+   "titre": "Antifongiques (1)",
+   "entier": false
+  }
+ ],
+ "mots": "candid|albicans",
+ "sources": [
+  "Cours d'infectiologie PharmaKix (UE Infectiologie, 3e et 4e année) : corrigés détaillés des QCM"
+ ],
+ "maj": "2026-12-05",
+ "validation": "a_valider",
+ "pages": 2
+}

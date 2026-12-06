@@ -1,0 +1,130 @@
+{
+ "id": "escherichia-coli",
+ "nom": "Escherichia coli",
+ "alias": [
+  "E. coli",
+  "colibacille",
+  "ECEH",
+  "EHEC",
+  "ECEP",
+  "ECET"
+ ],
+ "cat": "bacteries",
+ "sous": "Entérobactéries (bacilles à Gram négatif)",
+ "famille": "Enterobacteriaceae",
+ "genre": "Escherichia",
+ "annees": [
+  3,
+  4
+ ],
+ "gratuit": false,
+ "partielle": false,
+ "resume": "Entérobactérie responsable des infections urinaires, des méningites néonatales (K1) et de diarrhées par six pathovars, dont ECEH et le SHU.",
+ "traits": {
+  "Type": "Bacille à Gram négatif (entérobactérie)",
+  "Réservoir / source": "Tube digestif ; ECEH : bovins",
+  "Transmission": "Péril fécal ; viande mal cuite, lait cru, végétaux crus (ECEH)",
+  "Maladies": "Infections urinaires, bactériémies, méningite néonatale, diarrhées, SHU",
+  "Diagnostic": "PCR des gènes de virulence (pathovar) ; antigène K1 au latex",
+  "Traitement / prévention": "Selon l'antibiogramme ; réhydratation ; pas d'antipéristaltiques"
+ },
+ "indices": [
+  "Entérobactérie : antigènes O, H, K et F",
+  "Shiga-like toxines Stx1 et Stx2 ; réservoir bovin ; complication : SHU chez l'enfant de moins de 5 ans",
+  "Méningite néonatale à capsule K1 (acide sialique), 2e cause d'infection materno-fœtale"
+ ],
+ "sections": [
+  {
+   "titre": "Identification et antigènes",
+   "lignes": [
+    "Entérobactérie. Antigènes **O** (somatique), **H** (flagelles), **K** (enveloppe), **F** (pili). L'antigène Vi appartient à *Salmonella* Typhi et Paratyphi, pas à *E. coli*.",
+    "Six pathovars responsables d'infections intestinales : **ECEP, ECET, ECEH, ECEI, ECEA, ECAD**. Trois ont un mécanisme toxinique : ECET, ECEH, ECEA. L'adhérence est retrouvée chez chacun."
+   ]
+  },
+  {
+   "titre": "Origine des infections",
+   "lignes": [
+    "Infections **extra-intestinales** : le plus souvent **endogènes**.",
+    "Infections **intestinales** : **exogènes**, liées au péril fécal ; épidémies en collectivités, maternités, crèches, surtout chez l'enfant soumis à l'allaitement artificiel."
+   ]
+  },
+  {
+   "titre": "Pathogénicité",
+   "lignes": [
+    "LPS (endotoxine) : augmente la production de TNF par les macrophages et peut provoquer un choc septique.",
+    "**Antigène capsulaire K1** : homopolymère d'acide sialique, il permet le passage de la barrière hémato-encéphalique et rend la bactérie plus résistante au sérum et à la phagocytose.",
+    "ECEH : toxines Shiga-like (**Stx1, Stx2**, vérotoxines), proches de celles de *Shigella dysenteriae* sérotype 1."
+   ]
+  },
+  {
+   "titre": "Maladies et clinique",
+   "lignes": [
+    "Infections extra-intestinales : **urinaires (les plus fréquentes)**, génitales, suppurations abdominales, pulmonaires, bactériémies, endocardites, méningites néonatales (K1 dans 80 % des cas).",
+    "**ECEH** : réservoir digestif des bovins ; aliments à risque : viande mal cuite, lait cru, végétaux crus. Dans 5 % des cas, **SHU** chez l'enfant de moins de 5 ans : signes digestifs, anémie hémolytique, thrombopénie, défaillance rénale.",
+    "Sérotypes marquants : O157:H7 (États-Unis, 1982), O104:H4 (Allemagne, 2011), O26 (France, 2022)."
+   ]
+  },
+  {
+   "titre": "Infection néonatale à K1",
+   "lignes": [
+    "Portage vaginal chez 4 à 7 % des femmes enceintes ; 2e cause d'infection materno-fœtale (30 %), surtout chez les grands prématurés ; contamination principalement ascendante, périnatale."
+   ]
+  },
+  {
+   "titre": "Diagnostic",
+   "lignes": [
+    "Diarrhée : recherche du pathovar par **PCR** (gènes de virulence).",
+    "Néonatal K1 : **antigène K1 par agglutination au latex** (sang, urines, LCR ou colonie)."
+   ]
+  },
+  {
+   "titre": "Traitement",
+   "lignes": [
+    "Intestinal : dépend de l'**antibiogramme** ; fluoroquinolones ou azithromycine souvent utilisées, avec réhydratation hydro-électrolytique. **Les antipéristaltiques ne sont pas indiqués.**",
+    "Néonatal K1 : plus de 40 % des souches sont résistantes à l'amoxicilline ; sans antibiogramme, **céfotaxime** (7 jours si bactériémie, 21 jours si méningite), avec ou sans gentamicine pendant 48 h selon la gravité."
+   ]
+  },
+  {
+   "titre": "Résistances",
+   "lignes": [
+    "Les résistances plasmidiques sont fréquentes : les plasmides portent des gènes de résistance facilement transférables entre entérobactéries."
+   ]
+  }
+ ],
+ "retenir": [
+  "Six pathovars : ECEP, ECET, ECEH, ECEI, ECEA, ECAD.",
+  "ECEH = Stx + SHU (5 %, enfant < 5 ans).",
+  "K1 = méningite néonatale (80 %).",
+  "Pas d'antipéristaltiques."
+ ],
+ "pieges": [
+  "Antigène **Vi** : *Salmonella* Typhi/Paratyphi, pas *E. coli*.",
+  "Infections extra-intestinales **endogènes**, intestinales **exogènes**.",
+  "Les toxines ECEH sont proches de celles de *Shigella dysenteriae* 1."
+ ],
+ "incertain": [
+  "Conduite à tenir antibiotique devant une infection à ECEH : non précisée dans les corrigés utilisés, à vérifier avec le cours.",
+  "Infections urinaires : traitement détaillé dans le cours « Infections urinaires » non repris ici."
+ ],
+ "cours": [
+  {
+   "ue": 14,
+   "ordre": 4,
+   "titre": "Infections urinaires et entérobactéries",
+   "entier": false
+  },
+  {
+   "ue": 6,
+   "ordre": 14,
+   "titre": "Diarrhées infectieuses : E. coli et Salmonella",
+   "entier": false
+  }
+ ],
+ "mots": "coli\\b|ECEH|EHEC|K1",
+ "sources": [
+  "Cours d'infectiologie PharmaKix (UE Infectiologie, 3e et 4e année) : corrigés détaillés des QCM"
+ ],
+ "maj": "2026-12-05",
+ "validation": "a_valider",
+ "pages": 2
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /desinscription.html
+
+Sitemap: https://pharmakix.fr/sitemap.xml
