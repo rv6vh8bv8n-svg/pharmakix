@@ -1,9 +1,10 @@
 {
- "titre": "ED & annales",
+ "titre": "ED et annales",
  "ue": 24,
- "total": 184,
+ "total": 210,
  "rubriques": [
   "ED MATHS",
+  "ED types",
   "Biophysique",
   "Chimie analytique"
  ],
@@ -85,6 +86,82 @@
    ],
    "gratuit": false,
    "rubrique": "ED MATHS"
+  },
+  {
+   "id": "edt-1",
+   "titre": "ED type 1 · Estimation et comparaison de deux moyennes",
+   "annee": 2026,
+   "questions": 5,
+   "disciplines": [
+    "Méthode",
+    "Estimation",
+    "Comparaison de deux moyennes"
+   ],
+   "gratuit": true,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-2",
+   "titre": "ED type 2 · Échantillons appariés et tests de conformité",
+   "annee": 2026,
+   "questions": 3,
+   "disciplines": [
+    "Échantillons appariés",
+    "Conformité d'une moyenne",
+    "Conformité d'une proportion"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-3",
+   "titre": "ED type 3 · Proportions et test du khi-deux",
+   "annee": 2026,
+   "questions": 3,
+   "disciplines": [
+    "Comparaison de deux proportions",
+    "Homogénéité",
+    "Conformité"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-4",
+   "titre": "ED type 4 · Analyse de variance",
+   "annee": 2026,
+   "questions": 2,
+   "disciplines": [
+    "Analyse de variance"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-5",
+   "titre": "ED type 5 · Corrélation et régression linéaire",
+   "annee": 2026,
+   "questions": 7,
+   "disciplines": [
+    "Régression linéaire",
+    "Corrélation"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-6",
+   "titre": "ED type 6 · Sujet type d'examen",
+   "annee": 2026,
+   "questions": 6,
+   "disciplines": [
+    "Khi-deux",
+    "Échantillons appariés",
+    "Conformité d'une proportion",
+    "Régression linéaire"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
   },
   {
    "id": "bio-avril-2018",
