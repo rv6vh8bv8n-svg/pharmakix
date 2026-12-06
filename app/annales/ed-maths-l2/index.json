@@ -89,7 +89,7 @@
   },
   {
    "id": "edt-1",
-   "titre": "ED type 1 · Estimation et comparaison de deux moyennes",
+   "titre": "Entraînement 1 · Estimation et comparaison de deux moyennes",
    "annee": 2026,
    "questions": 5,
    "disciplines": [
@@ -102,7 +102,7 @@
   },
   {
    "id": "edt-2",
-   "titre": "ED type 2 · Échantillons appariés et tests de conformité",
+   "titre": "Entraînement 2 · Échantillons appariés et tests de conformité",
    "annee": 2026,
    "questions": 3,
    "disciplines": [
@@ -115,7 +115,7 @@
   },
   {
    "id": "edt-3",
-   "titre": "ED type 3 · Proportions et test du khi-deux",
+   "titre": "Entraînement 3 · Proportions et test du khi-deux",
    "annee": 2026,
    "questions": 3,
    "disciplines": [
@@ -128,7 +128,7 @@
   },
   {
    "id": "edt-4",
-   "titre": "ED type 4 · Analyse de variance",
+   "titre": "Entraînement 4 · Analyse de variance",
    "annee": 2026,
    "questions": 2,
    "disciplines": [
@@ -139,7 +139,7 @@
   },
   {
    "id": "edt-5",
-   "titre": "ED type 5 · Corrélation et régression linéaire",
+   "titre": "Entraînement 5 · Corrélation et régression linéaire",
    "annee": 2026,
    "questions": 7,
    "disciplines": [
@@ -151,7 +151,7 @@
   },
   {
    "id": "edt-6",
-   "titre": "ED type 6 · Sujet type d'examen",
+   "titre": "Entraînement 6 · Sujet type d'examen",
    "annee": 2026,
    "questions": 6,
    "disciplines": [
