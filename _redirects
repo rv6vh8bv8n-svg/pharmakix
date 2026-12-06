@@ -2,5 +2,8 @@
 https://www.pharmakix.fr/*  https://pharmakix.fr/:splat  301!
 http://www.pharmakix.fr/*   https://pharmakix.fr/:splat  301!
 
+# Fichiers de contenu en attente d'import : jamais servis
+/contenu-a-importer/*   /404.html   404!
+
 # Netlify : toute adresse inconnue tombe sur la page 404
 /*   /404.html   404

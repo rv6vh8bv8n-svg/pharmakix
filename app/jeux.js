@@ -175,6 +175,7 @@ function jouerCas(c) {
       couche.innerHTML = `<div class="plein" style="--teinte:${coul}"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>${esc(c.titre)}</b></div>
         <div class="plein-corps"><div class="resultat"><div class="score">${Math.round(justes * 10) / 10}/${etapes.length}</div><h2>${pct === 100 ? "Sans faute, la tuile passe au vert !" : pct >= 80 ? "Bravo, réflexes de pro !" : "Bien travaillé"}</h2></div>
         ${k.a_retenir?.length ? `<div class="carte a-retenir"><h3>📌 À retenir</h3><ul>${k.a_retenir.map((x) => `<li>${enLigne(x)}</li>`).join("")}</ul></div>` : ""}
+        ${k.sources?.length ? `<div class="carte"><h3>📚 Sources</h3><ul class="petit-gris">${k.sources.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         <div class="actions-serie" style="justify-content:center"><button class="bouton petit" id="x2" style="background:${coul}">Terminer</button></div></div></div>`;
       $("#x").onclick = fermer; $("#x2").onclick = fermer;
       return;

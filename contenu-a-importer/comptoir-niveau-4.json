@@ -1,0 +1,3295 @@
+[
+ {
+  "id": "cpt-avc",
+  "type": "comptoir",
+  "theme": "Urgences au comptoir",
+  "titre": "Une bouche qui tombe d'un coup",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 72 ans, accompagnée de son mari",
+   "contexte": "Son mari explique qu'elle parle bizarrement depuis une demi-heure et qu'elle a du mal à tenir son sac de la main droite. Elle est traitée pour une hypertension.",
+   "demande": "Elle est fatiguée, vous auriez quelque chose pour la remonter ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une bouche déviée quand elle sourit",
+      "Une faiblesse ou un engourdissement d'un bras ou d'une jambe",
+      "Des troubles de la parole",
+      "Sa tension de ce matin, avant tout le reste",
+      "Si elle a bien dormi cette nuit"
+     ],
+     "question": "Quels signes recherches-tu tout de suite ?",
+     "explication": "Visage paralysé, Inertie d'un membre, Trouble de la parole : c'est le message « VITE » des autorités de santé. Un seul de ces signes, d'apparition brutale, doit faire penser à un AVC."
+    },
+    {
+     "info": "Sa bouche est déviée et elle n'arrive pas à lever le bras droit.",
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 immédiatement",
+      "Je lui conseille de voir son médecin traitant demain",
+      "Je lui donne de l'aspirine pour fluidifier le sang",
+      "Je lui propose de rentrer se reposer et de rappeler si ça s'aggrave"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Devant un AVC suspecté, on appelle le 15 sans attendre. Jamais d'aspirine avant l'imagerie : l'AVC peut être hémorragique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les traitements qui débouchent l'artère (thrombolyse, thrombectomie) ne sont possibles que dans les premières heures",
+      "Sans traitement, des millions de neurones meurent à chaque minute",
+      "Seule l'imagerie distingue un AVC par caillot d'un AVC hémorragique",
+      "Un AVC disparaît toujours tout seul en moins d'une heure"
+     ],
+     "question": "Pourquoi chaque minute compte-t-elle ?",
+     "explication": "La thrombolyse et la thrombectomie dépendent de l'heure de début des symptômes. Même si les signes régressent (accident ischémique transitoire), c'est une urgence : le risque d'AVC constitué est élevé dans les jours suivants."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Noter l'heure exacte du début des symptômes",
+      "L'installer au calme, allongée ou demi-assise",
+      "Ne rien lui donner à boire ni à manger",
+      "Préparer la liste de ses traitements",
+      "Lui faire avaler un sucre au cas où ce serait une hypoglycémie"
+     ],
+     "question": "En attendant les secours, que fais-tu ?",
+     "explication": "L'heure de début conditionne les traitements. Un AVC peut troubler la déglutition : rien par la bouche, risque de fausse route."
+    }
+   ],
+   "a_retenir": [
+    "VITE : Visage, Inertie d'un membre, Trouble de la parole, En urgence le 15",
+    "Noter l'heure de début des symptômes",
+    "Pas d'aspirine ni rien par la bouche avant l'avis médical",
+    "Des signes qui régressent (AIT) restent une urgence"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Ministère de la Santé, Santé publique France : AVC, agir « VITE »",
+    "HAS : accident vasculaire cérébral, prise en charge précoce"
+   ]
+  }
+ },
+ {
+  "id": "cpt-surdose-opioides",
+  "type": "comptoir",
+  "theme": "Urgences au comptoir",
+  "titre": "Un ami qui ne se réveille pas",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 30 ans, venu pour un ami",
+   "contexte": "Il arrive essoufflé : son ami, traité par méthadone, a bu ce soir. Il est allongé dans la voiture devant la pharmacie, ronfle bruyamment et ne répond pas quand on le secoue.",
+   "demande": "Il dort, il a juste trop bu, non ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Une personne qui ne réagit pas quand on lui parle ou qu'on la secoue",
+      "Une respiration lente, bruyante ou ronflante",
+      "Des pupilles très petites, en tête d'épingle",
+      "La prise associée d'alcool ou de benzodiazépines",
+      "Des pupilles très dilatées"
+     ],
+     "question": "Qu'est-ce qui doit faire penser à une surdose d'opioïdes ?",
+     "explication": "Perte de conscience, respiration ralentie et myosis évoquent une surdose d'opioïdes. L'alcool et les benzodiazépines aggravent la dépression respiratoire."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 (ou le 112) et je vais auprès de la personne",
+      "Je lui dis de le laisser dormir dans la voiture",
+      "Je lui conseille de lui faire boire un café fort",
+      "Je cherche d'abord la boîte de méthadone pour vérifier la dose"
+     ],
+     "question": "Que fais-tu en premier ?",
+     "explication": "Une personne inconsciente qui respire mal est une urgence vitale : on alerte d'abord, on agit ensuite."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une pulvérisation dans une narine, la personne allongée sur le dos",
+      "On peut refaire une dose après 2 à 3 minutes s'il ne se réveille pas",
+      "Son effet dure moins longtemps que celui de la méthadone : la surveillance doit continuer",
+      "Elle est dangereuse si la personne n'a finalement pas pris d'opioïde",
+      "Elle remplace l'appel aux secours"
+     ],
+     "question": "La pharmacie a un kit de naloxone par voie nasale. Que sais-tu de son utilisation ?",
+     "explication": "La naloxone est un antidote des opioïdes ; elle est sans effet en l'absence d'opioïde. Son action est plus courte que celle de la méthadone : la somnolence peut revenir, d'où l'appel au 15 dans tous les cas."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Le mettre en position latérale de sécurité",
+      "Rester avec lui et surveiller sa respiration",
+      "S'il ne respire plus normalement, commencer le massage cardiaque",
+      "Le faire marcher pour le réveiller",
+      "Le faire vomir"
+     ],
+     "question": "Il respire à nouveau mais reste somnolent. En attendant les secours ?",
+     "explication": "Position latérale de sécurité et surveillance continue jusqu'à l'arrivée des secours."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Un kit de naloxone : Prenoxad et Ventizolve sont disponibles en pharmacie sans ordonnance",
+      "D'en parler au centre qui suit son ami (CSAPA) ou à Drogues info service",
+      "Le Nyxoid, disponible sans ordonnance",
+      "De conseiller à son ami d'arrêter la méthadone du jour au lendemain"
+     ],
+     "question": "Une fois la situation passée, que proposes-tu à cet ami ?",
+     "explication": "Prenoxad (injectable) et Ventizolve (nasal) sont délivrables sans ordonnance ; Nyxoid nécessite une prescription. L'entourage des personnes à risque devrait avoir un kit et savoir s'en servir."
+    }
+   ],
+   "a_retenir": [
+    "Surdose d'opioïdes : inconscience, respiration lente, pupilles en tête d'épingle",
+    "Toujours appeler le 15, même si la naloxone est donnée",
+    "Naloxone nasale : une dose, à répéter après 2-3 min si besoin",
+    "Prenoxad et Ventizolve : sans ordonnance ; Nyxoid : sur prescription"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : surdosage et overdose d'opioïdes, l'offre de naloxone en France (mise à jour 2023)",
+    "ANSM : méthadone, bon usage (2026)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-asthme-grave",
+  "type": "comptoir",
+  "theme": "Urgences au comptoir",
+  "titre": "Une crise d'asthme qui ne cède pas",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 24 ans, asthmatique",
+   "contexte": "Elle entre en s'appuyant au comptoir, respire vite et parle par mots isolés. Elle a pris 6 bouffées de salbutamol en 20 minutes, sans amélioration.",
+   "demande": "Il me faut… une autre Ventoline…",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Elle ne peut pas finir ses phrases",
+      "Le salbutamol ne la soulage pas",
+      "Elle respire vite en utilisant les muscles du cou",
+      "Des lèvres bleutées, une agitation ou une somnolence",
+      "Une toux sèche la nuit depuis quelques jours"
+     ],
+     "question": "Quels signes montrent une crise grave ?",
+     "explication": "Difficulté à parler, échec du bronchodilatateur, tirage, cyanose ou troubles de conscience signent une crise grave. Une toux nocturne traduit plutôt un asthme mal contrôlé."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 sans attendre",
+      "Je lui délivre un nouvel inhalateur et elle rentre chez elle",
+      "Je l'oriente vers son médecin demain",
+      "Je lui conseille un sirop contre la toux"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Une crise qui ne répond pas au salbutamol est une urgence vitale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "L'installer assise, légèrement penchée en avant si elle le souhaite, au calme",
+      "Poursuivre le salbutamol avec une chambre d'inhalation, selon les consignes du 15",
+      "Ne pas la laisser seule",
+      "L'allonger à plat",
+      "Lui donner un anxiolytique pour la calmer"
+     ],
+     "question": "En attendant les secours ?",
+     "explication": "La position assise facilite la respiration. Les sédatifs sont dangereux : ils dépriment la respiration."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "A-t-elle un traitement de fond par corticoïde inhalé, et le prend-elle chaque jour ?",
+      "Sa technique d'inhalation",
+      "Combien d'inhalateurs de salbutamol elle utilise par an",
+      "A-t-elle un plan d'action écrit avec son médecin ?",
+      "Les collyres bêtabloquants sont sans risque chez l'asthmatique"
+     ],
+     "question": "Une fois rétablie, quels points vérifies-tu sur son traitement ?",
+     "explication": "Un recours fréquent au salbutamol signe un asthme mal contrôlé. Les bêtabloquants, même en collyre (timolol), peuvent déclencher un bronchospasme."
+    }
+   ],
+   "a_retenir": [
+    "Crise grave : parole difficile, échec du salbutamol, tirage, cyanose",
+    "Appel au 15, position assise, salbutamol avec chambre d'inhalation",
+    "Pas de sédatif",
+    "Après la crise : traitement de fond, technique d'inhalation, plan d'action"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : asthme de l'adulte, guide du parcours de soins",
+    "ameli : crise d'asthme, que faire ?",
+    "GINA : rapport international sur l'asthme"
+   ]
+  }
+ },
+ {
+  "id": "cpt-purpura",
+  "type": "comptoir",
+  "theme": "Enfant",
+  "titre": "De la fièvre et des taches sur les jambes",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Mère d'un garçon de 15 ans",
+   "contexte": "Son fils a 39,5 °C depuis ce matin, mal à la tête et il est très fatigué. Elle a remarqué des petites taches violacées sur ses jambes.",
+   "demande": "Je viens chercher du paracétamol pour sa fièvre.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Les taches s'effacent-elles quand on appuie dessus avec un verre transparent ?",
+      "Est-ce qu'elles le grattent ?",
+      "A-t-il mangé des fraises récemment ?",
+      "A-t-il beaucoup de grains de beauté ?"
+     ],
+     "question": "Quelle question poses-tu sur les taches ?",
+     "explication": "Un purpura ne s'efface pas à la pression (test du verre). Associé à de la fièvre, c'est une urgence absolue."
+    },
+    {
+     "info": "Les taches ont grandi en une heure et ne s'effacent pas à la pression.",
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un purpura fulminans, forme gravissime d'infection à méningocoque",
+      "Une allergie alimentaire",
+      "Une varicelle",
+      "Des piqûres d'insectes"
+     ],
+     "question": "Que suspectes-tu ?",
+     "explication": "Fièvre et purpura qui s'étend : on pense au purpura fulminans, qui peut tuer en quelques heures."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 immédiatement en précisant « fièvre et purpura »",
+      "Je conseille de consulter le médecin demain matin",
+      "Je délivre du paracétamol et j'attends de voir l'effet",
+      "Je conseille d'aller aux urgences après le déjeuner"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le premier médecin sur place injecte un antibiotique (céphalosporine de 3e génération) sans attendre : chaque minute compte."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Les contacts proches recevront un antibiotique préventif, organisé avec l'ARS",
+      "Des vaccins existent contre les méningocoques B et ACWY, recommandés notamment chez le nourrisson et l'adolescent",
+      "Toute sa classe doit être hospitalisée",
+      "Aucune : ce n'est pas contagieux"
+     ],
+     "question": "Quelles mesures pour l'entourage ?",
+     "explication": "Les infections invasives à méningocoque sont à déclaration obligatoire. L'ARS organise l'antibioprophylaxie (et parfois la vaccination) des contacts proches."
+    }
+   ],
+   "a_retenir": [
+    "Fièvre + taches qui ne s'effacent pas = 15 immédiatement",
+    "Test du verre : le purpura ne s'efface pas",
+    "Antibiotique injecté au plus vite par le premier médecin",
+    "Contacts proches : antibioprophylaxie organisée par l'ARS ; vaccins B et ACWY"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Ministère de la Santé : infections invasives à méningocoque",
+    "HAS : recommandations vaccinales contre les méningocoques (2024)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-monoxyde",
+  "type": "comptoir",
+  "theme": "Urgences au comptoir",
+  "titre": "Toute la famille a mal à la tête",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 40 ans",
+   "contexte": "Depuis deux jours, lui, sa femme et leurs enfants ont mal à la tête et des nausées, surtout le matin. Ça va mieux quand ils sortent. Ils viennent d'installer un chauffage d'appoint au pétrole dans le salon.",
+   "demande": "Je voudrais du paracétamol pour toute la famille.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Plusieurs personnes du même logement ont les mêmes symptômes",
+      "Les symptômes s'améliorent hors du logement",
+      "Un appareil de chauffage à combustion récemment installé",
+      "Rien : les maux de tête sont fréquents en hiver"
+     ],
+     "question": "Qu'est-ce qui doit t'alerter ?",
+     "explication": "Des symptômes collectifs qui disparaissent hors du domicile, en période de chauffage, évoquent le monoxyde de carbone."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une intoxication au monoxyde de carbone",
+      "Une gastro-entérite familiale",
+      "Une grippe",
+      "Une migraine familiale"
+     ],
+     "question": "Que suspectes-tu ?",
+     "explication": "Maux de tête, nausées, fatigue, vertiges : ce sont les premiers signes, trompeurs, de l'intoxication au CO."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Aérer immédiatement, arrêter les appareils à combustion et sortir du logement",
+      "Appeler les secours (15, 18 ou 112)",
+      "Ne pas revenir dans le logement avant le passage d'un professionnel qualifié",
+      "Rentrer, prendre du paracétamol et dormir",
+      "Ouvrir une fenêtre la nuit, cela suffit"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "L'intoxication peut être mortelle et laisser des séquelles. Les secours mesurent le CO et orientent vers l'oxygénothérapie si besoin."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Il est invisible, inodore et non irritant",
+      "Il se fixe sur l'hémoglobine à la place de l'oxygène",
+      "Les enfants, les femmes enceintes et le fœtus sont particulièrement vulnérables",
+      "Il a une odeur d'œuf pourri qui prévient du danger"
+     ],
+     "question": "Pourquoi le monoxyde de carbone est-il si dangereux ?",
+     "explication": "Le CO a une affinité pour l'hémoglobine bien supérieure à celle de l'oxygène : il prive les organes d'oxygène sans qu'on le sente."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Faire vérifier chaque année chaudière, chauffe-eau et conduits par un professionnel",
+      "Ne jamais boucher les aérations",
+      "Ne pas utiliser un chauffage d'appoint en continu ni de groupe électrogène à l'intérieur",
+      "Aérer le logement au moins 10 minutes par jour",
+      "Utiliser le four ou un barbecue pour chauffer la pièce en dépannage"
+     ],
+     "question": "Quels conseils de prévention ?",
+     "explication": "La plupart des intoxications viennent d'appareils mal entretenus, de pièces mal ventilées ou d'appareils détournés de leur usage."
+    }
+   ],
+   "a_retenir": [
+    "Symptômes collectifs qui disparaissent dehors = penser au CO",
+    "Aérer, sortir, appeler le 15, le 18 ou le 112",
+    "Le CO est invisible et inodore",
+    "Entretien annuel des appareils et aération quotidienne"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Santé publique France et ministère de la Santé : intoxications au monoxyde de carbone"
+   ]
+  }
+ },
+ {
+  "id": "cpt-melena",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Des selles noires",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 70 ans",
+   "contexte": "Il prend de l'aspirine à faible dose (Kardégic 75 mg) depuis la pose d'un stent coronaire. Depuis 10 jours, il prend aussi de l'ibuprofène acheté ici pour une douleur à l'épaule. Il se sent fatigué et essoufflé dans l'escalier.",
+   "demande": "Mes selles sont toutes noires depuis hier, je ne prends pas de fer pourtant.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un saignement digestif haut (méléna)",
+      "Un effet normal de l'aspirine, sans gravité",
+      "Un excès de réglisse",
+      "Une constipation"
+     ],
+     "question": "Qu'évoques-tu ?",
+     "explication": "Des selles noires et goudronneuses, sans fer, charbon ni bismuth, évoquent un saignement de l'estomac ou du duodénum."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "L'association aspirine + AINS",
+      "Son âge",
+      "Un AINS pris plusieurs jours sans protection de l'estomac",
+      "La prise de paracétamol"
+     ],
+     "question": "Quels éléments l'ont favorisé ?",
+     "explication": "L'aspirine même à faible dose et les AINS abîment la muqueuse digestive et augmentent le risque hémorragique ; leur association multiplie le risque."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 : sa fatigue et son essoufflement évoquent une anémie par saignement",
+      "Je lui dis d'arrêter l'ibuprofène et de voir son médecin dans la semaine",
+      "Je lui propose un pansement gastrique",
+      "Je lui conseille de reprendre de l'aspirine pour la douleur"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Un méléna avec des signes de mauvaise tolérance est une urgence."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Il ne doit pas l'arrêter de lui-même : c'est au médecin de décider, car l'arrêt expose à une thrombose du stent",
+      "Il doit l'arrêter définitivement tout de suite",
+      "Il peut doubler la dose",
+      "Il peut le remplacer par l'ibuprofène"
+     ],
+     "question": "Et son Kardégic ?",
+     "explication": "La décision d'arrêter un antiagrégant chez un patient porteur de stent est médicale : le risque de thrombose est grave."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Toujours demander les traitements en cours avant de délivrer un AINS",
+      "Sous antiagrégant ou anticoagulant, préférer le paracétamol",
+      "Chez le sujet âgé, éviter les AINS ou les limiter à la dose minimale, le moins longtemps possible",
+      "Un AINS en vente libre ne présente pas de risque digestif"
+     ],
+     "question": "Quelles leçons pour le conseil au comptoir ?",
+     "explication": "Les AINS en vente libre exposent aux mêmes risques que ceux sur ordonnance : hémorragie digestive, insuffisance rénale."
+    }
+   ],
+   "a_retenir": [
+    "Selles noires sans fer ni charbon = penser au saignement digestif",
+    "Aspirine + AINS : risque hémorragique majoré",
+    "Ne jamais arrêter seul un antiagrégant après un stent",
+    "Toujours vérifier les traitements avant un AINS"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : anti-inflammatoires non stéroïdiens, bon usage",
+    "ANSM : Thésaurus des interactions médicamenteuses"
+   ]
+  }
+ },
+ {
+  "id": "cpt-avk-miconazole",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un gel contre le muguet sous anticoagulant",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 79 ans",
+   "contexte": "Il est traité par warfarine pour une fibrillation atriale. Son dentiste a vu un muguet (candidose buccale) et lui a prescrit du miconazole en gel buccal.",
+   "demande": "Le dentiste m'a prescrit ce gel pour la bouche.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le miconazole, même en gel buccal, est contre-indiqué avec les antivitamines K",
+      "Rien : un gel buccal ne passe pas dans le sang",
+      "Le miconazole est contre-indiqué après 75 ans",
+      "Il suffit d'espacer les prises de 2 heures"
+     ],
+     "question": "Qu'est-ce qui pose problème ?",
+     "explication": "Une partie du gel est avalée et absorbée. L'association miconazole + AVK est contre-indiquée, quelle que soit la voie (sauf voie cutanée)."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Le miconazole inhibe le cytochrome CYP2C9, qui élimine la warfarine",
+      "Le gel est en partie avalé et passe dans la circulation",
+      "Le miconazole contient de la vitamine K",
+      "Le miconazole diminue l'effet de la warfarine"
+     ],
+     "question": "Quel est le mécanisme ?",
+     "explication": "L'inhibition enzymatique augmente la concentration de warfarine et donc l'INR."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Des hémorragies imprévisibles, parfois graves, par élévation de l'INR",
+      "Une thrombose par baisse de l'INR",
+      "Une hypoglycémie",
+      "Aucun risque"
+     ],
+     "question": "Quel est le risque ?",
+     "explication": "Des cas d'hémorragies graves ont été rapportés avec le gel buccal chez des patients sous AVK. (L'hypoglycémie concerne l'association avec les sulfamides hypoglycémiants, également contre-indiquée.)"
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Je ne délivre pas et j'appelle le dentiste pour proposer une alternative (par exemple l'amphotéricine B en suspension buvable, très peu absorbée)",
+      "Je trace mon intervention pharmaceutique",
+      "S'il en a déjà pris, je lui conseille de faire contrôler son INR rapidement",
+      "Je délivre en lui disant de surveiller les saignements"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le pharmacien doit refuser une association contre-indiquée et contacter le prescripteur."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Saignements des gencives ou du nez",
+      "Bleus inhabituels",
+      "Urines rouges ou selles noires",
+      "Une constipation"
+     ],
+     "question": "Quels signes de surdosage en AVK doit-il connaître ?",
+     "explication": "Tout saignement inhabituel sous AVK impose de contacter son médecin et de contrôler l'INR."
+    }
+   ],
+   "a_retenir": [
+    "Miconazole (même gel buccal) + AVK = contre-indication",
+    "Mécanisme : inhibition du CYP2C9, hausse de l'INR",
+    "Appeler le prescripteur et proposer une alternative peu absorbée",
+    "Surdosage en AVK : saignements, bleus, urines rouges, selles noires"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses",
+    "Base de données publique des médicaments : RCP du miconazole buccal"
+   ]
+  }
+ },
+ {
+  "id": "cpt-serotoninergique",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Agité, en sueur, il tremble",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 45 ans",
+   "contexte": "Il prend de la sertraline depuis un an. Il y a 3 jours, son médecin lui a prescrit du tramadol pour une sciatique. Depuis ce matin, il est agité, transpire, a la diarrhée, tremble et ses muscles se contractent tout seuls.",
+   "demande": "Je viens renouveler le tramadol, je le supporte mal mais ça soulage.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un syndrome sérotoninergique",
+      "Un sevrage en sertraline",
+      "Une gastro-entérite",
+      "Une simple crise d'angoisse"
+     ],
+     "question": "Qu'évoques-tu ?",
+     "explication": "Agitation, sueurs, diarrhée, tremblements et myoclonies après l'ajout d'un médicament sérotoninergique : c'est le tableau typique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Le tramadol, qui a une action sérotoninergique",
+      "La sertraline, un ISRS",
+      "Le paracétamol",
+      "Le tramadol, parce que c'est un AINS"
+     ],
+     "question": "Quels médicaments l'ont favorisé ?",
+     "explication": "L'association d'un ISRS et du tramadol augmente le risque de syndrome sérotoninergique (et de convulsions)."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Une fièvre",
+      "Une confusion",
+      "Une rigidité musculaire",
+      "Un cœur qui bat très vite",
+      "Des pupilles en tête d'épingle"
+     ],
+     "question": "Quels signes de gravité recherches-tu ?",
+     "explication": "Hyperthermie, confusion et rigidité signent une forme grave, potentiellement mortelle. Les pupilles sont plutôt dilatées."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je contacte sans délai le médecin, ou le 15 s'il y a des signes de gravité, et il ne reprend pas de tramadol en attendant",
+      "Je renouvelle le tramadol",
+      "Je lui conseille de doubler la sertraline",
+      "Je lui propose du millepertuis contre le stress"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le traitement repose sur l'arrêt des médicaments en cause et une prise en charge médicale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Le millepertuis",
+      "Les triptans",
+      "Le dextrométhorphane (antitussif)",
+      "D'autres antidépresseurs",
+      "Le paracétamol"
+     ],
+     "question": "Quels autres produits peuvent participer à un syndrome sérotoninergique ?",
+     "explication": "Au comptoir, attention au millepertuis et aux antitussifs à base de dextrométhorphane chez un patient sous antidépresseur."
+    }
+   ],
+   "a_retenir": [
+    "Syndrome sérotoninergique : agitation, sueurs, diarrhée, tremblements, myoclonies",
+    "Tramadol + ISRS : association à risque",
+    "Gravité : fièvre, confusion, rigidité",
+    "Au comptoir : millepertuis et dextrométhorphane à éviter sous antidépresseur"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses",
+    "Base de données publique des médicaments : RCP du tramadol"
+   ]
+  }
+ },
+ {
+  "id": "cpt-sel-potassium",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Du sel sans sodium pour son cœur",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 74 ans",
+   "contexte": "Il est traité pour une insuffisance cardiaque par ramipril et spironolactone. Son cardiologue lui a demandé de manger moins salé.",
+   "demande": "On m'a dit que vous aviez du sel de régime, du sel sans sodium.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Du chlorure de potassium",
+      "Du chlorure de magnésium",
+      "Du bicarbonate de sodium",
+      "Uniquement des herbes"
+     ],
+     "question": "Que contiennent la plupart des « sels de régime » ?",
+     "explication": "Les substituts de sel remplacent le sodium par du potassium."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Le ramipril (IEC) fait monter le potassium",
+      "La spironolactone retient le potassium",
+      "L'âge et une fonction rénale diminuée majorent le risque",
+      "Le potassium fait trop baisser la tension"
+     ],
+     "question": "Pourquoi est-ce dangereux pour lui ?",
+     "explication": "IEC + diurétique épargneur de potassium + apport de potassium : le risque d'hyperkaliémie s'additionne."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une hyperkaliémie, avec des troubles du rythme cardiaque parfois mortels",
+      "Une hypoglycémie",
+      "Une prise de poids",
+      "Une hypertension"
+     ],
+     "question": "Quel est le risque principal ?",
+     "explication": "L'hyperkaliémie peut provoquer des troubles du rythme graves, souvent sans signe d'alerte."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Ne pas utiliser de sel de régime à base de potassium",
+      "Relever le goût avec des herbes, des épices, de l'ail ou du citron",
+      "En parler à son médecin, qui surveille sa kaliémie",
+      "Prendre aussi un complément de potassium"
+     ],
+     "question": "Que lui conseilles-tu ?",
+     "explication": "On réduit le sel sans le remplacer par du potassium."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une faiblesse musculaire",
+      "Des palpitations, un pouls lent ou irrégulier",
+      "Des fourmillements",
+      "Une soif intense"
+     ],
+     "question": "Quels signes doivent l'alerter ?",
+     "explication": "Ces signes imposent un avis médical rapide et un dosage du potassium."
+    }
+   ],
+   "a_retenir": [
+    "Sel de régime = chlorure de potassium",
+    "IEC/sartan + spironolactone + potassium : risque d'hyperkaliémie",
+    "Réduire le sel avec herbes, épices, citron",
+    "Signes : faiblesse, palpitations, fourmillements"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses",
+    "Base de données publique des médicaments : RCP de la spironolactone"
+   ]
+  }
+ },
+ {
+  "id": "cpt-lithium-ains",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Un anti-inflammatoire sous lithium",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 52 ans",
+   "contexte": "Elle est traitée par lithium (Téralithe) pour un trouble bipolaire. Elle s'est fait mal au dos en déménageant.",
+   "demande": "Je voudrais de l'ibuprofène, ça marche mieux que le paracétamol chez moi.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Elle est déconseillée : les AINS diminuent l'élimination rénale du lithium",
+      "Elle peut provoquer un surdosage en lithium",
+      "Elle diminue l'efficacité du lithium",
+      "Elle est sans risque si l'AINS est pris moins de 5 jours"
+     ],
+     "question": "Que sais-tu de l'association lithium + AINS ?",
+     "explication": "Le lithium a une marge thérapeutique étroite. Les AINS augmentent la lithémie, parfois jusqu'à des valeurs toxiques."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "La déshydratation : fortes chaleurs, diarrhée, vomissements",
+      "Un régime sans sel",
+      "Les diurétiques et les IEC ou sartans",
+      "Boire 1,5 litre d'eau par jour"
+     ],
+     "question": "Quels autres facteurs augmentent la lithémie ?",
+     "explication": "Tout ce qui diminue le sodium ou l'eau de l'organisme fait monter la lithémie."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Du paracétamol à dose adaptée",
+      "De la chaleur locale et rester active selon la douleur",
+      "Si la douleur persiste, de voir son médecin",
+      "Un gel de kétoprofène à appliquer largement sur tout le dos"
+     ],
+     "question": "Que lui proposes-tu ?",
+     "explication": "Le paracétamol est l'antalgique de choix. Les AINS locaux appliqués en grande quantité exposent aussi à un passage dans le sang."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des tremblements plus importants",
+      "Une diarrhée, des vomissements",
+      "Une somnolence, une confusion, des troubles de l'équilibre ou de la parole",
+      "Une prise de poids progressive"
+     ],
+     "question": "Quels signes de surdosage en lithium doit-elle connaître ?",
+     "explication": "Signes digestifs, neurologiques et tremblements marqués évoquent un surdosage."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Consulter en urgence pour un dosage du lithium",
+      "Arrêter le lithium seule et attendre",
+      "Prendre une dose supplémentaire de lithium",
+      "Boire beaucoup de café"
+     ],
+     "question": "Que faire si ces signes apparaissent ?",
+     "explication": "Le surdosage en lithium est une urgence médicale."
+    }
+   ],
+   "a_retenir": [
+    "Lithium + AINS : association déconseillée, risque de surdosage",
+    "Déshydratation, régime sans sel, diurétiques, IEC : lithémie en hausse",
+    "Paracétamol en première intention",
+    "Tremblements, troubles digestifs, confusion : urgence"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses",
+    "Base de données publique des médicaments : RCP du lithium (Téralithe)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-methotrexate",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Le méthotrexate tous les jours",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 78 ans, venue avec sa fille",
+   "contexte": "Elle prend du méthotrexate 10 mg pour une polyarthrite rhumatoïde. Sa fille a préparé son pilulier cette semaine. La patiente a des aphtes partout dans la bouche et une diarrhée depuis 2 jours.",
+   "demande": "Ma mère a des aphtes, vous auriez un bain de bouche ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "À quel rythme prend-elle le méthotrexate : une fois par semaine ou tous les jours ?",
+      "Utilise-t-elle un dentifrice au fluor ?",
+      "A-t-elle mangé épicé récemment ?",
+      "Porte-t-elle un dentier ?"
+     ],
+     "question": "Quelle question poses-tu en priorité ?",
+     "explication": "Aphtes et diarrhée sous méthotrexate doivent faire rechercher en premier une erreur de prise."
+    },
+    {
+     "info": "La fille a placé un comprimé de méthotrexate dans chaque case du pilulier, comme les autres médicaments, depuis 6 jours.",
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Un surdosage grave : atteinte de la moelle osseuse, des muqueuses et du foie",
+      "Les aphtes et la diarrhée sont des signes de toxicité",
+      "Rien : 10 mg, c'est une petite dose",
+      "Seulement une baisse d'efficacité"
+     ],
+     "question": "Que crains-tu ?",
+     "explication": "La prise quotidienne au lieu d'hebdomadaire a déjà causé des décès, surtout chez les personnes âgées."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Elle arrête le méthotrexate et je contacte immédiatement le médecin ou le 15 pour une prise en charge en urgence",
+      "Je délivre un bain de bouche et elle continue",
+      "Elle saute seulement la prise de demain",
+      "Je lui conseille de prendre de l'acide folique et d'attendre"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Une prise en charge hospitalière est nécessaire : prise de sang et antidote (acide folinique) si besoin."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Écrire sur l'ordonnance et la boîte le jour unique de prise, en toutes lettres",
+      "Ranger le méthotrexate à part du pilulier quotidien",
+      "Expliquer aux aidants qu'il s'agit d'une seule prise par semaine",
+      "Noter chaque prise dans un calendrier",
+      "Prendre l'acide folique le même jour que le méthotrexate"
+     ],
+     "question": "Comment éviter que ça se reproduise ?",
+     "explication": "L'ANSM demande de préciser le jour de prise sur l'ordonnance et la boîte. L'acide folique se prend à distance du méthotrexate, selon la prescription."
+    }
+   ],
+   "a_retenir": [
+    "Méthotrexate dans les maladies inflammatoires : UNE prise par SEMAINE",
+    "Aphtes, diarrhée, fièvre, saignements : rechercher un surdosage",
+    "Erreur quotidienne = urgence médicale",
+    "Jour de prise écrit sur l'ordonnance et la boîte"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : méthotrexate par voie orale, un médicament à prendre une fois par semaine (2022)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-grossesse-ains",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Un gel anti-inflammatoire à 6 mois de grossesse",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 31 ans, enceinte de 26 semaines d'aménorrhée",
+   "contexte": "Elle a mal au bas du dos. Une amie lui a conseillé un gel au kétoprofène et des comprimés d'ibuprofène.",
+   "demande": "Un gel, ça ne passe pas dans le sang, si ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Tous les AINS sont contre-indiqués à partir du début du 6e mois (24 SA), quelle que soit la voie, gel compris",
+      "Le gel est autorisé, seuls les comprimés sont interdits",
+      "Les AINS sont autorisés si le traitement dure moins de 3 jours",
+      "Les AINS ne sont interdits qu'au 9e mois"
+     ],
+     "question": "Que lui réponds-tu ?",
+     "explication": "La contre-indication vaut pour tous les AINS, aspirine à plus de 100 mg/j comprise, sur ordonnance ou non, quelle que soit la durée ou la voie (orale, injectable, cutanée)."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Une fermeture prématurée du canal artériel, pouvant entraîner la mort fœtale",
+      "Une atteinte des reins du fœtus, avec diminution du liquide amniotique",
+      "Aucun risque après 5 mois",
+      "Uniquement un risque de malformation"
+     ],
+     "question": "Quels sont les risques pour le fœtus ?",
+     "explication": "Ces effets peuvent survenir même après une prise unique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je lui conseille de prévenir rapidement sa sage-femme ou son médecin pour une surveillance adaptée",
+      "Rien : deux comprimés ne posent pas de problème",
+      "Je lui conseille de l'aspirine pour compenser",
+      "Je lui dis d'attendre le prochain rendez-vous de suivi"
+     ],
+     "question": "Elle avoue avoir pris 2 comprimés d'ibuprofène hier. Que fais-tu ?",
+     "explication": "Toute exposition après 24 SA doit être signalée au professionnel qui suit la grossesse."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Du paracétamol, à la dose efficace la plus faible, le moins longtemps possible",
+      "De la chaleur locale et une activité physique douce",
+      "D'en parler à sa sage-femme : kinésithérapie ou ceinture de soutien si besoin",
+      "De l'aspirine à forte dose"
+     ],
+     "question": "Que lui proposes-tu pour son dos ?",
+     "explication": "Le paracétamol reste l'antalgique de référence pendant la grossesse."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Certains médicaments contre le rhume",
+      "Des patchs ou gels contre la douleur",
+      "Des médicaments contre les règles douloureuses",
+      "Le sérum physiologique"
+     ],
+     "question": "Quels produits peuvent contenir un AINS ou de l'aspirine à vérifier ?",
+     "explication": "Il faut lire la composition : ibuprofène, kétoprofène, diclofénac, naproxène ou aspirine se cachent dans de nombreux produits."
+    }
+   ],
+   "a_retenir": [
+    "Aucun AINS à partir de 24 SA (début du 6e mois), même en gel",
+    "Risques : mort fœtale, atteinte rénale, même après une prise unique",
+    "Paracétamol en première intention",
+    "Vérifier la composition des produits contre le rhume et la douleur"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : AINS et grossesse, jamais à partir du début du 6e mois (2017, 2025)",
+    "CRAT : centre de référence sur les agents tératogènes"
+   ]
+  }
+ },
+ {
+  "id": "cpt-gastro-diuretique",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Une gastro chez une dame sous diurétique",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Fils d'une femme de 86 ans",
+   "contexte": "Sa mère a une gastro depuis 2 jours : vomissements, diarrhée, elle boit peu. Elle prend furosémide, ramipril et metformine. Depuis ce matin, elle est plus fatiguée et un peu confuse.",
+   "demande": "Vous auriez quelque chose pour arrêter la diarrhée de ma mère ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Le risque de déshydratation, majeur chez une personne âgée",
+      "La confusion récente, signe de gravité",
+      "Ses médicaments, qui aggravent le risque d'insuffisance rénale aiguë",
+      "Rien : une gastro guérit seule en 3 jours"
+     ],
+     "question": "Qu'est-ce qui t'inquiète ?",
+     "explication": "Diurétique + IEC + déshydratation : le rein n'est plus perfusé correctement. La metformine expose en plus à l'acidose lactique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je l'oriente vers le 15 ou une consultation en urgence aujourd'hui, à cause de la confusion",
+      "Je délivre un antidiarrhéique et elle reste à la maison",
+      "Je conseille d'attendre la fin de semaine",
+      "Je conseille de doubler le diurétique"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Chez la personne âgée, une confusion lors d'une gastro est un signe de déshydratation sévère."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Certains médicaments peuvent être suspendus temporairement en cas de déshydratation, sur avis médical : diurétique, IEC, metformine",
+      "Elle doit tout arrêter définitivement",
+      "Elle ne doit rien changer, quoi qu'il arrive",
+      "Elle peut arrêter seule ceux qu'elle veut"
+     ],
+     "question": "Que dire sur ses traitements pendant l'épisode ?",
+     "explication": "L'ANSM recommande d'interrompre temporairement la metformine en cas de déshydratation aiguë ; l'adaptation des autres traitements relève du médecin."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Un soluté de réhydratation orale, par petites quantités fréquentes",
+      "Surveiller la quantité d'urines, la soif et la vigilance",
+      "Du lopéramide à forte dose",
+      "Limiter les boissons pour éviter les vomissements"
+     ],
+     "question": "Et pour la réhydratation ?",
+     "explication": "Boire peu et souvent limite les vomissements. Le lopéramide ne corrige pas la déshydratation."
+    }
+   ],
+   "a_retenir": [
+    "Personne âgée + gastro + diurétique/IEC/metformine : risque d'insuffisance rénale aiguë",
+    "Confusion = signe de gravité, avis médical urgent",
+    "Certains traitements se suspendent temporairement, sur avis médical",
+    "Soluté de réhydratation par petites quantités"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : metformine, rappel des règles de bon usage",
+    "ANSM : médicaments et fortes chaleurs, déshydratation"
+   ]
+  }
+ },
+ {
+  "id": "cpt-gliflozine",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Des nausées sous gliflozine",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 58 ans",
+   "contexte": "Diabétique de type 2, il prend metformine et dapagliflozine. Depuis hier : nausées, vomissements, mal au ventre, très soif, essoufflé. Sa glycémie au doigt est à 1,80 g/L.",
+   "demande": "Ma glycémie n'est pas si haute, c'est sûrement une gastro. Vous avez un médicament contre les nausées ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une acidocétose diabétique, qui peut survenir avec une glycémie peu élevée sous gliflozine",
+      "Une simple gastro-entérite",
+      "Une hypoglycémie",
+      "Une intoxication alimentaire"
+     ],
+     "question": "Quel risque grave dois-tu évoquer ?",
+     "explication": "Sous gliflozine, l'acidocétose peut être « euglycémique » : une glycémie modérée ne l'exclut pas."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Nausées, vomissements, douleurs abdominales",
+      "Une soif intense",
+      "Une difficulté à respirer",
+      "Une fatigue inhabituelle, une somnolence",
+      "Une glycémie normale, qui exclut le diagnostic"
+     ],
+     "question": "Quels signes vont dans ce sens ?",
+     "explication": "Ces signes non spécifiques doivent faire rechercher une acidocétose (corps cétoniques) chez tout patient sous gliflozine."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je l'oriente en urgence (15 ou urgences) pour rechercher une acidocétose",
+      "Je délivre un antinauséeux",
+      "Je lui conseille de doubler la metformine",
+      "Je lui dis de revenir s'il vomit encore demain"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "En cas de suspicion d'acidocétose, la gliflozine doit être arrêtée immédiatement et le patient évalué en urgence."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "La gliflozine peut devoir être suspendue temporairement, selon l'avis médical",
+      "La metformine aussi, en cas de déshydratation",
+      "Bien s'hydrater et surveiller sa glycémie plus souvent",
+      "Doubler la gliflozine pour compenser"
+     ],
+     "question": "Quelles règles en cas de maladie aiguë (vomissements, diarrhée, fièvre, jeûne) ?",
+     "explication": "Ces règles des « jours de maladie » doivent être expliquées à l'avance aux patients."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "La gangrène de Fournier : douleur, rougeur ou gonflement de la région génitale ou du périnée avec fièvre",
+      "Les mycoses génitales, fréquentes",
+      "Des hypoglycémies sévères quand elles sont prises seules",
+      "Une prise de poids importante"
+     ],
+     "question": "Quels autres effets indésirables des gliflozines faut-il connaître ?",
+     "explication": "La gangrène de Fournier est rare mais très grave : consultation immédiate."
+    }
+   ],
+   "a_retenir": [
+    "Gliflozine : acidocétose possible avec une glycémie peu élevée",
+    "Nausées, vomissements, soif, essoufflement = urgence",
+    "Jours de maladie : suspension temporaire sur avis médical",
+    "Douleur génitale avec fièvre : gangrène de Fournier"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : gliflozines, prévenir les risques d'acidocétose et de gangrène de Fournier (2021)",
+    "ANSM : metformine, rappel des règles de bon usage"
+   ]
+  }
+ },
+ {
+  "id": "cpt-detresse",
+  "type": "comptoir",
+  "theme": "Prévention et bien-être",
+  "titre": "Trois boîtes de paracétamol",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, environ 20 ans",
+   "contexte": "Elle évite ton regard, a les yeux rougis et dit d'une voix éteinte que « de toute façon, plus rien ne sert à rien ».",
+   "demande": "Je voudrais trois boîtes de Doliprane 1 g, s'il vous plaît.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Depuis 2020, il n'est plus en libre accès : il est placé derrière le comptoir",
+      "Le pharmacien peut adapter la quantité délivrée et refuser une délivrance qui lui paraît dangereuse",
+      "On ne peut jamais refuser un médicament sans ordonnance"
+     ],
+     "question": "Que sais-tu de la délivrance du paracétamol ?",
+     "explication": "Le pharmacien a le devoir de refuser une délivrance quand l'intérêt du patient l'exige."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une demande de grande quantité",
+      "Des propos de désespoir",
+      "Son attitude : repli, tristesse visible",
+      "Rien : beaucoup de gens font des réserves"
+     ],
+     "question": "Qu'est-ce qui doit t'alerter ?",
+     "explication": "Une demande inhabituelle associée à des propos de désespoir doit faire penser à une crise suicidaire."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Je lui propose de parler à l'écart, au calme, et je lui demande avec bienveillance comment elle va",
+      "Je lui demande directement si elle pense au suicide : en parler ne pousse pas à passer à l'acte",
+      "Je ne délivre pas cette quantité",
+      "Je délivre sans rien dire pour ne pas la gêner",
+      "Je lui fais la morale sur les dangers du paracétamol"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Poser la question directement soulage souvent la personne et permet d'évaluer l'urgence."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Je reste avec elle et je l'aide à appeler le 3114, numéro national de prévention du suicide, gratuit, 24 h/24",
+      "Si le danger paraît immédiat, j'appelle le 15",
+      "Je lui propose de prévenir une personne de confiance",
+      "Je lui dis de revenir demain si ça ne va pas mieux"
+     ],
+     "question": "Elle confie qu'elle pense à mourir depuis quelques jours. Que fais-tu ?",
+     "explication": "On ne laisse pas repartir seule une personne en crise suicidaire sans relais."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Le 3114 répond aussi aux proches et aux professionnels inquiets pour quelqu'un",
+      "Le pharmacien a un rôle de repérage de la crise suicidaire",
+      "Une personne qui en parle ne passe jamais à l'acte"
+     ],
+     "question": "Qu'est-ce qui est vrai ?",
+     "explication": "Parler de ses idées suicidaires est un signal à prendre au sérieux, pas une garantie."
+    }
+   ],
+   "a_retenir": [
+    "Paracétamol derrière le comptoir depuis 2020 : le pharmacien peut refuser",
+    "Demande inhabituelle + propos de désespoir = penser à la crise suicidaire",
+    "Demander directement, avec bienveillance",
+    "3114 (24 h/24) ; 15 si danger immédiat"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Ministère de la Santé : 3114, numéro national de prévention du suicide",
+    "ANSM : paracétamol et AINS placés derrière le comptoir (2020)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-violences",
+  "type": "comptoir",
+  "theme": "Prévention et bien-être",
+  "titre": "Des bleus qu'elle cache",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 34 ans",
+   "contexte": "Cliente habituelle, elle achète une crème contre les bleus pour la troisième fois ce mois-ci. Elle a une marque au poignet et explique qu'elle « se cogne souvent ». Son conjoint l'attend dehors.",
+   "demande": "Juste l'arnica, merci.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des blessures répétées avec une explication peu cohérente",
+      "Une attitude craintive, pressée, sous la surveillance du conjoint",
+      "Des achats répétés pour des bleus",
+      "Rien : ce n'est pas le rôle du pharmacien de s'interroger"
+     ],
+     "question": "Qu'est-ce qui peut évoquer des violences ?",
+     "explication": "Le pharmacien, professionnel de proximité, est bien placé pour repérer des violences."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Je lui pose discrètement une question ouverte, à l'écart si possible : « Est-ce que tout va bien à la maison ? »",
+      "Je respecte son rythme, sans la forcer à parler",
+      "Je lui donne discrètement les numéros utiles",
+      "Je sors interpeller le conjoint"
+     ],
+     "question": "Comment agis-tu ?",
+     "explication": "Confronter l'agresseur peut aggraver le danger pour la victime."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Le 3919, Violences Femmes Info, gratuit et anonyme",
+      "Le 17 en cas de danger immédiat",
+      "Le 114 par SMS si elle ne peut pas parler",
+      "Le 3237, qui donne la pharmacie de garde"
+     ],
+     "question": "Quels numéros lui donner ?",
+     "explication": "Le 3919 écoute et oriente 24 h/24. Le 114 permet d'alerter par SMS sans être entendu."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Une victime peut venir donner l'alerte en pharmacie, qui contacte alors les forces de l'ordre",
+      "Le pharmacien peut l'orienter vers un médecin pour faire constater ses blessures",
+      "Le pharmacien doit porter plainte à sa place"
+     ],
+     "question": "Que sais-tu du rôle de la pharmacie ?",
+     "explication": "Le dispositif d'alerte en pharmacie existe depuis 2020. Le certificat médical sera utile si elle décide de porter plainte."
+    }
+   ],
+   "a_retenir": [
+    "Blessures répétées mal expliquées : penser aux violences",
+    "Question ouverte, à l'écart, sans forcer",
+    "3919 ; 17 si danger ; 114 par SMS",
+    "La pharmacie peut donner l'alerte aux forces de l'ordre"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Gouvernement : arretonslesviolences.gouv.fr",
+    "Ordre national des pharmaciens : dispositif d'alerte en pharmacie"
+   ]
+  }
+ },
+ {
+  "id": "cpt-protoxyde",
+  "type": "comptoir",
+  "theme": "Prévention et bien-être",
+  "titre": "Des fourmillements dans les jambes",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 20 ans",
+   "contexte": "Depuis trois semaines, il a des fourmillements dans les pieds et les mains et il trébuche en marchant. Il reconnaît, gêné, inhaler du « proto » avec des ballons plusieurs soirs par semaine.",
+   "demande": "Vous auriez de la vitamine B12 ? Un pote m'a dit que ça annule les effets.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une atteinte neurologique (moelle épinière, nerfs) liée au protoxyde d'azote",
+      "Une simple fatigue",
+      "Une carence en magnésium",
+      "Des crampes de sportif"
+     ],
+     "question": "Que suspectes-tu ?",
+     "explication": "Fourmillements, troubles de la marche et consommation répétée de protoxyde d'azote : c'est le tableau typique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le protoxyde d'azote inactive la vitamine B12, indispensable au système nerveux",
+      "Il provoque une allergie",
+      "Il bloque l'absorption du fer",
+      "Il fait baisser le sucre dans le sang"
+     ],
+     "question": "Quel est le mécanisme ?",
+     "explication": "Cette inactivation est irréversible : le stock de vitamine B12 s'épuise au fil des consommations."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Se supplémenter ne suffit pas à contrer les effets : il faut arrêter la consommation",
+      "Un traitement par vitamine B12 se décide avec un médecin, après bilan",
+      "Avec de la vitamine B12, il peut continuer sans risque"
+     ],
+     "question": "Que lui réponds-tu au sujet de la vitamine B12 ?",
+     "explication": "Les autorités sanitaires rappellent que la vitamine B12 n'est pas un « antidote » au protoxyde d'azote."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Je l'oriente rapidement vers un médecin ou les urgences : ses troubles de la marche sont un signe de gravité",
+      "Je lui conseille d'arrêter complètement le protoxyde d'azote",
+      "Je lui parle de Drogues info service ou d'une consultation jeunes consommateurs",
+      "Je lui dis de revenir si ça s'aggrave"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Plus la prise en charge est précoce, meilleure est la récupération."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des brûlures par le froid",
+      "Une perte de connaissance et des chutes",
+      "Un manque d'oxygène (asphyxie)",
+      "Aucun risque si la consommation est occasionnelle"
+     ],
+     "question": "Quels autres risques immédiats existent ?",
+     "explication": "Même une consommation ponctuelle expose à des accidents graves."
+    }
+   ],
+   "a_retenir": [
+    "Proto + fourmillements ou troubles de la marche = avis médical rapide",
+    "Le protoxyde d'azote inactive la vitamine B12",
+    "La B12 n'est pas un antidote : arrêter la consommation",
+    "Drogues info service, consultations jeunes consommateurs"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM, Anses, Santé publique France : le « proto », des cas d'intoxication toujours en augmentation (2025)",
+    "ANSM : aide au diagnostic d'une intoxication au protoxyde d'azote (2025)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-angioedeme-iec",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "La lèvre et la langue qui gonflent",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 62 ans",
+   "contexte": "Il prend du périndopril depuis 2 ans pour sa tension. Depuis une heure, sa lèvre inférieure et sa langue gonflent. Pas de plaques sur la peau, ça ne gratte pas. Il parle un peu difficilement.",
+   "demande": "Vous avez un antihistaminique ? J'ai dû manger quelque chose.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un angiœdème lié à l'IEC (angiœdème bradykinique)",
+      "Une allergie alimentaire banale",
+      "Un herpès labial",
+      "Une piqûre d'insecte"
+     ],
+     "question": "Que suspectes-tu ?",
+     "explication": "L'angiœdème sous IEC peut survenir même après des années de traitement, typiquement sans urticaire ni démangeaison."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "L'atteinte de la langue et la gêne pour parler : risque d'obstruction des voies respiratoires",
+      "Les antihistaminiques et les corticoïdes sont peu ou pas efficaces",
+      "Il est bénin car il ne gratte pas"
+     ],
+     "question": "Qu'est-ce qui le rend grave ?",
+     "explication": "Il n'est pas dû à l'histamine mais à la bradykinine : les traitements de l'allergie ne suffisent pas."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 immédiatement",
+      "Je délivre un antihistaminique et il rentre chez lui",
+      "Je lui conseille de mettre de la glace et d'attendre",
+      "Je l'oriente vers son médecin demain"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Un œdème de la langue ou du pharynx est une urgence vitale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "L'IEC devra être arrêté définitivement, sur décision médicale",
+      "Il ne faudra plus jamais lui redonner d'IEC",
+      "D'autres médicaments associés aux IEC augmentent ce risque, comme le racécadotril ou les gliptines",
+      "Il pourra reprendre son traitement dès que ça aura dégonflé"
+     ],
+     "question": "Et pour la suite ?",
+     "explication": "Le racécadotril (antidiarrhéique en vente libre) et les gliptines sont à éviter ou à utiliser avec prudence chez un patient sous IEC."
+    }
+   ],
+   "a_retenir": [
+    "Œdème de la langue ou des lèvres sous IEC, sans urticaire = angiœdème bradykinique",
+    "Antihistaminiques et corticoïdes peu efficaces : 15",
+    "IEC arrêté définitivement",
+    "Au comptoir : prudence avec le racécadotril sous IEC"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses",
+    "Base de données publique des médicaments : RCP du périndopril"
+   ]
+  }
+ },
+ {
+  "id": "cpt-agranulocytose",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Une angine sous traitement de la thyroïde",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 38 ans",
+   "contexte": "Elle a commencé du thiamazole (Thyrozol) il y a 6 semaines pour une maladie de Basedow. Depuis hier, elle a très mal à la gorge et 39 °C.",
+   "demande": "J'ai une angine, vous pouvez me donner des pastilles ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une agranulocytose, effet indésirable rare mais grave des antithyroïdiens",
+      "Une simple angine virale",
+      "Une allergie au pollen",
+      "Un reflux gastrique"
+     ],
+     "question": "Quel risque dois-tu évoquer ?",
+     "explication": "L'agranulocytose survient surtout dans les premières semaines ou premiers mois de traitement."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "De la fièvre",
+      "Un mal de gorge, une angine",
+      "Des aphtes ou des ulcérations dans la bouche",
+      "Une prise de poids"
+     ],
+     "question": "Quels signes doivent y faire penser ?",
+     "explication": "Le patient doit être prévenu dès le début du traitement de consulter immédiatement devant ces signes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je l'oriente en urgence vers un médecin pour une prise de sang (numération) le jour même",
+      "Je lui conseille de ne pas reprendre de thiamazole en attendant l'avis médical",
+      "Je délivre des pastilles et elle revient dans 5 jours si ça persiste"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Si l'agranulocytose est confirmée, le traitement est arrêté définitivement ; l'infection doit être traitée en urgence."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les autres antithyroïdiens (carbimazole, propylthiouracile)",
+      "La clozapine",
+      "Certains traitements anticancéreux",
+      "Le paracétamol aux doses habituelles"
+     ],
+     "question": "Quels autres médicaments exposent à ce risque ?",
+     "explication": "Pour ces médicaments, toute fièvre ou angine impose une numération en urgence."
+    }
+   ],
+   "a_retenir": [
+    "Fièvre ou angine sous antithyroïdien = numération en urgence",
+    "Ne pas reprendre le traitement avant l'avis médical",
+    "Risque surtout dans les premiers mois",
+    "Même vigilance sous clozapine et chimiothérapie"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Base de données publique des médicaments : RCP du thiamazole (Thyrozol)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-crise-epilepsie",
+  "type": "comptoir",
+  "theme": "Urgences au comptoir",
+  "titre": "Un client s'effondre et convulse",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, environ 30 ans",
+   "contexte": "Dans la file d'attente, un homme tombe brusquement, se raidit puis est pris de secousses des bras et des jambes.",
+   "demande": "(Une cliente crie) Il fait une crise !",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "J'écarte ce qui pourrait le blesser et je protège sa tête",
+      "Je regarde l'heure pour chronométrer la crise",
+      "Je mets quelque chose dans sa bouche pour qu'il n'avale pas sa langue",
+      "Je le maintiens fermement pour arrêter les mouvements"
+     ],
+     "question": "Que fais-tu pendant les secousses ?",
+     "explication": "On ne met rien dans la bouche (risque de blessure) et on n'entrave pas les mouvements."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Si la crise dure plus de 5 minutes",
+      "Si les crises se répètent sans reprise de conscience entre elles",
+      "S'il s'est blessé ou respire mal après la crise",
+      "S'il s'agit d'une première crise",
+      "Uniquement s'il s'est mordu la langue"
+     ],
+     "question": "Quand faut-il appeler le 15 ?",
+     "explication": "Une crise prolongée ou des crises répétées (état de mal épileptique) sont une urgence vitale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je le mets en position latérale de sécurité",
+      "Je reste près de lui jusqu'à son réveil complet",
+      "Je lui donne tout de suite à boire",
+      "Je le fais se lever et marcher"
+     ],
+     "question": "Les secousses s'arrêtent après 2 minutes. Il respire mais reste somnolent. Que fais-tu ?",
+     "explication": "Après la crise, la phase de somnolence et de confusion est normale ; la position latérale protège ses voies respiratoires."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "L'oubli ou l'arrêt brutal d'un antiépileptique peut déclencher des crises",
+      "Il doit reprendre son traitement comme prescrit et prévenir son neurologue",
+      "Il ne doit pas conduire avant d'avoir eu un avis médical",
+      "Il peut doubler la dose suivante pour rattraper"
+     ],
+     "question": "Réveillé, il dit être épileptique et avoir oublié son traitement depuis deux jours. Que retiens-tu ?",
+     "explication": "On ne double pas la dose sans avis médical. La conduite après une crise est encadrée par la réglementation."
+    }
+   ],
+   "a_retenir": [
+    "Pendant la crise : protéger, chronométrer, rien dans la bouche",
+    "15 si plus de 5 minutes, crises répétées, blessure ou première crise",
+    "Après : position latérale de sécurité, rester présent",
+    "Oubli d'antiépileptique : risque de crise"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ameli : épilepsie, que faire face à une crise ?",
+    "Ligue française contre l'épilepsie : conduite à tenir"
+   ]
+  }
+ },
+ {
+  "id": "cpt-chute-anticoagulant",
+  "type": "comptoir",
+  "theme": "Urgences au comptoir",
+  "titre": "Une chute avec un coup sur la tête",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Fille d'un homme de 81 ans",
+   "contexte": "Son père est tombé dans la salle de bains ce matin et s'est cogné la tête. Il a une bosse, sans perte de connaissance selon lui. Il prend du rivaroxaban (Xarelto) pour une fibrillation atriale.",
+   "demande": "Il a juste une bosse, vous avez une pommade contre les bleus ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Son traitement anticoagulant, qui augmente le risque de saignement dans le crâne",
+      "Son âge",
+      "Un saignement peut se révéler plusieurs heures après la chute",
+      "L'absence de perte de connaissance, qui écarte tout risque"
+     ],
+     "question": "Qu'est-ce qui rend cette situation à risque ?",
+     "explication": "Sous anticoagulant, un hématome intracrânien peut se constituer à bas bruit."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une consultation aux urgences aujourd'hui : un scanner cérébral est recommandé après un traumatisme crânien sous anticoagulant",
+      "La pommade suffit, sans consultation",
+      "Une consultation chez son médecin la semaine prochaine",
+      "D'arrêter le rivaroxaban pendant quelques jours"
+     ],
+     "question": "Que conseilles-tu ?",
+     "explication": "Les recommandations de médecine d'urgence prévoient un scanner pour tout traumatisme crânien sous anticoagulant."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Des maux de tête qui augmentent, des vomissements",
+      "Une somnolence, une confusion",
+      "Une faiblesse d'un côté, des troubles de la parole",
+      "Des convulsions",
+      "Une bosse douloureuse au toucher"
+     ],
+     "question": "Quels signes imposent d'appeler le 15 ?",
+     "explication": "Ce sont des signes d'hypertension intracrânienne ou de souffrance cérébrale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Revoir avec le médecin les médicaments qui favorisent les chutes (somnifères, antihypertenseurs…)",
+      "Aménager le logement : tapis, barres d'appui, éclairage",
+      "Envisager une téléassistance",
+      "Arrêter lui-même son anticoagulant"
+     ],
+     "question": "Et pour éviter une nouvelle chute ?",
+     "explication": "L'anticoagulant protège d'un AVC : sa poursuite est une décision médicale."
+    }
+   ],
+   "a_retenir": [
+    "Traumatisme crânien sous anticoagulant = urgences et scanner",
+    "Un saignement peut apparaître à retardement",
+    "Céphalées, vomissements, confusion, déficit : 15",
+    "Prévenir les chutes, sans arrêter l'anticoagulant seul"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "SFMU : traumatisme crânien léger, recommandations",
+    "HAS : prévention des chutes chez la personne âgée"
+   ]
+  }
+ },
+ {
+  "id": "cpt-retention-urinaire",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Il n'arrive plus à uriner",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, venue pour son mari de 75 ans",
+   "contexte": "Son mari a un adénome de la prostate. Enrhumé, il prend depuis 2 jours un médicament contre le rhume associant un antihistaminique et un vasoconstricteur. Depuis ce matin, il n'arrive plus à uriner et a très mal au bas du ventre.",
+   "demande": "Vous avez quelque chose pour l'aider à faire pipi ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une rétention aiguë d'urine",
+      "Une cystite simple",
+      "Une colique néphrétique",
+      "Une constipation"
+     ],
+     "question": "Que suspectes-tu ?",
+     "explication": "Impossibilité d'uriner et douleur sus-pubienne chez un homme avec adénome : c'est une rétention aiguë."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "L'antihistaminique, par son effet anticholinergique (atropinique)",
+      "Le vasoconstricteur, qui contracte le col de la vessie",
+      "Le paracétamol",
+      "Le sérum physiologique"
+     ],
+     "question": "Quels médicaments l'ont favorisée ?",
+     "explication": "Ces médicaments sont contre-indiqués en cas de risque de rétention urinaire liée à un trouble prostatique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je l'oriente immédiatement aux urgences (ou 15) : il faut vider la vessie",
+      "Je lui conseille de boire beaucoup d'eau",
+      "Je délivre une plante pour la prostate",
+      "Je conseille d'attendre l'arrêt du médicament"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "La vessie doit être drainée rapidement (sondage) ; le retard expose à des complications rénales."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les antitussifs ou somnifères antihistaminiques (oxomémazine, doxylamine…)",
+      "Les antinaupathiques comme le dimenhydrinate",
+      "Certains antispasmodiques atropiniques",
+      "Les lavages de nez au sérum physiologique"
+     ],
+     "question": "Quels autres produits sont à éviter chez lui ?",
+     "explication": "Avant tout produit contre le rhume, la toux ou le sommeil, il faut demander s'il existe un trouble prostatique ou un glaucome."
+    }
+   ],
+   "a_retenir": [
+    "Adénome + antihistaminique ou vasoconstricteur : risque de rétention",
+    "Impossible d'uriner + douleur = urgences",
+    "Vasoconstricteurs oraux : à ne plus utiliser selon l'ANSM",
+    "Toujours demander : prostate ? glaucome ?"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : vasoconstricteurs contre le rhume, recommandation de ne plus les utiliser (2023)",
+    "Base de données publique des médicaments : RCP des antihistaminiques H1"
+   ]
+  }
+ },
+ {
+  "id": "cpt-glaucome-aigu",
+  "type": "comptoir",
+  "theme": "Peau et yeux",
+  "titre": "Un œil rouge et des vomissements",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 65 ans",
+   "contexte": "Depuis ce soir, son œil gauche est rouge et très douloureux, elle voit flou avec des halos colorés autour des lumières et elle a vomi. Elle est hypermétrope. Elle a pris hier un antihistaminique pour dormir.",
+   "demande": "Je dois avoir une conjonctivite, un collyre suffira ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une douleur oculaire intense",
+      "Une baisse de vision avec des halos colorés",
+      "Des nausées et vomissements associés",
+      "Des yeux qui collent le matin"
+     ],
+     "question": "Qu'est-ce qui doit t'alerter ?",
+     "explication": "Œil rouge douloureux avec baisse de vision : ce n'est jamais une simple conjonctivite."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une crise de glaucome aigu par fermeture de l'angle",
+      "Une conjonctivite bactérienne",
+      "Une sécheresse oculaire",
+      "Une migraine ophtalmique"
+     ],
+     "question": "Que suspectes-tu ?",
+     "explication": "L'hypermétropie est un terrain favorisant ; la pression dans l'œil monte brutalement."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je l'oriente immédiatement vers les urgences ophtalmologiques",
+      "Je délivre un collyre antiseptique",
+      "Je lui conseille d'attendre le rendez-vous chez son ophtalmologiste",
+      "Je lui conseille des lunettes de soleil"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Sans traitement rapide, la crise peut entraîner une perte définitive de la vision."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Les médicaments anticholinergiques (certains antihistaminiques, antidépresseurs tricycliques)",
+      "Les vasoconstricteurs",
+      "Les collyres qui dilatent la pupille",
+      "Les larmes artificielles"
+     ],
+     "question": "Quels médicaments peuvent déclencher une crise chez une personne prédisposée ?",
+     "explication": "Le glaucome à angle fermé est une contre-indication de nombreux produits en vente libre : à vérifier avant la délivrance."
+    }
+   ],
+   "a_retenir": [
+    "Œil rouge douloureux + baisse de vision = urgence ophtalmologique",
+    "Halos colorés, vomissements : penser au glaucome aigu",
+    "Terrain : hypermétropie",
+    "Anticholinergiques et vasoconstricteurs peuvent déclencher une crise"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Base de données publique des médicaments : RCP de la doxylamine (contre-indications)",
+    "ameli : glaucome aigu"
+   ]
+  }
+ },
+ {
+  "id": "cpt-fievre-retour",
+  "type": "comptoir",
+  "theme": "Voyage",
+  "titre": "De la fièvre au retour du Cameroun",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 35 ans",
+   "contexte": "Il est rentré il y a 10 jours d'un mois au Cameroun. Depuis hier : 39 °C, frissons, courbatures, mal de tête. Il a pris son traitement préventif contre le paludisme « presque tous les jours ».",
+   "demande": "C'est une grippe, je voudrais de l'ibuprofène.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un paludisme, jusqu'à preuve du contraire",
+      "Une grippe saisonnière",
+      "Une turista",
+      "Une allergie"
+     ],
+     "question": "Quel diagnostic faut-il évoquer en premier ?",
+     "explication": "Toute fièvre au retour d'une zone impaludée est un paludisme jusqu'à preuve du contraire."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Non : une fièvre au retour impose une consultation, même avec une prévention bien prise",
+      "Oui, s'il l'a pris presque tous les jours",
+      "Oui, si la fièvre apparaît plus de 7 jours après le retour",
+      "Oui, si le séjour a duré moins de 2 mois"
+     ],
+     "question": "Son traitement préventif écarte-t-il le paludisme ?",
+     "explication": "Aucune prévention n'est efficace à 100 %, et les oublis réduisent encore la protection."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je l'oriente en urgence le jour même vers un médecin ou les urgences pour un test de diagnostic",
+      "Je lui conseille de préciser qu'il revient d'Afrique",
+      "Je délivre de l'ibuprofène et il revient si la fièvre dure une semaine"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le paludisme à Plasmodium falciparum peut devenir grave en quelques heures."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une dengue est possible en zone tropicale, et les AINS et l'aspirine augmentent le risque de saignement",
+      "Ils sont inefficaces contre la fièvre",
+      "Ils provoquent le paludisme",
+      "Ils sont réservés aux enfants"
+     ],
+     "question": "Pourquoi éviter l'ibuprofène et l'aspirine en attendant ?",
+     "explication": "Le paracétamol est l'antipyrétique à privilégier au retour de voyage en zone tropicale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Une confusion, une somnolence",
+      "Une difficulté à respirer",
+      "Des urines foncées, une jaunisse",
+      "Des saignements",
+      "Une fièvre qui baisse sous paracétamol"
+     ],
+     "question": "Quels signes imposent d'appeler le 15 ?",
+     "explication": "Ce sont des signes de paludisme grave ou de dengue sévère."
+    }
+   ],
+   "a_retenir": [
+    "Fièvre au retour de zone impaludée = paludisme jusqu'à preuve du contraire",
+    "Consultation le jour même, même avec une prophylaxie",
+    "Paracétamol plutôt qu'AINS ou aspirine (dengue)",
+    "Confusion, détresse respiratoire, ictère, saignements : 15"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Santé publique France et HCSP : recommandations sanitaires aux voyageurs",
+    "SPILF : prise en charge du paludisme d'importation"
+   ]
+  }
+ },
+ {
+  "id": "cpt-choc-toxique",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Fièvre et malaise pendant les règles",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 22 ans",
+   "contexte": "Elle a ses règles et porte un tampon depuis la veille au soir, gardé toute la nuit. Depuis ce matin : 39,5 °C, vomissements, diarrhée, une éruption rouge comme un coup de soleil, et elle se sent faible, prête à s'évanouir.",
+   "demande": "Je crois que j'ai une gastro, il me faut du paracétamol.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un syndrome de choc toxique lié au tampon",
+      "Une gastro-entérite virale",
+      "Une allergie au tampon",
+      "Une infection urinaire"
+     ],
+     "question": "Quel diagnostic grave évoques-tu ?",
+     "explication": "Fièvre élevée, troubles digestifs, éruption diffuse et malaise chez une femme qui porte une protection interne : il faut penser au choc toxique staphylococcique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je lui conseille de retirer le tampon immédiatement",
+      "J'appelle le 15",
+      "Je délivre du paracétamol et elle rentre se reposer"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le choc toxique peut évoluer très vite ; il nécessite une prise en charge hospitalière."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Ne pas garder un tampon ou une coupe menstruelle plus longtemps que la durée indiquée dans la notice",
+      "Utiliser une protection externe la nuit",
+      "Choisir l'absorption la plus faible adaptée au flux",
+      "Se laver les mains avant et après",
+      "Garder la même coupe toute la journée sans la vider"
+     ],
+     "question": "Quelles règles d'usage des protections internes rappeler ?",
+     "explication": "Le risque augmente avec la durée de port et l'absorption de la protection."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Les utilisatrices de tampons comme de coupes menstruelles",
+      "Surtout les jeunes femmes",
+      "Seulement les femmes ménopausées"
+     ],
+     "question": "Qui est concerné ?",
+     "explication": "Les cas touchent surtout les adolescentes et les jeunes femmes."
+    }
+   ],
+   "a_retenir": [
+    "Fièvre + éruption + malaise pendant les règles avec protection interne = choc toxique",
+    "Retirer la protection et appeler le 15",
+    "Respecter la durée de port, protection externe la nuit",
+    "Tampons et coupes sont concernés"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Anses : sécurité des produits de protection intime (2019, 2020)",
+    "ameli : syndrome du choc toxique"
+   ]
+  }
+ },
+ {
+  "id": "cpt-geu",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Un test positif et une douleur au ventre",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 28 ans",
+   "contexte": "Son test de grossesse était positif il y a une semaine. Depuis ce matin, elle a une douleur intense d'un côté du bas-ventre, quelques saignements, et elle a fait un malaise. Elle a eu une infection à chlamydia il y a deux ans.",
+   "demande": "C'est normal d'avoir des crampes au début de la grossesse ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une grossesse extra-utérine",
+      "Des crampes normales de début de grossesse",
+      "Une gastro-entérite",
+      "Une infection urinaire"
+     ],
+     "question": "Quel diagnostic évoques-tu ?",
+     "explication": "Douleur latérale, saignements et test positif en début de grossesse : la grossesse extra-utérine doit être éliminée en urgence."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Le malaise",
+      "Une douleur intense et brutale",
+      "Une douleur dans l'épaule",
+      "Une pâleur, un pouls rapide",
+      "Des nausées le matin"
+     ],
+     "question": "Quels éléments sont des signes de gravité ?",
+     "explication": "Ces signes évoquent une rupture avec saignement dans l'abdomen."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 : risque de rupture et d'hémorragie interne",
+      "Je lui conseille un antispasmodique et du repos",
+      "Je l'oriente vers sa gynécologue la semaine prochaine",
+      "Je lui conseille un second test de grossesse"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Une grossesse extra-utérine rompue est une urgence chirurgicale."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Un antécédent d'infection génitale (chlamydia)",
+      "Un antécédent de grossesse extra-utérine ou de chirurgie des trompes",
+      "Le tabac",
+      "Une grossesse survenue sous stérilet",
+      "La prise d'acide folique"
+     ],
+     "question": "Quels sont les facteurs de risque ?",
+     "explication": "Tout ce qui abîme les trompes favorise la grossesse extra-utérine."
+    }
+   ],
+   "a_retenir": [
+    "Test positif + douleur latérale + saignements = penser à la GEU",
+    "Malaise, douleur de l'épaule, pâleur : 15",
+    "Facteurs de risque : chlamydia, antécédent de GEU, tabac, stérilet",
+    "Dépistage des IST pour prévenir"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ameli : grossesse extra-utérine",
+    "CNGOF : recommandations sur la grossesse extra-utérine"
+   ]
+  }
+ },
+ {
+  "id": "cpt-preeclampsie",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Mal à la tête à 33 semaines",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 30 ans, enceinte de 33 SA (première grossesse)",
+   "contexte": "Depuis hier, elle a un mal de tête qui ne passe pas avec le paracétamol, voit des « mouches » devant les yeux et a les mains et le visage gonflés. Elle a une douleur en barre sous les côtes.",
+   "demande": "Vous pouvez prendre ma tension ? Et donnez-moi quelque chose de plus fort pour la tête.",
+   "etapes": [
+    {
+     "info": "Sa tension est à 165/105 mmHg.",
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une pré-éclampsie sévère",
+      "Une migraine banale",
+      "Une gastro-entérite",
+      "Un simple effet de la chaleur"
+     ],
+     "question": "Que suspectes-tu ?",
+     "explication": "Hypertension après 20 SA avec maux de tête, troubles visuels et douleur épigastrique : c'est une pré-éclampsie sévère."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Des maux de tête persistants",
+      "Des troubles visuels (mouches, éclairs)",
+      "Une douleur en barre dans le haut du ventre",
+      "Des œdèmes apparus rapidement",
+      "Des envies fréquentes d'uriner"
+     ],
+     "question": "Quels signes sont évocateurs ?",
+     "explication": "Ces signes doivent être expliqués à toutes les femmes enceintes."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 ou je l'oriente immédiatement vers la maternité",
+      "Je délivre un antalgique plus fort",
+      "Je lui conseille de se reposer et de reprendre sa tension demain",
+      "Je l'oriente vers son médecin traitant dans la semaine"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "La pré-éclampsie sévère menace la mère et l'enfant ; elle se traite en maternité."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Ce mal de tête est un signe d'alerte : il ne faut pas le masquer",
+      "Les AINS sont contre-indiqués à ce terme",
+      "Le tramadol est recommandé dans ce cas"
+     ],
+     "question": "Pourquoi ne pas lui donner un antalgique plus fort ?",
+     "explication": "Un symptôme d'alerte doit conduire à une évaluation, pas à un traitement symptomatique."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "La pré-éclampsie peut se compliquer de convulsions (éclampsie) ou d'une atteinte du foie (HELLP)",
+      "Elle peut aussi survenir après l'accouchement",
+      "Elle ne survient qu'au premier trimestre"
+     ],
+     "question": "Qu'est-ce qui est vrai ?",
+     "explication": "La surveillance de la tension et des signes d'alerte se poursuit après la naissance."
+    }
+   ],
+   "a_retenir": [
+    "Grossesse > 20 SA + HTA + céphalées, troubles visuels, douleur épigastrique = pré-éclampsie",
+    "Urgence : 15 ou maternité",
+    "Ne pas masquer le mal de tête",
+    "Complications : éclampsie, HELLP, y compris après l'accouchement"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ameli : pré-éclampsie",
+    "CNGOF : hypertension artérielle et grossesse"
+   ]
+  }
+ },
+ {
+  "id": "cpt-bronchiolite",
+  "type": "comptoir",
+  "theme": "Enfant",
+  "titre": "Un bébé de 6 semaines qui respire vite",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Père d'une fille de 6 semaines",
+   "contexte": "Elle est enrhumée depuis 3 jours et tousse. Depuis cette nuit, elle respire vite, on voit ses côtes se creuser, et elle a bu moins de la moitié de ses biberons habituels.",
+   "demande": "Vous auriez un sirop ou quelque chose pour la déboucher ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Un âge de moins de 2 mois",
+      "Une respiration rapide avec tirage (les côtes qui se creusent)",
+      "Une alimentation réduite de plus de moitié sur 24 heures",
+      "Le nez qui coule"
+     ],
+     "question": "Quels signes de gravité retrouves-tu ?",
+     "explication": "Ces éléments font partie des critères de gravité et de vulnérabilité de la HAS."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des pauses respiratoires",
+      "Une coloration bleutée des lèvres",
+      "Un bébé très somnolent, difficile à réveiller ou geignard",
+      "Une toux qui dure plusieurs jours"
+     ],
+     "question": "Quels autres signes imposent d'appeler le 15 ?",
+     "explication": "Pauses respiratoires, cyanose et troubles de la vigilance sont des signes de forme grave."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "J'appelle le 15 ou je l'oriente immédiatement vers les urgences pédiatriques",
+      "Je délivre du sérum physiologique et elle rentre",
+      "Je conseille un rendez-vous chez le pédiatre dans la semaine",
+      "Je délivre un sirop fluidifiant"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Chez un nourrisson de moins de 2 mois avec des signes de lutte et des difficultés alimentaires, une évaluation urgente s'impose."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Des lavages de nez au sérum physiologique",
+      "Des repas plus petits et plus fréquents",
+      "Surveiller les signes d'aggravation, surtout les premiers jours",
+      "Ne pas fumer près de l'enfant",
+      "Un sirop contre la toux ou un fluidifiant",
+      "Une kinésithérapie respiratoire systématique"
+     ],
+     "question": "Pour un bébé avec une forme légère, que conseilles-tu ?",
+     "explication": "La HAS ne recommande ni médicaments ni kinésithérapie de désencombrement systématique : lavage de nez et surveillance active."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Un anticorps contre le VRS (nirsévimab) donné aux nourrissons",
+      "La vaccination de la femme enceinte contre le VRS en fin de grossesse",
+      "Le lavage des mains et éviter les lieux très fréquentés",
+      "Un antibiotique préventif"
+     ],
+     "question": "Quelles préventions existent ?",
+     "explication": "Ces deux stratégies de prévention du VRS sont recommandées par la HAS ; la bronchiolite est virale, les antibiotiques sont inutiles."
+    }
+   ],
+   "a_retenir": [
+    "Bronchiolite : gravité si < 2 mois, tirage, alimentation < 50 %, pauses, cyanose",
+    "Forme grave : 15 ou urgences pédiatriques",
+    "Forme légère : lavage de nez, fractionnement, surveillance",
+    "Pas de sirop ni de kiné systématique ; prévention du VRS"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : prise en charge du 1er épisode de bronchiolite aiguë chez le nourrisson (2019)",
+    "HAS : prévention des infections à VRS du nourrisson (2024)"
+   ]
+  }
+ },
+ {
+  "id": "cpt-digoxine",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Des nausées et une vision jaune",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Femme, 84 ans, venue avec sa fille",
+   "contexte": "Elle prend de la digoxine pour une fibrillation atriale et du furosémide. Depuis quelques jours, elle a des nausées, ne mange plus, est confuse et dit voir « tout jaune ». Elle a eu une gastro la semaine dernière.",
+   "demande": "Ma mère a l'estomac fragile, vous auriez un antinauséeux ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Un surdosage en digoxine",
+      "Une simple gastro qui traîne",
+      "Une cataracte",
+      "Un effet de l'âge"
+     ],
+     "question": "Qu'évoques-tu ?",
+     "explication": "Troubles digestifs, confusion et troubles de la vision des couleurs chez une personne âgée sous digoxine : c'est un surdosage jusqu'à preuve du contraire."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Nausées, vomissements, perte d'appétit",
+      "Une vision des couleurs perturbée (vision jaune)",
+      "Une confusion",
+      "Un pouls lent ou irrégulier",
+      "Une toux sèche"
+     ],
+     "question": "Quels signes vont dans ce sens ?",
+     "explication": "La digoxine a une marge thérapeutique étroite ; sa toxicité est digestive, neurologique, visuelle et surtout cardiaque."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "La déshydratation et la baisse de la fonction rénale après la gastro",
+      "Une hypokaliémie (diurétique, diarrhée)",
+      "Le grand âge",
+      "Un repas riche en sel"
+     ],
+     "question": "Quels facteurs ont pu le favoriser ?",
+     "explication": "La digoxine est éliminée par le rein ; l'hypokaliémie majore sa toxicité cardiaque."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je l'oriente en urgence (15) : il faut un électrocardiogramme et un dosage de la digoxine",
+      "Je délivre un antinauséeux",
+      "Je conseille de doubler le furosémide",
+      "Je conseille de consulter dans la semaine"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le surdosage en digoxine peut provoquer des troubles du rythme graves ; un antidote existe à l'hôpital."
+    }
+   ],
+   "a_retenir": [
+    "Digoxine + nausées, confusion, vision jaune = surdosage",
+    "Facteurs : déshydratation, insuffisance rénale, hypokaliémie, âge",
+    "Urgence : ECG et dosage",
+    "Ne pas masquer les signes avec un antinauséeux"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "Base de données publique des médicaments : RCP de la digoxine",
+    "ANSM : Thésaurus des interactions médicamenteuses"
+   ]
+  }
+ },
+ {
+  "id": "cpt-appendicite",
+  "type": "comptoir",
+  "theme": "Douleur et traumatologie",
+  "titre": "Un mal de ventre qui a changé de place",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Mère d'un garçon de 13 ans",
+   "contexte": "Hier soir, il avait mal autour du nombril ; depuis ce matin, la douleur est en bas à droite, il a 38,3 °C, a vomi une fois et ne veut pas manger. Il marche plié en deux.",
+   "demande": "Je voudrais du Spasfon et quelque chose contre la fièvre.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une appendicite aiguë",
+      "Une gastro-entérite",
+      "Une constipation",
+      "Des douleurs de croissance"
+     ],
+     "question": "Qu'évoques-tu ?",
+     "explication": "La douleur qui migre du nombril vers la fosse iliaque droite est très évocatrice."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Une douleur qui débute autour du nombril puis se fixe en bas à droite",
+      "Une fièvre modérée",
+      "Des vomissements et une perte d'appétit",
+      "Une douleur aggravée par la marche",
+      "Une diarrhée chez toute la famille"
+     ],
+     "question": "Quels éléments t'orientent ?",
+     "explication": "Une diarrhée collective orienterait plutôt vers une gastro-entérite."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je l'oriente vers une consultation en urgence le jour même (urgences ou médecin)",
+      "Je délivre le Spasfon et elle revient si ça dure 3 jours",
+      "Je conseille un laxatif",
+      "Je conseille d'attendre que la fièvre passe"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Une suspicion d'appendicite impose un examen médical rapide."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Le soulagement peut retarder la consultation alors qu'il faut consulter aujourd'hui",
+      "Le risque est la péritonite si l'appendice se perfore",
+      "Le Spasfon est toxique chez l'enfant",
+      "Un laxatif peut guérir l'appendicite"
+     ],
+     "question": "Pourquoi ne pas se contenter de soulager la douleur ?",
+     "explication": "Le problème n'est pas l'antalgique lui-même, qui peut être donné, mais le retard au diagnostic."
+    }
+   ],
+   "a_retenir": [
+    "Douleur péri-ombilicale qui migre en bas à droite + fièvre + vomissements = appendicite",
+    "Consultation en urgence le jour même",
+    "Ne pas retarder le diagnostic",
+    "Complication : péritonite"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ameli : appendicite"
+   ]
+  }
+ },
+ {
+  "id": "cpt-torsion-testicule",
+  "type": "comptoir",
+  "theme": "Femme et urologie",
+  "titre": "Une douleur brutale de la bourse",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Garçon de 15 ans, avec son père",
+   "contexte": "Il s'est réveillé il y a 2 heures avec une douleur très intense de la bourse gauche, qui remonte dans le ventre. Il a vomi. Il n'a ni fièvre ni brûlures en urinant.",
+   "demande": "Il a dû se cogner au sport, vous avez un antidouleur ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Une torsion du testicule",
+      "Une orchite des oreillons",
+      "Un simple coup",
+      "Une infection urinaire"
+     ],
+     "question": "Qu'évoques-tu en premier ?",
+     "explication": "Une douleur testiculaire brutale chez un adolescent est une torsion jusqu'à preuve du contraire."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Le testicule risque d'être perdu si la torsion n'est pas levée dans les 6 heures environ",
+      "Parce que la douleur empêche de dormir",
+      "Parce que c'est contagieux",
+      "Ce n'est pas une urgence"
+     ],
+     "question": "Pourquoi est-ce une urgence ?",
+     "explication": "Au-delà de quelques heures, le testicule privé de sang peut se nécroser."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je les oriente immédiatement vers les urgences, ou j'appelle le 15",
+      "Je délivre un antalgique et j'attends l'effet",
+      "Je conseille une poche de glace et du repos",
+      "Je conseille de voir le médecin traitant demain"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Le traitement est chirurgical et urgent."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Elle touche surtout l'adolescent et le nouveau-né",
+      "Une douleur qui diminue ne doit pas rassurer",
+      "L'absence de fièvre exclut une urgence",
+      "On peut attendre le lendemain si la douleur se calme"
+     ],
+     "question": "Qu'est-ce qui est vrai ?",
+     "explication": "Une douleur qui s'atténue peut correspondre à une détorsion transitoire… ou à une nécrose."
+    }
+   ],
+   "a_retenir": [
+    "Douleur testiculaire brutale chez un jeune = torsion jusqu'à preuve du contraire",
+    "Urgence chirurgicale : environ 6 heures",
+    "Urgences ou 15 immédiatement",
+    "Une douleur qui diminue ne rassure pas"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ameli : torsion du testicule",
+    "Association française d'urologie : torsion du cordon spermatique"
+   ]
+  }
+ },
+ {
+  "id": "cpt-tpe",
+  "type": "comptoir",
+  "theme": "Prévention et bien-être",
+  "titre": "Un préservatif qui a craqué",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 26 ans",
+   "contexte": "Hier soir vers 23 h, le préservatif s'est rompu lors d'un rapport avec un partenaire rencontré récemment, dont il ne connaît pas le statut VIH. Il est 10 h.",
+   "demande": "Est-ce qu'il existe une pilule du lendemain contre le VIH ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Il existe un traitement post-exposition (TPE) qui réduit fortement le risque de contamination",
+      "Il doit être commencé le plus tôt possible : idéalement dans les 4 heures, au plus tard dans les 48 heures",
+      "Il peut attendre une semaine pour faire un test avant de décider"
+     ],
+     "question": "Que lui expliques-tu ?",
+     "explication": "L'efficacité du TPE dépend de la rapidité de sa mise en route."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Aux urgences d'un hôpital, ou en CeGIDD ou service de maladies infectieuses aux heures d'ouverture",
+      "Chez son médecin traitant dans 15 jours",
+      "Nulle part : la pharmacie peut délivrer le TPE sans consultation",
+      "Dans un laboratoire pour un test sanguin la semaine prochaine"
+     ],
+     "question": "Où doit-il aller ?",
+     "explication": "Le TPE est prescrit après une évaluation du risque par un médecin ; les urgences sont accessibles 24 h/24."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Un médecin évalue le risque et décide si le TPE est indiqué",
+      "Si possible, le partenaire peut être invité à se faire dépister",
+      "Un bilan est réalisé (VIH, hépatites, autres IST)",
+      "Le TPE est donné à tout le monde, sans évaluation"
+     ],
+     "question": "Que se passe-t-il là-bas ?",
+     "explication": "Si le partenaire peut être testé rapidement, cela aide à décider du traitement."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Un dépistage des autres IST (chlamydia, gonocoque, syphilis)",
+      "Une information sur la PrEP s'il a régulièrement des situations à risque",
+      "Une explication : un autotest VIH ne sert à rien maintenant pour ce rapport, il ne détecte une infection que 3 mois après",
+      "D'arrêter d'utiliser des préservatifs pendant le TPE"
+     ],
+     "question": "Que lui proposes-tu aussi ?",
+     "explication": "Le préservatif reste nécessaire pendant le traitement et jusqu'aux résultats du suivi."
+    }
+   ],
+   "a_retenir": [
+    "TPE : idéalement dans les 4 heures, au plus tard dans les 48 heures",
+    "Urgences 24 h/24, CeGIDD ou maladies infectieuses",
+    "Dépister aussi les autres IST",
+    "Parler de la PrEP si les risques se répètent"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : traitement préventif post-exposition au VIH (2024)",
+    "Sante.fr : j'ai pris un risque VIH, que faire ?"
+   ]
+  }
+ },
+ {
+  "id": "cpt-pied-diabetique",
+  "type": "comptoir",
+  "theme": "Peau et yeux",
+  "titre": "Une plaie sous le pied d'un diabétique",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 67 ans",
+   "contexte": "Diabétique de type 2 depuis 20 ans, il sent mal ses pieds. Il montre une plaie sous l'avant-pied, entourée de corne, qui suinte, avec une rougeur qui s'étend. Il n'a pas mal.",
+   "demande": "Je voudrais juste des pansements et un coricide pour la corne.",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Une plaie chez un diabétique qui ne sent plus ses pieds (neuropathie)",
+      "La rougeur qui s'étend et le suintement, signes d'infection",
+      "L'absence de douleur, qui ne veut pas dire que ce n'est pas grave",
+      "C'est un simple durillon"
+     ],
+     "question": "Qu'est-ce qui doit t'alerter ?",
+     "explication": "La neuropathie supprime la douleur d'alarme : les plaies s'aggravent sans être senties."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Il est contre-indiqué chez le diabétique : l'acide salicylique peut créer ou aggraver des plaies",
+      "Il est idéal pour enlever la corne",
+      "Il est sans risque s'il est appliqué une seule fois",
+      "Il soigne l'infection"
+     ],
+     "question": "Que penses-tu du coricide ?",
+     "explication": "Les coricides sont contre-indiqués chez les personnes diabétiques ou ayant une mauvaise circulation."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "Je l'oriente le jour même vers son médecin ou un centre spécialisé du pied diabétique",
+      "Je délivre les pansements et il revient dans un mois",
+      "Je lui conseille de percer la corne lui-même",
+      "Je délivre une crème antibiotique sans avis médical"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Une plaie infectée du pied diabétique est une urgence : risque d'infection osseuse et d'amputation."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "options": [
+      "Examiner ses pieds chaque jour, avec un miroir si besoin",
+      "Ne jamais marcher pieds nus et vérifier l'intérieur des chaussures",
+      "Confier la corne et les ongles à un pédicure-podologue",
+      "Laver et bien sécher entre les orteils",
+      "Réchauffer ses pieds avec une bouillotte"
+     ],
+     "question": "Quels conseils de prévention ?",
+     "explication": "Avec une neuropathie, une bouillotte peut provoquer une brûlure sans qu'il la sente."
+    }
+   ],
+   "a_retenir": [
+    "Plaie du pied chez un diabétique = avis médical le jour même",
+    "Pas de douleur ne veut pas dire pas grave",
+    "Coricides contre-indiqués chez le diabétique",
+    "Examen quotidien des pieds, podologue, pas de bouillotte"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "HAS : diabète de type 2, prévention et soins du pied",
+    "ameli : diabète, prendre soin de ses pieds"
+   ]
+  }
+ },
+ {
+  "id": "cpt-colchicine",
+  "type": "comptoir",
+  "theme": "Médicaments à risque",
+  "titre": "Une crise de goutte et un antibiotique",
+  "niveau": 4,
+  "contenu": {
+   "patient": "Homme, 70 ans",
+   "contexte": "Il prend de la colchicine depuis 3 jours pour une crise de goutte. Son médecin vient de lui prescrire de la clarithromycine pour une bronchite. Depuis hier, il a une diarrhée importante et des vomissements.",
+   "demande": "Je viens chercher l'antibiotique, et vous auriez quelque chose contre la diarrhée ?",
+   "etapes": [
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "C'est souvent le premier signe d'un surdosage en colchicine",
+      "Elle impose de réduire ou d'arrêter la colchicine, selon l'avis médical",
+      "C'est un effet sans importance",
+      "Elle se traite simplement avec un antidiarrhéique"
+     ],
+     "question": "Que signifie la diarrhée sous colchicine ?",
+     "explication": "Diarrhée, nausées et vomissements sont les premiers signes de toxicité de la colchicine."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0
+     ],
+     "options": [
+      "L'association est contre-indiquée : la clarithromycine augmente fortement la concentration de colchicine",
+      "Aucun, ce sont des médicaments de classes différentes",
+      "La clarithromycine diminue l'effet de la colchicine",
+      "Il faut seulement les espacer de 2 heures"
+     ],
+     "question": "Quel problème pose la clarithromycine ?",
+     "explication": "La clarithromycine inhibe le CYP3A4 et la P-glycoprotéine, qui éliminent la colchicine : risque de surdosage parfois mortel."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1
+     ],
+     "options": [
+      "Je contacte le prescripteur avant toute délivrance de la clarithromycine",
+      "Vu la diarrhée et les vomissements, je lui conseille de ne pas reprendre de colchicine et de consulter rapidement",
+      "Je délivre du lopéramide pour qu'il puisse continuer la colchicine"
+     ],
+     "question": "Que fais-tu ?",
+     "explication": "Masquer la diarrhée ferait passer à côté du surdosage."
+    },
+    {
+     "info": null,
+     "type": "choix",
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "options": [
+      "Des troubles digestifs sévères",
+      "Une baisse des globules : fièvre, infections, saignements",
+      "Des douleurs ou une faiblesse musculaires",
+      "Une hypertension"
+     ],
+     "question": "Quels signes de surdosage grave en colchicine faut-il connaître ?",
+     "explication": "Le surdosage en colchicine peut atteindre la moelle osseuse, les muscles et plusieurs organes."
+    }
+   ],
+   "a_retenir": [
+    "Diarrhée sous colchicine = premier signe de surdosage",
+    "Colchicine + clarithromycine : contre-indiqué",
+    "Ne pas masquer la diarrhée avec un antidiarrhéique",
+    "Surdosage : troubles digestifs, baisse des globules, atteinte musculaire"
+   ],
+   "ordonnance": null,
+   "sources": [
+    "ANSM : Thésaurus des interactions médicamenteuses",
+    "Base de données publique des médicaments : RCP de la colchicine"
+   ]
+  }
+ }
+]
