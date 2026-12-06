@@ -730,3 +730,14 @@ a.bouton.petit { text-decoration: none; }
 .fenetre-anc .puces { margin-bottom: 8px; }
 
 .ann-sem { margin: 14px 0 8px; font-size: 14px; color: var(--gris, #6b7280); font-weight: 700; }
+
+/* Rappel de fin d'essai (J-2, J-1) */
+.rappel-essai { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #FFF4E5; border: 1.5px solid #F5A524; color: #7A3E00; text-decoration: none; }
+.rappel-essai.urgent { background: #FDECEC; border-color: #E5484D; color: #8A1C1F; }
+.rappel-essai-ic { font-size: 22px; }
+.rappel-essai-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rappel-essai-t small { opacity: .85; }
+.rappel-essai-bouton { background: currentColor; border-radius: 10px; padding: 8px 12px; font-weight: 800; white-space: nowrap; }
+.rappel-essai-bouton { color: #fff; background: #D97706; }
+.rappel-essai.urgent .rappel-essai-bouton { background: #E5484D; }
+@media (prefers-color-scheme: dark) { .rappel-essai { background: #3A2A10; color: #FFD9A0; } .rappel-essai.urgent { background: #3A1415; color: #FFC2C2; } }

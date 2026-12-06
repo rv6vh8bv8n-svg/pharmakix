@@ -80,6 +80,38 @@ function paywall(nom = "Cette fonction") {
   fond.addEventListener("click", (e) => { if (e.target === fond || e.target.id === "pw-ok") fond.remove(); });
   fond.querySelector("#pw-offre").onclick = () => { fond.remove(); location.hash = "#/premium"; };
 }
+/* ---------------------------------------------------------------- Rappel de fin d'essai (J-2 et J-1) */
+const titreFinEssai = (j) => (j <= 1 ? "Dernier jour de ton essai gratuit" : "Plus que 2 jours d'essai gratuit");
+// Bandeau en haut de toutes les pages, bien visible sur téléphone
+function bandeauFinEssai(onglet) {
+  const j = joursEssai();
+  if (!j || j > 2 || onglet === "premium") return "";
+  return `<a class="rappel-essai ${j <= 1 ? "urgent" : ""}" href="#/premium"><span class="rappel-essai-ic">⏳</span>
+    <span class="rappel-essai-t"><b>${titreFinEssai(j)}</b><small>Garde l'accès à tous tes cours, fiches et annales : dès 24,99 € le semestre.</small></span>
+    <span class="rappel-essai-bouton">Continuer</span></a>`;
+}
+// Fenêtre montrée une fois par jour, à J-2 puis à J-1
+function fenetreFinEssai() {
+  const j = joursEssai();
+  if (!j || j > 2 || location.hash.startsWith("#/premium") || document.querySelector(".fenetre-fond")) return;
+  const cle = `pk_rappel_essai_${j}`;
+  try { if (localStorage.getItem(cle)) return; localStorage.setItem(cle, "1"); } catch { return; }
+  const faites = Object.keys(etat.suivis || {}).length;
+  mesurer("rappel_essai", { jours: j });
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond";
+  fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">${j <= 1 ? "Dernier jour" : "J-2"}</div>
+    <h3>${titreFinEssai(j)}</h3>
+    ${faites ? `<p>Tu as déjà travaillé <b>${faites} question${faites > 1 ? "s" : ""}</b> pendant ton essai. Ta progression est gardée, quoi que tu choisisses.</p>` : "<p>Ta progression est gardée, quoi que tu choisisses.</p>"}
+    <p>À la fin de l'essai, seul le premier cours de chaque matière reste ouvert. Avec Premium, tu gardes tous les cours, les fiches, les annales corrigées et les examens blancs.</p>
+    <p class="pw-prix"><b>24,99 €</b> le semestre ou <b>39,99 €</b> l'année, en paiement unique, sans abonnement.</p>
+    <button class="bouton" id="fe-offre">Voir les offres</button>
+    <button class="lien-discret" id="fe-ok">Plus tard</button></div>`;
+  document.body.appendChild(fond);
+  fond.addEventListener("click", (e) => { if (e.target === fond || e.target.id === "fe-ok") fond.remove(); });
+  fond.querySelector("#fe-offre").onclick = () => { mesurer("rappel_essai_clic", { jours: j }); fond.remove(); location.hash = "#/premium"; };
+}
+
 const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">🔒</span>');
 
 /* ---------------------------------------------------------------- Rendu et navigation */
@@ -135,10 +167,12 @@ function coquille(onglet) {
           <input id="champ-recherche" type="search" placeholder="Rechercher un médicament, une leçon, un cours…" autocomplete="off"></form>
         ${joursEssai() ? `<a class="essai-pastille" href="#/premium" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : !etat.premium ? `<a class="essai-pastille premium-pastille" href="#/premium">Premium</a>` : ""}
         <span class="flamme" title="Jours de suite">🔥 ${p.streak_jours || 1}</span></div>
+      ${bandeauFinEssai(onglet)}
       <div class="principal-contenu"></div></main>
     <nav class="barre-bas">${ONGLETS.map((l) => lien(l, l[0] === "annales" ? "nav-annales" : "")).join("")}</nav></div>`;
 }
 function brancherCoquille() {
+  fenetreFinEssai();
   $("#form-recherche").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = $("#champ-recherche").value.trim();
