@@ -743,3 +743,10 @@ a.bouton.petit { text-decoration: none; }
 :root[data-theme="sombre"] .rappel-essai { background: #3A2A10; color: #FFD9A0; }
 :root[data-theme="sombre"] .rappel-essai.urgent { background: #3A1415; color: #FFC2C2; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="clair"]) .rappel-essai { background: #3A2A10; color: #FFD9A0; } :root:not([data-theme="clair"]) .rappel-essai.urgent { background: #3A1415; color: #FFC2C2; } }
+/* ED : distinguer les corrigés de la fac et les sujets d'entraînement */
+.etiquette.ed-corriges { background: #E6F0FF; color: #1D4ED8; }
+.etiquette.ed-entrainement { background: #FFF1E0; color: #B45309; }
+.ed-explique { border-left: 4px solid #1D4ED8; }
+.ed-explique.ed-entrainement { border-left-color: #D97706; }
+.ed-explique p { margin: 6px 0 0; }
+.ann-appel + .ann-appel { margin-top: 10px; }
