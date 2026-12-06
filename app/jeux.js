@@ -112,19 +112,44 @@ function partieChrono(questions) {
 }
 
 /* ---------------------------------------------------------------- Cas pratiques (ordonnances et comptoir) */
+// Niveaux de difficulté des cas de comptoir : [numéro, nom, description, icône, couleur]
+const NIVEAUX_COMPTOIR = [
+  [1, "Débutant", "Conseil simple, pathologies bénignes", "🌱", "#34C759"],
+  [2, "Intermédiaire", "Terrain à vérifier, signes d'alerte", "📘", "#30B0C7"],
+  [3, "Avancé", "Contre-indications, interactions, iatrogénie", "🧪", "#FF9500"],
+  [4, "Expert", "Urgences, pièges, situations sensibles", "🔥", "#D9404D"]
+];
+const niveauCas = (c) => c.niveau || 1;
+
 async function vueCasPratiques(zone, route) {
   const type = route[0] === "comptoir" ? "comptoir" : "ordonnance";
-  const cas = (await contenu("cas", tout("cas_pratiques", "*", "ordre"))).filter((c) => c.type === type);
+  let cas = (await contenu("cas", tout("cas_pratiques", "*", "ordre"))).filter((c) => c.type === type);
   const faits = JSON.parse(localStorage.getItem("casFaits") || "{}");
+  const faitsDans = (liste) => liste.filter((c) => faits[c.id] != null).length;
+  let niv = null;
+  if (type === "comptoir") {
+    const m = /^n([1-4])$/.exec(route[1] || "");
+    if (m) { niv = NIVEAUX_COMPTOIR[Number(m[1]) - 1]; route = [route[0]]; cas = cas.filter((c) => niveauCas(c) === niv[0]); }
+    else if (!route[1]) {
+      // Page d'accueil des cas de comptoir : choix du niveau
+      zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${entete("Comptoir", "💬 Cas de comptoir", `${cas.length} cas · ${faitsDans(cas)} faits · 4 niveaux de difficulté`, "#30B0C7")}
+        <div class="tuiles">${NIVEAUX_COMPTOIR.map(([n, nom, desc, ic, coul]) => {
+          const l = cas.filter((c) => niveauCas(c) === n);
+          return tuile({ href: `#/quiz/cas/comptoir/n${n}`, titre: `Niveau ${n} · ${nom}`, detail: `${desc} · ${l.length} cas · ${faitsDans(l)} faits`, icone: ic, couleur: coul, classe: l.length && faitsDans(l) === l.length ? "complet" : "" });
+        }).join("")}</div>`;
+      return;
+    }
+  }
   if (route[1]) {
     const c = cas.find((x) => x.id === route[1]);
     if (!c) { zone.innerHTML = '<div class="vide">Cas introuvable.</div>'; return; }
-    if (!c.gratuit && !estPremium()) { location.hash = `#/quiz/cas/${type}`; return paywall("Ce cas pratique"); }
+    if (!c.gratuit && !estPremium()) { location.hash = type === "comptoir" ? `#/quiz/cas/comptoir/n${niveauCas(c)}` : `#/quiz/cas/${type}`; return paywall("Ce cas pratique"); }
     return jouerCas(c);
   }
   const themes = [...new Set(cas.map((c) => c.theme))];
-  const [nom, ic, coul] = type === "ordonnance" ? ["Analyse d'ordonnances", "📋", "#5856D6"] : ["Cas de comptoir", "💬", "#30B0C7"];
-  zone.innerHTML = `<a class="retour" href="#/quiz">‹ Quiz</a>${entete("Comptoir", `${ic} ${nom}`, `${cas.length} cas · ${Object.keys(faits).filter((k) => cas.some((c) => c.id === k)).length} faits`, coul)}
+  const [nom, ic, coul] = type === "ordonnance" ? ["Analyse d'ordonnances", "📋", "#5856D6"] : niv ? [`Niveau ${niv[0]} · ${niv[1]}`, niv[3], niv[4]] : ["Cas de comptoir", "💬", "#30B0C7"];
+  const retour = niv ? `<a class="retour" href="#/quiz/cas/comptoir">‹ Niveaux</a>` : `<a class="retour" href="#/quiz">‹ Quiz</a>`;
+  zone.innerHTML = `${retour}${entete("Comptoir", `${ic} ${nom}`, `${niv ? `${esc(niv[2])} · ` : ""}${cas.length} cas · ${faitsDans(cas)} faits`, coul)}
     ${themes.map((t) => `${titreSection(esc(t), "•", coul)}<div class="tuiles">${cas.filter((c) => c.theme === t).map((c) =>
       tuile({ href: `#/quiz/cas/${type}/${encodeURIComponent(c.id)}`, titre: esc(c.titre), detail: faits[c.id] === 100 ? "Réussi · 100 %" : faits[c.id] != null ? `Fait · ${faits[c.id]} %` : (c.gratuit ? "Gratuit" : "À faire"), icone: faits[c.id] != null ? "✅" : ic, couleur: coul, libre: c.gratuit || estPremium(), classe: faits[c.id] === 100 ? "complet" : "" })).join("")}</div>`).join("")}`;
   zone.querySelectorAll(".tuile").forEach((a) => { if (a.querySelector(".cadenas")) a.addEventListener("click", (e) => { e.preventDefault(); paywall("Ce cas pratique"); }); });
@@ -137,7 +162,7 @@ function jouerCas(c) {
   const couche = $("#couche");
   document.body.style.overflow = "hidden";
   let e = 0, choix = new Set(), valide = false, justes = 0, ordre = null;
-  const fermer = () => { couche.innerHTML = ""; document.body.style.overflow = ""; location.hash = `#/quiz/cas/${c.type}`; };
+  const fermer = () => { couche.innerHTML = ""; document.body.style.overflow = ""; location.hash = c.type === "comptoir" ? `#/quiz/cas/comptoir/n${niveauCas(c)}` : `#/quiz/cas/${c.type}`; };
   const contexte = `<div class="carte cas-contexte">
       ${k.patient ? `<p>👤 <b>${esc(k.patient)}</b></p>` : ""}${k.contexte ? `<p>${esc(k.contexte)}</p>` : ""}${k.demande ? `<p class="demande">💬 « ${esc(k.demande)} »</p>` : ""}</div>
     ${k.ordonnance ? `<div class="ordonnance"><div class="ord-tete">${esc(k.ordonnance.prescripteur || "Ordonnance")}</div>

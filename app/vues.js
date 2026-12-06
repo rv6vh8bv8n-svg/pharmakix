@@ -371,7 +371,7 @@ function vueQuiz(zone, route) {
     ${titreSection("Comptoir", "🧑‍⚕️", "#30B0C7")}
     <div class="tuiles">
       ${tuile({ href: "#/quiz/cas/ordonnance", titre: "Analyse d'ordonnances", detail: "Repère ce qui pose problème", icone: "📋", couleur: "#5856D6" })}
-      ${tuile({ href: "#/quiz/cas/comptoir", titre: "Cas de comptoir", detail: "Conseiller, orienter", icone: "💬", couleur: "#30B0C7" })}
+      ${tuile({ href: "#/quiz/cas/comptoir", titre: "Cas de comptoir", detail: "4 niveaux, du conseil simple à l'urgence", icone: "💬", couleur: "#30B0C7" })}
       ${tuile({ href: "#/quiz/competences", titre: "Mon profil de compétences", detail: "Tes points forts et tes points faibles", icone: "🧭", couleur: "#0D7340" })}
     </div>
     ${titreSection("Officine", "🏥", "#D9404D")}
