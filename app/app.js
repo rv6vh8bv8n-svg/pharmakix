@@ -539,8 +539,14 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
   const nbJamais = Math.max(0, b.total - b.faites);
   const reussite = b.faites ? Math.round((b.justes / b.faites) * 100) : 0;
   // Réglages retenus d'une visite à l'autre
-  const reglage = JSON.parse(localStorage.getItem("reglageSerie") || '{"nb":10,"type":"tous","ordre":"priorite"}');
-  const nbDispo = (type) => (type === "qcm" ? r.nb_qcm : type === "qrm" ? r.nb_qrm : b.total);
+  const reglage = { nb: 10, type: "tous", ordre: "priorite", niv: "tous", ...JSON.parse(localStorage.getItem("reglageSerie") || "{}") };
+  // Questions du cours, chargées une fois pour compter les niveaux (le cache évite un second téléchargement)
+  let qsCours = null;
+  const okNiv = (q, niv = reglage.niv) => niv === "tous" || String(q.difficulte || 2) === niv;
+  const okType = (q, type = reglage.type) => type === "tous" || q.type === type;
+  const nbDispo = (type, niv = reglage.niv) => qsCours ? qsCours.filter((q) => okType(q, type) && okNiv(q, niv)).length
+    : niv !== "tous" ? 0 : (type === "qcm" ? r.nb_qcm : type === "qrm" ? r.nb_qrm : b.total);
+  const NIVEAUX = [["1", "Niveau 1", "Les bases : définitions et notions à connaître par cœur"], ["2", "Niveau 2", "Comprendre : mécanismes, liens entre les notions, applications"], ["3", "Niveau 3", "Niveau examen : détails fins, pièges, cas et QRM exigeants"], ["tous", "Tout mélangé", "Les trois niveaux mélangés, comme à l'examen"]];
 
   const outil = (actif, attrs, ic, titre, detail) => actif
     ? `<${attrs.startsWith("href") ? "a" : "button"} class="outil-carte" ${attrs}><span class="outil-ic" style="--c:${t}">${ic}</span><span><b>${titre}</b><small>${detail}</small></span><span class="fleche">›</span></${attrs.startsWith("href") ? "a" : "button"}>`
@@ -563,6 +569,9 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
           <p class="gris">Le premier cours de chaque matière est gratuit. Premium s'active depuis l'appli iPhone et fonctionne aussi ici.</p>
           <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`
       : `<div class="lanceur-reglages">
+          <div class="reglage"><span class="reglage-titre">Niveau de difficulté</span>
+            <div class="choix-pilules" id="r-niv">${NIVEAUX.map(([v, n]) => `<button data-v="${v}" class="${reglage.niv === v ? "actif" : ""}">${n}<span class="nb-niv" data-n="${v}"></span></button>`).join("")}</div>
+            <small class="aide-reglage" id="aide-niv"></small></div>
           <div class="reglage"><span class="reglage-titre">Nombre de questions</span>
             <div class="choix-pilules" id="r-nb">${[[10, "10"], [20, "20"], [0, `Toutes · ${b.total}`]].map(([v, n]) => `<button data-v="${v}" class="${reglage.nb === v ? "actif" : ""}">${n}</button>`).join("")}</div></div>
           <div class="reglage"><span class="reglage-titre">Type de questions</span>
@@ -589,6 +598,8 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
     const nb = reglage.nb, dispo = nbDispo(reglage.type);
     const n = nb ? Math.min(nb, dispo) : dispo;
     $("#go").textContent = `Commencer · ${n} question${n > 1 ? "s" : ""}`;
+    $("#aide-niv").textContent = NIVEAUX.find((x) => x[0] === reglage.niv)[2];
+    $("#go").disabled = !n;
     $("#aide-type").textContent = reglage.type === "qrm" ? "QRM : plusieurs bonnes réponses possibles." : reglage.type === "qcm" ? "QCM : une seule bonne réponse." : "Un mélange de QCM et de QRM, comme à l'examen.";
   };
   const pilules = (id, cle, conv = (x) => x) => zone.querySelectorAll(`#${id} button`).forEach((btn) => btn.addEventListener("click", () => {
@@ -607,9 +618,14 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
   };
   if (!verrou) {
     if (!nbDispo(reglage.type)) reglage.type = "tous";
-    pilules("r-nb", "nb", Number); pilules("r-type", "type"); pilules("r-ordre", "ordre");
+    pilules("r-nb", "nb", Number); pilules("r-type", "type"); pilules("r-ordre", "ordre"); pilules("r-niv", "niv");
     majBouton();
-    $("#go").addEventListener("click", () => lancer((q) => reglage.type === "tous" || q.type === reglage.type, reglage.nb));
+    questionsDuCours(ueId, partie, coursOrdre).then((qs) => {
+      qsCours = qs;
+      for (const [v] of NIVEAUX) { const el = zone.querySelector(`[data-n="${v}"]`); if (el) el.textContent = ` · ${qs.filter((q) => okType(q, "tous") && okNiv(q, v)).length}`; }
+      majBouton();
+    }).catch(() => {});
+    $("#go").addEventListener("click", () => lancer((q) => okType(q) && okNiv(q), reglage.nb, reglage.niv === "tous" ? "" : `${r.cours} · niveau ${reglage.niv}`));
     $("#go-choix")?.addEventListener("click", () => ouvrirSelecteurCours(ueId, [`${partie}-${coursOrdre}`]));
     $("#go-err")?.addEventListener("click", () => lancer((q) => etat.suivis[q.cle]?.en_erreur, 0, "Mes erreurs du cours"));
     $("#go-new")?.addEventListener("click", () => lancer((q) => !etat.suivis[q.cle], 0, "Questions jamais faites"));
