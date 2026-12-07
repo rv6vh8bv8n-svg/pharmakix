@@ -168,6 +168,8 @@ async function chargerTout(fabrique) {
   }
 }
 
+// Les trois niveaux de difficulté, partagés par la page d'un cours et par la série sur mesure
+const NIVEAUX = [["1", "Niveau 1", "Les bases : définitions et notions à connaître par cœur"], ["2", "Niveau 2", "Comprendre : mécanismes, liens entre les notions, applications"], ["3", "Niveau 3", "Niveau examen : détails fins, pièges, cas et QRM exigeants"], ["tous", "Tout mélangé", "Les trois niveaux mélangés, comme à l'examen"]];
 const COLONNES_Q = "id,ue_id,cours,cours_ordre,partie_ordre,type,enonce,reponses,bonnes,explication,difficulte,premium,cle";
 const cacheQuestions = {};
 async function questionsDuCours(ue, partie, cours) {
@@ -575,7 +577,6 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
   const okType = (q, type = reglage.type) => type === "tous" || q.type === type;
   const nbDispo = (type, niv = reglage.niv) => qsCours ? qsCours.filter((q) => okType(q, type) && okNiv(q, niv)).length
     : niv !== "tous" ? 0 : (type === "qcm" ? r.nb_qcm : type === "qrm" ? r.nb_qrm : b.total);
-  const NIVEAUX = [["1", "Niveau 1", "Les bases : définitions et notions à connaître par cœur"], ["2", "Niveau 2", "Comprendre : mécanismes, liens entre les notions, applications"], ["3", "Niveau 3", "Niveau examen : détails fins, pièges, cas et QRM exigeants"], ["tous", "Tout mélangé", "Les trois niveaux mélangés, comme à l'examen"]];
 
   const outil = (actif, attrs, ic, titre, detail) => actif
     ? `<${attrs.startsWith("href") ? "a" : "button"} class="outil-carte" ${attrs}><span class="outil-ic" style="--c:${t}">${ic}</span><span><b>${titre}</b><small>${detail}</small></span><span class="fleche">›</span></${attrs.startsWith("href") ? "a" : "button"}>`
