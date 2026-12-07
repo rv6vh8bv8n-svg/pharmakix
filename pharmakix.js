@@ -9,7 +9,7 @@
         var b = document.createElement("a");
         b.className = "bandeau-parrain";
         b.href = "app/?inscription=1";
-        b.innerHTML = "<b>Un ami t'invite sur PharmaKix</b> — 7 jours offerts, puis 5 € de réduction sur Premium. <span>Créer mon compte →</span>";
+        b.innerHTML = "<b>Un ami t'invite sur PharmaKix</b> — 3 jours offerts, puis 5 € de réduction sur Premium. <span>Créer mon compte →</span>";
         document.body.insertBefore(b, document.body.firstChild);
       };
       if (document.body) bandeau(); else document.addEventListener("DOMContentLoaded", bandeau);

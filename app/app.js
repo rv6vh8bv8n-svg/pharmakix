@@ -120,7 +120,7 @@ const ICONES = {
 /* ---------------------------------------------------------------- Données */
 async function chargerDonnees() {
   const uid = etat.session.user.id;
-  // Essai gratuit : démarré à la première connexion, une seule fois par compte (7 jours, réglé côté Supabase)
+  // Essai gratuit : démarré à la première connexion, une seule fois par compte (3 jours, réglé côté Supabase)
   const essai = await sb.rpc("demarrer_essai");
   etat.finEssai = essai.data ? new Date(essai.data) : null;
   // Nouveau compte (créé il y a moins d'une heure) : étape « inscription » du parcours, comptée une fois par compte
@@ -340,7 +340,7 @@ function vueAuth() {
     const inscr = a.vue === "inscription";
     corps = `
       <h2>${inscr ? "Crée ton compte" : "Bon retour !"}</h2>
-      <p class="sous">${inscr ? "7 jours de Premium offerts, sans carte bancaire." : "Connecte-toi pour retrouver tes révisions."}</p>
+      <p class="sous">${inscr ? "3 jours de Premium offerts, sans carte bancaire." : "Connecte-toi pour retrouver tes révisions."}</p>
       <p class="sous sous-annales">📝 Avant le partiel, entraîne-toi sur les annales corrigées de toutes les années.</p>
       ${inscr && codeParrainEnAttente() ? `<div class="message info">Tu as été invité par un ami : 5 € de réduction sur ton premier achat Premium.</div>` : ""}
       <div class="onglets-auth"><button type="button" data-vue="connexion" class="${!inscr ? "actif" : ""}">Connexion</button>

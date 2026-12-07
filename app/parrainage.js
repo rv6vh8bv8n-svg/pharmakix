@@ -3,7 +3,7 @@
 "use strict";
 
 const lienParrainage = (code) => `https://pharmakix.fr/?p=${code}`;
-const MESSAGE_PARRAINAGE = "Je révise la pharma sur PharmaKix : QCM de fac corrigés, fiches, examens blancs. Avec mon lien, tu as 7 jours offerts puis 5 € de réduction sur Premium :";
+const MESSAGE_PARRAINAGE = "Je révise la pharma sur PharmaKix : QCM de fac corrigés, fiches, examens blancs. Avec mon lien, tu as 3 jours offerts puis 5 € de réduction sur Premium :";
 
 // À la première connexion d'un compte créé avec un lien de parrainage
 async function appliquerParrainage() {
@@ -30,7 +30,7 @@ async function vueParrainage(zone) {
   $("#pa").innerHTML = `
     <div class="carte pa-heros">
       <div class="pa-offres">
-        <div><span class="pa-sur">Ton ami</span><b>5 € de réduction</b><small>sur son premier achat Premium, en plus de ses 7 jours d'essai offerts</small></div>
+        <div><span class="pa-sur">Ton ami</span><b>5 € de réduction</b><small>sur son premier achat Premium, en plus de ses 3 jours d'essai offerts</small></div>
         <div><span class="pa-sur">Toi</span><b>7 jours de Premium</b><small>offerts dès que ton ami prend un abonnement Premium</small></div>
       </div>
       <label class="pa-lien"><span>Ton lien</span><input id="pa-lien" readonly value="${esc(lien)}"></label>
@@ -49,7 +49,7 @@ async function vueParrainage(zone) {
     ${titreSection("Comment ça marche", "")}
     <ol class="pa-etapes">
       <li><b>Partage ton lien</b> à tes amis de promo, sur ton groupe de classe ou en story.</li>
-      <li><b>Ton ami crée son compte</b> avec ce lien : il a 7 jours d'essai, puis 5 € de réduction sur son premier achat Premium. Vous devenez amis dans PharmaKix.</li>
+      <li><b>Ton ami crée son compte</b> avec ce lien : il a 3 jours d'essai, puis 5 € de réduction sur son premier achat Premium. Vous devenez amis dans PharmaKix.</li>
       <li><b>Il prend un abonnement Premium</b> : tu gagnes 7 jours de Premium, qui s'ajoutent à la suite de ton essai ou de ton accès en cours.</li>
     </ol>
     <p class="petit-gris">Jusqu'à 20 parrainages récompensés par compte. Le lien fonctionne pour un nouveau compte, créé dans les 48 heures après l'arrivée sur le site. Détails dans les <a href="../conditions.html" target="_blank" rel="noopener">conditions générales</a>.</p>`;
