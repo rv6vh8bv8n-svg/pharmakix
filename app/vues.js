@@ -64,6 +64,8 @@ function finDeSerie(justes, total) {
 /* ---------------------------------------------------------------- Premium */
 const estPremium = () => etat.premium;
 /* Jours restants d'essai gratuit (0 si pas d'essai en cours) */
+// Durée de l'essai offert, en jours : doit suivre duree_essai() côté Supabase
+const DUREE_ESSAI_J = 3;
 const joursEssai = () => (!etat.finAcces && etat.finEssai && etat.finEssai > new Date() ? Math.ceil((etat.finEssai - new Date()) / 864e5) : 0);
 const essaiTermine = () => !etat.premium && etat.finEssai && etat.finEssai <= new Date();
 function paywall(nom = "Cette fonction") {
@@ -521,7 +523,7 @@ function vueProfil(zone, route) {
         <div><h1>${esc(nom)}</h1>${p.pseudo ? `<p><b>@${esc(p.pseudo)}</b></p>` : ""}<p>${esc(etat.session.user.email)}</p>${p.faculte ? `<p>🏛️ ${esc(p.faculte)}</p>` : ""}
           <div class="profil-puces"><span class="blanc">${joursEssai() ? "🎁 Essai gratuit" : etat.premium ? "✦ Premium" : "👤 Gratuit"}</span>${p.annee_etudes ? `<span>${esc(p.annee_etudes)}</span>` : ""}</div></div></div>
       ${joursEssai() ? `<div class="profil-essai"><b>Accès complet offert</b> encore ${joursEssai()} jour${joursEssai() > 1 ? "s" : ""}, jusqu'au ${etat.finEssai.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}.
-        <div class="barre-prog"><span style="width:${Math.max(4, (joursEssai() / 7) * 100)}%;background:white"></span></div></div>`
+        <div class="barre-prog"><span style="width:${Math.max(4, (joursEssai() / DUREE_ESSAI_J) * 100)}%;background:white"></span></div></div>`
         : etat.premium ? "" : `<button class="profil-premium" id="pr-premium"><span>✨ Passer à Premium</span><span>›</span></button>`}
     </div>
     <a class="profil-stats" href="#/profil/stats">
