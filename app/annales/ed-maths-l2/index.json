@@ -1,6 +1,7 @@
 {
  "titre": "ED et annales",
  "ue": 24,
+ "document": false,
  "total": 210,
  "rubriques": [
   "ED MATHS",

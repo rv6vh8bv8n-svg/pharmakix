@@ -1,6 +1,7 @@
 {
  "titre": "Cas cliniques d'entraînement",
  "ue": 901,
+ "document": false,
  "total": 200,
  "sessions": [
   {

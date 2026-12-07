@@ -273,7 +273,7 @@ async function vueAnnales(zone, ueId, route, section = "annales") {
   zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a>
     ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
     <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p></div>
-    ${ueId === UE_CSP ? '<div class="carte ann-mode"><b>Corrigés proposés par PharmaKix</b><p>Les sujets sont recopiés tels qu\'ils ont été posés. Les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les toujours avec tes cours. Pour t\'entraîner sur des cas inédits, va dans Cours > CSP.</p></div>' : `<a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
+    ${ueId === UE_CSP ? '<div class="carte ann-mode"><b>Corrigés proposés par PharmaKix</b><p>Les sujets sont recopiés tels qu\'ils ont été posés. Les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les toujours avec tes cours. Pour t\'entraîner sur des cas inédits, va dans Cours > CSP.</p></div>' : I.document === false ? "" : `<a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
       <span class="ann-doc-ic">📕</span>
       <span class="ann-doc-t"><b>Ouvrir le document complet</b><small>Les ${I.sessions.length} sessions à la suite, mise en page d'origine. Consultation en ligne : pas de téléchargement.</small></span>
       ${etat.premium ? '<span class="fin">›</span>' : '<span class="etiquette premium">Premium</span>'}
