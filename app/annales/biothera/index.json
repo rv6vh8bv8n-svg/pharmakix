@@ -3,6 +3,19 @@
  "ue": 8,
  "sessions": [
   {
+   "id": "decembre-2025",
+   "titre": "Décembre 2025",
+   "annee": 2025,
+   "questions": 15,
+   "disciplines": [
+    "Biomédicaments",
+    "Thérapie génique",
+    "Thérapie cellulaire",
+    "Immuno-intervention"
+   ],
+   "gratuit": false
+  },
+  {
    "id": "juin-2025",
    "titre": "Juin 2025",
    "annee": 2025,

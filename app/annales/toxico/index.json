@@ -1,0 +1,28 @@
+{
+ "titre": "Annales corrigées",
+ "ue": 9,
+ "sessions": [
+  {
+   "id": "decembre-2025",
+   "titre": "Décembre 2025",
+   "annee": 2025,
+   "questions": 72,
+   "disciplines": [
+    "Toxicologie et addictologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2025",
+   "titre": "Juin 2025",
+   "annee": 2025,
+   "questions": 20,
+   "disciplines": [
+    "Addictologie",
+    "Santé environnementale",
+    "Hydrologie et eaux"
+   ],
+   "gratuit": false
+  }
+ ]
+}

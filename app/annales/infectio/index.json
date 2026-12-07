@@ -3,6 +3,32 @@
  "ue": 6,
  "sessions": [
   {
+   "id": "juin-2026",
+   "titre": "Juin 2026",
+   "annee": 2026,
+   "questions": 22,
+   "disciplines": [
+    "Infections de l’immunodéprimé",
+    "Infections du tube digestif",
+    "Infections ORL et bronchopulmonaires",
+    "Infections et grossesse"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2025",
+   "titre": "Décembre 2025",
+   "annee": 2025,
+   "questions": 28,
+   "disciplines": [
+    "Infections ORL et bronchopulmonaires",
+    "Infections du tube digestif",
+    "Infections du tube digestif",
+    "Infections de l’immunodéprimé, IST et infections hépatiques"
+   ],
+   "gratuit": false
+  },
+  {
    "id": "juin-2025",
    "titre": "Juin 2025",
    "annee": 2025,
