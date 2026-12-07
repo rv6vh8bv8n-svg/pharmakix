@@ -79,6 +79,27 @@ async function prechargerAnnee() {
   } catch { /* on réessaiera au prochain lancement */ }
 }
 
+// Télécharge aussi les annales de l'année : le service worker en garde une copie, lisible hors connexion
+async function prechargerAnnales() {
+  if (!navigator.onLine || navigator.connection?.saveData || !etat.annee || !etat.premium) return;
+  if (typeof ANNALES === "undefined") return;
+  const marque = `prechargement-annales-${etat.annee}`;
+  const deja = await HL.lire(marque);
+  if (deja && Date.now() - deja < 7 * 864e5) return;
+  const dossiers = [...new Set(etat.ues.filter((u) => Number(u.annee) === Number(etat.annee) && ANNALES[u.id]).map((u) => ANNALES[u.id]))];
+  if (!dossiers.length) return;
+  try {
+    for (const d of dossiers) {
+      const r = await fetch(`annales/${d}/index.json`);
+      if (!r.ok) continue;
+      const I = await r.json();
+      for (const s of I.sessions || []) await fetch(`annales/${d}/${s.id}.json`).catch(() => {});
+      await fetch(`annales/${d}/document.json`).catch(() => {});   // absent pour certaines matières : sans conséquence
+    }
+    await HL.ecrire(marque, Date.now());
+  } catch { /* on réessaiera au prochain lancement */ }
+}
+
 /* ---------------------------------------------------------------- Réponses en attente (gardées si l'onglet se ferme hors ligne) */
 const cleAttente = () => "pk_attente_" + (etat.session?.user?.id || "");
 function persisterAttente() {

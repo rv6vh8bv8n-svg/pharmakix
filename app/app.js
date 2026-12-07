@@ -923,7 +923,7 @@ sb.auth.onAuthStateChange(async (evenement, session) => {
     { const pa = lireReglagesAncrage().pause; if (pa && pa.fin && new Date(pa.fin) <= new Date()) reprendreAncrages().catch(() => {}); }
     if (!location.hash) location.hash = "#/accueil";
     rendre();
-    if (charge) { sauverCopieCompte(); setTimeout(prechargerAnnee, 4000); ecouterDuels(); ecouterDefis(); setTimeout(() => duelsTerminesEnAttente().catch(() => {}), 2500); setTimeout(() => defisEnAttente().catch(() => {}), 4500); }
+    if (charge) { sauverCopieCompte(); setTimeout(prechargerAnnee, 4000); setTimeout(prechargerAnnales, 20000); ecouterDuels(); ecouterDefis(); setTimeout(() => duelsTerminesEnAttente().catch(() => {}), 2500); setTimeout(() => defisEnAttente().catch(() => {}), 4500); }
   }, 0);
 });
 }

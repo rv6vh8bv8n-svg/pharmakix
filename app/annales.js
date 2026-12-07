@@ -144,12 +144,23 @@ async function indexAnnales(dossier) {
 }
 
 let cleAnnalesPromesse = null;
+const importerCleAnnales = (b64) =>
+  crypto.subtle.importKey("raw", Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]);
 async function cleAnnales() {
   if (!cleAnnalesPromesse) cleAnnalesPromesse = (async () => {
+    const uid = etat.session?.user?.id || null;
     const { data, error } = await sb.rpc("cle_annales");
-    if (error || !data) { cleAnnalesPromesse = null; return null; }
-    const brut = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
-    return crypto.subtle.importKey("raw", brut, "AES-GCM", false, ["decrypt"]);
+    // abonné : on garde la clé en local pour que les annales déjà téléchargées restent lisibles sans réseau
+    if (!error && data) {
+      if (uid) HL.ecrire("cle-annales", { uid, cle: data }).catch(() => {});
+      return importerCleAnnales(data);
+    }
+    // le serveur a répondu « non » (abonnement terminé, année non renseignée) : on efface la copie locale
+    if (!error) { HL.ecrire("cle-annales", null).catch(() => {}); cleAnnalesPromesse = null; return null; }
+    // pas de réponse du serveur : on est hors connexion, la copie locale reprend la main
+    const gardee = await HL.lire("cle-annales");
+    if (gardee && uid && gardee.uid === uid && gardee.cle) return importerCleAnnales(gardee.cle);
+    cleAnnalesPromesse = null; return null;
   })();
   return cleAnnalesPromesse;
 }
