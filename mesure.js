@@ -73,6 +73,11 @@
     appeler("noter_evenement", { p_session: session, p_type: type, p_details: details || {} });
   }
 
+  // Consultation des annales : même garde-fou (refus du suivi, robots, local) que le reste
+  function annales(type, details) {
+    appeler("noter_annales", { p_session: session, p_type: type, p_details: details || {} });
+  }
+
   // Remontée des bugs : message technique seulement (aucune donnée personnelle), 10 au plus par page
   var nbErreurs = 0;
   function signalerErreur(message, source, ligne, pile) {
@@ -101,7 +106,7 @@
     signalerErreur("Promesse rejetée : " + msg, null, null, r && r.stack);
   });
 
-  window.pkMesure = { page: page, evenement: evenement, session: session, erreur: signalerErreur };
+  window.pkMesure = { page: page, evenement: evenement, annales: annales, session: session, erreur: signalerErreur, actif: actif };
   if (espace === "app") window.addEventListener("hashchange", page);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", page); else page();
 })();

@@ -5,6 +5,8 @@
 
 // Matières qui ont des annales corrigées : ue_id → dossier
 const ANNALES = { 900: "csp", 901: "csp-cas", 6: "infectio", 7: "cardio", 8: "biothera", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3", 24: "ed-maths-l2" };
+// Le CSP et les cas cliniques ne sont pas rattachés à une promo : ouverts à partir de la 4e année
+const ANNALES_SANS_PROMO = new Set([UE_CSP, UE_CSP_COURS]);
 // Matières qui ont à la fois des ED (travaux dirigés) et des annales : deux sections séparées, mêmes fichiers
 const ED_UES = new Set([24]);
 // Rubriques d'ED ; les autres rubriques sont des annales
@@ -75,6 +77,60 @@ const CHAPITRES = {
 // Cours de QCM d'annales (rangés avec les annales plutôt qu'avec les cours)
 const COURS_ANNALES = { 7: [38] };
 
+/* ------------------------------------------------ Annales de son année seulement
+   L'année vient du profil ; elle est aussi vérifiée côté serveur (annales_autorisees)
+   et la clé des sessions Premium n'est plus remise si l'année n'est pas renseignée. */
+const anneeEtudiant = () => numeroAnnee(etat.profil?.annee_etudes);
+let autorisationsAnnales = null;      // { annee, ues:[ue_id] } renvoyé par le serveur
+async function chargerAutorisations() {
+  if (autorisationsAnnales) return autorisationsAnnales;
+  try {
+    const { data } = await sb.rpc("annales_autorisees");
+    if (data && typeof data.annee === "number") autorisationsAnnales = data;
+  } catch { /* hors ligne ou fonction absente : on retombe sur le profil */ }
+  return autorisationsAnnales || { annee: anneeEtudiant(), ues: null };
+}
+// Une matière est-elle accessible à cet étudiant ? (ues = null : on se fie à l'année de l'UE)
+function annaleAutorisee(ueId, autor) {
+  const annee = autor?.annee || anneeEtudiant();
+  if (!annee) return false;
+  if (ANNALES_SANS_PROMO.has(ueId)) return annee >= 4;
+  if (Array.isArray(autor?.ues) && autor.ues.length) return autor.ues.includes(ueId);
+  const u = ueParId(ueId);
+  return !!u && u.annee === annee;
+}
+function ecranChoisirAnnee(zone, retour) {
+  zone.innerHTML = `${retour || ""}
+    <div class="entete-page"><h1>Annales corrigées</h1></div>
+    <div class="carte vide" style="text-align:center;padding:28px 20px">
+      <span style="font-size:34px;display:block;margin-bottom:10px">📝</span>
+      <h3 style="margin:0 0 8px">Pour accéder aux annales, veuillez d'abord sélectionner votre année d'étude dans votre profil.</h3>
+      <p class="gris" style="margin:0 0 18px">Les annales affichées sont celles de ton année.</p>
+      <a class="bouton" href="#/profil">Choisir mon année d'étude</a>
+    </div>`;
+}
+function ecranAutreAnnee(zone, retour) {
+  zone.innerHTML = `${retour || ""}
+    <div class="carte vide" style="text-align:center;padding:26px 20px">
+      <span style="font-size:30px;display:block;margin-bottom:8px">🔒</span>
+      <h3 style="margin:0 0 8px">Ces annales ne sont pas celles de ton année</h3>
+      <p class="gris" style="margin:0 0 16px">Tu ne vois que les annales correspondant à ton année d'étude. Tu peux la modifier dans ton profil.</p>
+      <a class="bouton" href="#/annales">Voir mes annales</a>
+    </div>`;
+}
+
+/* ------------------------------------------------ Suivi des consultations d'annales */
+// Le suivi passe par la mesure d'audience : elle porte déjà le refus du suivi (GPC), les robots et les exclusions
+const suivreAnnales = (type, details) => { try { window.pkMesure?.annales?.(type, details || {}); } catch { /* rien */ } };
+// Type de session d'après son intitulé : décembre, avril-mai ou juin
+function typeSession(titre) {
+  const t = String(titre || "").toLowerCase();
+  if (t.includes("décembre") || t.includes("decembre")) return "decembre";
+  if (t.includes("avril") || t.includes("mai")) return "avril-mai";
+  if (t.includes("juin")) return "juin";
+  return "autre";
+}
+
 const lienRetour = (id) => (id === UE_CSP ? "#/annales" : id === UE_CSP_COURS ? `#/cours/${id}` : `#/cours/${id}`);
 const libRetour = (u) => (u.id === UE_CSP ? "Annales" : esc(u.nom));
 const cacheAnnales = {};
@@ -114,7 +170,17 @@ const nbVues = (sid) => Object.keys(vuesAnnales()).filter((k) => k.startsWith(si
 
 /* ---------------------------------------------------------------- Toutes les annales (onglet ordinateur / tablette) */
 async function vueToutesAnnales(zone) {
-  const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS).map(ueParId).filter(Boolean);
+  const autor = await chargerAutorisations();
+  if (!autor.annee) return ecranChoisirAnnee(zone);
+  suivreAnnales("annales_page", { cle: "page", annee: autor.annee });
+  const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS && annaleAutorisee(id, autor)).map(ueParId).filter(Boolean);
+  if (!ues.length) {
+    zone.innerHTML = `<div class="entete-page"><h1>Annales corrigées</h1></div>
+      <div class="carte vide" style="text-align:center;padding:26px 20px"><span style="font-size:30px;display:block;margin-bottom:8px">📝</span>
+      <h3 style="margin:0 0 8px">Pas encore d'annales pour ton année</h3>
+      <p class="gris" style="margin:0">Elles arrivent. En attendant, les QCM de tes cours sont dans l'onglet Cours.</p></div>`;
+    return;
+  }
   const infos = await Promise.all(ues.map((u) => indexAnnales(ANNALES[u.id]).then((I) => {
     if (!ED_UES.has(u.id)) return I;
     const ss = I.sessions.filter((s) => !estED(u.id, s));
@@ -140,6 +206,12 @@ async function vueAnnales(zone, ueId, route, section = "annales") {
   if (ueId === UE_CSP_COURS && !route[0]) { location.hash = `#/cours/${ueId}`; return; }
   const u = ueParId(ueId), dossier = ANNALES[ueId];
   if (!u || !dossier) { zone.innerHTML = '<div class="vide">Pas encore d\'annales pour cette matière.</div>'; return; }
+  // Annales de son année seulement : l'accès direct par l'adresse est refusé comme le reste
+  const autor = await chargerAutorisations();
+  const retourFiltre = `<a class="retour" href="#/annales">‹ Annales</a>`;
+  if (!autor.annee) return ecranChoisirAnnee(zone, retourFiltre);
+  if (!annaleAutorisee(ueId, autor)) return ecranAutreAnnee(zone, retourFiltre);
+  if (!route[0]) suivreAnnales("annales_matiere", { cle: `ue-${ueId}`, ue: ueId, matiere: u.nom, section });
   if (route[0] === "document") return vueDocumentAnnale(zone, u, dossier);
   if (route[0] && !(section === "ed" && route[0] === "entrainement")) return vueSessionAnnale(zone, u, dossier, route[0]);
   if (section === "ed" && !ED_UES.has(ueId)) { location.hash = `#/cours/${ueId}/annales`; return; }
@@ -292,6 +364,7 @@ async function vueDocumentAnnale(zone, u, dossier) {
     zone.innerHTML = `${retour}<div class="carte vide">Document indisponible${horsLigne.actif ? " hors ligne" : ""}.</div>`;
     return;
   }
+  suivreAnnales("annales_document", { cle: `${u.id}-document`, ue: u.id, matiere: u.nom, document: "document complet" });
   zone.innerHTML = `${retour}${entete(esc(u.nom), "Document complet", "Lecture en plein écran", teinte(u))}
     <div class="carte vide">Le document est ouvert par-dessus l'écran.
       <p><button class="comprime" type="button" id="doc-rouvrir">Rouvrir le document</button></p></div>`;
@@ -369,7 +442,36 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
   const ann = zone.querySelector(".ann");
   ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => ann.addEventListener(ev, (e) => e.preventDefault()));
   majCompte();
-  mesurer("annales_session", { ue: u.id, session: sid });
+  suivreAnnales("annales_session", {
+    cle: `${u.id}-${sid}`, ue: u.id, matiere: u.nom, session: sid, titre: S.titre,
+    annee_univ: S.annee ?? null, type_session: typeSession(S.titre), semestre: u.semestre ?? null,
+    section: sectionDe(u.id, S)
+  });
+  // Année universitaire et semestre consultés : deux dimensions à part, chacune dédoublonnée 30 min
+  if (S.annee) suivreAnnales("annales_annee", { cle: `${u.id}-${S.annee}`, ue: u.id, matiere: u.nom, annee_univ: S.annee });
+  if (u.semestre) suivreAnnales("annales_semestre", { cle: `${u.id}-s${u.semestre}`, ue: u.id, matiere: u.nom, semestre: u.semestre });
+  suivreTempsAnnale(`${u.id}-${sid}`, u, S);
+}
+
+/* Temps passé sur une session : une seule mesure, à la sortie de la page */
+let chronoAnnale = null;
+function suivreTempsAnnale(cle, u, S) {
+  if (chronoAnnale) chronoAnnale.arreter();
+  const debut = Date.now();
+  let envoye = false;
+  const envoyer = () => {
+    if (envoye) return;
+    const secondes = Math.round((Date.now() - debut) / 1000);
+    envoye = true;
+    removeEventListener("hashchange", envoyer);
+    document.removeEventListener("visibilitychange", cache);
+    if (secondes < 3 || secondes > 7200) return;      // ouverture par erreur, ou onglet oublié
+    suivreAnnales("annales_temps", { cle, ue: u.id, matiere: u.nom, session: S.id, secondes });
+  };
+  const cache = () => { if (document.visibilityState === "hidden") envoyer(); };
+  addEventListener("hashchange", envoyer, { once: true });
+  document.addEventListener("visibilitychange", cache);
+  chronoAnnale = { arreter: envoyer };
 }
 
 /* ---------------------------------------------------------------- Page d'une matière : un parcours */

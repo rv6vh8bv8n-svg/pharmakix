@@ -122,7 +122,9 @@ function rendre() {
   appliquerTheme();
   if (!etat.session) { racine.innerHTML = vueAuth(); brancherAuth(); return; }
   if (!etat.pret) { racine.innerHTML = '<div class="chargement-page"><img src="../logo.svg" alt="" width="64" height="64"><p>Chargement de ton espace…</p></div>'; return; }
-  if (!numeroAnnee(etat.profil.annee_etudes) && !ANNEES.slice(5).includes(etat.profil.annee_etudes)) { racine.innerHTML = vueChoixEtudes(); brancherChoixEtudes(); return; }
+  // Année d'études et faculté : les deux sont demandées avant d'entrer dans l'espace
+  const anneeConnue = numeroAnnee(etat.profil.annee_etudes) || ANNEES.slice(5).includes(etat.profil.annee_etudes);
+  if (!anneeConnue || !String(etat.profil.faculte || "").trim()) { racine.innerHTML = vueChoixEtudes(); brancherChoixEtudes(); return; }
   const [chemin, requete] = location.hash.replace(/^#\/?/, "").split("?");
   const route = (chemin || "accueil").split("/").map(decodeURIComponent);
   const onglet = route[0];

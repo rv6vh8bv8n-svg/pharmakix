@@ -34,7 +34,7 @@ const etat = {
   questionsConnues: {},    // cle → question
   annee: Number(localStorage.getItem("coursAnnee") || 0),
   pret: false,
-  auth: { vue: "connexion", email: "", prenom: "", erreur: "", info: "", enCours: false }
+  auth: { vue: "connexion", email: "", prenom: "", annee: "", erreur: "", info: "", enCours: false }
 };
 
 function codeParrainEnAttente() {
@@ -345,7 +345,10 @@ function vueAuth() {
         <button type="button" data-vue="inscription" class="${inscr ? "actif" : ""}">Inscription</button></div>
       ${msg}
       <form id="form-auth" novalidate>
-        ${inscr ? `<div class="champ"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" required value="${esc(a.prenom)}"></div>` : ""}
+        ${inscr ? `<div class="champ"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" required value="${esc(a.prenom)}"></div>
+        <div class="champ"><label>Année d'études</label>
+          <div class="grille-annees" id="insc-annee">${ANNEES.map((an) => `<button type="button" data-v="${esc(an)}" class="${an === a.annee ? "actif" : ""}">
+            ${numeroAnnee(an) ? `<b>${numeroAnnee(an)}<sup>e</sup></b><small>année</small>` : `<b class="mot">${esc(an)}</b>`}</button>`).join("")}</div></div>` : ""}
         <div class="champ"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required value="${esc(a.email)}"></div>
         <div class="champ"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="${inscr ? "new-password" : "current-password"}" required minlength="6"></div>
         <button class="bouton" ${a.enCours ? "disabled" : ""}>${a.enCours ? "Un instant…" : inscr ? "Créer mon compte" : "Se connecter"}</button>
@@ -385,6 +388,14 @@ function brancherAuth() {
   document.querySelectorAll("[data-vue]").forEach((b) => b.addEventListener("click", () => majAuth({ vue: b.dataset.vue, erreur: "", info: "" })));
   const a = etat.auth;
   const email = () => $("#email").value.trim().toLowerCase();
+  // Année d'études : obligatoire à l'inscription, gardée si l'adresse doit être confirmée par code
+  $("#insc-annee")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-v]");
+    if (!b) return;
+    a.annee = b.dataset.v;
+    $("#insc-annee").querySelectorAll("[data-v]").forEach((x) => x.classList.toggle("actif", x === b));
+    if (a.erreur) majAuth({ erreur: "" });
+  });
 
   $("#form-auth")?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -393,8 +404,10 @@ function brancherAuth() {
     const prenom = $("#prenom")?.value.trim() || "";
     if (!adresse || !mdp) return majAuth({ erreur: "Remplis tous les champs.", email: adresse, prenom });
     if (a.vue === "inscription" && !prenom) return majAuth({ erreur: "Indique ton prénom.", email: adresse });
+    if (a.vue === "inscription" && !a.annee) return majAuth({ erreur: "Choisis ton année d'études.", email: adresse, prenom });
     majAuth({ enCours: true, erreur: "", info: "", email: adresse, prenom });
     if (a.vue === "inscription") {
+      garderAnneeInscription(a.annee);
       const { data, error } = await sb.auth.signUp({ email: adresse, password: mdp });
       if (error) return majAuth({ enCours: false, erreur: traduire(error) });
       if (!data.session) return majAuth({ enCours: false, vue: "code" });
@@ -419,7 +432,7 @@ function brancherAuth() {
     majAuth({ enCours: true, erreur: "", info: "" });
     const { error } = await sb.auth.verifyOtp({ email: a.email, token: code, type: "signup" });
     if (error) return majAuth({ enCours: false, erreur: traduire(error) });
-    if (a.prenom) await enregistrerPrenom(a.prenom);
+    if (a.prenom || anneeInscriptionGardee()) await enregistrerPrenom(a.prenom || etat.profil?.prenom || "");
     etat.auth.enCours = false;
   });
   $("#renvoyer")?.addEventListener("click", async () => {
@@ -449,9 +462,25 @@ function brancherAuth() {
   });
 }
 
+/* Année choisie à l'inscription : gardée le temps de la confirmation par code e-mail */
+const CLE_ANNEE_INSCRIPTION = "pk_annee_inscription";
+function garderAnneeInscription(annee) { try { if (annee) localStorage.setItem(CLE_ANNEE_INSCRIPTION, annee); } catch { /* rien */ } }
+function anneeInscriptionGardee() { try { return localStorage.getItem(CLE_ANNEE_INSCRIPTION) || ""; } catch { return ""; } }
+function oublierAnneeInscription() { try { localStorage.removeItem(CLE_ANNEE_INSCRIPTION); } catch { /* rien */ } }
+
 async function enregistrerPrenom(prenom) {
   const { data } = await sb.auth.getUser();
-  if (data?.user) await sb.from("profils").update({ prenom }).eq("id", data.user.id);
+  if (!data?.user) return;
+  const champs = { prenom };
+  const annee = etat.auth.annee || anneeInscriptionGardee();
+  if (annee && ANNEES.includes(annee)) champs.annee_etudes = annee;
+  await sb.from("profils").update(champs).eq("id", data.user.id);
+  if (champs.annee_etudes) {
+    etat.profil = { ...(etat.profil || {}), annee_etudes: champs.annee_etudes };
+    etat.annee = numeroAnnee(champs.annee_etudes);
+    try { localStorage.setItem("coursAnnee", etat.annee); } catch { /* rien */ }
+    oublierAnneeInscription();
+  }
 }
 
 /* ---------------------------------------------------------------- Choix des études */

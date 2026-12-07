@@ -97,6 +97,7 @@ async function vueAdmin(zone, route, params) {
     <div class="ad-barre">
       <div class="segments">${[7, 30, 90].map((j) => `<a class="${j === jours ? "actif" : ""}" href="#/admin?j=${j}">${j} jours</a>`).join("")}</div>
       <span id="ad-direct" class="ad-direct"></span>
+      <button type="button" class="bouton secondaire" id="ad-annales">📝 Annales consultées</button>
       <button type="button" class="bouton secondaire ad-codes" id="ad-codes">🎁 Codes cadeau</button>
     </div>
     <div id="ad"><div class="vide">Calcul des statistiques…</div></div>`;
@@ -119,6 +120,7 @@ async function vueAdmin(zone, route, params) {
   const totalApp = appareils.reduce((t, a) => t + a.n, 0);
 
   $("#ad-codes").onclick = fenetreCodes;
+  $("#ad-annales").onclick = () => fenetreAnnales(jours);
   $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment <small class="ad-voir">voir qui ›</small>`;
   $("#ad-direct").setAttribute("role", "button"); $("#ad-direct").tabIndex = 0;
   $("#ad-direct").onclick = fenetreEnLigne; $("#ad-direct").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fenetreEnLigne(); } };
@@ -289,6 +291,29 @@ async function remplirInscrits() {
   });
 }
 
+/* ---------- Annales consultées par un compte (bloc de la fiche) ---------- */
+const NOMS_ANNALES = {
+  annales_page: "Page Annales", annales_matiere: "Matière ouverte", annales_annee: "Année universitaire",
+  annales_semestre: "Semestre", annales_session: "Annale ouverte", annales_document: "Document complet",
+  annales_temps: "Temps passé"
+};
+function ligneAnnale(x) {
+  const t = x.details || {};
+  const quoi = [t.matiere, t.titre || t.session, t.annee_univ && !t.titre ? t.annee_univ : "", t.type_session ? `session ${t.type_session}` : "", t.secondes ? `${Math.round(t.secondes / 60) || 1} min` : ""]
+    .filter(Boolean).join(" · ");
+  return { libelle: NOMS_ANNALES[x.type] || x.type, quoi, le: x.le };
+}
+function blocAnnales(ann, h) {
+  if (!ann) return `<h4 style="margin:12px 0 4px">Annales consultées</h4><p class="ad-vide">Suivi des annales pas encore disponible pour ce compte.</p>`;
+  const hist = ann.historique || [];
+  const enCours = ann.en_cours ? ligneAnnale(ann.en_cours) : null;
+  return `<h4 style="margin:12px 0 4px">Annales consultées</h4>
+    ${enCours ? `<p style="margin:0 0 8px"><b>En ce moment :</b> ${esc(enCours.libelle)}${enCours.quoi ? " — " + esc(enCours.quoi) : ""} <span class="petit-gris">(${h.il(ann.en_cours.le)})</span></p>` : '<p class="petit-gris" style="margin:0 0 8px">Aucune page d\'annales ouverte dans les 15 dernières minutes.</p>'}
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">${h.stat(ann.total ?? 0, "consultations d'annales")}${h.stat(h.duree(ann.secondes || 0), "temps sur les annales")}</div>
+    ${hist.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Action</th><th>Détail</th><th>Quand</th></tr></thead><tbody>${hist.map((x) => { const l = ligneAnnale(x); return `<tr><td>${esc(l.libelle)}</td><td>${esc(l.quoi || "–")}</td><td style="text-align:right;white-space:nowrap">${h.date(l.le)}</td></tr>`; }).join("")}</tbody></table></div>`
+      : '<p class="ad-vide">Aucune annale consultée.</p>'}`;
+}
+
 /* ---------- Fiche d'un compte (clic sur une ligne) ---------- */
 async function ficheCompte(email) {
   document.querySelector(".fenetre-fond.ad-fiche")?.remove();
@@ -297,7 +322,11 @@ async function ficheCompte(email) {
   fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Compte</h3><p class="petit-gris">Chargement…</p></div>';
   fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
   document.body.appendChild(fond);
-  const [{ data: d, error }, { data: tps }] = await Promise.all([sb.rpc("inscrit_fiche", { p_email: email }), sb.rpc("inscrit_temps", { p_email: email })]);
+  const [{ data: d, error }, { data: tps }, { data: ann }] = await Promise.all([
+    sb.rpc("inscrit_fiche", { p_email: email }),
+    sb.rpc("inscrit_temps", { p_email: email }),
+    Promise.resolve(sb.rpc("etudiant_annales", { p_email: email })).then((r) => r, () => ({ data: null }))
+  ]);
   if (!fond.isConnected) return;
   const f = fond.querySelector(".fenetre");
   const fermer = '<div class="actions-serie"><button class="bouton secondaire" id="fi-x">Fermer</button></div>';
@@ -332,6 +361,7 @@ async function ficheCompte(email) {
     ${(d.activite || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.activite.slice(0, 14).map((x) => `<tr><td>${jour(x.jour)}</td><td>${x.questions} questions</td><td>${x.questions ? Math.round((x.bonnes / x.questions) * 100) : 0} % réussite</td><td style="text-align:right">${secJour.has(String(x.jour).slice(0, 10)) ? duree(secJour.get(String(x.jour).slice(0, 10))) : "–"}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucune activité sur 30 jours.</p>'}
     <h4 style="margin:12px 0 4px">Actions récentes</h4>
     ${(d.evenements || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.evenements.map((x) => `<tr><td>${esc(NOMS[x.type] || x.type)}</td><td style="text-align:right">${date(x.le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Rien d\'enregistré.</p>'}
+    ${blocAnnales(ann, { date, il, duree, stat })}
     ${fermer}`;
   f.querySelector("#fi-x").onclick = () => fond.remove();
 }
@@ -357,19 +387,59 @@ async function fenetreEnLigne() {
     fond.querySelector(".fenetre").innerHTML = `<h3>En ligne</h3>
       <div class="puces">${[[5, "5 min"], [30, "30 min"], [1440, "24 h"]].map(([m, l]) => `<button type="button" class="puce ${minutes === m ? "actif" : ""}" data-m="${m}">${l}</button>`).join("")}</div>
       <h4 style="margin:6px 0">Comptes (${data.comptes.length})</h4>
-      ${data.comptes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${data.comptes.map((c) => `<tr><td><b>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "Sans nom")}</b><br><small class="petit-gris">${esc(c.email || "")}${c.annee ? " · " + esc(c.annee) : ""}</small></td><td style="text-align:right;white-space:nowrap">${depuis(c.vu_le)}</td></tr>`).join("")}</tbody></table></div>`
+      ${data.comptes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${data.comptes.map((c) => `<tr class="ad-clic" data-fiche="${esc(c.email || "")}" title="Ouvrir la fiche"><td><b>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "Sans nom")}</b><br><small class="petit-gris">${esc(c.email || "")}${c.annee ? " · " + esc(c.annee) : ""}</small></td><td style="text-align:right;white-space:nowrap">${depuis(c.vu_le)} <span class="petit-gris">›</span></td></tr>`).join("")}</tbody></table></div>`
         : '<p class="ad-vide">Aucun compte sur cette période.</p>'}
       <h4 style="margin:14px 0 6px">Visiteurs non connectés (${anonymes.length})</h4>
       ${anonymes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${anonymes.slice(0, 60).map((v) => `<tr><td>${esc(v.chemin || "–")}<br><small class="petit-gris">${esc([v.appareil, v.source].filter(Boolean).join(" · "))}</small></td><td style="text-align:right;white-space:nowrap">${depuis(v.vu_le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucun visiteur anonyme.</p>'}
       <p class="petit-gris" style="margin:10px 0 0">${nbConnectes ? `${nbConnectes} visite${nbConnectes > 1 ? "s" : ""} de comptes connectés dans le décompte du site. ` : ""}Un compte apparaît quand l'appli est ouverte (signal toutes les 2 minutes) ou après une réponse à une question.</p>
       <div class="actions-serie"><button class="bouton secondaire" id="ol-x">Fermer</button><button class="bouton" id="ol-r">Actualiser</button></div>`;
     fond.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { minutes = Number(b.dataset.m); charger(); });
+    // Clic sur un compte en ligne : sa fiche détaillée
+    fond.querySelectorAll("[data-fiche]").forEach((tr) => tr.onclick = () => { const e = tr.dataset.fiche; if (e) ficheCompte(e); });
     fond.querySelector("#ol-x").onclick = () => fond.remove();
     fond.querySelector("#ol-r").onclick = charger;
   };
   charger();
 }
 
+
+/* ---------- Annales : matières et sessions les plus consultées ---------- */
+async function fenetreAnnales(jours) {
+  document.querySelector(".fenetre-fond.ad-ann")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-ann";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Annales consultées</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  let j = jours || 30;
+  const charger = async () => {
+    const { data, error } = await sb.rpc("annales_stats", { p_jours: j });
+    if (!fond.isConnected) return;
+    const f = fond.querySelector(".fenetre");
+    const fermer = '<div class="actions-serie"><button class="bouton secondaire" id="an-x">Fermer</button></div>';
+    if (error || !data) {
+      f.innerHTML = `<h3>Annales consultées</h3><p class="ad-vide">Statistiques indisponibles pour l'instant.</p>${fermer}`;
+      f.querySelector("#an-x").onclick = () => fond.remove(); return;
+    }
+    const t = data.par_type || {};
+    const total = Object.values(t).reduce((s, n) => s + n, 0);
+    const tuile = (n, l) => `<div class="carte" style="padding:10px;text-align:center;flex:1 1 110px"><b style="font-size:1.25rem">${n}</b><br><small class="petit-gris">${l}</small></div>`;
+    f.innerHTML = `<h3>Annales consultées</h3>
+      <div class="puces">${[7, 30, 90, 365].map((n) => `<button type="button" class="puce ${j === n ? "actif" : ""}" data-j="${n}">${n} jours</button>`).join("")}</div>
+      ${total ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">${tuile(t.annales_session || 0, "annales ouvertes")}${tuile(t.annales_matiere || 0, "matières ouvertes")}${tuile(t.annales_page || 0, "visites de la page")}${tuile(t.annales_document || 0, "documents complets")}</div>
+      <h4 style="margin:10px 0 4px">Matières les plus consultées</h4>
+      <div class="ad-table-scroll"><table class="ad-table"><tbody>${(data.matieres || []).map((m) => `<tr><td>${esc(m.matiere)}</td><td style="text-align:right">${m.consultations}</td></tr>`).join("") || '<tr><td class="ad-vide">—</td></tr>'}</tbody></table></div>
+      <h4 style="margin:12px 0 4px">Annales les plus ouvertes</h4>
+      <div class="ad-table-scroll"><table class="ad-table"><tbody>${(data.sessions || []).map((s) => `<tr><td>${esc(s.matiere)}<br><small class="petit-gris">${esc(s.session)}</small></td><td style="text-align:right">${s.consultations}</td></tr>`).join("") || '<tr><td class="ad-vide">—</td></tr>'}</tbody></table></div>
+      <h4 style="margin:12px 0 4px">Par promo</h4>
+      <div class="ad-table-scroll"><table class="ad-table"><tbody>${(data.promos || []).map((p) => `<tr><td>${esc(p.annee)}</td><td style="text-align:right">${p.consultations}</td></tr>`).join("") || '<tr><td class="ad-vide">—</td></tr>'}</tbody></table></div>`
+      : '<p class="ad-vide">Rien d\'enregistré sur cette période. Le suivi commence à la mise en ligne des modifications.</p>'}
+      ${fermer}`;
+    f.querySelectorAll("[data-j]").forEach((b) => b.onclick = () => { j = Number(b.dataset.j); charger(); });
+    f.querySelector("#an-x").onclick = () => fond.remove();
+  };
+  charger();
+}
 
 /* ---------- Codes cadeau : accès Premium offert, usage unique (réservé au créateur) ---------- */
 async function fenetreCodes() {
