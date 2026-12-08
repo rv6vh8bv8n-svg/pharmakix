@@ -69,12 +69,12 @@ La rubrique « Chimie analytique » contient ces mêmes sessions, mais
 seules les questions de technique ont été reprises, sans la substance
 active autour de laquelle le sujet est construit.
 
-| Session | en ligne | sur la photo |
-|---|---|---|
-| 2017-2018 session 1 | 3 questions | 10 questions |
-| 2019-2020 session 1 | 9 questions | 10 questions |
-| 2018-2019 session 1 | 11 questions (sans l'atorvastatine) | 10 questions |
-| 2018-2019 session 2 | 11 questions (sans le clorazépate) | 10 questions |
+| Session | en ligne avant | sur la photo | état |
+|---|---|---|---|
+| 2017-2018 session 1 | 3 questions | 10 questions | **refait** |
+| 2019-2020 session 1 | 9 questions | 10 questions | **refait** |
+| 2018-2019 session 1 | 11 questions (sans l'atorvastatine) | 10 questions | **refait** |
+| 2018-2019 session 2 | 11 questions (sans le clorazépate) | 10 questions | **refait** |
 
 Contextes présents sur les photos et absents du site : acide tranexamique
 (21-22 s2), comprimé pelliculé de chlorhydrate d'amine (2019-2020 s1),
@@ -638,15 +638,39 @@ imbriqués au lieu d'utiliser une regex). `.ann-cas div` met aussi tout en
 | 34 | UE10 biophysique — **déjà en ligne** (`bio-avril-2017`) |
 | 27 | DFGSP2 2e année UE10 biophysique **sans date** — ligand/récepteur en nM |
 
-## Lot 3 — Méthodes analytiques et démarche qualité (6 épreuves)
-| Photo | Épreuve | En ligne |
-|---|---|---|
-| 42 | U.E.2 · 2017-2018 · 1re session | `ch-2017-2018-s1`, 3 q |
-| 39 | U.E.2 · 2017-2018 · 2e session | — |
-| 43 | U.E.21-01 · 2018-2019 · 1re session (atorvastatine) | `ch-2018-2019-s1`, 11 q |
-| 38 | U.E.21-01 · 2018-2019 · 2e session | `ch-2018-2019-s2`, 11 q |
-| 44 | U.E.21-01 · 2019-2020 · 1re session (comprimé pelliculé RNH₃Cl) | `ch-2019-2020`, 9 q |
-| 40 | U.E.2 · 2021-2022 · 2e session (acide tranexamique, 1h30) | — |
+## Lot 3 — Méthodes analytiques et démarche qualité (6 épreuves) — TERMINÉ
+Les six épreuves sont en ligne, chacune en 10 questions complètes avec son
+contexte pharmaceutique, ses tableaux et ses figures reconstruites en SVG.
+
+| Épreuve | Contexte | id | Questions |
+|---|---|---|---|
+| 2017-2018 · 1re session | infrarouge, absorbance | `ch-2017-2018-s1` | 3 → 10 |
+| 2017-2018 · 2e session | — | `ch-2017-2018-s2` | nouvelle, 10 |
+| 2018-2019 · 1re session | atorvastatine calcique trihydratée | `ch-2018-2019-s1` | 11 → 10 |
+| 2018-2019 · 2e session | clorazépate dipotassique monohydraté | `ch-2018-2019-s2` | 11 → 10 |
+| 2019-2020 · 1re session | comprimé pelliculé de RNH₃Cl (E172) | `ch-2019-2020` | 9 → 10 |
+| 2021-2022 · 2e session | acide tranexamique | `ch-2021-2022-s2` | nouvelle, 10 |
+
+Les sessions qui étaient « abrégées » passent de 11 à 10 questions : le
+découpage précédent scindait une même question en plusieurs entrées (les
+quatre cas de pH d'un mélange, par exemple). Vérification faite question par
+question : **rien de ce qui était en ligne n'a disparu**, tout a été replacé
+dans la question d'origine du sujet.
+
+### Figures reconstruites pour ce lot
+`cpg()` (chaîne de chromatographie en phase gazeuse), `spectro_mono()`
+(spectrophotomètre UV-visible mono-faisceau), `spectre_rnh3cl()` (spectre
+d'absorption du sujet 2019-2020, avec ses huit couples nm/UA), auxquelles
+s'ajoutent `saa()` et `phmetre()` déjà écrites.
+
+### Trois pièges de rédaction rencontrés
+- `.ann-cas b` et `.ann-call b` sont des sélecteurs **descendants** : dans un
+  `aside` ou un `ann-cas`, seul le **premier** `<b>` est l'étiquette. Tout le
+  reste doit être `<strong>`. Passer `fixb.corriger()` systématiquement.
+- Une classe CSS qui fixe `text-anchor` l'emporte sur l'attribut de
+  présentation `text-anchor="start"` : utiliser `style="text-anchor:start"`.
+- Ouvrir un fichier en `'w'` avant que l'écriture échoue le vide : toujours
+  écrire le contenu d'abord, puis ouvrir.
 
 ## Choix arbitrés le 08/12 faute de réponse
 - Chimie analytique : on reconstruit les sujets complets avec leur contexte,

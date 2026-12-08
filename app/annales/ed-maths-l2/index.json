@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 399,
+ "total": 398,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -283,14 +283,17 @@
   },
   {
    "id": "ch-2019-2020",
-   "titre": "Décembre 2019-2020",
+   "titre": "2019-2020 · Session 1 (comprimé pelliculé)",
    "annee": 2019,
-   "questions": 9,
+   "questions": 10,
    "disciplines": [
     "Management de la qualité",
     "Acides et bases",
     "Électrochimie",
     "Spectrométrie",
+    "Dissolution",
+    "Raman",
+    "Absorption atomique",
     "Chromatographie"
    ],
    "gratuit": false,
@@ -298,15 +301,16 @@
   },
   {
    "id": "ch-2018-2019-s1",
-   "titre": "2018-2019 · Session 1",
+   "titre": "2018-2019 · Session 1 (atorvastatine)",
    "annee": 2018,
-   "questions": 11,
+   "questions": 10,
    "disciplines": [
     "Spectrométrie",
     "Analyse thermique",
     "Acides et bases",
     "Électrochimie",
     "Chromatographie",
+    "Absorption atomique",
     "Management de la qualité"
    ],
    "gratuit": false,
@@ -314,14 +318,15 @@
   },
   {
    "id": "ch-2018-2019-s2",
-   "titre": "2018-2019 · Session 2",
+   "titre": "2018-2019 · Session 2 (clorazépate)",
    "annee": 2018,
-   "questions": 11,
+   "questions": 10,
    "disciplines": [
+    "Fluorimétrie",
     "Spectrométrie",
     "Acides et bases",
     "Chromatographie",
-    "Électrochimie",
+    "Émission de flamme",
     "Extraction",
     "Management de la qualité"
    ],
