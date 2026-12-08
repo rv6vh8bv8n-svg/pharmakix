@@ -569,3 +569,63 @@ Aucune annale ne sera créée pour celles-ci tant que les pages manquent.
    des adjuvants). **La page 1 manque.**
 
 Il manque donc **trois photographies** pour compléter l'UE 23.
+
+---
+
+# UE 24 — cartographie des 44 photos (08/12)
+
+Dossier `pages/ue24-physicochim/`. Les photos 38 à 44 montrent **deux pages
+en vis-à-vis** : une photo = une épreuve entière.
+
+## Lot 1 — UP21-01 / Analyse de données (13 sessions)
+| Photo | Épreuve |
+|---|---|
+| 05 | UP21-01 · 2024-2025 · 1re session (chimie analytique : acide ascorbique) |
+| 10 | DFG SP2 UP21-01 · 2024-2025 · 2e session — **déjà en ligne** (`up2101-2024-2025-s2`) |
+| 04 | UP21-01 · 2023-2024 · 2e session (juin 2024) — H₂O₂ / KMnO₄ |
+| 15 | UP21-01 · 2023-2024 · 1re session (déc. 2023) — acide formique E236 |
+| 03 | UP21-01 · 2022-2023 · 1re session |
+| 13 | UP21-01 · 2022-2023 · 2e session |
+| 09 | UE21.02 · 2020-2021 · 1re session (déc. 2020) |
+| 07 | UE3 · 2020-2021 · 2e session (juin 2021) — hypnotique, 50 patients |
+| 14 | UE21.02 · 2019-2020 · 1re session (déc. 2019) — Troponine I |
+| 22 | UE3 · 2018-2019 · 2e session (juin 2019) — hémoglobine. **En ligne, 4 q seulement** |
+| 06 | UE3 · 2018-2019 · 1re session (déc. 2018) — glycémie, sulfamide |
+| 21 | UE3 · 2017-2018 · 2e session (juin 2018) — 900 sujets. **En ligne, 2 q seulement** |
+| 11 | UE3 · 2017-2018 · 1re session (déc. 2017) — cholestérol |
+
+Annexes : photos 12, 19, 20 (tables statistiques et formulaire).
+Pages de suite : 01, 02, 08, 16, 17, 18, 26.
+
+## Lot 2 — UE 22-05 / UE 10 biophysique et physicochimie
+| Photo | Épreuve |
+|---|---|
+| 31 | 1re session 2022 — biophysique + physicochimie + chimie thérapeutique, /45 |
+| 32 (+35, +37) | 2e session 2022 — /45 |
+| 29 | avril 2019 — sciences physicochimiques |
+| 25 | UE22-05 biophysique **sans date** — biréfringence, UCA 32/64 kDa |
+| 28 | juin 2019 — sciences physicochimiques |
+| 23 | avril 2018 — sciences physicochimiques (à fusionner dans `bio-avril-2018`) |
+| 36 | 1re session 2018 biophysique — **déjà en ligne** (`bio-avril-2018`) |
+| 33 | 2e session 2018 biophysique — **déjà en ligne** (`bio-juin-2018`) |
+| 30 | juin 2018 — sciences physicochimiques (à fusionner dans `bio-juin-2018`) |
+| 24 | mai 2017 — sciences physicochimiques (à fusionner dans `bio-avril-2017`) |
+| 34 | UE10 biophysique — **déjà en ligne** (`bio-avril-2017`) |
+| 27 | DFGSP2 2e année UE10 biophysique **sans date** — ligand/récepteur en nM |
+
+## Lot 3 — Méthodes analytiques et démarche qualité (6 épreuves)
+| Photo | Épreuve | En ligne |
+|---|---|---|
+| 42 | U.E.2 · 2017-2018 · 1re session | `ch-2017-2018-s1`, 3 q |
+| 39 | U.E.2 · 2017-2018 · 2e session | — |
+| 43 | U.E.21-01 · 2018-2019 · 1re session (atorvastatine) | `ch-2018-2019-s1`, 11 q |
+| 38 | U.E.21-01 · 2018-2019 · 2e session | `ch-2018-2019-s2`, 11 q |
+| 44 | U.E.21-01 · 2019-2020 · 1re session (comprimé pelliculé RNH₃Cl) | `ch-2019-2020`, 9 q |
+| 40 | U.E.2 · 2021-2022 · 2e session (acide tranexamique, 1h30) | — |
+
+## Choix arbitrés le 08/12 faute de réponse
+- Chimie analytique : on reconstruit les sujets complets avec leur contexte,
+  en vérifiant question par question que rien de ce qui est en ligne ne
+  disparaît.
+- UE 22-05 : la moitié sciences physicochimiques est fusionnée dans la
+  session de biophysique correspondante (même épreuve, même jour).
