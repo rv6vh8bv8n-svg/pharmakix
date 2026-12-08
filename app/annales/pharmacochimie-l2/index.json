@@ -2,9 +2,38 @@
  "titre": "Annales",
  "ue": 22,
  "document": false,
- "total": 0,
+ "total": 28,
  "rubriques": [
   "Sujets complets"
  ],
- "sessions": []
+ "sessions": [
+  {
+   "id": "up2102-2024-2025-s1",
+   "titre": "2024-2025 · Session 1",
+   "annee": 2024,
+   "questions": 12,
+   "disciplines": [
+    "Flavonoïdes",
+    "Hétérocycles",
+    "Couplage pallado-catalysé",
+    "Polymères"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2102-2023-2024-s1",
+   "titre": "2023-2024 · Session 1",
+   "annee": 2023,
+   "questions": 16,
+   "disciplines": [
+    "Quinoléine",
+    "Spectrométrie de masse",
+    "Couplage de Suzuki",
+    "Inhibiteurs de kinases"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  }
+ ]
 }

@@ -36,7 +36,7 @@ def grille(items, legende="", w=300, h=230):
     """items : liste de (smiles, etiquette). Rend un tableau de structures cote a cote."""
     cells = "".join(
         '<td style="text-align:center;vertical-align:top">' + _svg(s, w, h) +
-        ('<div><b>' + lab + '</b></div>' if lab else '') + '</td>'
+        ('<div><strong>' + lab + '</strong></div>' if lab else '') + '</td>'
         for s, lab in items)
     return ('<figure class="schema">\n<table><tbody><tr>' + cells + '</tr></tbody></table>' +
             (('\n<figcaption>' + legende + '</figcaption>') if legende else '') + '\n</figure>')
