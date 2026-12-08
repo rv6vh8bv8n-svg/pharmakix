@@ -2,7 +2,7 @@
  "titre": "Annales",
  "ue": 20,
  "document": false,
- "total": 57,
+ "total": 134,
  "rubriques": [
   "Sujets complets"
  ],
@@ -73,6 +73,90 @@
     "Chimiothèque ciblée",
     "Hiérarchie des normes",
     "Substitution générique"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2204-2021-2022-s1",
+   "titre": "Avril 2022 · Cycle de vie et Pharmacie Clinique",
+   "annee": 2021,
+   "questions": 20,
+   "disciplines": [
+    "Pharmacie clinique",
+    "Stupéfiants",
+    "Chimiothèques",
+    "Early-DMPK"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2204-nd",
+   "titre": "Session non datée · Cycle de vie du médicament",
+   "annee": 2020,
+   "questions": 10,
+   "disciplines": [
+    "Toxicité de la reproduction",
+    "Dossier CTD",
+    "Essais cliniques",
+    "Bioéquivalence"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2204-2018-2019-s1",
+   "titre": "Avril 2019 · Session 1",
+   "annee": 2018,
+   "questions": 11,
+   "disciplines": [
+    "Potentiel cancérogène",
+    "Go-NoGo pharmacocinétique",
+    "FRET",
+    "Caspase 3"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2204-2018-2019-s2",
+   "titre": "Juin 2019 · Session 2",
+   "annee": 2018,
+   "questions": 11,
+   "disciplines": [
+    "Fonctions de reproduction",
+    "Pharmacologie de sécurité",
+    "Technique DEL",
+    "Criblage virtuel"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue9-2017-2018-s1",
+   "titre": "Avril 2018 · Session 1",
+   "annee": 2017,
+   "questions": 12,
+   "disciplines": [
+    "Toxicité de la reproduction",
+    "Synthèse convergente",
+    "Chimie combinatoire",
+    "FRET"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue9-2017-2018-s2",
+   "titre": "Juin 2018 · Session 2",
+   "annee": 2017,
+   "questions": 13,
+   "disciplines": [
+    "Génotoxicité",
+    "Canal hERG",
+    "Procédures d'AMM",
+    "Générique et princeps"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"

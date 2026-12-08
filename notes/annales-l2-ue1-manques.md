@@ -431,3 +431,37 @@ courbe de croissance bactérienne, cinétiques IgM / IgG.
 
 Aucune photo n'est utilisée : tous les tableaux et toutes les figures sont
 redessinés.
+
+
+# UE 20 — Cycle de vie des produits de santé : terminée
+
+Les **11 sessions** des pages 143 à 154 sont construites et en ligne, soit
+**134 questions**. Elles couvrent les trois parties de l'UE — cycle de vie du
+médicament, introduction au droit pharmaceutique, initiation à la dispensation
+— ainsi que la partie Pharmacie Clinique de la session d'avril 2022.
+
+| Page(s) | Session | Questions |
+|---|---|---|
+| 143 | 2024-25, 1re session | 8 |
+| 144 | 2023-24, 2e session | 10 |
+| 145 | 2023-24, 1re session | 12 |
+| 146 | 2022-23, 2e session | 13 |
+| 148 + 147 | 2022-23, 1re session | 14 |
+| 149 | Avril 2022 (Cycle de vie + Pharmacie Clinique) | 20 |
+| 150 | **Session non datée** | 10 |
+| 151 | Juin 2019 | 11 |
+| 152 | Avril 2019 | 11 |
+| 153 | Juin 2018 | 13 |
+| 154 | Avril 2018 | 12 |
+
+**Trois figures reconstruites en SVG** : la courbe FRET d'avril 2019,
+l'histogramme FRET et le schéma de synthèse convergente d'avril 2018.
+
+**Deux corrections à l'inventaire initial** : la page 145 est complète à elle
+seule (12 questions), et la page 147 est la **suite de la page 148** et non de
+la 145 — le filigrane du verso le prouve.
+
+**Point à trancher avec Sacha** : la page 150 ne porte ni date ni numéro de
+session, et seule sa partie « Cycle de vie du médicament » figure au classeur.
+Elle est publiée sous le titre « Session non datée », sans date inventée. La
+partie « Pharmacie Clinique » correspondante est à retrouver.
