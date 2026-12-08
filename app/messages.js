@@ -102,7 +102,13 @@ async function vueFilMessages(zone, amiId) {
   brancherMessages(zone, amiId, d.nom);
 
   const champ = $("#msg-texte");
-  champ.addEventListener("input", () => { champ.style.height = "auto"; champ.style.height = Math.min(champ.scrollHeight, 140) + "px"; });
+  // scrollHeight ignore les bordures : sans elles, la dernière ligne est rognée.
+  const hauteurChamp = () => {
+    champ.style.height = "auto";
+    const bordures = champ.offsetHeight - champ.clientHeight;
+    champ.style.height = Math.min(champ.scrollHeight + bordures, 140) + "px";
+  };
+  champ.addEventListener("input", hauteurChamp);
   champ.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#msg-form").requestSubmit(); } });
   $("#msg-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -113,7 +119,7 @@ async function vueFilMessages(zone, amiId) {
     const { error: err } = await sb.rpc("envoyer_message", { p_ami: amiId, p_texte: texte, p_partage: null });
     bouton.disabled = false;
     if (err) { toast(messageErreurEnvoi(err.message)); return; }
-    champ.value = ""; champ.style.height = "auto";
+    champ.value = ""; hauteurChamp();
     await vueFilMessages(zone, amiId);
   });
   // Bloquer casse l'amitié : le geste est rangé derrière un menu pour ne pas être fait par mégarde.
