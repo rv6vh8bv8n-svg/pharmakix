@@ -2,14 +2,15 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 319,
+ "total": 358,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
   "ED MATHS",
   "ED types",
   "Biophysique",
-  "Chimie analytique"
+  "Chimie analytique",
+  "Sciences physicochimiques"
  ],
  "sessions": [
   {
@@ -554,6 +555,62 @@
    ],
    "gratuit": false,
    "rubrique": "ED types"
+  },
+  {
+   "id": "pc-2022-s1",
+   "titre": "2022 · Session 1 · partie sciences physicochimiques (15/45)",
+   "annee": 2022,
+   "questions": 5,
+   "disciplines": [
+    "Distillation",
+    "Azéotrope",
+    "Interactions moléculaires",
+    "Forces de van der Waals"
+   ],
+   "gratuit": false,
+   "rubrique": "Sciences physicochimiques"
+  },
+  {
+   "id": "pc-2022-s2",
+   "titre": "2022 · Session 2 · épreuve complète (/45)",
+   "annee": 2022,
+   "questions": 25,
+   "disciplines": [
+    "Spectrofluorescence",
+    "Microscopie électronique",
+    "Interactions moléculaires",
+    "Distillation",
+    "Chimie minérale"
+   ],
+   "gratuit": false,
+   "rubrique": "Sciences physicochimiques"
+  },
+  {
+   "id": "pc-avril-2019",
+   "titre": "Avril 2019",
+   "annee": 2019,
+   "questions": 5,
+   "disciplines": [
+    "Interactions moléculaires",
+    "Thermodynamique",
+    "Distillation"
+   ],
+   "gratuit": false,
+   "rubrique": "Sciences physicochimiques"
+  },
+  {
+   "id": "pc-juin-2019",
+   "titre": "Juin 2019",
+   "annee": 2019,
+   "questions": 4,
+   "disciplines": [
+    "Dialyse à l'équilibre",
+    "Scatchard",
+    "Force ionique",
+    "Interactions moléculaires"
+   ],
+   "gratuit": false,
+   "rubrique": "Sciences physicochimiques"
   },
   {
    "id": "up2101-2024-2025-s1",
