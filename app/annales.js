@@ -230,7 +230,7 @@ async function vueToutesAnnales(zone) {
   suivreAnnales("annales_page", { cle: "page", annee: autor.annee });
   const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS && annaleAutorisee(id, autor)).map(ueParId).filter(Boolean);
   if (!ues.length) {
-    zone.innerHTML = `<div class="entete-page"><h1>Annales corrigées</h1></div>
+    zone.innerHTML = `${entete("Cours", "Annales corrigées")}${ongletsCours("annales")}
       <div class="carte vide" style="text-align:center;padding:26px 20px"><span style="font-size:30px;display:block;margin-bottom:8px">📝</span>
       <h3 style="margin:0 0 8px">Pas encore d'annales pour ton année</h3>
       <p class="gris" style="margin:0">Elles arrivent. En attendant, les QCM de tes cours sont dans l'onglet Cours.</p></div>`;
@@ -249,7 +249,8 @@ async function vueToutesAnnales(zone) {
     return `<a class="carte ann-matiere" href="#/cours/${u.id}/annales" style="--c:${teinte(u)}"><b>${esc(u.nom)}</b>
         <small>${I ? `${I.sessions.length} sessions · ${I.total} questions` : "Annales corrigées"}</small></a>`;
   };
-  zone.innerHTML = `<div class="entete-page"><h1>Annales corrigées</h1><p class="sous">Entraîne-toi sur les sujets des années passées, avec la correction détaillée de chaque question.</p></div>
+  zone.innerHTML = `${entete("Cours", "Annales corrigées", "Entraîne-toi sur les sujets des années passées, avec la correction détaillée de chaque question.")}
+    ${ongletsCours("annales")}
     ${annees.map((a) => `${titreSection(`${a}${a === 1 ? "re" : "e"} année${a === etat.annee ? " · ton année" : ""}`, "📝", "#0E9F5B")}${[1, 2].map((sem) => {
       const l = ues.filter((u) => u.annee === a && dansSemestre(u, sem));
       return l.length ? `<h3 class="ann-sem">Semestre ${sem}</h3><div class="ann-liste">${l.map(carte).join("")}</div>` : "";

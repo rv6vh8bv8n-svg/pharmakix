@@ -168,7 +168,7 @@ async function vueAgenda(zone, route, params) {
 }
 
 function ongletsCours(actif) {
-  return `<div class="segments"><a class="${actif === "fac" ? "actif" : ""}" href="#/cours">Cours de fac</a><a class="${actif === "lecons" ? "actif" : ""}" href="#/cours/lecons">Leçons PharmaKix</a><a class="${actif === "agenda" ? "actif" : ""}" href="#/cours/agenda">Emploi du temps</a></div>`;
+  return `<div class="segments"><a class="${actif === "fac" ? "actif" : ""}" href="#/cours">Cours de fac</a><a class="${actif === "annales" ? "actif" : ""}" href="#/annales">Annales</a><a class="${actif === "lecons" ? "actif" : ""}" href="#/cours/lecons">Leçons PharmaKix</a><a class="${actif === "agenda" ? "actif" : ""}" href="#/cours/agenda">Emploi du temps</a></div>`;
 }
 
 // Première visite : deux façons de commencer

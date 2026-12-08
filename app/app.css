@@ -99,7 +99,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
 .barre-laterale .bas { margin-top: auto; font-size: 12px; color: #86A99A; padding: 0 12px; }
 .principal { flex: 1; min-width: 0; padding: 32px clamp(16px, 4vw, 48px) 110px; max-width: 1080px; }
 .barre-bas { display: none; }
-.barre-bas .nav-annales { display: none; }
 @media (max-width: 820px) {
   .barre-laterale { display: none; }
   .principal { padding: 20px 16px 110px; }
@@ -110,11 +109,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0; }
   .barre-bas a.actif { color: var(--vert); }
   .barre-bas svg { width: 24px; height: 24px; }
   .barre-bas .pastille { position: absolute; top: 0; left: calc(50% + 6px); margin: 0; }
-}
-/* Onglet Annales : ordinateur et tablette seulement (jamais sur téléphone) */
-@media (min-width: 601px) and (max-width: 820px) {
-  .barre-bas { grid-template-columns: repeat(6, 1fr); }
-  .barre-bas .nav-annales { display: grid; }
 }
 /* Page Annales (toutes matières) */
 .ann-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }

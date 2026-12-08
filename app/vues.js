@@ -117,7 +117,8 @@ function fenetreFinEssai() {
 const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">🔒</span>');
 
 /* ---------------------------------------------------------------- Rendu et navigation */
-const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["annales", "Annales"], ["profil", "Profil"]];
+// Les annales ne sont plus un onglet : on y entre par Cours, qui les propose dans ses segments.
+const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["profil", "Profil"]];
 
 function rendre() {
   const racine = $("#racine");
@@ -150,7 +151,9 @@ window.addEventListener("hashchange", () => {
 
 function coquille(onglet) {
   const dues = nombreDues();
-  const lien = ([id, nom], cls) => `<a class="${cls} ${onglet === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}</a>`;
+  // Les annales vivent sous Cours : c'est cet onglet qui s'allume quand on y est.
+  const ongletActif = onglet === "annales" ? "cours" : onglet;
+  const lien = ([id, nom], cls) => `<a class="${cls} ${ongletActif === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}</a>`;
   const p = etat.progression || {};
   const initiale = (etat.profil.prenom || etat.session.user.email || "?")[0].toUpperCase();
   return `<div class="appli">
@@ -173,7 +176,7 @@ function coquille(onglet) {
         <span class="flamme" title="Jours de suite">🔥 ${p.streak_jours || 1}</span></div>
       ${bandeauFinEssai(onglet)}
       <div class="principal-contenu"></div></main>
-    <nav class="barre-bas">${ONGLETS.map((l) => lien(l, l[0] === "annales" ? "nav-annales" : "")).join("")}</nav></div>`;
+    <nav class="barre-bas">${ONGLETS.map((l) => lien(l, "")).join("")}</nav></div>`;
 }
 function brancherCoquille() {
   fenetreFinEssai();
