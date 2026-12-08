@@ -2,7 +2,7 @@
  "titre": "Annales",
  "ue": 28,
  "document": false,
- "total": 23,
+ "total": 55,
  "rubriques": [
   "Sujets complets",
   "Hématologie",
@@ -28,6 +28,45 @@
    "titre": "2024-2025 · Session 2 (mai 2025)",
    "annee": 2024,
    "questions": 8,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2023-2024-s1",
+   "titre": "2023-2024 · Session 1 (décembre 2023)",
+   "annee": 2023,
+   "questions": 12,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2023-2024-s2",
+   "titre": "2023-2024 · Session 2",
+   "annee": 2023,
+   "questions": 10,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2022-2023-s1",
+   "titre": "2022-2023 · Session 1 (décembre 2022)",
+   "annee": 2022,
+   "questions": 10,
    "disciplines": [
     "Hématologie",
     "Immunologie",
