@@ -2,7 +2,7 @@
  "titre": "Annales",
  "ue": 28,
  "document": false,
- "total": 55,
+ "total": 79,
  "rubriques": [
   "Sujets complets",
   "Hématologie",
@@ -10,6 +10,34 @@
   "Microbiologie"
  ],
  "sessions": [
+  {
+   "id": "ue2105-hemato-2021-2022-s1",
+   "titre": "Décembre 2021 · Hématologie (1re session)",
+   "annee": 2021,
+   "questions": 11,
+   "disciplines": [
+    "Coagulation",
+    "Hémostase primaire",
+    "Hémogrammes",
+    "Groupes sanguins"
+   ],
+   "gratuit": false,
+   "rubrique": "Hématologie"
+  },
+  {
+   "id": "ue2105-hemato-2021-2022-s2",
+   "titre": "Juin 2022 · Hématologie (2e session)",
+   "annee": 2021,
+   "questions": 13,
+   "disciplines": [
+    "Coagulation",
+    "Hémostase primaire",
+    "Groupes sanguins",
+    "Granulopoïèse"
+   ],
+   "gratuit": false,
+   "rubrique": "Hématologie"
+  },
   {
    "id": "up2104-2024-2025-s1",
    "titre": "2024-2025 · Session 1 (décembre 2024)",
