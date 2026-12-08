@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 372,
+ "total": 382,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -246,6 +246,24 @@
     "Électrochimie"
    ],
    "gratuit": true,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "ch-2021-2022-s2",
+   "titre": "2021-2022 · Session 2 (acide tranexamique)",
+   "annee": 2021,
+   "questions": 10,
+   "disciplines": [
+    "Analyse thermique",
+    "Réfractométrie",
+    "pH et ionisation",
+    "HPLC",
+    "Absorption atomique",
+    "Spectrométrie Raman",
+    "Titrage non aqueux",
+    "Démarche qualité"
+   ],
+   "gratuit": false,
    "rubrique": "Chimie analytique"
   },
   {
