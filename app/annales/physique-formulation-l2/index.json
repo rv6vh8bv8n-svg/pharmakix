@@ -2,9 +2,184 @@
  "titre": "Annales",
  "ue": 23,
  "document": false,
- "total": 0,
+ "total": 106,
  "rubriques": [
   "Sujets complets"
  ],
- "sessions": []
+ "sessions": [
+  {
+   "id": "pf-2024-2025-s1",
+   "titre": "2024-2025 · Session 1",
+   "annee": 2024,
+   "questions": 17,
+   "disciplines": [
+    "Conditionnement",
+    "Gélules",
+    "Comprimés",
+    "Rhéologie",
+    "Voie ophtalmique",
+    "Biophysique"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pf-2024-2025-s2",
+   "titre": "2024-2025 · Session 2",
+   "annee": 2024,
+   "questions": 9,
+   "disciplines": [
+    "Émulsions et HLB",
+    "Voie vaginale",
+    "Viscosimétrie",
+    "Rhéologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pf-2023-2024",
+   "titre": "2023-2024",
+   "annee": 2023,
+   "questions": 5,
+   "disciplines": [
+    "Comprimés",
+    "Voie locale",
+    "Voie rectale",
+    "Voie ophtalmique",
+    "Rhéologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pf-2022-2023",
+   "titre": "2022-2023",
+   "annee": 2022,
+   "questions": 12,
+   "disciplines": [
+    "Émulsions",
+    "Suspensions",
+    "Conditionnement",
+    "Comprimés",
+    "Injectables",
+    "Biotechnologies",
+    "Rhéologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pt-2021",
+   "titre": "2021",
+   "annee": 2021,
+   "questions": 13,
+   "disciplines": [
+    "Émulsions et HLB",
+    "Formes cutanées",
+    "Suspensions",
+    "Vaccins",
+    "Voie ophtalmique",
+    "Rhéologie",
+    "Assurance qualité",
+    "Comprimés"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pt-2019-dec",
+   "titre": "Décembre 2019",
+   "annee": 2019,
+   "questions": 12,
+   "disciplines": [
+    "Formes orales liquides",
+    "Suspensions",
+    "Émulsions",
+    "Voie cutanée",
+    "Gélules",
+    "BPF",
+    "Vaccins",
+    "Comprimés",
+    "Isotonie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pt-2019-juin",
+   "titre": "Juin 2019",
+   "annee": 2019,
+   "questions": 7,
+   "disciplines": [
+    "Nutrition parentérale",
+    "Voie parentérale",
+    "Émulsions et HLB",
+    "Libération prolongée",
+    "Collyres",
+    "Gélules"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pt-2018-dec",
+   "titre": "Décembre 2018",
+   "annee": 2018,
+   "questions": 8,
+   "disciplines": [
+    "Conditionnement",
+    "Assurance qualité",
+    "Comprimés",
+    "Nutrition parentérale",
+    "Formes cutanées",
+    "Sirops",
+    "Suspensions",
+    "Gélules"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pt-2017-dec",
+   "titre": "Décembre 2017",
+   "annee": 2017,
+   "questions": 11,
+   "disciplines": [
+    "Formes orales liquides",
+    "pH et tampons",
+    "Suspensions",
+    "Gélules",
+    "Aérosols",
+    "Assurance qualité",
+    "Biotechnologies",
+    "Libération prolongée",
+    "Nutrition parentérale",
+    "Comprimés"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pt-2018-s2",
+   "titre": "2017-2018 · Session 2",
+   "annee": 2017,
+   "questions": 12,
+   "disciplines": [
+    "Excipients",
+    "Émulsions et HLB",
+    "Gélules",
+    "Capsules molles",
+    "Suspensions",
+    "Formes orales liquides",
+    "Voie ophtalmique",
+    "Vaccins",
+    "Nutrition parentérale",
+    "Comprimés",
+    "Injectables"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  }
+ ]
 }

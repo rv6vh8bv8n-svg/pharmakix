@@ -164,7 +164,43 @@ Doublons dans ce lot : p.74 et p.75, déjà reçues.
 
 ---
 
-# Physique et formulation / Pharmacotechnie (UE 23), p.81 à 99
+# Physique et formulation / Pharmacotechnie (UE 23), p.81 à 101
+
+## ✅ TERMINÉE — 10 sessions, 106 questions, dossier `physique-formulation-l2`
+
+| Session | Pages | Questions | id |
+|---|---|---|---|
+| 2024-2025 session 1 (UP21603) | 83, 84 | 17 | pf-2024-2025-s1 |
+| 2024-2025 session 2 (E2S3V03E1) | 81, 82 | 9 | pf-2024-2025-s2 |
+| 2023-2024 (UP21-03) | 87 (1/2), 86 (2/2) | 5 | pf-2023-2024 |
+| 2022-2023 | 88, 89 | 12 | pf-2022-2023 |
+| Pharmacotechnie 2021 | 91, 92 | 13 | pt-2021 |
+| Décembre 2019 | 94, 95 | 12 | pt-2019-dec |
+| Juin 2019 (UE21-04) | 93 | 7 | pt-2019-juin |
+| Décembre 2018 (UE5) | 96, 97 | 8 | pt-2018-dec |
+| 2017-2018 session 2 | 98 | 12 | pt-2018-s2 |
+| Décembre 2017 (UE5) | 100, 101 | 11 | pt-2017-dec |
+
+### Les 3 sujets incomplets, NON publiés (page manquante)
+| Pages | Épreuve | Ce qui manque |
+|---|---|---|
+| 85 | Juin 2024 (2023-2024 s2) | page 2 |
+| 90 | DFG SP2 2<sup>e</sup> session, **année non imprimée** | page 2 |
+| 99 | orphelin « page 2 » : nutrition parentérale homme 40 ans, adjuvants de vaccins | page 1 |
+
+### Correspondance page ↔ photo (dossier `pages/ue23-phys-formulation/`)
+81→10 · 82→15 · 83→08 · 84→16 · 85→13 · 86→17 · 87→18 · 88→09 · 89→07 · 90→12 · 91→19 ·
+92→03 · 93→05 · 94→01 · 95→14 · 96→06 · 97→11 · 98→02 · 99→04 · 100→21 · 101→20
+
+### Piège CSS corrigé le 08/12
+`.ann-call b` et `.ann-cas b` sont stylés **en étiquette** (bloc, majuscules, couleur).
+Dans un encadré, seule la **première** balise `<b>` est l'étiquette : pour une mise en gras
+à l'intérieur du texte, utiliser `<strong>`. 480 occurrences corrigées (UE 22 et UE 23).
+
+---
+
+# Cartographie d'origine
+
 
 **Aucun dossier d'annales** : l'UE 23 n'est pas dans la table ANNALES.
 
