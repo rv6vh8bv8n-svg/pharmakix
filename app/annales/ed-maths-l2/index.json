@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 382,
+ "total": 399,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -332,10 +332,35 @@
    "id": "ch-2017-2018-s1",
    "titre": "2017-2018 · Session 1",
    "annee": 2017,
-   "questions": 3,
+   "questions": 10,
    "disciplines": [
-    "Spectrométrie",
-    "Management de la qualité"
+    "Infrarouge",
+    "Spectrométrie atomique",
+    "Démarche qualité",
+    "Extraction",
+    "Titrage spectrophotométrique",
+    "Potentiométrie",
+    "pH",
+    "CLHP",
+    "Van Deemter"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "ch-2017-2018-s2",
+   "titre": "2017-2018 · Session 2",
+   "annee": 2017,
+   "questions": 10,
+   "disciplines": [
+    "Démarche qualité",
+    "Infrarouge",
+    "Beer-Lambert",
+    "pH et tampons",
+    "Potentiométrie",
+    "Méthodes séparatives",
+    "Extraction",
+    "HPLC"
    ],
    "gratuit": false,
    "rubrique": "Chimie analytique"
