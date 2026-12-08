@@ -3,6 +3,50 @@
    la clé n'est rendue qu'aux abonnés par la fonction SQL cle_annales(). */
 "use strict";
 
+// Les tableaux des annales sont souvent plus larges que l'écran : plutôt que de laisser
+// l'étudiant faire défiler et ne voir que le milieu, on réduit la police jusqu'à ce que le
+// tableau tienne en entier. Le défilement ne sert plus que de dernier recours.
+const TAB_FS = 13.5, TAB_FS_MIN = 8, TAB_COURT = 16;
+function ajusterTableaux(racine) {
+  if (!racine) return;
+  racine.querySelectorAll(".ann-tab").forEach((boite) => {
+    const t = boite.querySelector("table");
+    if (!t) return;
+    t.style.removeProperty("--tab-fs");
+    t.classList.remove("souple");
+    boite.classList.remove("defile");
+    const dispo = boite.clientWidth;
+    if (!dispo) return;                       // boîte masquée : on réajustera à l'ouverture
+    if (t.scrollWidth <= dispo + 1) return;   // il tient déjà tel quel
+    // 1) on laisse les cellules de texte revenir à la ligne, en gardant d'un seul tenant
+    //    les cellules courtes : nombres, unités, intitulés brefs
+    if (!t.dataset.nw) {
+      t.querySelectorAll("th, td").forEach((c) => {
+        if ((c.textContent || "").trim().length <= TAB_COURT) c.classList.add("nw");
+      });
+      t.dataset.nw = "1";
+    }
+    t.classList.add("souple");
+    if (t.scrollWidth <= dispo + 1) return;
+    // 2) si cela ne suffit pas, on réduit la police jusqu'à ce que le tableau tienne.
+    //    Les bordures et les arrondis font que le premier calcul tombe à deux ou trois
+    //    pixels près : on repasse deux fois pour finir d'ajuster.
+    let fs = TAB_FS;
+    for (let n = 0; n < 3 && t.scrollWidth > dispo + 1 && fs > TAB_FS_MIN; n++) {
+      fs = Math.max(TAB_FS_MIN, fs * (dispo / t.scrollWidth) * 0.99);
+      t.style.setProperty("--tab-fs", fs.toFixed(2) + "px");
+    }
+    // Les grandes tables statistiques ne peuvent pas tenir sur un téléphone sans devenir
+    // illisibles : on garde le défilement, mais on le signale.
+    boite.classList.toggle("defile", t.scrollWidth > dispo + 1);
+  });
+}
+let ajustEnAttente = 0;
+function ajusterPlusTard(racine) {
+  cancelAnimationFrame(ajustEnAttente);
+  ajustEnAttente = requestAnimationFrame(() => ajusterTableaux(racine));
+}
+
 // Matières qui ont des annales corrigées : ue_id → dossier
 const ANNALES = { 900: "csp", 901: "csp-cas", 6: "infectio", 7: "cardio", 8: "biothera", 9: "toxico", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3", 24: "ed-maths-l2", 20: "cycle-vie-l2", 22: "pharmacochimie-l2", 23: "physique-formulation-l2", 28: "hemato-immuno-micro-l2" };
 // Le CSP et les cas cliniques ne sont pas rattachés à une promo : ouverts à partir de la 4e année
@@ -428,7 +472,7 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
     const rep = art.querySelector(".ann-rep"), btn = art.querySelector(".ann-voir");
     rep.hidden = !ouvert; btn.textContent = ouvert ? "Masquer la correction" : "Voir la correction";
     art.classList.toggle("ouverte", ouvert);
-    if (ouvert) marquerVue(art.dataset.k);
+    if (ouvert) { marquerVue(art.dataset.k); ajusterPlusTard(rep); }
   };
   zone.querySelectorAll(".ann-q").forEach((art) => art.querySelector(".ann-voir").addEventListener("click", () => { ouvrir(art, art.querySelector(".ann-rep").hidden); majCompte(); }));
   zone.querySelectorAll(".ann-q").forEach((art) => {
@@ -452,6 +496,14 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
   });
   const ann = zone.querySelector(".ann");
   ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => ann.addEventListener(ev, (e) => e.preventDefault()));
+  ajusterPlusTard(ann);
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => ajusterPlusTard(ann));
+    ro.observe(ann);
+    addEventListener("hashchange", () => ro.disconnect(), { once: true });
+  } else {
+    addEventListener("resize", () => ajusterPlusTard(ann));
+  }
   majCompte();
   suivreAnnales("annales_session", {
     cle: `${u.id}-${sid}`, ue: u.id, matiere: u.nom, session: sid, titre: S.titre,

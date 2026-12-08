@@ -2,11 +2,44 @@
  "titre": "Annales",
  "ue": 23,
  "document": false,
- "total": 106,
+ "total": 116,
  "rubriques": [
-  "Sujets complets"
+  "Sujets complets",
+  ""
  ],
  "sessions": [
+  {
+   "id": "pf-2023-2024-s2",
+   "titre": "Juin 2024 · Session 2",
+   "annee": 2024,
+   "questions": 6,
+   "disciplines": [
+    "Conditionnement",
+    "HLB et émulsions",
+    "Viscosimétrie",
+    "Microscopie",
+    "Tension superficielle",
+    "Voies d'administration",
+    "Rhéologie"
+   ],
+   "gratuit": false,
+   "rubrique": ""
+  },
+  {
+   "id": "pf-dfgsp2-s2",
+   "titre": "DFG SP2 · Session 2 (année non imprimée)",
+   "annee": 2020,
+   "questions": 4,
+   "disciplines": [
+    "Contrôles pharmacotechniques",
+    "Excipients",
+    "Vaccins et adjuvants",
+    "Émulsions",
+    "Viscosimétrie"
+   ],
+   "gratuit": false,
+   "rubrique": ""
+  },
   {
    "id": "pf-2024-2025-s1",
    "titre": "2024-2025 · Session 1",

@@ -713,8 +713,19 @@ body.doc-ouvert { overflow: hidden; }
 
 /* Tableaux des corrections d'ED (contingence, effectifs théoriques) */
 .ann-tab { overflow-x: auto; margin: 8px 0 12px; -webkit-overflow-scrolling: touch; }
-.ann-tab table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
-.ann-tab th, .ann-tab td { border: 1px solid var(--trait); padding: 6px 10px; text-align: center; white-space: nowrap; }
+.ann-tab table { border-collapse: collapse; font-size: var(--tab-fs, 13.5px); min-width: 100%; }
+/* marges en em : elles se reduisent avec la police quand le tableau est mis a l'echelle */
+.ann-tab th, .ann-tab td { border: 1px solid var(--trait); padding: .45em .72em; text-align: center; white-space: nowrap; }
+/* Quand un tableau deborde, ajusterTableaux() lui pose cette classe : les cellules de texte
+   reviennent a la ligne, les cellules courtes (marquees .nw) restent d'un seul tenant. */
+.ann-tab table.souple th, .ann-tab table.souple td { white-space: normal; overflow-wrap: break-word; min-width: 4.5em; }
+/* une cellule devenue multiligne se lit mieux alignee a gauche qu'au centre */
+.ann-tab table.souple td:not(.nw) { text-align: left; }
+/* Tableau trop large meme reduit (grandes tables statistiques) : on signale le defilement */
+.ann-tab.defile { position: relative; }
+.ann-tab.defile::after { content: ""; position: absolute; top: 0; right: 0; width: 26px; height: 100%;
+  pointer-events: none; background: linear-gradient(to right, transparent, var(--carte)); }
+.ann-tab table.souple th.nw, .ann-tab table.souple td.nw { white-space: nowrap; min-width: 0; }
 .ann-tab th { background: color-mix(in srgb, var(--c, #1C8FA6) 12%, var(--carte)); font-weight: 650; }
 .ann-tab td:first-child, .ann-tab th:first-child { text-align: left; font-weight: 600; }
 .ann sub { font-size: .72em; }
