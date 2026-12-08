@@ -3,7 +3,7 @@
 "use strict";
 
 const lienParrainage = (code) => `https://pharmakix.fr/?p=${code}`;
-const MESSAGE_PARRAINAGE = "Je révise la pharma sur PharmaKix : QCM de fac corrigés, fiches, examens blancs. Avec mon lien, tu as 3 jours offerts puis 5 € de réduction sur Premium :";
+const MESSAGE_PARRAINAGE = "Je révise la pharma sur PharmaKix : QCM de fac corrigés, fiches, annales corrigées. Avec mon lien, tu as 3 jours offerts puis 5 € de réduction sur Premium :";
 
 // À la première connexion d'un compte créé avec un lien de parrainage
 async function appliquerParrainage() {

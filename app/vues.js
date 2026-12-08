@@ -74,7 +74,7 @@ function paywall(nom = "Cette fonction") {
   fond.className = "fenetre-fond";
   fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">Premium</div>
     <h3>${esc(nom)} : réservé à Premium</h3>${essaiTermine() ? '<p><b>Ton essai gratuit est terminé.</b> Ta progression est conservée.</p>' : ""}
-    <p>Tous les cours et QCM de fac, les fiches, les leçons, les cas pratiques, les examens blancs et tous les modes de jeu.</p>
+    <p>Tous les cours et QCM de fac, les fiches, les leçons, les cas pratiques, les annales corrigées et tous les modes de jeu.</p>
     <p class="pw-prix">Dès <b>24,99 €</b> le semestre, en paiement unique.</p>
     <button class="bouton" id="pw-offre">Voir les offres</button>
     <button class="lien-discret" id="pw-ok">Plus tard</button></div>`;
@@ -105,7 +105,7 @@ function fenetreFinEssai() {
   fond.innerHTML = `<div class="fenetre premium-fenetre"><div class="premium-badge">${j <= 1 ? "Dernier jour" : "J-2"}</div>
     <h3>${titreFinEssai(j)}</h3>
     ${faites ? `<p>Tu as déjà travaillé <b>${faites} question${faites > 1 ? "s" : ""}</b> pendant ton essai. Ta progression est gardée, quoi que tu choisisses.</p>` : "<p>Ta progression est gardée, quoi que tu choisisses.</p>"}
-    <p>À la fin de l'essai, seul le premier cours de chaque matière reste ouvert. Avec Premium, tu gardes tous les cours, les fiches, les annales corrigées et les examens blancs.</p>
+    <p>À la fin de l'essai, seul le premier cours de chaque matière reste ouvert. Avec Premium, tu gardes tous les cours, les fiches et les annales corrigées.</p>
     <p class="pw-prix"><b>24,99 €</b> le semestre ou <b>39,99 €</b> l'année, en paiement unique, sans abonnement.</p>
     <button class="bouton" id="fe-offre">Voir les offres</button>
     <button class="lien-discret" id="fe-ok">Plus tard</button></div>`;
@@ -161,7 +161,7 @@ function coquille(onglet) {
       ${!etat.finAcces ? `<a class="encart-premium" href="#/premium">
         <span class="encart-sur">${joursEssai() ? `Essai gratuit · ${joursEssai()} j restant${joursEssai() > 1 ? "s" : ""}` : "Version gratuite"}</span>
         <b>Devenir Premium</b>
-        <small>Tous les cours, les fiches et les examens blancs. Dès 24,99 € le semestre.</small>
+        <small>Tous les cours, les fiches et les annales corrigées. Dès 24,99 € le semestre.</small>
         <span class="encart-bouton">Voir les offres <span aria-hidden="true">→</span></span></a>` : ""}
       <div class="bas"><a class="mini-profil" href="#/profil"><span class="avatar">${esc(initiale)}</span>
         <span><b>${esc(etat.profil.prenom || "Mon profil")}</b><small>${joursEssai() ? `Essai gratuit · ${joursEssai()} j` : etat.premium ? "Premium ✦" : "Version gratuite"}</small></span></a></div></aside>
@@ -273,7 +273,7 @@ function vueCours(zone, route, params) {
   if (route[0] === "agenda") return vueAgenda(zone, route.slice(1), params);
   if (route[0] && (route[1] === "annales" || route[1] === "ed")) return vueAnnales(zone, Number(route[0]), route.slice(2), route[1]);
   if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
-  if (route[0]) return vueMatiere(zone, Number(route[0]), route[1] === "classement");
+  if (route[0]) return vueMatiere(zone, Number(route[0]));
   const annees = [...new Set(etat.ues.filter((u) => etat.resumes.some((r) => r.ue_id === u.id)).map((u) => u.annee))].sort();
   const choix = etat.annee;
   const sems = [1, 2].map((s) => ({ s, ues: uesDeLAnnee(choix, s) })).filter((x) => x.ues.length);
@@ -396,14 +396,13 @@ function fenetreReglagesAncrage(apres) {
 /* ---------------------------------------------------------------- Quiz */
 function vueQuiz(zone, route) {
   const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, dictee: vueDictee, competences: vueCompetences, duels: vueDuels, amis: vueAmis, groupes: vueGroupes,
-    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen, ligue: vueLigue, "ligues-admin": (z) => vueLiguesAdmin(z), tp: vueTP };
+    officine: (z, r) => vueModeOfficine(z, r[0]), ligue: vueLigue, "ligues-admin": (z) => vueLiguesAdmin(z), tp: vueTP };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   zone.innerHTML = `${entete("Quiz", "S'entraîner", "Des séries rapides pour ancrer tes connaissances.")}
     ${titreSection("Cours de fac", "🎓")}
     <div class="tuiles">
       ${tuile({ id: "q-annee", titre: "Série de mon année", detail: `20 questions · ${etat.annee ? etat.annee + "e année" : "toutes les années"}`, icone: "🎯", couleur: "#0D7340" })}
       ${tuile({ id: "q-defi", titre: "Défi du jour", detail: "5 questions, les mêmes pour tous", icone: "⚡", couleur: "#FF9500" })}
-      ${tuile({ href: "#/quiz/examen", titre: "Examen blanc", detail: "Chronométré, correction à la fin", icone: "📝", couleur: "#5856D6" })}
       ${tuile({ id: "q-faibles", titre: "Mes points faibles", detail: "Les cours où tu rates le plus", icone: "📉", couleur: "#FF3B30" })}
     </div>
     ${titreSection("Comptoir", "🧑‍⚕️", "#30B0C7")}

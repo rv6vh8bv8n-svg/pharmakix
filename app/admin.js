@@ -208,7 +208,6 @@ async function vueAdmin(zone, route, params) {
           ${Object.entries(s.ca_par_formule || {}).map(([f, v]) => `<span><b>${adN(v.n)} × ${f === "annee" ? "Année" : "Semestre"}</b> ${adEuros(v.montant)}</span>`).join("") || "<span>Aucune vente pour l'instant.</span>"}
           <span><b>${adN(s.rembourses)}</b> remboursement${s.rembourses > 1 ? "s" : ""}</span>
           <span><b>${adPct(s.acheteurs_web, s.essais_termines + s.acheteurs_web)} %</b> des essais terminés convertis en achat</span>
-          <span><b>${adN(s.examens)}</b> examens blancs terminés sur la période</span>
           <span><b>${adN(s.signalements_ouverts)}</b> signalement${s.signalements_ouverts > 1 ? "s" : ""} d'erreur à traiter</span>
         </div></section>
     </div>

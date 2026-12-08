@@ -37,7 +37,7 @@ const AVANTAGES = [
   ["toque", "Tous les QCM de fac", "Chaque cours, de la 2e à la 6e année, en QCM et QRM corrigés."],
   ["document", "Les fiches de cours", "La synthèse de chaque cours en PDF, prête à imprimer."],
   ["boucle", "La révision espacée", "Tes erreurs et les questions à revoir reviennent au bon moment."],
-  ["chrono", "Les examens blancs", "Chronométrés, notés sur 20, sans limite."],
+  ["document", "Les annales corrigées", "Les sujets d'examen de ta fac, corrigés question par question."],
   ["gelule", "L'officine", "Interactions, doses, antidotes, phyto, vaccins, cas de comptoir."],
   ["epees", "Duels et classements", "Contre tes amis, ton groupe de TD et ta promo."]
 ];
@@ -157,7 +157,7 @@ async function vueMerci(zone, params) {
     <div class="merci-anneau ok">${ic("valide")}</div>
     <h1>Bienvenue dans Premium${etat.profil.prenom ? ", " + esc(etat.profil.prenom) : ""} !</h1>
     <p>Ton accès complet est actif jusqu'au <b>${dernierJour(fin)}</b>. Un reçu t'a été envoyé par e-mail.</p>
-    <div class="merci-actions"><a class="bouton" href="#/cours">Voir tous mes cours</a><a class="bouton secondaire" href="#/quiz/examen">Faire un examen blanc</a></div></div>`;
+    <div class="merci-actions"><a class="bouton" href="#/cours">Voir tous mes cours</a><a class="bouton secondaire" href="#/quiz">S'entraîner</a></div></div>`;
 
 }
 function echecMerci(zone, message) {

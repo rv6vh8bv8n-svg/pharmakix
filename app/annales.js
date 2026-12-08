@@ -558,11 +558,10 @@ async function vueMatiereCSP(zone, u) {
     }).join("")}</div>`;
 }
 
-function vueMatiere(zone, ueId, classement) {
+function vueMatiere(zone, ueId) {
   const u = ueParId(ueId);
   if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
   if (ueId === UE_CSP_COURS) return vueMatiereCSP(zone, u);
-  if (classement) return vueClassement(zone, u);
   const t = teinte(u);
   const tous = etat.resumes.filter((r) => r.ue_id === ueId).sort((a, b) => a.partie_ordre - b.partie_ordre || a.cours_ordre - b.cours_ordre);
   const horsCours = new Set(COURS_ANNALES[ueId] || []);

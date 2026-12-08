@@ -602,7 +602,6 @@ select { appearance: none; -webkit-appearance: none; background-image: url("data
 .anneau.petit { width: 58px; height: 58px; }
 .anneau.petit > div { width: 46px; height: 46px; }
 .anneau.petit b { font-size: 16px; }
-.lanceur-examen { display: grid; gap: 18px; }
 .fin-entete { margin-left: auto; display: flex; gap: 10px; align-items: center; }
 .minuteur { font-weight: 850; font-variant-numeric: tabular-nums; background: var(--carte); border: 1px solid var(--trait); border-radius: 99px; padding: 5px 12px; }
 .minuteur.urgent { color: white; background: var(--rouge); border-color: var(--rouge); }
@@ -646,8 +645,6 @@ button.carte.objectif { display: flex; }
 /* Pseudo et statut de classement */
 .aide-pseudo { display: block; margin-top: 6px; font-size: 12.5px; color: var(--doux); }
 .aide-pseudo.ok { color: #1E8E4E; } .aide-pseudo.ko { color: #D70015; }
-a.carte.statut-classement, .carte.statut-classement { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; text-decoration: none; color: inherit; }
-.statut-classement > .txt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .bouton.petit { width: auto; padding: 8px 14px; font-size: 14px; }
 a.bouton.petit { text-decoration: none; }
 

@@ -621,7 +621,6 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
       ${fiche ? outil(true, `href="fiches/fiche-${k}.pdf" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF")
         : `<div id="fiche-stockage">${outil(false, "", "📄", "Fiche du cours", "L'essentiel du cours, en PDF")}</div>`}
       ${outil(nbFlash > 0, 'id="flash" type="button"', "🃏", "Flashcards", nbFlash ? `${nbFlash} notions clés à mémoriser` : "Les notions clés à mémoriser")}
-      ${outil(true, `href="#/cours/${ueId}/classement"`, "🏆", "Classement", "Les meilleurs de la matière")}
     </div>`;
 
   const majBouton = () => {
@@ -672,36 +671,6 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
     if (r.premium && !etat.premium) return paywall("Les flashcards de ce cours");
     ouvrirFlashcards(r, t);
   });
-}
-
-async function vueClassement(zone, u) {
-  zone.innerHTML = `<a class="retour" href="#/cours/${u.id}">‹ ${esc(u.nom)}</a>
-    <div class="entete-page"><div class="sur">Classement</div><h1>${esc(u.nom)}</h1>
-      <p>Classement par moyenne de réussite (dernière réponse à chaque question). Il faut au moins 50 questions dans la matière, et chacun démarre avec 20 questions à la moyenne générale pour que quelques coups de chance ne suffisent pas.</p></div>
-    <div id="statut"></div>
-    <div class="carte sans-pad" id="tab"><div class="vide">Chargement…</div></div>`;
-  await envoyerSuivi();
-  const [{ data, error }, { data: st }] = await Promise.all([
-    sb.rpc("classement_matiere", { p_ue: u.id }),
-    sb.rpc("mon_statut_classement", { p_ue: u.id })
-  ]);
-  const statut = Array.isArray(st) ? st[0] : st;
-  const sansPseudo = !etat.profil.pseudo;
-  let bandeau = "";
-  if (statut && !statut.classe) {
-    const fait = statut.nb_questions || 0, seuil = statut.seuil || 50;
-    bandeau = `<div class="carte statut-classement"><div class="anneau petit" style="--p:${Math.min(100, Math.round((fait / seuil) * 100))};--c:${teinte(u)}"><div><b>${fait}</b></div></div>
-      <span class="txt"><b>Encore ${statut.manquantes} question${statut.manquantes > 1 ? "s" : ""} pour être classé(e)</b><small class="gris">${fait}/${seuil} questions travaillées dans cette matière.</small></span>
-      <a class="bouton petit" href="#/cours/${u.id}">S'entraîner</a></div>`;
-  }
-  if (sansPseudo) bandeau += `<a class="carte statut-classement" href="#/profil/modifier"><span style="font-size:24px">🕶️</span>
-      <span class="txt"><b>Tu apparais comme « Étudiant anonyme »</b><small class="gris">Choisis un pseudo pour que tes amis te reconnaissent dans le classement.</small></span><span class="fin">›</span></a>`;
-  $("#statut").innerHTML = bandeau;
-  if (error || !data?.length) { $("#tab").innerHTML = '<div class="vide">Personne n\'est encore classé. Atteins 50 questions pour ouvrir le bal !</div>'; return; }
-  $("#tab").innerHTML = `<table class="classement">${data.map((l) => `<tr class="${l.moi ? "moi" : ""}"><td class="rang">${l.rang <= 3 ? ["🥇", "🥈", "🥉"][l.rang - 1] : l.rang}</td>
-    <td>${esc(l.nom)}${l.moi ? " (toi)" : ""}<div class="petit-gris" style="margin:2px 0 0">${l.nb_questions} question${l.nb_questions > 1 ? "s" : ""}${l.moyenne_brute != null ? ` · ${Math.round(l.moyenne_brute)} % brut` : ""}</div></td>
-    <td style="text-align:right;font-weight:800;white-space:nowrap">${l.score} %</td></tr>`).join("")}</table>
-    <p style="padding:10px 14px;color:var(--doux);font-size:13px;margin:0">${data[0].participants} étudiant${data[0].participants > 1 ? "s" : ""} classé${data[0].participants > 1 ? "s" : ""}${data[0].moyenne != null ? ` · moyenne ${Math.round(data[0].moyenne)} %` : ""}</p>`;
 }
 
 /* ---------------------------------------------------------------- Révision */
