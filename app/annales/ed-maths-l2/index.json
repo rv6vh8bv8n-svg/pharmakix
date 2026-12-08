@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 358,
+ "total": 372,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -587,13 +587,15 @@
   },
   {
    "id": "pc-avril-2019",
-   "titre": "Avril 2019",
+   "titre": "Avril 2019 · épreuve complète (/30)",
    "annee": 2019,
-   "questions": 5,
+   "questions": 11,
    "disciplines": [
     "Interactions moléculaires",
     "Thermodynamique",
-    "Distillation"
+    "Distillation",
+    "Ligand-récepteur",
+    "Imagerie cellulaire"
    ],
    "gratuit": false,
    "rubrique": "Sciences physicochimiques"
@@ -608,6 +610,18 @@
     "Scatchard",
     "Force ionique",
     "Interactions moléculaires"
+   ],
+   "gratuit": false,
+   "rubrique": "Sciences physicochimiques"
+  },
+  {
+   "id": "bio-ue2205-sd",
+   "titre": "Biophysique · année non imprimée",
+   "annee": 2018,
+   "questions": 8,
+   "disciplines": [
+    "Polarimétrie",
+    "Ultracentrifugation analytique"
    ],
    "gratuit": false,
    "rubrique": "Sciences physicochimiques"
