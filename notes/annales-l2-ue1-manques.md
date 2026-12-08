@@ -185,6 +185,11 @@ Doublons dans ce lot : p.74 et p.75, déjà reçues.
 |---|---|---|
 | 85 | Juin 2024 (2023-2024 s2) | page 2 |
 | 90 | DFG SP2 2<sup>e</sup> session, **année non imprimée** | page 2 |
+
+*Date de la page 90* : Sacha ne l'a pas (confirmé le 08/12/2026). La session
+restera publiée sans année, sous un titre qui le dit, plutôt qu'avec une date
+inventée. À dater par recoupement si une autre source apparaît.
+
 | 99 | orphelin « page 2 » : nutrition parentérale homme 40 ans, adjuvants de vaccins | page 1 |
 
 ### Correspondance page ↔ photo (dossier `pages/ue23-phys-formulation/`)
@@ -332,7 +337,9 @@ Les pages étaient interverties, comme pour l'UE 23.
 
 ## Pages manquantes
 - **141, 142** — entre la fin de l'UE4 (140) et le début de l'UE5 (143)
-- La partie « Pharmacie Clinique » du sujet de la page 150, si elle existe
+- ~~La partie « Pharmacie Clinique » du sujet de la page 150~~ : **il n'y en a
+  pas**. Sacha a confirmé le 08/12/2026 que ce sujet ne compte que
+  10 questions. Il est donc complet tel qu'il est en ligne. Question close.
 
 ## Figures et schémas à reconstruire
 - **p. 152** — courbe FRET (rapport d'émission Y/C en fonction du temps après
@@ -459,10 +466,11 @@ l'histogramme FRET et le schéma de synthèse convergente d'avril 2018.
 seule (12 questions), et la page 147 est la **suite de la page 148** et non de
 la 145 — le filigrane du verso le prouve.
 
-**Point à trancher avec Sacha** : la page 150 ne porte ni date ni numéro de
-session, et seule sa partie « Cycle de vie du médicament » figure au classeur.
-Elle est publiée sous le titre « Session non datée », sans date inventée. La
-partie « Pharmacie Clinique » correspondante est à retrouver.
+**Tranché le 08/12/2026** : la page 150 ne porte ni date ni numéro de session,
+et ce sujet ne compte que **10 questions** — il n'a pas de partie « Pharmacie
+Clinique », contrairement à celui de la page 149. Il est donc **complet** tel
+qu'il est en ligne, sous le titre « Session non datée », sans date inventée.
+Il reste sans date, faute de source.
 
 
 # UE 22 — Pharmacochimie : terminée (12 sessions, 156 questions)
