@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 227,
+ "total": 262,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -12,32 +12,6 @@
   "Chimie analytique"
  ],
  "sessions": [
-  {
-   "id": "up2101-2024-2025-s2",
-   "titre": "2024-2025 · Session 2",
-   "annee": 2024,
-   "questions": 11,
-   "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "Statistiques"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
-   "id": "up2101-2017-2018-s2",
-   "titre": "2017-2018 · Session 2 (juin 2018)",
-   "annee": 2017,
-   "questions": 2,
-   "disciplines": [
-    "Régression et corrélation",
-    "Tests de conformité",
-    "Estimation"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
   {
    "id": "up2101-2018-2019-s2",
    "titre": "2018-2019 · Session 2 (juin 2019)",
@@ -52,158 +26,17 @@
    "rubrique": "Analyse de données et statistiques"
   },
   {
-   "id": "ed-1",
-   "titre": "ED 1 · Estimation, Fisher et Student",
-   "annee": 2026,
-   "questions": 15,
-   "disciplines": [
-    "Méthode",
-    "Estimation",
-    "Comparaison de deux échantillons",
-    "Conformité"
-   ],
-   "gratuit": true,
-   "rubrique": "ED MATHS"
-  },
-  {
-   "id": "ed-2",
-   "titre": "ED 2 · Régression linéaire et test apparié",
-   "annee": 2026,
-   "questions": 6,
-   "disciplines": [
-    "Régression linéaire",
-    "Échantillons appariés"
-   ],
-   "gratuit": false,
-   "rubrique": "ED MATHS"
-  },
-  {
-   "id": "ed-3",
-   "titre": "ED 3 · Moyennes appariées et analyse de variance",
-   "annee": 2026,
-   "questions": 4,
-   "disciplines": [
-    "Échantillons appariés",
-    "Analyse de variance"
-   ],
-   "gratuit": false,
-   "rubrique": "ED MATHS"
-  },
-  {
-   "id": "ed-khi2",
-   "titre": "ED 4 · Test du khi-deux",
-   "annee": 2026,
-   "questions": 14,
-   "disciplines": [
-    "Méthode",
-    "Conformité",
-    "Homogénéité",
-    "Ajustement à une loi"
-   ],
-   "gratuit": false,
-   "rubrique": "ED MATHS"
-  },
-  {
-   "id": "ed-5",
-   "titre": "ED 5 · Corrélation, régression et dosage",
-   "annee": 2026,
-   "questions": 5,
-   "disciplines": [
-    "Corrélation et régression",
-    "Régression linéaire"
-   ],
-   "gratuit": false,
-   "rubrique": "ED MATHS"
-  },
-  {
-   "id": "ed-6",
-   "titre": "ED 6 · Analyse de variance, proportion et essai de deux médicaments",
-   "annee": 2026,
-   "questions": 6,
-   "disciplines": [
-    "Analyse de variance",
-    "Échantillons appariés",
-    "Conformité d'une proportion",
-    "Tests multiples"
-   ],
-   "gratuit": false,
-   "rubrique": "ED MATHS"
-  },
-  {
-   "id": "edt-1",
-   "titre": "Entraînement 1 · Estimation et comparaison de deux moyennes",
-   "annee": 2026,
-   "questions": 5,
-   "disciplines": [
-    "Méthode",
-    "Estimation",
-    "Comparaison de deux moyennes"
-   ],
-   "gratuit": true,
-   "rubrique": "ED types"
-  },
-  {
-   "id": "edt-2",
-   "titre": "Entraînement 2 · Échantillons appariés et tests de conformité",
-   "annee": 2026,
-   "questions": 3,
-   "disciplines": [
-    "Échantillons appariés",
-    "Conformité d'une moyenne",
-    "Conformité d'une proportion"
-   ],
-   "gratuit": false,
-   "rubrique": "ED types"
-  },
-  {
-   "id": "edt-3",
-   "titre": "Entraînement 3 · Proportions et test du khi-deux",
-   "annee": 2026,
-   "questions": 3,
-   "disciplines": [
-    "Comparaison de deux proportions",
-    "Homogénéité",
-    "Conformité"
-   ],
-   "gratuit": false,
-   "rubrique": "ED types"
-  },
-  {
-   "id": "edt-4",
-   "titre": "Entraînement 4 · Analyse de variance",
-   "annee": 2026,
+   "id": "up2101-2017-2018-s2",
+   "titre": "2017-2018 · Session 2 (juin 2018)",
+   "annee": 2017,
    "questions": 2,
    "disciplines": [
-    "Analyse de variance"
+    "Régression et corrélation",
+    "Tests de conformité",
+    "Estimation"
    ],
    "gratuit": false,
-   "rubrique": "ED types"
-  },
-  {
-   "id": "edt-5",
-   "titre": "Entraînement 5 · Corrélation et régression linéaire",
-   "annee": 2026,
-   "questions": 7,
-   "disciplines": [
-    "Régression linéaire",
-    "Corrélation"
-   ],
-   "gratuit": false,
-   "rubrique": "ED types"
-  },
-  {
-   "id": "edt-6",
-   "titre": "Entraînement 6 · Sujet type d'examen",
-   "annee": 2026,
-   "questions": 6,
-   "disciplines": [
-    "Khi-deux",
-    "Échantillons appariés",
-    "Conformité d'une proportion",
-    "Régression linéaire"
-   ],
-   "gratuit": false,
-   "rubrique": "ED types"
+   "rubrique": "Analyse de données et statistiques"
   },
   {
    "id": "bio-avril-2018",
@@ -258,8 +91,8 @@
    "rubrique": "Biophysique"
   },
   {
-   "id": "bio-juin-2015",
-   "titre": "Juin 2015",
+   "id": "bio-avril-2015",
+   "titre": "Avril 2015",
    "annee": 2015,
    "questions": 6,
    "disciplines": [
@@ -270,8 +103,8 @@
    "rubrique": "Biophysique"
   },
   {
-   "id": "bio-avril-2015",
-   "titre": "Avril 2015",
+   "id": "bio-juin-2015",
+   "titre": "Juin 2015",
    "annee": 2015,
    "questions": 6,
    "disciplines": [
@@ -305,18 +138,6 @@
    "rubrique": "Biophysique"
   },
   {
-   "id": "bio-juin-2012",
-   "titre": "Juin 2012",
-   "annee": 2012,
-   "questions": 4,
-   "disciplines": [
-    "Polarimétrie",
-    "Ultracentrifugation"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
    "id": "bio-avril-2012",
    "titre": "Avril 2012",
    "annee": 2012,
@@ -324,6 +145,18 @@
    "disciplines": [
     "Interactions moléculaires",
     "Fluorescence"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "bio-juin-2012",
+   "titre": "Juin 2012",
+   "annee": 2012,
+   "questions": 4,
+   "disciplines": [
+    "Polarimétrie",
+    "Ultracentrifugation"
    ],
    "gratuit": false,
    "rubrique": "Biophysique"
@@ -495,6 +328,213 @@
    ],
    "gratuit": false,
    "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "ed-1",
+   "titre": "ED 1 · Estimation, Fisher et Student",
+   "annee": 2026,
+   "questions": 15,
+   "disciplines": [
+    "Méthode",
+    "Estimation",
+    "Comparaison de deux échantillons",
+    "Conformité"
+   ],
+   "gratuit": true,
+   "rubrique": "ED MATHS"
+  },
+  {
+   "id": "ed-2",
+   "titre": "ED 2 · Régression linéaire et test apparié",
+   "annee": 2026,
+   "questions": 6,
+   "disciplines": [
+    "Régression linéaire",
+    "Échantillons appariés"
+   ],
+   "gratuit": false,
+   "rubrique": "ED MATHS"
+  },
+  {
+   "id": "ed-3",
+   "titre": "ED 3 · Moyennes appariées et analyse de variance",
+   "annee": 2026,
+   "questions": 4,
+   "disciplines": [
+    "Échantillons appariés",
+    "Analyse de variance"
+   ],
+   "gratuit": false,
+   "rubrique": "ED MATHS"
+  },
+  {
+   "id": "ed-5",
+   "titre": "ED 5 · Corrélation, régression et dosage",
+   "annee": 2026,
+   "questions": 5,
+   "disciplines": [
+    "Corrélation et régression",
+    "Régression linéaire"
+   ],
+   "gratuit": false,
+   "rubrique": "ED MATHS"
+  },
+  {
+   "id": "ed-6",
+   "titre": "ED 6 · Analyse de variance, proportion et essai de deux médicaments",
+   "annee": 2026,
+   "questions": 6,
+   "disciplines": [
+    "Analyse de variance",
+    "Échantillons appariés",
+    "Conformité d'une proportion",
+    "Tests multiples"
+   ],
+   "gratuit": false,
+   "rubrique": "ED MATHS"
+  },
+  {
+   "id": "ed-khi2",
+   "titre": "ED 4 · Test du khi-deux",
+   "annee": 2026,
+   "questions": 14,
+   "disciplines": [
+    "Méthode",
+    "Conformité",
+    "Homogénéité",
+    "Ajustement à une loi"
+   ],
+   "gratuit": false,
+   "rubrique": "ED MATHS"
+  },
+  {
+   "id": "edt-1",
+   "titre": "Entraînement 1 · Estimation et comparaison de deux moyennes",
+   "annee": 2026,
+   "questions": 5,
+   "disciplines": [
+    "Méthode",
+    "Estimation",
+    "Comparaison de deux moyennes"
+   ],
+   "gratuit": true,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-2",
+   "titre": "Entraînement 2 · Échantillons appariés et tests de conformité",
+   "annee": 2026,
+   "questions": 3,
+   "disciplines": [
+    "Échantillons appariés",
+    "Conformité d'une moyenne",
+    "Conformité d'une proportion"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-3",
+   "titre": "Entraînement 3 · Proportions et test du khi-deux",
+   "annee": 2026,
+   "questions": 3,
+   "disciplines": [
+    "Comparaison de deux proportions",
+    "Homogénéité",
+    "Conformité"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-4",
+   "titre": "Entraînement 4 · Analyse de variance",
+   "annee": 2026,
+   "questions": 2,
+   "disciplines": [
+    "Analyse de variance"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-5",
+   "titre": "Entraînement 5 · Corrélation et régression linéaire",
+   "annee": 2026,
+   "questions": 7,
+   "disciplines": [
+    "Régression linéaire",
+    "Corrélation"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-6",
+   "titre": "Entraînement 6 · Sujet type d'examen",
+   "annee": 2026,
+   "questions": 6,
+   "disciplines": [
+    "Khi-deux",
+    "Échantillons appariés",
+    "Conformité d'une proportion",
+    "Régression linéaire"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "up2101-2024-2025-s1",
+   "titre": "2024-2025 · Session 1",
+   "annee": 2024,
+   "questions": 14,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2024-2025-s2",
+   "titre": "2024-2025 · Session 2",
+   "annee": 2024,
+   "questions": 11,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2023-2024-s1",
+   "titre": "2023-2024 · Session 1 (décembre 2023)",
+   "annee": 2023,
+   "questions": 10,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2023-2024-s2",
+   "titre": "2023-2024 · Session 2 (juin 2024)",
+   "annee": 2023,
+   "questions": 11,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Spectrophotométrie",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
   }
  ]
 }
