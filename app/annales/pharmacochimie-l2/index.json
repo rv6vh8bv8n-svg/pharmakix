@@ -2,7 +2,7 @@
  "titre": "Annales",
  "ue": 22,
  "document": false,
- "total": 28,
+ "total": 73,
  "rubriques": [
   "Sujets complets"
  ],
@@ -31,6 +31,48 @@
     "Spectrométrie de masse",
     "Couplage de Suzuki",
     "Inhibiteurs de kinases"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2102-2022-2023-s1",
+   "titre": "2022-2023 · Session 1",
+   "annee": 2022,
+   "questions": 17,
+   "disciplines": [
+    "Isoquinoléine",
+    "Atropoisomérie",
+    "Amphotéricine B",
+    "Polymérisation anionique"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2103-2021-2022-s1",
+   "titre": "2021-2022 · Session 1",
+   "annee": 2021,
+   "questions": 14,
+   "disciplines": [
+    "Saponosides",
+    "Hétérocycles accolés",
+    "Co-solvants",
+    "Fluoroquinolones"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2103-2020-2021-s2",
+   "titre": "2020-2021 · Session 2",
+   "annee": 2020,
+   "questions": 14,
+   "disciplines": [
+    "Rutine",
+    "Massifs isotopiques",
+    "Sulfonation du naphtalène",
+    "Tiagabine"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
