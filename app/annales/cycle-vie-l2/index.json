@@ -2,9 +2,80 @@
  "titre": "Annales",
  "ue": 20,
  "document": false,
- "total": 0,
+ "total": 57,
  "rubriques": [
   "Sujets complets"
  ],
- "sessions": []
+ "sessions": [
+  {
+   "id": "up2106-2024-2025-s1",
+   "titre": "2024-2025 · Session 1",
+   "annee": 2024,
+   "questions": 8,
+   "disciplines": [
+    "Chimie combinatoire",
+    "Criblage virtuel",
+    "Toxicité de la reproduction",
+    "Ordonnance bizone"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2106-2023-2024-s1",
+   "titre": "2023-2024 · Session 1",
+   "annee": 2023,
+   "questions": 12,
+   "disciplines": [
+    "Criblage haut débit",
+    "First in human",
+    "Coefficient de sécurité",
+    "Prescription restreinte"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2106-2023-2024-s2",
+   "titre": "2023-2024 · Session 2",
+   "annee": 2023,
+   "questions": 10,
+   "disciplines": [
+    "Bio-isostérie",
+    "Allométrie",
+    "Génotoxicité",
+    "Listes de substances vénéneuses"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2106-2022-2023-s1",
+   "titre": "2022-2023 · Session 1",
+   "annee": 2022,
+   "questions": 14,
+   "disciplines": [
+    "Activités réglementaires",
+    "Criblage phénotypique",
+    "Modèles PBPK",
+    "Stupéfiants"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2106-2022-2023-s2",
+   "titre": "2022-2023 · Session 2",
+   "annee": 2022,
+   "questions": 13,
+   "disciplines": [
+    "Dossier CTD",
+    "Chimiothèque ciblée",
+    "Hiérarchie des normes",
+    "Substitution générique"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  }
+ ]
 }
