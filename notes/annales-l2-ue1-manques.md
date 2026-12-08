@@ -517,3 +517,35 @@ inhibiteurs d'USP7, les deux inhibiteurs de DYRK2, l'hédérasaponine C,
 l'amphotéricine B, le bosentan, la fluvastatine, l'atovaquone) ont été
 transcrites atome par atome depuis les photos agrandies, redessinées, puis
 recomparées au sujet avant publication.
+
+# UE 23 — c'est de la PHARMACOTECHNIE, pas « physique et formulation »
+
+Les 21 photos classées sous « ue23-phys-formulation » sont en réalité des
+épreuves de **pharmacotechnie**, intitulées selon les années « EXAMEN
+PHARMACOTECHNIE », « DFGSP2 — UE21-04 PHARMACOTECHNIE » ou « EXAMEN
+PHARMACOTECHNIE UE5 L2 PHARMACIE ». Elles occupent les pages **91 à 111**
+du classeur.
+
+Le contenu est entièrement galénique : formes pharmaceutiques, émulsions et
+HLB, suspensions et défloculation, gélules, comprimés et contrôles
+pharmacotechniques, rhéologie, BPF et 5M, nutrition parentérale, vaccins,
+collyres. **Aucune structure chimique** — ces sujets se rédigent sans RDKit.
+
+Appariement établi à ce stade :
+
+| Page | Épreuve | Questions |
+|---|---|---|
+| 92 | page 2 d'une épreuve à identifier | Q8-13 (rhéologie, 5M, comprimé d'ibuprofène) |
+| 93 | DFGSP2 — UE21-04, **juin 2019** | Q1-7, épreuve complète sur une page |
+| 94 | **Décembre 2019**, page 1 (« 2 pages, 12 questions ») | Q1-10 |
+| 96 | UE5 — **décembre 2018**, page 1 | Q1-5 |
+| 98 | L2, **2e session 2017-2018** | Q1-12, épreuve complète sur une page |
+
+Les autres pages restent à identifier. Certaines épreuves tiennent sur une
+seule page, d'autres sur deux ; les secondes pages ne portent pas toujours
+de numéro, et s'apparient alors par la continuité de la numérotation des
+questions, comme en pharmacochimie.
+
+**Question en suspens** : la table `ANNALES` de `app/annales.js` associe
+l'UE 23 au dossier `physique-formulation-l2`. Faut-il y publier ces annales
+de pharmacotechnie, ou créer un dossier `pharmacotechnie-l2` ?
