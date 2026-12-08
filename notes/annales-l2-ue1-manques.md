@@ -199,43 +199,6 @@ Dans un encadré, seule la **première** balise `<b>` est l'étiquette : pour un
 
 ---
 
-# Cartographie d'origine
-
-
-**Aucun dossier d'annales** : l'UE 23 n'est pas dans la table ANNALES.
-
-La matière change de nom au fil des années : **Pharmacotechnie** jusqu'en
-2021, **Physique et formulation** ensuite. Codes rencontrés : UE5, UE21-04,
-UP21-03, UP21603, E2S3V03E1. Une seule rubrique.
-
-## Sessions identifiées
-| Session | Pages | Contenu |
-|---|---|---|
-| 2024-2025 session 2 | 81, 82 | émulsion L/H et calcul de HLB critique, Tween 60 / Span 60, viscosimètre d'Ostwald, résolution d'un microscope, tension superficielle, rhéogrammes et loi de puissance |
-| 2024-2025 session 1 | 83, 84 | conditionnement primaire, mélange de deux solutions, gélules, Herschel-Bulkley (τc = 10,2 Pa, K = 19 Pa·s, n = 0,26), ultracentrifugation, loi de Laplace et embolie gazeuse, uniformité de poids |
-| Juin 2024 (2023-2024 s2) | 85 | émulsion H/E et HLB requis, viscosimètre à chute de billes, surfactant pulmonaire, boucle d'hystérésis |
-| 2023-2024 | **87 (1/2) + 86 (2/2)** | comprimé à libération immédiate, voie locale et vaginale, ophtalmique, modèle d'Ostwald sur deux cosmétiques |
-| 2022-2023 | 88, 89 | inversion de phases, sédimentation d'une suspension, médicaments biotechnologiques, comprimés d'aspirine, mûrissement d'Ostwald |
-| DFG SP2 2ème session | 90 | **année non imprimée** — aspirine, adjuvants de vaccins, instabilité des émulsions, viscosimètre d'Ostwald |
-| Pharmacotechnie 2021 | 91, 92 | émulsion H/E et HLB, gels ophtalmiques C934/C980, vaccins obligatoires, collyres de sérum autologue, 5M, ibuprofène |
-| Juin 2019 (UE21-04) | 93 | nutrition parentérale, système ATRIGEL, émulsion H/E avec Span et Tween, gélules |
-| Décembre 2019 | 94, 95 | gouttes buvables, floculation, BPF, vaccins, granulation humide, isotonisation d'une solution de morphine |
-| Décembre 2018 (UE5) | 96, 97 | interactions contenant-contenu, 5M, aspirine, nutrition parentérale d'un brûlé, sirop simple |
-| 2017-2018 session 2 | 98, 99 | PEG, HLB critique, capsules molles, préparations ophtalmiques, émulsion injectable |
-
-| Décembre 2017 (UE5) | 100, 101 | formes liquides orales, pH et tampons, instabilité des suspensions, gélules de paracétamol, récipients pressurisés, rancissement, AQ, biotechnologies, ATRIGEL, nutrition parentérale (Harris-Benedict), comprimé d'aspirine |
-
-**12 sessions.** Appariement 87 + 86 déduit des barèmes : 6 + 7 d'un côté,
-3 + 2 + 2 de l'autre, soit 20 points. Les pages étaient interverties.
-
-## Règle de transcription confirmée par Sacha (08/12)
-Ne pas tenir compte des annotations manuscrites **ni des ratures** : une
-question barrée sur la copie reste une question du sujet et doit être
-transcrite. Seul le sujet imprimé et ses schémas font foi.
-
-
----
-
 # UE4 — Hématologie, immunologie, microbiologie (UE 28)
 
 Pages 103 à 125. **Aucun dossier d'annales** : l'UE 28 n'est pas dans la
