@@ -467,7 +467,7 @@ Elle est publiée sous le titre « Session non datée », sans date inventée. L
 partie « Pharmacie Clinique » correspondante est à retrouver.
 
 
-# UE 22 — Pharmacochimie : cartographie terminée
+# UE 22 — Pharmacochimie : terminée (12 sessions, 156 questions)
 
 Les 24 pages photographiées (56 à 79 du classeur) forment **12 épreuves**.
 Le classeur mêle des **écrits** en deux pages et des **sujets d'oral**.
@@ -504,3 +504,16 @@ partir de leur formule SMILES, par l'outil `outils/mol.py`, qui produit un
 `<figure class="schema">` contenant un SVG vectoriel. Deux fonctions :
 `fig(smiles, legende, w, h)` pour une structure seule, `grille([(smiles,
 label), ...])` pour plusieurs côte à côte. Rendu vérifié dans l'application.
+
+## UE 22 : état final
+
+Les douze épreuves sont en ligne, 156 questions, dans deux rubriques :
+**Sujets complets** (dix écrits, de décembre 2017 à décembre 2024) et
+**Sujets d'oral** (deux sujets).
+
+Toutes les structures chimiques sont redessinées en vectoriel à partir de
+leur formule SMILES — aucune photo. Les molécules complexes (les quatre
+inhibiteurs d'USP7, les deux inhibiteurs de DYRK2, l'hédérasaponine C,
+l'amphotéricine B, le bosentan, la fluvastatine, l'atovaquone) ont été
+transcrites atome par atome depuis les photos agrandies, redessinées, puis
+recomparées au sujet avant publication.

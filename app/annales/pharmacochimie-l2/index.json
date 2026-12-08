@@ -2,9 +2,10 @@
  "titre": "Annales",
  "ue": 22,
  "document": false,
- "total": 73,
+ "total": 156,
  "rubriques": [
-  "Sujets complets"
+  "Sujets complets",
+  "Sujets d'oral"
  ],
  "sessions": [
   {
@@ -76,6 +77,104 @@
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2103-2019-2020-s1",
+   "titre": "2019-2020 · Session 1",
+   "annee": 2019,
+   "questions": 15,
+   "disciplines": [
+    "Alcaloïdes",
+    "Réactions pallado-catalysées",
+    "Amiodarone",
+    "Cimétidine"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2103-2018-2019-s1",
+   "titre": "2018-2019 · Session 1",
+   "annee": 2018,
+   "questions": 15,
+   "disciplines": [
+    "Huiles essentielles",
+    "Friedel-Crafts",
+    "Nutrition parentérale",
+    "Statines"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue2103-2018-2019-s2",
+   "titre": "2018-2019 · Session 2",
+   "annee": 2018,
+   "questions": 15,
+   "disciplines": [
+    "Saponosides",
+    "Benzothiophène",
+    "Anthraquinones",
+    "QSAR"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue4-2017-2018-s1",
+   "titre": "2017-2018 · Session 1",
+   "annee": 2017,
+   "questions": 16,
+   "disciplines": [
+    "Alcaloïdes",
+    "Azaindoles",
+    "Aldolisation",
+    "Emtricitabine"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue4-2017-2018-s2",
+   "titre": "2017-2018 · Session 2",
+   "annee": 2017,
+   "questions": 16,
+   "disciplines": [
+    "Extraction des alcaloïdes",
+    "Propranolol",
+    "Paal-Knorr",
+    "Bosentan"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "oral-ue2-2024-2025-s2-sujet2",
+   "titre": "Oral · 2024-2025 · Sujet 2",
+   "annee": 2024,
+   "questions": 3,
+   "disciplines": [
+    "Anesthésiques locaux",
+    "Hydrolyse",
+    "Suzuki-Miyaura",
+    "Polymérisation radicalaire"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets d'oral"
+  },
+  {
+   "id": "oral-up2102-sujet3",
+   "titre": "Oral · Sujet 3",
+   "annee": 2021,
+   "questions": 3,
+   "disciplines": [
+    "Atovaquone",
+    "Diels-Alder",
+    "Indole",
+    "Isoniazide"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets d'oral"
   }
  ]
 }
