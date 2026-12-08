@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 300,
+ "total": 319,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -105,39 +105,46 @@
   },
   {
    "id": "bio-avril-2018",
-   "titre": "Avril 2018",
+   "titre": "Avril 2018 · épreuve complète",
    "annee": 2018,
-   "questions": 6,
+   "questions": 12,
    "disciplines": [
     "Polarimétrie",
     "Ultracentrifugation",
-    "Fluorescence"
+    "Fluorescence",
+    "Thermodynamique",
+    "Distillation"
    ],
    "gratuit": true,
    "rubrique": "Biophysique"
   },
   {
    "id": "bio-juin-2018",
-   "titre": "Juin 2018",
+   "titre": "Juin 2018 · épreuve complète",
    "annee": 2018,
-   "questions": 4,
+   "questions": 9,
    "disciplines": [
     "Interactions moléculaires",
     "Fluorescence",
-    "Ultracentrifugation"
+    "Ultracentrifugation",
+    "Microcalorimétrie",
+    "Thermodynamique"
    ],
    "gratuit": false,
    "rubrique": "Biophysique"
   },
   {
    "id": "bio-avril-2017",
-   "titre": "Avril 2017",
+   "titre": "Mai 2017 · épreuve complète",
    "annee": 2017,
-   "questions": 3,
+   "questions": 11,
    "disciplines": [
     "Ultracentrifugation",
     "Polarimétrie",
-    "Fluorescence"
+    "Fluorescence",
+    "Interactions moléculaires",
+    "Thermodynamique",
+    "Distillation"
    ],
    "gratuit": false,
    "rubrique": "Biophysique"
