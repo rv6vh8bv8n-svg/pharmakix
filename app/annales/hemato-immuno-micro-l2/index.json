@@ -2,7 +2,7 @@
  "titre": "Annales",
  "ue": 28,
  "document": false,
- "total": 79,
+ "total": 136,
  "rubriques": [
   "Sujets complets",
   "Hématologie",
@@ -34,6 +34,62 @@
     "Hémostase primaire",
     "Groupes sanguins",
     "Granulopoïèse"
+   ],
+   "gratuit": false,
+   "rubrique": "Hématologie"
+  },
+  {
+   "id": "ue2105-hemato-2019-12",
+   "titre": "Décembre 2019 · Hématologie",
+   "annee": 2019,
+   "questions": 14,
+   "disciplines": [
+    "Groupes sanguins",
+    "Hémogrammes",
+    "Coagulation",
+    "Hématopoïèse"
+   ],
+   "gratuit": false,
+   "rubrique": "Hématologie"
+  },
+  {
+   "id": "ue2105-hemato-2018-12",
+   "titre": "Décembre 2018 · Hématologie",
+   "annee": 2018,
+   "questions": 15,
+   "disciplines": [
+    "Hématopoïèse",
+    "Érythropoïèse",
+    "Coagulation",
+    "Transfusion"
+   ],
+   "gratuit": false,
+   "rubrique": "Hématologie"
+  },
+  {
+   "id": "ue2105-hemato-2019-06",
+   "titre": "Juin 2019 · Hématologie",
+   "annee": 2018,
+   "questions": 12,
+   "disciplines": [
+    "Transfusion",
+    "Progéniteurs",
+    "Coagulation",
+    "Constantes érythrocytaires"
+   ],
+   "gratuit": false,
+   "rubrique": "Hématologie"
+  },
+  {
+   "id": "ue2105-hemato-2017-12",
+   "titre": "Décembre 2017 · Hématologie",
+   "annee": 2017,
+   "questions": 16,
+   "disciplines": [
+    "Hémogrammes",
+    "Maturation cellulaire",
+    "Coagulation",
+    "Groupes sanguins"
    ],
    "gratuit": false,
    "rubrique": "Hématologie"
