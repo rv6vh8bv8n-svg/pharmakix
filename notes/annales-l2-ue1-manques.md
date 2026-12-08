@@ -465,3 +465,33 @@ la 145 — le filigrane du verso le prouve.
 session, et seule sa partie « Cycle de vie du médicament » figure au classeur.
 Elle est publiée sous le titre « Session non datée », sans date inventée. La
 partie « Pharmacie Clinique » correspondante est à retrouver.
+
+
+# UE 22 — Pharmacochimie : cartographie en cours
+
+Les photos (24 pages, numérotées 56 à 77 du classeur) mêlent des **épreuves
+écrites** en deux pages et des **sujets d'oral**. Appariements établis à ce
+stade, par le numéro de page imprimé en pied (« -1- », « -2- ») :
+
+| Pages | Session | Questions |
+|---|---|---|
+| 56 + 57 | UE2 2024-2025, session 2, **Sujet 2** (oral) | 3 |
+| 60 | page -2- d'une épreuve à identifier (Q5-12, phtalazine, doxycycline, polymères) | — |
+| 61 + 62 | UP 21-02, 1re session **décembre 2023** | 16 |
+| 63 | Oral UP 21-02, **Sujet 3** (atovaquone, isoniazide) | 3 |
+| 64 + 65 | UP 21-02, 1re session **décembre 2022** | 17 |
+| 68 | UE 21-03, 2e session **juin 2021**, page -1- | — |
+| 75 | page -2- à identifier (Q8-15, acide ascorbique, fluvastatine) | — |
+| 77 | UE 4, 1re session **décembre 2017**, page -1- | — |
+
+Les autres pages restent à identifier.
+
+## Structures chimiques
+
+Ces sujets reposent massivement sur des structures moléculaires — rutine,
+furosémide, atovaquone, amphotéricine B, doxycycline, fluvastatine,
+hétérocycles. Elles sont générées avec **RDKit** à partir de leur formule
+SMILES, par l'outil `outils/mol.py`, qui produit un `<figure class="schema">`
+contenant un SVG vectoriel. Deux fonctions : `fig(smiles, legende, w, h)` pour
+une structure seule, `grille([(smiles, label), ...])` pour plusieurs côte à
+côte. Rendu vérifié dans l'application.
