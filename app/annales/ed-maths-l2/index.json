@@ -2,9 +2,10 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 221,
+ "total": 227,
  "rubriques": [
   "Sujets complets",
+  "Analyse de données et statistiques",
   "ED MATHS",
   "ED types",
   "Biophysique",
@@ -23,6 +24,32 @@
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2017-2018-s2",
+   "titre": "2017-2018 · Session 2 (juin 2018)",
+   "annee": 2017,
+   "questions": 2,
+   "disciplines": [
+    "Régression et corrélation",
+    "Tests de conformité",
+    "Estimation"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "up2101-2018-2019-s2",
+   "titre": "2018-2019 · Session 2 (juin 2019)",
+   "annee": 2018,
+   "questions": 4,
+   "disciplines": [
+    "Régression et corrélation",
+    "Tests de conformité",
+    "Estimation"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
   },
   {
    "id": "ed-1",
