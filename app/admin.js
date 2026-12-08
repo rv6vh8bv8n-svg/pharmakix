@@ -214,6 +214,8 @@ async function vueAdmin(zone, route, params) {
     <section class="carte ad-bloc">
       <div class="ad-tete"><h3>Discussions</h3><span class="ad-note">${adN(s.discussions_messages || 0)} message${(s.discussions_messages || 0) > 1 ? "s" : ""} sur la période · ${adN(s.discussions_signales || 0)} signalé${(s.discussions_signales || 0) > 1 ? "s" : ""}</span></div>
       <div id="ad-moderation" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
+      <div class="ad-tete" style="margin-top:14px"><h3>Messages privés signalés</h3><span class="ad-note">Seuls les messages signalés, avec les messages autour pour le contexte</span></div>
+      <div id="ad-moderation-privee" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
       <div class="ad-tete" style="margin-top:14px"><h3>Questions et messages des étudiants</h3><span id="ad-disc-note" class="ad-note"></span></div>
       <div class="puces" id="ad-disc-tri"><button type="button" class="puce actif" data-t="recent">Plus récents</button><button type="button" class="puce" data-t="likes">👍 Les plus likés</button></div>
       <div id="ad-disc" class="ad-erreurs"><p class="ad-vide">Chargement…</p></div>
@@ -234,6 +236,7 @@ async function vueAdmin(zone, route, params) {
   clearInterval(window.__adInscrits);
   window.__adInscrits = setInterval(() => { if (!$("#ad-inscrits")) return clearInterval(window.__adInscrits); remplirInscrits().catch(() => {}); }, 60000);
   remplirModeration().catch(() => {});
+  remplirModerationPrivee().catch(() => {});
   remplirDiscussions("recent").catch(() => {});
   $("#ad-disc-tri")?.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-t]"); if (!b) return;

@@ -478,15 +478,19 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
   zone.querySelectorAll(".ann-q").forEach((art) => art.querySelector(".ann-voir").addEventListener("click", () => { ouvrir(art, art.querySelector(".ann-rep").hidden); majCompte(); }));
   zone.querySelectorAll(".ann-q").forEach((art) => {
     const rep = art.querySelector(".ann-rep");
+    const num = art.querySelector(".ann-num")?.textContent || "";
     const bloc = document.createElement("div");
-    bloc.style.marginTop = "10px";
-    bloc.innerHTML = '<button type="button" class="lien-bouton">Signaler une erreur</button>';
+    bloc.className = "ann-pied";
+    // Seule la référence de la question circule : le texte de la correction reste dans le fichier.
+    bloc.innerHTML = `<button type="button" class="lien-bouton">Signaler une erreur</button>${flechePartage(
+      { type: "annale", dossier, session: sid, question: art.dataset.k || "", ue: u.id, num, titre: S.titre, matiere: u.nom },
+      "Envoyer cette question à un ami")}`;
     rep.appendChild(bloc);
-    bloc.querySelector("button").addEventListener("click", () => {
-      const num = art.querySelector(".ann-num")?.textContent || "";
+    bloc.querySelector(".lien-bouton").addEventListener("click", () => {
       const enonce = (art.querySelector(".ann-enonce")?.textContent || "").trim();
       signaler({ enonce: `[${S.titre} · ${num}] ${enonce}`, ue_id: u.id }, `${u.nom} · ${S.titre}`);
     });
+    brancherFleches(bloc);
   });
   let tout = false;
   $("#ann-tout").addEventListener("click", () => {

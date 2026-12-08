@@ -118,7 +118,7 @@ const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">
 
 /* ---------------------------------------------------------------- Rendu et navigation */
 // Les annales ne sont plus un onglet : on y entre par Cours, qui les propose dans ses segments.
-const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["profil", "Profil"]];
+const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["messages", "Messages"], ["profil", "Profil"]];
 
 function rendre() {
   const racine = $("#racine");
@@ -134,7 +134,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, "tp-infectio": vueTPInfectio, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -153,7 +153,7 @@ function coquille(onglet) {
   const dues = nombreDues();
   // Les annales vivent sous Cours : c'est cet onglet qui s'allume quand on y est.
   const ongletActif = onglet === "annales" ? "cours" : onglet;
-  const lien = ([id, nom], cls) => `<a class="${cls} ${ongletActif === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}</a>`;
+  const lien = ([id, nom], cls) => `<a class="${cls} ${ongletActif === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
   const p = etat.progression || {};
   const initiale = (etat.profil.prenom || etat.session.user.email || "?")[0].toUpperCase();
   return `<div class="appli">

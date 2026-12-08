@@ -114,6 +114,7 @@ const ICONES = {
   revision: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6a4 4 0 014 4v12a3 3 0 00-3-3H2zM22 5h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/></svg>',
   quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg>',
   annales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
+  messages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-8.5 8.5 9 9 0 01-3.8-.8L3 21l1.9-5.1A8.3 8.3 0 014 11.5 8.4 8.4 0 0112.5 3 8.4 8.4 0 0121 11.5z"/></svg>',
   profil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>'
 };
 
@@ -150,6 +151,9 @@ async function chargerDonnees() {
   etat.suivis = {};
   for (const s of suivis) etat.suivis[s.cle] = s;
   if (!etat.annee) etat.annee = numeroAnnee(etat.profil.annee_etudes);
+  // le compteur de l'onglet Messages, sans bloquer le reste du chargement
+  etat.nonLus = 0;
+  chargerNonLus().then(majPastilleMessages).catch(() => {});
   // réponses données hors ligne lors d'une visite précédente
   reprendreAttente();
   if (enAttente.size) setTimeout(envoyerSuivi, 1500);
@@ -768,10 +772,12 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         ${q.explication ? (localStorage.getItem("explicationAuToucher") === "1"
           ? `<div style="margin-top:6px"><button class="lien-bouton" id="voir-expl">Voir l'explication</button><div id="expl" class="cache">${esc(q.explication)}</div></div>`
           : `<div style="margin-top:6px">${esc(q.explication)}</div>`) : ""}
-        <div style="margin-top:10px"><button class="lien-bouton" id="signaler">Signaler une erreur</button></div></div>
+        <div class="corr-pied"><button class="lien-bouton" id="signaler">Signaler une erreur</button>
+        ${q.id ? flechePartage({ type: "qcm", question_id: q.id, titre: (q.enonce || "").slice(0, 90), cours: nomCours || q.cours || "" }, "Envoyer cette question à un ami") : ""}</div></div>
         ${boutonDiscussion(q)}`;
       $("#signaler").onclick = () => signaler(q, nomCours || q.cours);
       brancherBoutonDiscussion(q);
+      brancherFleches($("#corr"));
       $("#voir-expl")?.addEventListener("click", () => { $("#expl").classList.remove("cache"); $("#voir-expl").remove(); });
       $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length, Math.round(s.points * 100) / 100, s.detail); finDeSerie(s.justes, s.liste.length); } affiche(); };
     } else {
