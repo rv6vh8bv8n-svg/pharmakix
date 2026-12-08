@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 262,
+ "total": 300,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -13,6 +13,58 @@
  ],
  "sessions": [
   {
+   "id": "up2101-2020-2021-s1",
+   "titre": "2020-2021 · Session 1 (décembre 2020)",
+   "annee": 2020,
+   "questions": 1,
+   "disciplines": [
+    "Séries appariées",
+    "Test de Student",
+    "Analyse de données"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "up2101-2020-2021-s2",
+   "titre": "2020-2021 · Session 2 (juin 2021)",
+   "annee": 2020,
+   "questions": 2,
+   "disciplines": [
+    "Comparaison de proportions",
+    "Régression linéaire",
+    "Analyse de données"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "up2101-2019-2020-s1",
+   "titre": "2019-2020 · Session 1 (décembre 2019)",
+   "annee": 2019,
+   "questions": 3,
+   "disciplines": [
+    "Corrélation",
+    "Test du khi-deux",
+    "Analyse de données"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "up2101-2018-2019-s1",
+   "titre": "2018-2019 · Session 1 (décembre 2018)",
+   "annee": 2018,
+   "questions": 4,
+   "disciplines": [
+    "Régression linéaire",
+    "Analyse de variance",
+    "Spectrophotométrie"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
    "id": "up2101-2018-2019-s2",
    "titre": "2018-2019 · Session 2 (juin 2019)",
    "annee": 2018,
@@ -21,6 +73,19 @@
     "Régression et corrélation",
     "Tests de conformité",
     "Estimation"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "up2101-2017-2018-s1",
+   "titre": "2017-2018 · Session 1 (décembre 2017)",
+   "annee": 2017,
+   "questions": 2,
+   "disciplines": [
+    "Corrélation",
+    "Régression linéaire",
+    "Séries appariées"
    ],
    "gratuit": false,
    "rubrique": "Analyse de données et statistiques"
@@ -531,6 +596,36 @@
     "Chimie analytique",
     "Thermodynamique des solutions",
     "Spectrophotométrie",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2022-2023-s1",
+   "titre": "2022-2023 · Session 1",
+   "annee": 2022,
+   "questions": 13,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "pH et ionisation",
+    "Statistiques",
+    "Spectrophotométrie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2022-2023-s2",
+   "titre": "2022-2023 · Session 2",
+   "annee": 2022,
+   "questions": 13,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "pH et ionisation",
+    "Analyse thermique",
     "Statistiques"
    ],
    "gratuit": false,

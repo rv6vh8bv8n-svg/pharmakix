@@ -577,25 +577,50 @@ Il manque donc **trois photographies** pour compléter l'UE 23.
 Dossier `pages/ue24-physicochim/`. Les photos 38 à 44 montrent **deux pages
 en vis-à-vis** : une photo = une épreuve entière.
 
-## Lot 1 — UP21-01 / Analyse de données (13 sessions)
-| Photo | Épreuve |
-|---|---|
-| 05 | UP21-01 · 2024-2025 · 1re session (chimie analytique : acide ascorbique) |
-| 10 | DFG SP2 UP21-01 · 2024-2025 · 2e session — **déjà en ligne** (`up2101-2024-2025-s2`) |
-| 04 | UP21-01 · 2023-2024 · 2e session (juin 2024) — H₂O₂ / KMnO₄ |
-| 15 | UP21-01 · 2023-2024 · 1re session (déc. 2023) — acide formique E236 |
-| 03 | UP21-01 · 2022-2023 · 1re session |
-| 13 | UP21-01 · 2022-2023 · 2e session |
-| 09 | UE21.02 · 2020-2021 · 1re session (déc. 2020) |
-| 07 | UE3 · 2020-2021 · 2e session (juin 2021) — hypnotique, 50 patients |
-| 14 | UE21.02 · 2019-2020 · 1re session (déc. 2019) — Troponine I |
-| 22 | UE3 · 2018-2019 · 2e session (juin 2019) — hémoglobine. **En ligne, 4 q seulement** |
-| 06 | UE3 · 2018-2019 · 1re session (déc. 2018) — glycémie, sulfamide |
-| 21 | UE3 · 2017-2018 · 2e session (juin 2018) — 900 sujets. **En ligne, 2 q seulement** |
-| 11 | UE3 · 2017-2018 · 1re session (déc. 2017) — cholestérol |
+## Lot 1 — UP21-01 / Analyse de données — **TERMINÉ** (13 sessions, 109 questions)
 
-Annexes : photos 12, 19, 20 (tables statistiques et formulaire).
-Pages de suite : 01, 02, 08, 16, 17, 18, 26.
+Toutes les épreuves du lot sont en ligne dans `ed-maths-l2`, rubriques
+« Sujets complets » (chimie analytique + statistiques, /20) et
+« Analyse de données et statistiques » (épreuve séparée, /15).
+
+| Photo(s) | Épreuve | id | q |
+|---|---|---|---|
+| 05 | UP21-01 · 2024-2025 · 1re session — acide ascorbique | `up2101-2024-2025-s1` | 14 |
+| 10 | UP21-01 · 2024-2025 · 2e session | `up2101-2024-2025-s2` | 11 |
+| 15 + 08 | UP21-01 · 2023-2024 · 1re session (déc. 2023) — acide formique E236 | `up2101-2023-2024-s1` | 10 |
+| 04 | UP21-01 · 2023-2024 · 2e session (juin 2024) — H₂O₂ / KMnO₄ | `up2101-2023-2024-s2` | 11 |
+| 03 (p.16) + 18 (p.17) | UP21-01 · 2022-2023 · 1re session — eau de Javel | `up2101-2022-2023-s1` | 13 |
+| 13 (p.13) + 16 (p.14) + 02 (p.15) | UP21-01 · 2022-2023 · 2e session — phtalate / aspirine | `up2101-2022-2023-s2` | 13 |
+| 09 (p.22) | UE21.02 · 2020-2021 · 1re session (déc. 2020) — anémie, traitements A et H | `up2101-2020-2021-s1` | 1 |
+| 07 (p.21) | UE3 · 2020-2021 · 2e session (juin 2021) — hypnotique, 50 patients | `up2101-2020-2021-s2` | 2 |
+| 14 (p.24) | UE21.02 · 2019-2020 · 1re session (déc. 2019) — Troponine I, khi-deux | `up2101-2019-2020-s1` | 3 |
+| 22 (p.26) | UE3 · 2018-2019 · 2e session (juin 2019) — hémoglobine | `up2101-2018-2019-s2` | 4 |
+| 06 (p.23) | UE3 · 2018-2019 · 1re session (déc. 2018) — glucose, ANOVA | `up2101-2018-2019-s1` | 4 |
+| 21 (p.27) | UE3 · 2017-2018 · 2e session (juin 2018) — 900 sujets, nosocomial | `up2101-2017-2018-s2` | 2 |
+| 11 (p.25) | UE3 · 2017-2018 · 1re session (déc. 2017) — cholestérol, absorption | `up2101-2017-2018-s1` | 2 |
+
+Les six épreuves « analyse de données » séparées ne comportent que 1 à 4
+questions : c'est le sujet lui-même, pas une annale incomplète. Les deux
+sessions qui étaient notées « en ligne, 2 q / 4 q seulement » étaient en fait
+**complètes** — la note précédente était erronée.
+
+### Annexe statistique
+Les photos 12 (p.20), 19 (p.8 « annexe 2/2 ») et 20 (p.8 « annexe 1/2 ») sont
+le **formulaire et les tables distribués en salle d'examen**, imprimés aussi au
+bas des épreuves séparées. Reconstruits dans `travail/ue24/_annexe.py` :
+formulaire complet, table de χ², table de l'écart-réduit, table de Student,
+tables de F à 5 % et 2,5 %. **Les valeurs sont recalculées avec scipy**, pas
+recopiées de la photo, et vérifiées contre la table imprimée (χ² 1 ddl à 5 % =
+3,841 ✓, u bilatéral 5 % = 1,960 ✓, F(2;9) à 5 % = 4,26 ✓). L'annexe est
+ajoutée à la fin des 7 épreuves séparées.
+
+### Piège CSS confirmé une seconde fois
+`.ann-cas b` et `.ann-call b` sont des sélecteurs **descendants** : dans un
+encadré, seul le **premier** `<b>` est le libellé ; tous les autres
+s'affichent en bloc orange majuscule. 103 `<b>` convertis en `<strong>` dans
+9 sessions de `ed-maths-l2` (script `/tmp/fixb.py`, qui apparie les `<div>`
+imbriqués au lieu d'utiliser une regex). `.ann-cas div` met aussi tout en
+**italique** : ne jamais mettre une table de référence dans un `ann-cas`.
 
 ## Lot 2 — UE 22-05 / UE 10 biophysique et physicochimie
 | Photo | Épreuve |
