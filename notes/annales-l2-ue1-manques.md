@@ -518,34 +518,55 @@ l'amphotéricine B, le bosentan, la fluvastatine, l'atovaquone) ont été
 transcrites atome par atome depuis les photos agrandies, redessinées, puis
 recomparées au sujet avant publication.
 
-# UE 23 — c'est de la PHARMACOTECHNIE, pas « physique et formulation »
+# UE 23 — Physique et formulation / Pharmacotechnie : cartographie terminée
 
-Les 21 photos classées sous « ue23-phys-formulation » sont en réalité des
-épreuves de **pharmacotechnie**, intitulées selon les années « EXAMEN
-PHARMACOTECHNIE », « DFGSP2 — UE21-04 PHARMACOTECHNIE » ou « EXAMEN
-PHARMACOTECHNIE UE5 L2 PHARMACIE ». Elles occupent les pages **91 à 111**
-du classeur.
+L'UE a changé de nom au fil des années : **Pharmacotechnie** jusqu'en 2021
+(UE5, UE 4, UE21-04), puis **Physique et Formulation** (UP21-03, UP21603,
+E2S3V03E1). Même UE, même enseignement. Les épreuves occupent les pages
+**81 à 101** du classeur.
 
-Le contenu est entièrement galénique : formes pharmaceutiques, émulsions et
+Le contenu est entièrement galénique — formes pharmaceutiques, émulsions et
 HLB, suspensions et défloculation, gélules, comprimés et contrôles
 pharmacotechniques, rhéologie, BPF et 5M, nutrition parentérale, vaccins,
-collyres. **Aucune structure chimique** — ces sujets se rédigent sans RDKit.
+collyres, voie vaginale et ophtalmique. **Aucune structure chimique** : ces
+sujets se rédigent sans RDKit, mais comportent beaucoup de **graphiques
+rhéologiques** à redessiner en SVG.
 
-Appariement établi à ce stade :
+## Les dix épreuves complètes
 
-| Page | Épreuve | Questions |
+| Pages | Épreuve | Questions |
 |---|---|---|
-| 92 | page 2 d'une épreuve à identifier | Q8-13 (rhéologie, 5M, comprimé d'ibuprofène) |
-| 93 | DFGSP2 — UE21-04, **juin 2019** | Q1-7, épreuve complète sur une page |
-| 94 | **Décembre 2019**, page 1 (« 2 pages, 12 questions ») | Q1-10 |
-| 96 | UE5 — **décembre 2018**, page 1 | Q1-5 |
-| 98 | L2, **2e session 2017-2018** | Q1-12, épreuve complète sur une page |
+| 81-82 | E2S3V03E1, **2e session 2024-2025** | 9 |
+| 83-84 | UP21603, **1re session 2024-2025** | 17 |
+| 87 + 86 | UP21-03, **2023-2024** | 5 |
+| 88-89 | L2 Physique et Formulation, **2022-2023** | 11 |
+| 91-92 | EXAMEN PHARMACOTECHNIE L2 **2021** | 13 |
+| 93 | DFGSP2 UE21-04, **juin 2019** | 7 |
+| 94-95 | Pharmacotechnie, **décembre 2019** | 12 |
+| 96-97 | UE5, **décembre 2018** | 8 |
+| 98 | L2, **2e session 2017-2018** | 12 |
+| 100-101 | UE5, **décembre 2017** | 11 |
 
-Les autres pages restent à identifier. Certaines épreuves tiennent sur une
-seule page, d'autres sur deux ; les secondes pages ne portent pas toujours
-de numéro, et s'apparient alors par la continuité de la numérotation des
-questions, comme en pharmacochimie.
+Soit **105 questions**.
 
-**Question en suspens** : la table `ANNALES` de `app/annales.js` associe
-l'UE 23 au dossier `physique-formulation-l2`. Faut-il y publier ces annales
-de pharmacotechnie, ou créer un dossier `pharmacotechnie-l2` ?
+**2023-2024 occupe les pages 87 et 86**, dans cet ordre : la page 87 porte
+« 1/2 » et la page 86 « 2/2 ». Le barème le confirme — 6 + 7 points sur la
+première, 3 + 2 + 2 sur la seconde, soit 20 points. C'est le troisième cas
+d'épreuve entrelacée dans ce classeur, après juin 2018 en pharmacochimie.
+
+## Les trois épreuves incomplètes — pages manquantes
+
+Aucune annale ne sera créée pour celles-ci tant que les pages manquent.
+
+1. **« EXAMEN L2 PHYSIQUE ET FORMULATION DFG SP2 2e SESSION »**, non datée,
+   page 90 : questions 1 à 4 (comprimé d'aspirine, adjuvants des vaccins,
+   instabilité des émulsions, viscosimètre d'Oswald). **La page 2 manque.**
+2. **« Examen Session 2 juin 2024 : UP21-03 Physique et Formulation »** :
+   questions 1 à 6 (conditionnement primaire, émulsion H/E et HLB, physique
+   appliquée, muqueuses, voie vaginale, rhéogramme thixotrope). **La page 2
+   manque.**
+3. Une **page 2 orpheline**, vraisemblablement la page 99 : questions 9
+   (nutrition parentérale d'un homme de 40 ans, 90 kg, 1,80 m) et 10 (rôle
+   des adjuvants). **La page 1 manque.**
+
+Il manque donc **trois photographies** pour compléter l'UE 23.
