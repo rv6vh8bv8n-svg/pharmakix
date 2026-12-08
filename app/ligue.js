@@ -11,6 +11,9 @@ const DIVISIONS = [
   { nom: "Prix Nobel", ic: "🏅", c: "#C9A227" }
 ];
 const division = (n) => DIVISIONS[Math.max(1, Math.min(5, n || 1)) - 1];
+// Épée : marque un modérateur à côté de son pseudo
+const EPEE_NU = "\u2694\ufe0f";
+const EPEE = ` <span class="badge-moderateur" title="Modérateur" aria-label="Modérateur">${EPEE_NU}</span>`;
 
 function tempsRestant(fin) {
   const ms = new Date(fin) - Date.now();
@@ -60,12 +63,56 @@ async function vueLigue(zone) {
       const trait = L.division < 5 && m.rang === zoneMontee && zoneMontee < L.n ? `<div class="lg-ligne-zone monte"><span>Zone de montée ↑</span></div>`
         : L.descente && L.division > 1 && m.rang === zoneDescente ? `<div class="lg-ligne-zone descend"><span>Zone de descente ↓</span></div>` : "";
       return `<div class="lg-ligne ${m.moi ? "moi" : ""} ${zoneCls}"><span class="lg-rang">${m.rang <= 3 ? ["🥇", "🥈", "🥉"][m.rang - 1] : m.rang}</span>
-        <span class="lg-nom">${esc(m.nom)}</span><span class="lg-pts"><b>${m.bonnes}</b><small>bonne${m.bonnes > 1 ? "s" : ""}</small></span></div>${trait}`;
+        <span class="lg-nom">${esc(m.nom)}${m.moderateur ? EPEE : ""}</span><span class="lg-pts"><b>${m.bonnes}</b><small>bonne${m.bonnes > 1 ? "s" : ""}</small></span></div>${trait}`;
     }).join("")}</div>
     ${L.n < 3 ? `<p class="petit-gris">Il faut au moins 3 étudiants dans le groupe pour que les montées comptent. Invite ta promo !</p>` : ""}
     <div class="actions-serie"><button class="bouton" id="lg-go">Gagner des places</button><a class="bouton secondaire" href="#/profil/parrainage">Inviter des amis</a></div>
+    ${etat.admin ? `<a class="carte ann-appel" href="#/quiz/ligues-admin" style="--c:#5856D6"><span class="ann-appel-ic">${EPEE_NU}</span><span><b>Toutes les ligues</b><small>Les divisions, les groupes et qui est qui — réservé aux administrateurs</small></span><span class="fin">›</span></a>` : ""}
     ${pied}`;
   $("#lg-go").onclick = lancerDefi;
+}
+
+/* ---------- Vue d'ensemble des ligues, réservée à l'administrateur ---------- */
+// L'étudiant ne voit que les pseudos de son propre groupe ; l'administrateur voit toutes
+// les divisions, tous les groupes, et l'identité réelle de chaque étudiant classé.
+const lgNom = (m) => [m.prenom, m.nom].filter(Boolean).join(" ") || m.pseudo || "Sans nom";
+const lgSemaine = (s) => new Date(s + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+async function vueLiguesAdmin(zone, semaine) {
+  if (!etat.admin) { location.hash = "#/quiz/ligue"; return; }
+  zone.innerHTML = `<a class="retour" href="#/quiz/ligue">‹ Ma ligue</a><div class="vide">Chargement des ligues…</div>`;
+  let R;
+  try { R = await sb.rpc("ligues_admin", semaine ? { p_semaine: semaine } : {}).then((r) => { if (r.error) throw r.error; return r.data; }); }
+  catch { zone.innerHTML = `<a class="retour" href="#/quiz/ligue">‹ Ma ligue</a><div class="carte vide">Classements indisponibles.</div>`; return; }
+
+  const lundi = new Date(R.semaine + "T12:00:00");
+  const dec = (n) => { const d = new Date(lundi); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const divisions = R.divisions || [];
+
+  zone.innerHTML = `<a class="retour" href="#/quiz/ligue">‹ Ma ligue</a>
+    ${entete("Administration", "Toutes les ligues", `Semaine du ${lgSemaine(R.semaine)} · ${R.total} étudiant${R.total > 1 ? "s" : ""} classé${R.total > 1 ? "s" : ""}`, "#5856D6")}
+    <div class="lga-nav">
+      <button class="bouton secondaire petit" data-sem="${dec(-7)}">‹ Semaine précédente</button>
+      <button class="bouton secondaire petit" data-sem="${dec(7)}">Semaine suivante ›</button>
+    </div>
+    ${divisions.length ? divisions.map((d) => {
+      const x = division(d.division);
+      return `<h2 class="m-titre" style="margin-top:22px"><span style="background:${x.c}">${x.ic}</span>${esc(d.nom)}<small class="petit-gris" style="margin-left:8px">${d.n} étudiant${d.n > 1 ? "s" : ""} · ${d.groupes.length} groupe${d.groupes.length > 1 ? "s" : ""}</small></h2>
+      ${d.groupes.map((g) => `<div class="carte lga-groupe" style="--c:${x.c}">
+        <div class="lga-tete"><b>Groupe ${g.groupe}</b><small class="petit-gris">${g.n} étudiant${g.n > 1 ? "s" : ""}${g.montee ? ` · ${g.montee} monte${g.montee > 1 ? "nt" : ""}` : ""}${g.descente ? ` · ${g.descente} descend${g.descente > 1 ? "ent" : ""}` : ""}</small></div>
+        <div class="lga-table">${g.membres.map((m) => {
+          const zoneCls = m.rang <= g.montee && d.division < 5 ? "monte" : g.descente && m.rang > g.n - g.descente && d.division > 1 ? "descend" : "";
+          return `<div class="lga-ligne ${zoneCls}">
+            <span class="lg-rang">${m.rang <= 3 ? ["🥇", "🥈", "🥉"][m.rang - 1] : m.rang}</span>
+            <span class="lga-qui"><b>${esc(lgNom(m))}${m.moderateur ? EPEE : ""}</b>
+              <small>${m.pseudo ? `« ${esc(m.pseudo)} » · ` : ""}${esc(m.email || "")}</small>
+              <small class="petit-gris">${esc(m.annee_etudes || `${m.annee_ligue}e année`)}${m.faculte ? ` · ${esc(m.faculte)}` : ""}</small></span>
+            <span class="lg-pts"><b>${m.bonnes}</b><small>sur ${m.total}</small></span></div>`;
+        }).join("")}</div></div>`).join("")}`;
+    }).join("") : `<div class="carte vide">Personne n'est encore classé cette semaine.</div>`}
+    <p class="petit-gris">Vue réservée aux administrateurs. Les étudiants ne voient que les pseudos de leur propre groupe.</p>`;
+
+  zone.querySelectorAll("[data-sem]").forEach((b) => b.addEventListener("click", () => vueLiguesAdmin(zone, b.dataset.sem)));
 }
 
 /* Badge de division à côté du « Bonjour » de l'accueil */

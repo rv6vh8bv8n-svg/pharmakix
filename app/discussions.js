@@ -68,7 +68,7 @@ async function ouvrirDiscussion(q, { pleinePage = null } = {}) {
   }
 
   const carteMessage = (m) => `<div class="disc-msg ${m.parent ? "reponse" : ""} ${m.moi ? "moi" : ""}" data-id="${m.id}">
-      <div class="disc-tete"><b>${esc(m.nom)}</b>${m.equipe ? `<span class="disc-equipe">Équipe PharmaKix</span>` : ""}${m.annee ? `<span>${esc(m.annee)}</span>` : ""}<span>${ilYa(m.cree_le)}${m.modifie ? " · modifié" : ""}</span></div>
+      <div class="disc-tete"><b>${esc(m.nom)}</b>${m.equipe ? `<span class="badge-moderateur" title="Modérateur" aria-label="Modérateur">\u2694\ufe0f</span><span class="disc-equipe">Modérateur</span>` : ""}${m.annee ? `<span>${esc(m.annee)}</span>` : ""}<span>${ilYa(m.cree_le)}${m.modifie ? " · modifié" : ""}</span></div>
       ${edition === m.id
         ? `<textarea class="disc-zone" id="disc-edit" maxlength="1000">${esc(m.texte)}</textarea>
            <div class="disc-actions"><button class="bouton petit" data-a="enregistrer">Enregistrer</button><button class="lien-bouton" data-a="annuler">Annuler</button></div>`
@@ -78,7 +78,7 @@ async function ouvrirDiscussion(q, { pleinePage = null } = {}) {
              ${!m.parent ? `<button class="lien-bouton" data-a="repondre">Répondre</button>` : ""}
              ${m.moi ? `<button class="lien-bouton" data-a="modifier">Modifier</button><button class="lien-bouton" data-a="supprimer">Supprimer</button>`
                : `<button class="lien-bouton discret" data-a="signaler">Signaler</button>`}
-             ${etat.admin && !m.moi ? `<button class="lien-bouton discret" data-a="masquer">Masquer</button>` : ""}
+             ${etat.admin && !m.moi ? `<button class="lien-bouton discret" data-a="masquer">Supprimer</button>` : ""}
            </div>`}
     </div>`;
 
@@ -171,7 +171,12 @@ async function ouvrirDiscussion(q, { pleinePage = null } = {}) {
       toast("Merci, le message a été signalé.");
       return;
     }
-    if (a === "masquer") { await sb.rpc("moderer_message", { p_id: id, p_masquer: true }); await charger(); afficher(); }
+    if (a === "masquer") {
+      if (!confirm("Supprimer ce message ? Il disparaît pour tout le monde. Tu peux le rétablir depuis la file de modération.")) return;
+      await sb.rpc("moderer_message", { p_id: id, p_masquer: true });
+      toast("Message supprimé.");
+      await charger(); afficher();
+    }
   }
 
   tiroir.innerHTML = `<div class="vide">Chargement de la discussion…</div>`;

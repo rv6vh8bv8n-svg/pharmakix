@@ -616,8 +616,7 @@ function vueMatiere(zone, ueId, classement) {
       ${etape(2, "🎯", "S'entraîner", "Séries de questions sur toute la matière", 'href="#" data-va="m-entrainer"')}
       ${aED ? etape(3, "📐", "ED", "Corrigés de la fac et sujets pour s'entraîner", 'href="#" data-va="m-ed"') : ""}
       ${aAnnales ? etape(3 + nED, "📝", "Annales", aED ? "Biophysique et chimie analytique" : "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
-      ${etape((aAnnales ? 4 : 3) + nED, "🏆", "Se mesurer", "Examen blanc et classement", 'href="#" data-va="m-mesurer"')}
-      ${ueId === 14 && tpPourMoi() ? etape(aAnnales ? 5 : 4, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
+      ${ueId === 14 && tpPourMoi() ? etape((aAnnales ? 4 : 3) + nED, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
     </div>
 
     <h2 class="m-titre" id="m-apprendre"><span style="background:${t}">1</span>Apprendre le cours</h2>
@@ -640,12 +639,7 @@ function vueMatiere(zone, ueId, classement) {
     ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">${3 + nED}</span>Annales corrigées</h2>
     <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">📝</span>
       <span><b>${aED ? "Annales de biophysique et de chimie analytique, corrigées" : "Les sujets d'examen, corrigés"}</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
-
-    <h2 class="m-titre" id="m-mesurer"><span style="background:${t}">${(aAnnales ? 4 : 3) + nED}</span>Se mesurer</h2>
-    <div class="outils">
-      <a class="carte outil" href="#/quiz/examen"><span class="ic">📝</span><span><h3>Examen blanc</h3><p>Chronométré, correction à la fin</p></span></a>
-      <a class="carte outil" href="#/cours/${ueId}/classement"><span class="ic">🏆</span><span><h3>Classement</h3><p>Les meilleurs de la matière</p></span></a>
-    </div>`;
+`;
 
   zone.querySelectorAll("[data-va]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault(); document.getElementById(a.dataset.va)?.scrollIntoView({ behavior: "smooth", block: "start" });

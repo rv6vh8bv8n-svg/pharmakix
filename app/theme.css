@@ -404,7 +404,23 @@ a.carte:hover, button.carte:hover, .tuile:hover, .outil-carte:hover { transform:
 .disc-msg.reponse { margin-left: 22px; border-left: 3px solid color-mix(in srgb, #0D7340 40%, var(--trait)); }
 .disc-tete { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 12.5px; color: var(--doux); }
 .disc-tete b { color: var(--encre); font-size: 14px; }
-.disc-equipe { background: #0D7340; color: #fff; border-radius: 999px; padding: 1px 8px; font-weight: 700; font-size: 11px; }
+.disc-equipe { background: #5856D6; color: #fff; border-radius: 999px; padding: 1px 8px; font-weight: 700; font-size: 11px; }
+/* Épée du moderateur, a cote du pseudo */
+.badge-moderateur { font-size: .95em; line-height: 1; }
+
+/* Vue d'ensemble des ligues (administrateur) */
+.lga-nav { display: flex; gap: 8px; margin: 10px 0 4px; flex-wrap: wrap; }
+.lga-groupe { padding: 12px 14px; margin: 10px 0; border-left: 3px solid var(--c, #5856D6); }
+.lga-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.lga-table { display: flex; flex-direction: column; }
+.lga-ligne { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px;
+  padding: 7px 0; border-top: 1px solid var(--trait); }
+.lga-ligne:first-child { border-top: 0; }
+.lga-ligne.monte { background: color-mix(in srgb, #0D7340 7%, transparent); }
+.lga-ligne.descend { background: color-mix(in srgb, #B3261E 7%, transparent); }
+.lga-qui { display: flex; flex-direction: column; min-width: 0; }
+.lga-qui b { font-size: 14px; }
+.lga-qui small { font-size: 11.5px; overflow-wrap: anywhere; }
 .disc-texte { margin: 6px 0 4px; font-size: 14.5px; line-height: 1.5; word-break: break-word; }
 .disc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; }
 .disc-actions .lien-bouton { font-size: 13px; }

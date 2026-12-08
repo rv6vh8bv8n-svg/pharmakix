@@ -396,7 +396,7 @@ function fenetreReglagesAncrage(apres) {
 /* ---------------------------------------------------------------- Quiz */
 function vueQuiz(zone, route) {
   const sous = { chrono: vueChrono, cas: vueCasPratiques, medicaments: vueQuizMedicaments, princeps: vuePrinceps, dictee: vueDictee, competences: vueCompetences, duels: vueDuels, amis: vueAmis, groupes: vueGroupes,
-    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen, ligue: vueLigue, tp: vueTP };
+    officine: (z, r) => vueModeOfficine(z, r[0]), examen: vueExamen, ligue: vueLigue, "ligues-admin": (z) => vueLiguesAdmin(z), tp: vueTP };
   if (sous[route[0]]) return sous[route[0]](zone, route.slice(1));
   zone.innerHTML = `${entete("Quiz", "S'entraîner", "Des séries rapides pour ancrer tes connaissances.")}
     ${titreSection("Cours de fac", "🎓")}
