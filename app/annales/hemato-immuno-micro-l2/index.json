@@ -4,264 +4,9 @@
  "document": false,
  "total": 275,
  "rubriques": [
-  "Sujets complets",
-  "Hématologie",
-  "Immunologie",
-  "Microbiologie"
+  "Sujets complets"
  ],
  "sessions": [
-  {
-   "id": "ue2105-hemato-2021-2022-s1",
-   "titre": "Décembre 2021 · Hématologie (1re session)",
-   "annee": 2021,
-   "questions": 11,
-   "disciplines": [
-    "Coagulation",
-    "Hémostase primaire",
-    "Hémogrammes",
-    "Groupes sanguins"
-   ],
-   "gratuit": false,
-   "rubrique": "Hématologie"
-  },
-  {
-   "id": "ue2105-hemato-2021-2022-s2",
-   "titre": "Juin 2022 · Hématologie (2e session)",
-   "annee": 2021,
-   "questions": 13,
-   "disciplines": [
-    "Coagulation",
-    "Hémostase primaire",
-    "Groupes sanguins",
-    "Granulopoïèse"
-   ],
-   "gratuit": false,
-   "rubrique": "Hématologie"
-  },
-  {
-   "id": "ue2105-hemato-2019-12",
-   "titre": "Décembre 2019 · Hématologie",
-   "annee": 2019,
-   "questions": 14,
-   "disciplines": [
-    "Groupes sanguins",
-    "Hémogrammes",
-    "Coagulation",
-    "Hématopoïèse"
-   ],
-   "gratuit": false,
-   "rubrique": "Hématologie"
-  },
-  {
-   "id": "ue2105-hemato-2018-12",
-   "titre": "Décembre 2018 · Hématologie",
-   "annee": 2018,
-   "questions": 15,
-   "disciplines": [
-    "Hématopoïèse",
-    "Érythropoïèse",
-    "Coagulation",
-    "Transfusion"
-   ],
-   "gratuit": false,
-   "rubrique": "Hématologie"
-  },
-  {
-   "id": "ue2105-hemato-2019-06",
-   "titre": "Juin 2019 · Hématologie",
-   "annee": 2018,
-   "questions": 12,
-   "disciplines": [
-    "Transfusion",
-    "Progéniteurs",
-    "Coagulation",
-    "Constantes érythrocytaires"
-   ],
-   "gratuit": false,
-   "rubrique": "Hématologie"
-  },
-  {
-   "id": "ue2105-hemato-2017-12",
-   "titre": "Décembre 2017 · Hématologie",
-   "annee": 2017,
-   "questions": 16,
-   "disciplines": [
-    "Hémogrammes",
-    "Maturation cellulaire",
-    "Coagulation",
-    "Groupes sanguins"
-   ],
-   "gratuit": false,
-   "rubrique": "Hématologie"
-  },
-  {
-   "id": "ue2105-immuno-2021-2022-s1",
-   "titre": "Décembre 2021 · Immunologie (1re session)",
-   "annee": 2021,
-   "questions": 8,
-   "disciplines": [
-    "Complément",
-    "Différenciation lymphocytaire",
-    "CMH",
-    "Réponse humorale"
-   ],
-   "gratuit": false,
-   "rubrique": "Immunologie"
-  },
-  {
-   "id": "ue2105-immuno-2021-2022-s2",
-   "titre": "Juin 2022 · Immunologie (2e session)",
-   "annee": 2021,
-   "questions": 7,
-   "disciplines": [
-    "Lymphocytes T",
-    "Complément",
-    "Immunité innée",
-    "CMH"
-   ],
-   "gratuit": false,
-   "rubrique": "Immunologie"
-  },
-  {
-   "id": "ue2105-immuno-2019-12",
-   "titre": "Décembre 2019 · Immunologie",
-   "annee": 2019,
-   "questions": 9,
-   "disciplines": [
-    "Lymphocytes T effecteurs",
-    "Immunité innée",
-    "CMH",
-    "Immunoglobulines"
-   ],
-   "gratuit": false,
-   "rubrique": "Immunologie"
-  },
-  {
-   "id": "ue2105-immuno-2018-12",
-   "titre": "Décembre 2018 · Immunologie",
-   "annee": 2018,
-   "questions": 9,
-   "disciplines": [
-    "Inflammation",
-    "Complément",
-    "CMH et CPA",
-    "Immunoglobulines"
-   ],
-   "gratuit": false,
-   "rubrique": "Immunologie"
-  },
-  {
-   "id": "ue2105-immuno-2019-06",
-   "titre": "Juin 2019 · Immunologie",
-   "annee": 2018,
-   "questions": 7,
-   "disciplines": [
-    "Lymphocytes T",
-    "Cytokines",
-    "Immunité innée",
-    "CMH"
-   ],
-   "gratuit": false,
-   "rubrique": "Immunologie"
-  },
-  {
-   "id": "ue2105-immuno-2017-12",
-   "titre": "Décembre 2017 · Immunologie",
-   "annee": 2017,
-   "questions": 8,
-   "disciplines": [
-    "Immunité innée et adaptative",
-    "Immunoglobulines",
-    "Inflammation",
-    "Activation lymphocytaire"
-   ],
-   "gratuit": false,
-   "rubrique": "Immunologie"
-  },
-  {
-   "id": "ue2105-micro-2021-2022-s1",
-   "titre": "Décembre 2021 · Microbiologie (1re session)",
-   "annee": 2021,
-   "questions": 21,
-   "disciplines": [
-    "Paroi Gram négatif",
-    "Antibiogramme",
-    "PCR temps réel",
-    "Génomes viraux"
-   ],
-   "gratuit": false,
-   "rubrique": "Microbiologie"
-  },
-  {
-   "id": "ue2105-micro-2021-2022-s2",
-   "titre": "Juin 2022 · Microbiologie (2e session)",
-   "annee": 2021,
-   "questions": 12,
-   "disciplines": [
-    "Structure bactérienne",
-    "Échanges génétiques",
-    "Exotoxines",
-    "Structure des virus"
-   ],
-   "gratuit": false,
-   "rubrique": "Microbiologie"
-  },
-  {
-   "id": "ue2105-micro-2019-12",
-   "titre": "Décembre 2019 · Microbiologie",
-   "annee": 2019,
-   "questions": 11,
-   "disciplines": [
-    "Types respiratoires",
-    "Bactériophages",
-    "Enveloppe virale",
-    "Transcriptase inverse"
-   ],
-   "gratuit": false,
-   "rubrique": "Microbiologie"
-  },
-  {
-   "id": "ue2105-micro-2018-12",
-   "titre": "Décembre 2018 · Microbiologie",
-   "annee": 2018,
-   "questions": 16,
-   "disciplines": [
-    "Plasmides",
-    "Conjugaison",
-    "ELISA",
-    "Tropisme cellulaire"
-   ],
-   "gratuit": false,
-   "rubrique": "Microbiologie"
-  },
-  {
-   "id": "ue2105-micro-2019-06",
-   "titre": "Juin 2019 · Microbiologie",
-   "annee": 2018,
-   "questions": 14,
-   "disciplines": [
-    "Coloration de Gram",
-    "Courbe de croissance",
-    "Séquençage de Sanger",
-    "Cinétique des Ig"
-   ],
-   "gratuit": false,
-   "rubrique": "Microbiologie"
-  },
-  {
-   "id": "ue2105-micro-2017-12",
-   "titre": "Décembre 2017 · Microbiologie",
-   "annee": 2017,
-   "questions": 17,
-   "disciplines": [
-    "Paroi Gram négatif",
-    "Agglutination",
-    "PCR",
-    "Cibles des antiviraux"
-   ],
-   "gratuit": false,
-   "rubrique": "Microbiologie"
-  },
   {
    "id": "up2104-2024-2025-s1",
    "titre": "2024-2025 · Session 1 (décembre 2024)",
@@ -319,6 +64,84 @@
    "titre": "2022-2023 · Session 1 (décembre 2022)",
    "annee": 2022,
    "questions": 10,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2021-2022-s1",
+   "titre": "2021-2022 · Session 1 (décembre 2021)",
+   "annee": 2021,
+   "questions": 40,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2021-2022-s2",
+   "titre": "2021-2022 · Session 2 (juin 2022)",
+   "annee": 2021,
+   "questions": 32,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2019-2020-s1",
+   "titre": "2019-2020 · Session 1 (décembre 2019)",
+   "annee": 2019,
+   "questions": 34,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2018-2019-s1",
+   "titre": "2018-2019 · Session 1 (décembre 2018)",
+   "annee": 2018,
+   "questions": 40,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2018-2019-s2",
+   "titre": "2018-2019 · Session 2 (juin 2019)",
+   "annee": 2018,
+   "questions": 33,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2017-2018-s1",
+   "titre": "2017-2018 · Session 1 (décembre 2017)",
+   "annee": 2017,
+   "questions": 41,
    "disciplines": [
     "Hématologie",
     "Immunologie",
