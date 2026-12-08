@@ -2,7 +2,7 @@
  "titre": "Annales",
  "ue": 28,
  "document": false,
- "total": 184,
+ "total": 275,
  "rubriques": [
   "Sujets complets",
   "Hématologie",
@@ -177,6 +177,90 @@
    ],
    "gratuit": false,
    "rubrique": "Immunologie"
+  },
+  {
+   "id": "ue2105-micro-2021-2022-s1",
+   "titre": "Décembre 2021 · Microbiologie (1re session)",
+   "annee": 2021,
+   "questions": 21,
+   "disciplines": [
+    "Paroi Gram négatif",
+    "Antibiogramme",
+    "PCR temps réel",
+    "Génomes viraux"
+   ],
+   "gratuit": false,
+   "rubrique": "Microbiologie"
+  },
+  {
+   "id": "ue2105-micro-2021-2022-s2",
+   "titre": "Juin 2022 · Microbiologie (2e session)",
+   "annee": 2021,
+   "questions": 12,
+   "disciplines": [
+    "Structure bactérienne",
+    "Échanges génétiques",
+    "Exotoxines",
+    "Structure des virus"
+   ],
+   "gratuit": false,
+   "rubrique": "Microbiologie"
+  },
+  {
+   "id": "ue2105-micro-2019-12",
+   "titre": "Décembre 2019 · Microbiologie",
+   "annee": 2019,
+   "questions": 11,
+   "disciplines": [
+    "Types respiratoires",
+    "Bactériophages",
+    "Enveloppe virale",
+    "Transcriptase inverse"
+   ],
+   "gratuit": false,
+   "rubrique": "Microbiologie"
+  },
+  {
+   "id": "ue2105-micro-2018-12",
+   "titre": "Décembre 2018 · Microbiologie",
+   "annee": 2018,
+   "questions": 16,
+   "disciplines": [
+    "Plasmides",
+    "Conjugaison",
+    "ELISA",
+    "Tropisme cellulaire"
+   ],
+   "gratuit": false,
+   "rubrique": "Microbiologie"
+  },
+  {
+   "id": "ue2105-micro-2019-06",
+   "titre": "Juin 2019 · Microbiologie",
+   "annee": 2018,
+   "questions": 14,
+   "disciplines": [
+    "Coloration de Gram",
+    "Courbe de croissance",
+    "Séquençage de Sanger",
+    "Cinétique des Ig"
+   ],
+   "gratuit": false,
+   "rubrique": "Microbiologie"
+  },
+  {
+   "id": "ue2105-micro-2017-12",
+   "titre": "Décembre 2017 · Microbiologie",
+   "annee": 2017,
+   "questions": 17,
+   "disciplines": [
+    "Paroi Gram négatif",
+    "Agglutination",
+    "PCR",
+    "Cibles des antiviraux"
+   ],
+   "gratuit": false,
+   "rubrique": "Microbiologie"
   },
   {
    "id": "up2104-2024-2025-s1",

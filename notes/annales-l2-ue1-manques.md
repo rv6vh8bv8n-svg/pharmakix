@@ -409,3 +409,25 @@ rédigées sans les photos. Après nouvelle photographie des pages 131-132,
   cinq QCM étaient faux. Épreuve entièrement réécrite.
 
 Les six épreuves d'immunologie sont en ligne.
+
+## UE 28 — terminée
+
+Les **23 épreuves** inventoriées sont construites et en ligne, soit **275
+questions** :
+
+| Rubrique | Sessions | Questions |
+|---|---|---|
+| Sujets complets (2022-2025) | 5 | 55 |
+| Hématologie (2017-2022) | 6 | 81 |
+| Immunologie (2017-2022) | 6 | 48 |
+| Microbiologie (2017-2022) | 6 | 91 |
+
+Figures reconstruites en SVG : développement et activation des lymphocytes T
+(4 panneaux), paroi Gram positif / Gram négatif, cascade de la coagulation
+avec ses inhibiteurs, voies d'activation du complément, lymphocytes T
+effecteurs, complément dans l'inflammation, fonctions effectrices des
+immunoglobulines, conjugaison bactérienne, paroi Gram négatif à annoter,
+courbe de croissance bactérienne, cinétiques IgM / IgG.
+
+Aucune photo n'est utilisée : tous les tableaux et toutes les figures sont
+redessinés.
