@@ -17,3 +17,377 @@ p.4-17, p.20-27 (24 pages) → 13 sessions identifiées + 3 pages d'annexes.
   sujet de décembre 2023 (p.12) : même feuille (en-tête de p.12 visible par
   transparence au dos) et complète les 10 points de son épreuve de
   statistiques, dont p.12 ne montre que la Question 1 à 5 points.
+
+---
+
+# Lot biophysique / sciences physicochimiques (p.30 à 44)
+
+Ces sujets sont ceux de l'UE 22-05 (ex UE 10) : « Biophysique, Sciences
+Physicochimiques et Chimie thérapeutique et minérale ». Chaque session est
+composée de deux épreuves de 15 points : Biophysique d'une part, Sciences
+Physicochimiques d'autre part. **La rubrique Biophysique du dossier ne
+contient aujourd'hui que la moitié biophysique de chaque session.**
+
+## Doublons : déjà en ligne, ne pas recréer
+- p.41 (1ère session 2018) = `bio-avril-2018` — polarimètre de Laurent
+  (α = −9,2°, 20 cm, 50 g/L), UCA d'un peptide de 10 kDa, déplacement de Stokes.
+- p.40 (2ème session 2018) = `bio-juin-2018` — complexe 1:1 B = f([L]),
+  microscopie TIRF, coefficient de sédimentation.
+- p.44 (1ère session 2017) = `bio-avril-2017` — vitesse de sédimentation,
+  milieu biréfringent, types de fluorophores.
+
+## Nouveau : la moitié « Sciences physicochimiques » de sessions existantes
+- p.39 (avril 2018) → à ajouter dans `bio-avril-2018`
+- p.42 (juin 2018)  → à ajouter dans `bio-juin-2018`
+- p.43 (mai 2017)   → à ajouter dans `bio-avril-2017`
+
+## Nouvelles sessions entières
+- 2022 session 2 : p.30 + 31 + 32 (biophysique, chimie physique, chimie
+  thérapeutique et minérale — notation sur 45)
+- 2022 session 1 : p.33 + 34
+- avril 2019 : p.36 (physicochimie) + p.37 (biophysique, sans date imprimée)
+- juin 2019  : p.38 (physicochimie)
+
+## Sans date imprimée, à rattacher
+- p.35 « DFGSP2-2ème année UE 10 BIOPHYSIQUE » : ligand/récepteur en nM,
+  onde évanescente, CFP/YFP, FRET. Distinct de juin 2018 (qui est en µM et
+  porte sur le TIRF). Année inconnue.
+- p.37 « UE22-05 BIOPHYSIQUE » : biréfringence, UCA 32/64 kDa. Probablement
+  la moitié biophysique d'avril 2019, à confirmer.
+
+---
+
+# Lot « Méthodes analytiques et démarche qualité » (p.47 à 53)
+
+Même UE que les sujets UP21-01 : l'UE1 de L2S3 comporte **deux épreuves**,
+« Sciences physico-chimiques et analytiques appliquées » et « Méthodes
+analytiques et initiation à la démarche qualité ». Ce lot est la seconde.
+
+## Ce ne sont PAS des doublons : les sessions en ligne sont abrégées
+La rubrique « Chimie analytique » contient ces mêmes sessions, mais
+**dépouillées de leur contexte pharmaceutique** et parfois tronquées :
+seules les questions de technique ont été reprises, sans la substance
+active autour de laquelle le sujet est construit.
+
+| Session | en ligne | sur la photo |
+|---|---|---|
+| 2017-2018 session 1 | 3 questions | 10 questions |
+| 2019-2020 session 1 | 9 questions | 10 questions |
+| 2018-2019 session 1 | 11 questions (sans l'atorvastatine) | 10 questions |
+| 2018-2019 session 2 | 11 questions (sans le clorazépate) | 10 questions |
+
+Contextes présents sur les photos et absents du site : acide tranexamique
+(21-22 s2), comprimé pelliculé de chlorhydrate d'amine (2019-2020 s1),
+atorvastatine calcique trihydratée (2018-2019 s1), clorazépate
+dipotassique (2018-2019 s2).
+
+## Nouvelles sessions
+- 2021-2022 session 2 (acide tranexamique) + son annexe Pharmacopée
+  (chromatogramme et impuretés A à F) — aucune session 2021-2022 en ligne.
+- 2017-2018 session 2 — seule la session 1 existe aujourd'hui.
+
+# Questions en attente, à traiter à la fin (demande de Sacha)
+1. p.11 : rattachement au sujet de décembre 2023 à confirmer.
+2. p.35 et p.37 (biophysique) : aucune année imprimée, rattachement à faire.
+3. Pages 1 à 3 et 18-19 du classeur : jamais reçues.
+4. Faut-il **remplacer** les sessions abrégées de « Chimie analytique » par
+   les sujets complets avec leur contexte, ou garder les deux versions ?
+5. Faut-il fusionner, pour l'UE 22-05, la partie Sciences physicochimiques
+   dans les sessions de Biophysique existantes ?
+
+---
+
+# UE2 — Pharmacochimie (UP 21-02), p.56 à 65
+
+**Aucun dossier d'annales n'existe pour cette matière** : l'UE 22 n'est pas
+dans la table ANNALES de app/annales.js. Il faut créer le dossier et le
+rattacher, en plus de construire les sessions.
+
+## Sessions identifiées
+| Session | Pages | Barème | Contenu |
+|---|---|---|---|
+| 2024-2025 session 2 · Sujet 2 | 56, 57, 58 | — | procaïne / lidocaïne, 2-bromobenzofurane, Suzuki-Miyaura, polymérisation du styrène |
+| Décembre 2024 (session 1) | 59, 60 | 40 pts | rutine et schéma d'extraction, RMN, hétérocycles M1/M2/M3, atropoisomère, Buchwald, catécholamines, doxycycline, chaîne benzénique R1-R4, polymérisation cationique |
+| Décembre 2023 (session 1) | 61, 62 | 40 pts | séquence quinoléine A→E, Suzuki, sulfamide, trityle, isoprénaline, équilibre céto-énolique, classement de polarité, inhibiteurs de DYRK2 |
+| Oral · Sujet 3 | 63 | — | atovaquone, 2-méthylindole, isoquinoléine, isoniazide |
+| Décembre 2022 (session 1) | 64, 65 | 20 pts | séquence isoquinoléine, DDT, Gomberg, amphotéricine B, Claisen, Diels-Alder, USP7 |
+
+## Observation à soulever à la fin
+Les intitulés « session 2 – Sujet 2 » (p.56) et « Oral · Sujet 3 » (p.63)
+laissent penser que plusieurs sujets circulent pour une même session, et
+qu'au moins une partie de ces épreuves est orale. À clarifier avec Sacha :
+faut-il une rubrique « Oral » distincte des écrits ?
+
+Beaucoup de figures à redessiner en SVG : structures développées
+(procaïne, lidocaïne, doxycycline, amphotéricine B, isoprénaline,
+atovaquone, isoniazide), séquences réactionnelles, spectres RMN schématiques.
+
+## UE2 — suite (p.66 à 75) : cinq sessions de plus
+
+Changement de code en cours de route : **UE 21-03** pour 2018 à 2021,
+**UP 21-02** à partir de 2022. Même matière, renumérotée par la faculté.
+
+| Session | Pages | Épreuve | Contenu |
+|---|---|---|---|
+| Décembre 2021 | 66, 67 | 40 pts | saponoside triterpénique, quinoléine dichlorée, furo[2,3-b]pyridine, pyrrolo[2,3-d]pyrimidine, peroxydes, acide ascorbique, lévofloxacine (A→J) |
+| Juin 2021 | 68, 69 | QROC 40 pts | rutine et Sophora japonica, dibromo-indole, furosémide, chaîne réactionnelle de la tiagabine, lévocabastine (A→H), bio-isostère |
+| Décembre 2019 | 70, 71 | QROC 40 pts | alcaloïdes et atropine, spectre RMN complet de C12H15BrO3, phtalazine, amiodarone, m-CPBA, cimétidine (A→G) |
+| Juin 2019 | 72, 73 | QROC 40 pts | saponosides du lierre grimpant, quinazoline, synthèse de Zeidler et DDT, anthraquinones, famotidine (A→H), QSAR |
+| Décembre 2018 | 74, 75 | QROC 40 pts | huiles essentielles, quinoxaline, Friedel-Crafts, Suzuki contre Ullmann, nutrition parentérale, fluvastatine (A→H) |
+
+Doublons dans ce lot : p.64 et p.65, déjà reçues (Décembre 2022).
+
+**UE2 : 10 sessions au total à ce stade.**
+
+## UE2 — fin (p.76 à 79) : deux sessions de plus
+
+| Session | Pages | Contenu |
+|---|---|---|
+| Juin 2018 | 76 + 79 | schéma d'extraction d'alcaloïdes à compléter, bromo-éthyl-indole, pyrrole, quinoxaline, benzophénone → diphénylméthane, erreur de Gomberg, synthèse du propranolol, amphotéricine B, diols vicinaux, bosentan (A→K) |
+| Décembre 2017 | 77 + 78 | alcaloïdes, pyrrolo[2,3-c]pyridine, atropoisomère, sulfamide à partir du diphénylméthane, Suzuki contre Ullmann, isoprénaline, aldolisation-crotonisation, anthraquinone, époxyde + soude, emtricitabine (A→H) |
+
+Appariement des pages déduit du fil des questions : la p.77 (déc. 2017)
+s'arrête à la question 9, la p.78 reprend à la 10 ; la p.76 (juin 2018)
+s'arrête à la question 4, la p.79 reprend à la 5. Les deux sujets étaient
+donc intercalés dans le classeur.
+
+Doublons dans ce lot : p.74 et p.75, déjà reçues.
+
+### Trois codes pour la même matière
+- **UE 4** : 2017-2018
+- **UE 21-03** : 2018-2019 à 2021-2022
+- **UP 21-02** : à partir de 2022-2023
+
+À ranger dans une seule rubrique, surtout pas trois.
+
+**UE2 close : 12 sessions.**
+
+---
+
+# Physique et formulation / Pharmacotechnie (UE 23), p.81 à 99
+
+**Aucun dossier d'annales** : l'UE 23 n'est pas dans la table ANNALES.
+
+La matière change de nom au fil des années : **Pharmacotechnie** jusqu'en
+2021, **Physique et formulation** ensuite. Codes rencontrés : UE5, UE21-04,
+UP21-03, UP21603, E2S3V03E1. Une seule rubrique.
+
+## Sessions identifiées
+| Session | Pages | Contenu |
+|---|---|---|
+| 2024-2025 session 2 | 81, 82 | émulsion L/H et calcul de HLB critique, Tween 60 / Span 60, viscosimètre d'Ostwald, résolution d'un microscope, tension superficielle, rhéogrammes et loi de puissance |
+| 2024-2025 session 1 | 83, 84 | conditionnement primaire, mélange de deux solutions, gélules, Herschel-Bulkley (τc = 10,2 Pa, K = 19 Pa·s, n = 0,26), ultracentrifugation, loi de Laplace et embolie gazeuse, uniformité de poids |
+| Juin 2024 (2023-2024 s2) | 85 | émulsion H/E et HLB requis, viscosimètre à chute de billes, surfactant pulmonaire, boucle d'hystérésis |
+| 2023-2024 | **87 (1/2) + 86 (2/2)** | comprimé à libération immédiate, voie locale et vaginale, ophtalmique, modèle d'Ostwald sur deux cosmétiques |
+| 2022-2023 | 88, 89 | inversion de phases, sédimentation d'une suspension, médicaments biotechnologiques, comprimés d'aspirine, mûrissement d'Ostwald |
+| DFG SP2 2ème session | 90 | **année non imprimée** — aspirine, adjuvants de vaccins, instabilité des émulsions, viscosimètre d'Ostwald |
+| Pharmacotechnie 2021 | 91, 92 | émulsion H/E et HLB, gels ophtalmiques C934/C980, vaccins obligatoires, collyres de sérum autologue, 5M, ibuprofène |
+| Juin 2019 (UE21-04) | 93 | nutrition parentérale, système ATRIGEL, émulsion H/E avec Span et Tween, gélules |
+| Décembre 2019 | 94, 95 | gouttes buvables, floculation, BPF, vaccins, granulation humide, isotonisation d'une solution de morphine |
+| Décembre 2018 (UE5) | 96, 97 | interactions contenant-contenu, 5M, aspirine, nutrition parentérale d'un brûlé, sirop simple |
+| 2017-2018 session 2 | 98, 99 | PEG, HLB critique, capsules molles, préparations ophtalmiques, émulsion injectable |
+
+| Décembre 2017 (UE5) | 100, 101 | formes liquides orales, pH et tampons, instabilité des suspensions, gélules de paracétamol, récipients pressurisés, rancissement, AQ, biotechnologies, ATRIGEL, nutrition parentérale (Harris-Benedict), comprimé d'aspirine |
+
+**12 sessions.** Appariement 87 + 86 déduit des barèmes : 6 + 7 d'un côté,
+3 + 2 + 2 de l'autre, soit 20 points. Les pages étaient interverties.
+
+## Règle de transcription confirmée par Sacha (08/12)
+Ne pas tenir compte des annotations manuscrites **ni des ratures** : une
+question barrée sur la copie reste une question du sujet et doit être
+transcrite. Seul le sujet imprimé et ses schémas font foi.
+
+
+---
+
+# UE4 — Hématologie, immunologie, microbiologie (UE 28)
+
+Pages 103 à 125. **Aucun dossier d'annales** : l'UE 28 n'est pas dans la
+table ANNALES de `app/annales.js`.
+
+## Changement de format en 2022 — structurant pour le site
+
+Jusqu'en 2021-2022 inclus, l'UE était découpée en **épreuves séparées par
+discipline**, chacune notée sur 15 points et durant 30 minutes : une épreuve
+d'Hématologie, une de Microbiologie, et très probablement une d'Immunologie.
+Codes : UE 21-05, UE-1.
+
+À partir de 2022-2023, c'est une **épreuve unique sur 20 points**, 1h30,
+intitulée HEMATOLOGIE-IMMUNOLOGIE-MICROBIOLOGIE, structurée en questions
+rédactionnelles (15 pts) puis QROCs (5 pts). Code : DFGSP2.UP21-04.
+
+## Sessions identifiées — épreuve unique (/20)
+| Session | Pages | Questions | Contenu |
+|---|---|---|---|
+| Mai 2025 | 103 (1/2), 104 (2/2) | 8 | granulopoïèse, hémogramme femme 43 ans, **schéma 4 étapes du développement et de l'activation des LT**, réplication virale, bilans coag A/B, complément et polynucléaires, transferts génétiques, transduction |
+| Déc. 2024 (1ère s. 24-25) | 105 (1/2), 106 (2/2) | 15 | **cas clinique** Mr S 75 ans (hémogramme + bilan coag, myélogramme, inhibiteurs de la coagulation, groupage Beth-Vincent / Simonin), réponse humorale, réponse inflammatoire, cytokines, TLR, paroi Gram ± et coloration de Gram, capsides, cycles du bactériophage, types respiratoires, conjugaison |
+| 2ème session 23-24 | 107 | 10 | granulopoïèse, activation des LT cytotoxiques, réplication virale enveloppés/non enveloppés, hémogramme homme 85 ans, bilans coag A/B, complément, phagocytes, postulats de Koch, croissance bactérienne, conjugaison |
+| Déc. 2023 (1ère s. 23-24) | 108 | 12 | érythropoïèse, immunoglobulines (structure IgG, classes, réponses primaire/secondaire), cellule bactérienne, hémogramme femme 22 ans, bilans coag A/B, signal de danger, voies du complément, phase vasculaire, transfert horizontal, capsides |
+| Déc. 2022 (1ère s. 22-23) | 109 | 10 | hémostase primaire, réponse adaptative antivirale, classification des virus, hémogramme femme 63 ans, **tableau d'hémagglutination** (Beth-Vincent / Simonin), étape vasculaire, cellules dendritiques, complément, phagocytes, paroi Gram négatif |
+
+## Sessions identifiées — épreuves séparées (/15 chacune)
+| Session | Hématologie | Microbiologie | Immunologie |
+|---|---|---|---|
+| Juin 2022 (2ème s. 21-22) | **111** — 13 q, Camoin-Jau / Lacroix / Sabatier : Willebrand, céphaline vs prothrombine, 3 bilans coag A/B/C, plasminogène, thrombine, protéine C et antithrombine, hémostase primaire, myélogramme, mégacaryocyte ; maladie hémolytique du nouveau-né (mère D−, fœtus D+) ; granulopoïèse neutrophile | **121** — 12 q : éléments facultatifs, microaérophile, échanges génétiques, exotoxines, Ziehl-Neelsen, prélèvements stériles, identification ; éléments constants des virus, capsides, enzyme mutagène, modifications génétiques, tropisme | **129, 130** — rédactionnelle : **schéma 4 panneaux du développement et de l'activation des LT** (5 pts) ; QROC : cellules de l'immunité innée, conséquences de l'activation du complément ; 4 QCM : présentation de l'antigène, BCR, réponse adaptative, immunoglobulines |
+| Déc. 2021 (1ère s. 21-22) | **112, 113** — 11 q : tableaux d'exploration de l'hémostase primaire, cascade de la coagulation et inhibiteurs, 3 bilans coag, **tableau de 3 hémogrammes** (25/75/83 ans), taux de prothrombine (réactif, composition, norme, INR), biopsie ostéo-médullaire, antithrombine ; **tableau d'agglutination 4 groupes** ; accident Bd Baille ; cellules souches ; lymphocytes | **122** — 21 q : paroi Gram −, conjugaison, mutations ponctuelles, types respiratoires, opportunistes, tube en pente, antibiogramme, PCR temps réel, séroconversion, diagnostic direct/indirect ; premier virus, éléments constants, réassortiments/recombinaisons, enveloppes, tropisme, réplication ARN, polarité, décapsidation, protéine Spike du SARS-CoV-2, CRISPR | **131, 132** — rédactionnelle : **schéma des voies d'activation du Complément à légender** (voies A/B/C, stimuli a1/b2/c3, molécules D/d1/e1/F, 5 fonctions) ; QROC différenciation des lymphocytes (sélection négative, étape supplémentaire des LT, différenciation B terminale) ; 4 QCM : récepteurs de l'antigène, présentation aux LT, réponse cellulaire, réponse humorale |
+| Déc. 2019 (1ère s. 19-20) | **115, 116** — 14 q : **tableau d'agglutination 4 groupes**, accident Bd Baille, cellules souches, précurseurs des PNN, lymphocytes, valeurs normales femme, 2 hémogrammes à commenter (femme 30 ans, homme 22 ans), céphaline vs Quick, 3 bilans coag, protéines C et S, exploration de la coagulation | **123** — 11 q : 3 maladies infectieuses les plus mortelles, rigidité/morphologie, exotoxines, biologie moléculaire, tube en pente, classification selon la pO₂, phage lytique vs tempéré ; enveloppe virale, critères de classification, transcriptase inverse, génome segmenté | **135, 136** — **schéma des propriétés des LT effecteurs à annoter** (TCD4 / TCD8, repères 1 à 6 puis mécanismes 7, 8, 9) ; immunité innée (signal de danger, transmigration des leucocytes) ; **5 QCM sur 7,5 pts** : TCR, différenciation des LT, CMH, réponse humorale, immunoglobulines |
+| Juin 2019 (2ème s. 18-19) | **114** — 12 q : poches O+ (CGR et plasma), accident Bd Baille avec **calcul du nombre de poches** (Hb 5 → 12 g/dL), progéniteurs, lymphocytes, valeurs normales femme, définition de l'anémie, TCMH, céphaline vs Quick, facteurs vitamine K dépendants, thrombine, antithrombine, exploration | **125** — 14 q : premier colorant du Gram, **appariement paroi I-III / A-C**, conditions environnementales, **courbe de croissance à tracer**, bases, Sanger, **appariement techniques I-IV / A-D**, **cinétiques IgM / IgG à tracer** ; virion et provirus, types de génome, critères, bactéries vs virus, entrée dans la cellule, mutations ponctuelles | **133, 134** — rédactionnelle : **même schéma 4 panneaux des LT** (5 pts) ; QROC : cytokines pro-inflammatoires, mécanismes effecteurs des polynucléaires ; 4 QCM : présentation de l'antigène, BCR, réponse adaptative, immunoglobulines |
+| Déc. 2018 (1ère s. 18-19) | **117** — 15 q : sites de l'hématopoïèse, facteurs de croissance multipotents, PNN, valeurs normales femme, hémogramme complet à commenter, précurseurs des GR, EPO, exploration, thrombine, Quick, vitamine K, 2 bilans coag, examens immuno-hématologiques avant transfusion, **tableau de groupage** | **124** — 16 q : plasmides, mésophile, exotoxines, prélèvements, inhibiteurs en milieu gélosé, 2 sérologies à 15 jours, ELISA, **schéma de la conjugaison bactérienne à annoter (5 repères)** ; cycle de réplication, éléments communs, pentamère, tropisme et conséquences, réassortiment, VIH, résistance aux antirétroviraux | **137, 138** — inflammation : **schéma du rôle du complément à légender** (5 repères) et étapes de la réponse inflammatoire (4 pts) ; CMH et CPA : 3 types de CPA et pourquoi « professionnelles », différences CMH I / II (3,5 pts) ; **5 QCM sur 7,5 pts** : BCR, différenciation des LT, immunité cellulaire, réponse humorale, immunoglobulines |
+| Déc. 2017 | **118** (UE-1) — 16 q : valeurs normales homme, VGM, cellules souches, lymphocytes, maturation granulopoïèse et érythropoïèse, 2 hémogrammes, Willebrand, Quick, thrombine, exploration, 2 bilans coag, **tableau d'hémagglutination**, anticorps anti-D | **126** (UE11, **notée sur 20**) — 17 q : virus et bactérie cancérigènes, **schéma de la paroi Gram négatif à annoter (4 repères)**, échanges génétiques, éléments génétiques mobiles, bactéries vs virus, agglutination Staphylococcus aureus, mésophile, prélèvement polymicrobien, ELISA, amorces PCR, choc endotoxinique ; phase d'éclipse, sous-unités de capside, cibles des antiviraux, diagnostic direct, cellule permissive, génome segmenté de la grippe | **139, 140** (UE11) — **tableau immunité innée / acquise à légender de A à J** (chronologie en primo-infection et en infections répétées, spécificité, motifs reconnus, effecteurs) 3,5 pts ; **figure des fonctions effectrices des immunoglobulines à légender (5 repères)** 2,5 pts ; trois étapes de la réponse inflammatoire 1,5 pt ; **5 QCM sur 7,5 pts** : ganglion lymphatique, lymphocytes B humains, TCR, activation des LT, réponse cellulaire |
+
+**11 sessions** (5 épreuves uniques + 6 sessions à épreuves séparées, soit
+**23 épreuves** au total). Les six sessions séparées sont complètes sur les
+trois disciplines.
+
+## Pages manquantes de l'UE4
+- **102** — entre la fin de l'UE 23 (101) et le début de l'UE 28 (103)
+- **110** — entre déc. 2022 (109) et l'hémato de juin 2022 (111)
+- **119, 120** — entre l'hémato de déc. 2017 (118) et la microbio de juin 2022 (121)
+- **127, 128** — entre la microbio de déc. 2017 (126) et l'immuno de juin 2022 (129)
+
+Les épreuves d'**immunologie** sont toutes arrivées (pages 129 à 140).
+Toutes ont pour responsable le **Pr F. Dignat-George** et suivent le même
+gabarit : une ou deux questions rédactionnelles appuyées sur un schéma, des
+QROC, puis des QCM. **Seules les pages 127 et 128 restent inconnues** pour
+cette UE — aucune épreuve identifiée ne leur manque, donc ce sont
+probablement une intercalaire ou une page blanche.
+
+## Schémas et tableaux à reconstruire
+- **Figure à 4 panneaux du développement et de l'activation des LT** (moelle
+  osseuse, thymus, ganglion, tissu périphérique, avec silhouettes indiquant
+  l'organe de chaque étape) : elle revient **trois fois** — p. 103 (mai 2025),
+  p. 129 (juin 2022) et p. 133 (juin 2019). Un seul SVG servira les trois.
+  C'est la pièce la plus lourde de l'UE, mais elle est amortie.
+- **p. 131** — schéma des voies d'activation du Complément à légender :
+  trois voies convergeant vers D puis C5 puis F, avec stimuli, molécules
+  intermédiaires et 5 fonctions numérotées.
+- **p. 135** — schéma des propriétés des LT effecteurs : deux colonnes
+  (TCD4 / TCD8), 6 types cellulaires à identifier et 3 mécanismes effecteurs.
+- **p. 137** — schéma du rôle du complément dans l'inflammation : un centre
+  (C3a/C4a/C5a) et quatre cibles cellulaires à légender.
+- **p. 126** — schéma de la paroi des bactéries à Gram négatif, 4 repères.
+- **p. 139** — deux pièces : un **tableau immunité innée / acquise** à
+  légender de A à J (5 lignes × 2 colonnes), et une **figure des fonctions
+  effectrices des immunoglobulines** (plasmocyte au centre, cinq flèches vers
+  neutralisation, opsonisation-phagocytose, ADCC par cellule NK, IgE sur
+  mastocyte, activation du complément).
+- **p. 124** — schéma de conjugaison bactérienne, deux bactéries reliées par
+  un pilus, 5 repères numérotés à annoter.
+- **Tableaux d'hémagglutination** : p. 109, 112-113, 115, 117, 118 — grille
+  Épreuve 1 (Anti-A / Anti-B / Anti-AB) et Épreuve 2 (GR A / GR B).
+- **Tableaux de bilans de coagulation** : présents dans presque toutes les
+  sessions, 2 ou 3 patients × TP / TCA / fibrinogène.
+- **p. 112** — tableau de 3 hémogrammes complets à commenter.
+- **p. 125** — deux tracés à produire par l'étudiant (courbe de croissance
+  bactérienne, cinétiques IgM/IgG) : ce sont des réponses, donc à dessiner
+  dans la correction et non dans l'énoncé.
+
+## Deux anomalies des sujets d'immunologie
+- **Déc. 2019 (p. 136)** : les QCM sont numérotés 1, 2, 3, **3**, 5. Il y a
+  deux QCM n°3 et pas de n°4. Erreur du sujet imprimé : à renuméroter
+  proprement sur le site, avec une note.
+- **Juin 2022 et juin 2019** : les quatre QCM sont les **mêmes**, propositions
+  comprises (présentation de l'antigène, BCR, réponse adaptative,
+  immunoglobulines), et la question rédactionnelle est identique. Seuls les
+  QROC diffèrent. Les deux sujets se recouvrent presque entièrement — à
+  signaler à l'étudiant plutôt qu'à masquer.
+
+## Questions en attente pour cette UE
+- **Fusionner ou non** les épreuves Hémato / Microbio / Immuno d'une même
+  session en une seule annale ? Les trois composent la même UE et tombaient
+  le même jour, mais chacune est notée séparément sur 15.
+- Rubriques : une seule, ou une par discipline ?
+
+---
+
+# UE5 — Cycle de vie des produits de santé, médicaments, réglementation
+
+Pages 143 à 154. **Aucun dossier d'annales** : cette UE n'est pas dans la
+table ANNALES de `app/annales.js`.
+
+Faculté de Pharmacie d'**Aix-Marseille Université** (le logo apparaît sur les
+sujets récents). Épreuve de 45 minutes, 20 points, sauf le format double de
+2022 (voir plus bas).
+
+Le code de l'UE change trois fois : **UE 9** en 2018, **UE 22-04** (ou 22.04)
+de 2019 à 2022, puis **DFGSP2.UP21-06** à partir de 2022-23.
+
+## Sessions identifiées
+| Session | Pages | Questions | Contenu |
+|---|---|---|---|
+| 2024-25, 1ère session | 143 | 14 | synthèse d'inhibiteurs d'une protéine du VIH (chimie combinatoire, substituants, bio-isostérie, criblage virtuel), développement post-natal, mutations géniques, toxicité chronique, cancérogenèse ; **cas d'officine** : ordonnance bizone, rosuvastatine 5 mg, calcul du nombre de comprimés à délivrer au 11/06/2024 puis au 10/12/2024 ; échelle de gravité des interactions ; 4 étapes de l'analyse pharmaceutique |
+| 2023-24, 2ème session | 144 | 10 | bio-isostérie, extrapolation de la clairance animal → homme, mutations géniques, développement embryo-fœtal, cancérogenèse long terme ; ministre de la santé, accès à l'expertise pharmaceutique ; exonération, liste II, QCM analyse pharmaceutique |
+| 2023-24, 1ère session | **145 (1/2) + 147 (2/2)** | 14 | criblage haut débit, approche guidée par la pharmacocinétique (first in human), aberrations chromosomiques, fertilité, cancérogenèse, coefficient de sécurité ; QCM hiérarchie des normes et ARS, indépendance professionnelle ; identification du médicament, liste I, PIH, intervention pharmaceutique, **prescription restreinte (PH / RH / SP / PIH, vrai-faux)**, posologie |
+| 2022-23, 2ème session | 146 | 13 | CTD module 3, chimiothèque ciblée, first in human, développement embryo-fœtal, mutations géniques, toxicité aiguë, cancérogenèse ; hiérarchie des normes, monopole pharmaceutique ; renouvellement et listes, mentions excluant la substitution générique, 4 points critiques, conséquences d'une interaction |
+| 2022-23, 1ère session | 148 | 12 | 5 activités réglementaires, criblage antiviral en contexte d'épidémie, développement post-natal, effet clastogène, toxicité chronique, durée des études de cancérogenèse, modèles PBPK ; définition du médicament, maillage territorial, vente sur internet ; ordonnance bizone, stupéfiants (délai de carence, renouvellement) |
+| **20/04/2022** (UE 22.04) | 149 | 20 | **sujet double, deux copies distinctes.** Pharmacie Clinique /30 : communication, pharmacien correspondant, déontologie, taux de remboursement et SMR, biosimilaire, stupéfiants, prescription restreinte, analyse pharmaceutique, étiquette de préparation magistrale, RCP et bases HAS. Cycle de vie /30 : chimiothèque réelle, DEL, interférences de criblage, Early-DMPK, first-in-man, coefficient de sécurité, NOEL/NOAEL, cancérogenèse et phase I, lymphoma TK assay, CPP |
+| UE 22.04, **date non imprimée** | 150 | 10 | fertilité, développement embryo-fœtal, test d'Ames et effet clastogène, CTD, toxicité chronique, durée de cancérogenèse, phase I, méthodologie de phase III, étapes administratives avant un essai, bioéquivalence |
+| 2ème session, **7 juin 2019** | 151 | 11 | rédactionnelle : effets des médicaments sur les fonctions de reproduction ; QROC : coefficient de sécurité, pharmacologie de sécurité, NOEL/NOAEL, cancérogenèse et phase 1, lymphoma TK assay, CPP, bioéquivalence, CTD, DEL, criblage virtuel sans cible connue |
+| 1ère session, **23 avril 2019** | 152 | 11 | rédactionnelle : études du potentiel cancérogène ; QROC : coefficient de sécurité, pharmacologie de sécurité, NOEL/NOAEL, fertilité, test d'Ames, CPP, CTD, 5 questions Go/NoGo, pharmacocinétique non clinique, **figure FRET de Tian H. et coll. à interpréter** |
+| **11 juin 2018** (UE 9) | 153 | 13 | rédactionnelle : tests d'évaluation de la génotoxicité ; QROC : canaux hERG, NOEL/NOAEL, toxicité chronique, cancérogenèse, phase I, procédures d'AMM en Europe, module 4, 4 caractéristiques Go/NoGo, développement embryo-fœtal, étapes avant essai clinique, générique vs princeps, bioéquivalence |
+| **25 avril 2018** (UE 9) | 154 | 12 | rédactionnelle : tests in vivo de toxicité sur les fonctions de reproduction ; QROC : coefficient de sécurité, pharmacologie de sécurité, test d'Ames, CPP, phase III, bioéquivalence, **schéma de synthèse convergente avec rendements à calculer**, chimie combinatoire, dépôt d'AMM, module 3, **histogramme FRET à interpréter** |
+
+**11 sessions.** Appariement 145 + 147 déduit de la numérotation : la page 145
+s'arrête à la question 12, la 147 reprend à la 13, et la page 146 intercalée
+utilise une numérotation en 1.x / 2.x / 3.x qui ne peut pas la prolonger.
+Les pages étaient interverties, comme pour l'UE 23.
+
+## Pages manquantes
+- **141, 142** — entre la fin de l'UE4 (140) et le début de l'UE5 (143)
+- La partie « Pharmacie Clinique » du sujet de la page 150, si elle existe
+
+## Figures et schémas à reconstruire
+- **p. 152** — courbe FRET (rapport d'émission Y/C en fonction du temps après
+  traitement, plusieurs séries avec barres d'erreur, une flèche désignant la
+  courbe à interpréter).
+- **p. 154** — deux pièces : un **schéma de synthèse convergente**
+  (A + B → C à 65 %, D + E → F à 33 %, puis C + F → G à 90 %, rendement global
+  à calculer) et un **histogramme FRET** (Control / UV-3h / UV-9h, avec et
+  sans inhibiteur pan-caspase).
+- Le reste de l'UE est du texte pur : pas de tableau ni de schéma ailleurs.
+
+## Deux points de vigilance pour la correction
+- **p. 144, question 6** : « Qui est actuellement ministre du travail, de la
+  santé et des solidarités ? ». La réponse dépend de la date de l'épreuve, pas
+  d'aujourd'hui. La correction doit donner le titulaire **à la date du sujet**
+  et le dire explicitement, sinon elle sera fausse dans six mois.
+- **p. 143, question 6** : le calcul du nombre de comprimés dépend des dates
+  (ordonnance du 8/06, présentation le 11/06, puis retour le 10/12) et du
+  conditionnement disponible (boîtes de 30 et de 90). C'est le seul vrai
+  exercice de raisonnement officinal de l'UE : il mérite une correction
+  détaillée, étape par étape.
+
+## Forte répétition d'une année sur l'autre
+Cette UE recycle massivement ses questions : coefficient de sécurité,
+NOEL/NOAEL, CPP, CTD, test d'Ames et effet clastogène, bioéquivalence,
+toxicité chronique et durée des études de cancérogenèse reviennent dans
+presque toutes les sessions. C'est une bonne nouvelle pour l'étudiant, et un
+argument pour soigner particulièrement ces corrections-là : elles serviront
+dix fois.
+
+---
+
+# Règles de construction — fixées par Sacha le 08/12, valables pour tout le classeur
+
+1. **Ignorer entièrement les écritures au stylo.** Annotations, ratures,
+   surlignages, réponses griffonnées : rien de tout cela n'appartient au
+   sujet. Seul le texte imprimé fait foi. Une question barrée au stylo reste
+   une question du sujet.
+2. **Tous les tableaux et toutes les figures doivent être dans l'annale**,
+   reconstruits en HTML ou en SVG. Jamais de photo insérée. **Aucune donnée ne
+   doit être perdue** : chaque valeur d'un tableau, chaque repère d'un schéma,
+   chaque légende est reportée.
+3. **Les corrections s'appuient d'abord sur les cours** (banque
+   `questions_cours` de la base, UE 20, 22, 23, 24 et 28 pour la L2 — entre
+   540 et 1 103 questions par UE, avec leurs explications).
+4. **En cas de doute, vérifier sur des sources certifiées en ligne** avant
+   d'écrire la correction. Ne jamais inventer pour combler un trou.
+
+## UE de L2 en base (table `ue`, année 2, semestre 1)
+| id | Nom | Questions de cours | Dossier d'annales |
+|---|---|---|---|
+| 24 | Sciences physicochimiques et analytiques appliquées | 746 | `ed-maths-l2` ✓ |
+| 22 | Pharmacochimie | 696 | à créer |
+| 23 | Physique et formulation | 742 | à créer |
+| 28 | Hématologie, immunologie, microbiologie | 993 | à créer |
+| 20 | Cycle de vie des produits de santé, médicaments et réglementation | 1 103 | à créer |

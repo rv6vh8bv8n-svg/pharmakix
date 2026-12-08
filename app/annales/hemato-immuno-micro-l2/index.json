@@ -1,0 +1,40 @@
+{
+ "titre": "Annales",
+ "ue": 28,
+ "document": false,
+ "total": 23,
+ "rubriques": [
+  "Sujets complets",
+  "Hématologie",
+  "Immunologie",
+  "Microbiologie"
+ ],
+ "sessions": [
+  {
+   "id": "up2104-2024-2025-s1",
+   "titre": "2024-2025 · Session 1 (décembre 2024)",
+   "annee": 2024,
+   "questions": 15,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-2024-2025-s2",
+   "titre": "2024-2025 · Session 2 (mai 2025)",
+   "annee": 2024,
+   "questions": 8,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  }
+ ]
+}

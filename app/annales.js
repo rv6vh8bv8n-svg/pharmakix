@@ -4,7 +4,7 @@
 "use strict";
 
 // Matières qui ont des annales corrigées : ue_id → dossier
-const ANNALES = { 900: "csp", 901: "csp-cas", 6: "infectio", 7: "cardio", 8: "biothera", 9: "toxico", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3", 24: "ed-maths-l2" };
+const ANNALES = { 900: "csp", 901: "csp-cas", 6: "infectio", 7: "cardio", 8: "biothera", 9: "toxico", 14: "infectio-l3", 12: "pathologies-l3", 13: "genetique-l3", 10: "pharmacie-clinique-l3", 19: "maladies-metaboliques-l3", 24: "ed-maths-l2", 20: "cycle-vie-l2", 22: "pharmacochimie-l2", 23: "physique-formulation-l2", 28: "hemato-immuno-micro-l2" };
 // Le CSP et les cas cliniques ne sont pas rattachés à une promo : ouverts à partir de la 4e année
 const ANNALES_SANS_PROMO = new Set([UE_CSP, UE_CSP_COURS]);
 // Matières qui ont à la fois des ED (travaux dirigés) et des annales : deux sections séparées, mêmes fichiers
