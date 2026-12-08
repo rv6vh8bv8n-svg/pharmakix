@@ -391,3 +391,31 @@ dix fois.
 | 23 | Physique et formulation | 742 | à créer |
 | 28 | Hématologie, immunologie, microbiologie | 993 | à créer |
 | 20 | Cycle de vie des produits de santé, médicaments et réglementation | 1 103 | à créer |
+
+## À refaire : quatre épreuves d'immunologie écrites sans les photos
+
+Les épreuves d'immunologie de **décembre 2021 (p. 131-132)**, **décembre 2019
+(p. 135-136)**, **décembre 2018 (p. 137-138)** et **décembre 2017 (p. 139-140)**
+ont été rédigées alors que les photos n'étaient plus disponibles. Les parties
+rédactionnelles et les QROC correspondent à l'inventaire ci-dessus, mais les
+**propositions des QCM ne sont pas sourcées** : pour décembre 2018 et décembre
+2017, les thèmes des cinq QCM écrits ne correspondent même pas à ceux relevés
+sur les sujets.
+
+Elles ont donc été **retirées de l'index** et ne sont pas en ligne. Les fichiers
+de travail restent dans `/home/claude/travail/him/` pour les figures et les
+parties rédactionnelles, qui sont réutilisables.
+
+**Thèmes réels des QCM, à respecter lors de la reprise :**
+
+| Épreuve | QCM 1 | QCM 2 | QCM 3 | QCM 4 | QCM 5 |
+|---|---|---|---|---|---|
+| Déc. 2019 | TCR | Différenciation des LT | CMH | Réponse humorale | Immunoglobulines |
+| Déc. 2018 | BCR | Différenciation des LT | Immunité cellulaire | Réponse humorale | Immunoglobulines |
+| Déc. 2017 | Ganglion lymphatique | Lymphocytes B humains | TCR | Activation des LT | Réponse cellulaire |
+
+Déc. 2021 : récepteurs de l'antigène, présentation aux LT, réponse cellulaire,
+réponse humorale (4 QCM).
+
+Il faut **reprendre les photos des pages 131-132, 135-136, 137-138 et 139-140**
+avant de republier ces quatre épreuves.
