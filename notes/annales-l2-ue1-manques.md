@@ -6,11 +6,9 @@ Classeur photographié par Sacha, pagination du classeur.
 p.4-17, p.20-27 (24 pages) → 13 sessions identifiées + 3 pages d'annexes.
 
 ## Manquant
-- **p.1 à 3** — avant le premier sujet (2024-2025 session 2, qui commence p.4).
-  Contenu inconnu : peut-être une session de plus, peut-être un sommaire.
-- **p.18 et 19** — entre la fin du sujet 2022-2023 session 1 (p.17) et la
-  première page d'annexes (p.20). Le sujet 2022-2023 session 1 est complet
-  (7 + 5 + 8 = 20 points), donc ces pages portent autre chose.
+**Rien.** Sacha a confirmé le 08/12/2026 que les pages 1 à 3 et 18-19
+**n'existent pas** dans le classeur : la numérotation ne leur correspond à
+aucun feuillet. Le classeur de l'UE 24 est donc intégralement photographié.
 
 ## À confirmer par Sacha
 - **p.11** (« Question 2 : 5 points », AGT / LDL-C, sans en-tête) rattachée au
@@ -89,7 +87,8 @@ dipotassique (2018-2019 s2).
 # Questions en attente, à traiter à la fin (demande de Sacha)
 1. p.11 : rattachement au sujet de décembre 2023 à confirmer.
 2. p.35 et p.37 (biophysique) : aucune année imprimée, rattachement à faire.
-3. Pages 1 à 3 et 18-19 du classeur : jamais reçues.
+3. ~~Pages 1 à 3 et 18-19 du classeur~~ : **n'existent pas** (confirmé le
+   08/12/2026). Question close.
 4. Faut-il **remplacer** les sessions abrégées de « Chimie analytique » par
    les sujets complets avec leur contexte, ou garder les deux versions ?
 5. Faut-il fusionner, pour l'UE 22-05, la partie Sciences physicochimiques
