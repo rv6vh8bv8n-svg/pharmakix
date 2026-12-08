@@ -2,7 +2,7 @@
  "titre": "Annales",
  "ue": 28,
  "document": false,
- "total": 136,
+ "total": 184,
  "rubriques": [
   "Sujets complets",
   "Hématologie",
@@ -93,6 +93,90 @@
    ],
    "gratuit": false,
    "rubrique": "Hématologie"
+  },
+  {
+   "id": "ue2105-immuno-2021-2022-s1",
+   "titre": "Décembre 2021 · Immunologie (1re session)",
+   "annee": 2021,
+   "questions": 8,
+   "disciplines": [
+    "Complément",
+    "Différenciation lymphocytaire",
+    "CMH",
+    "Réponse humorale"
+   ],
+   "gratuit": false,
+   "rubrique": "Immunologie"
+  },
+  {
+   "id": "ue2105-immuno-2021-2022-s2",
+   "titre": "Juin 2022 · Immunologie (2e session)",
+   "annee": 2021,
+   "questions": 7,
+   "disciplines": [
+    "Lymphocytes T",
+    "Complément",
+    "Immunité innée",
+    "CMH"
+   ],
+   "gratuit": false,
+   "rubrique": "Immunologie"
+  },
+  {
+   "id": "ue2105-immuno-2019-12",
+   "titre": "Décembre 2019 · Immunologie",
+   "annee": 2019,
+   "questions": 9,
+   "disciplines": [
+    "Lymphocytes T effecteurs",
+    "Immunité innée",
+    "Immunoglobulines",
+    "CMH"
+   ],
+   "gratuit": false,
+   "rubrique": "Immunologie"
+  },
+  {
+   "id": "ue2105-immuno-2018-12",
+   "titre": "Décembre 2018 · Immunologie",
+   "annee": 2018,
+   "questions": 9,
+   "disciplines": [
+    "Inflammation",
+    "Complément",
+    "CMH et CPA",
+    "Immunoglobulines"
+   ],
+   "gratuit": false,
+   "rubrique": "Immunologie"
+  },
+  {
+   "id": "ue2105-immuno-2019-06",
+   "titre": "Juin 2019 · Immunologie",
+   "annee": 2018,
+   "questions": 7,
+   "disciplines": [
+    "Lymphocytes T",
+    "Cytokines",
+    "Immunité innée",
+    "CMH"
+   ],
+   "gratuit": false,
+   "rubrique": "Immunologie"
+  },
+  {
+   "id": "ue2105-immuno-2017-12",
+   "titre": "Décembre 2017 · Immunologie",
+   "annee": 2017,
+   "questions": 8,
+   "disciplines": [
+    "Immunité innée et adaptative",
+    "Immunoglobulines",
+    "Inflammation",
+    "CMH"
+   ],
+   "gratuit": false,
+   "rubrique": "Immunologie"
   },
   {
    "id": "up2104-2024-2025-s1",
