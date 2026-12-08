@@ -392,30 +392,20 @@ dix fois.
 | 28 | Hématologie, immunologie, microbiologie | 993 | à créer |
 | 20 | Cycle de vie des produits de santé, médicaments et réglementation | 1 103 | à créer |
 
-## À refaire : quatre épreuves d'immunologie écrites sans les photos
+## Reprise des quatre épreuves d'immunologie — résolue
 
-Les épreuves d'immunologie de **décembre 2021 (p. 131-132)**, **décembre 2019
-(p. 135-136)**, **décembre 2018 (p. 137-138)** et **décembre 2017 (p. 139-140)**
-ont été rédigées alors que les photos n'étaient plus disponibles. Les parties
-rédactionnelles et les QROC correspondent à l'inventaire ci-dessus, mais les
-**propositions des QCM ne sont pas sourcées** : pour décembre 2018 et décembre
-2017, les thèmes des cinq QCM écrits ne correspondent même pas à ceux relevés
-sur les sujets.
+Les épreuves d'immunologie de décembre 2021, 2019, 2018 et 2017 avaient été
+rédigées sans les photos. Après nouvelle photographie des pages 131-132,
+135-136, 137-138 et 139-140, vérification proposition par proposition :
 
-Elles ont donc été **retirées de l'index** et ne sont pas en ligne. Les fichiers
-de travail restent dans `/home/claude/travail/him/` pour les figures et les
-parties rédactionnelles, qui sont réutilisables.
+- **Déc. 2021 et déc. 2019** : conformes au sujet, publiées telles quelles.
+- **Déc. 2018** : les cinq QCM étaient faux, remplacés par les vrais (BCR,
+  différenciation des LT, immunité cellulaire, réponse humorale,
+  immunoglobulines).
+- **Déc. 2017** : le tableau A-J avait la mauvaise structure (les vraies lignes
+  sont Chronologie/primo-infection, Chronologie/infections répétées,
+  Spécificité, Motifs moléculaires reconnus, Effecteurs cellulaires et
+  moléculaires, en colonnes « Immunité innée » et « Immunité acquise ») et les
+  cinq QCM étaient faux. Épreuve entièrement réécrite.
 
-**Thèmes réels des QCM, à respecter lors de la reprise :**
-
-| Épreuve | QCM 1 | QCM 2 | QCM 3 | QCM 4 | QCM 5 |
-|---|---|---|---|---|---|
-| Déc. 2019 | TCR | Différenciation des LT | CMH | Réponse humorale | Immunoglobulines |
-| Déc. 2018 | BCR | Différenciation des LT | Immunité cellulaire | Réponse humorale | Immunoglobulines |
-| Déc. 2017 | Ganglion lymphatique | Lymphocytes B humains | TCR | Activation des LT | Réponse cellulaire |
-
-Déc. 2021 : récepteurs de l'antigène, présentation aux LT, réponse cellulaire,
-réponse humorale (4 QCM).
-
-Il faut **reprendre les photos des pages 131-132, 135-136, 137-138 et 139-140**
-avant de republier ces quatre épreuves.
+Les six épreuves d'immunologie sont en ligne.
