@@ -2,14 +2,28 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 210,
+ "total": 221,
  "rubriques": [
+  "Sujets complets",
   "ED MATHS",
   "ED types",
   "Biophysique",
   "Chimie analytique"
  ],
  "sessions": [
+  {
+   "id": "up2101-2024-2025-s2",
+   "titre": "2024-2025 · Session 2",
+   "annee": 2024,
+   "questions": 11,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
   {
    "id": "ed-1",
    "titre": "ED 1 · Estimation, Fisher et Student",
