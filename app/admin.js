@@ -99,6 +99,7 @@ async function vueAdmin(zone, route, params) {
       <span id="ad-direct" class="ad-direct"></span>
       <button type="button" class="bouton secondaire" id="ad-annales">📝 Annales consultées</button>
       <button type="button" class="bouton secondaire ad-codes" id="ad-codes">🎁 Codes cadeau</button>
+      <button type="button" class="bouton secondaire" id="ad-corbeille">🗑️ Corbeille</button>
     </div>
     <div id="ad"><div class="vide">Calcul des statistiques…</div></div>`;
   const { data: s, error } = await sb.rpc("stats_admin", { p_jours: jours });
@@ -120,6 +121,8 @@ async function vueAdmin(zone, route, params) {
   const totalApp = appareils.reduce((t, a) => t + a.n, 0);
 
   $("#ad-codes").onclick = fenetreCodes;
+
+  $("#ad-corbeille").onclick = () => fenetreCorbeille();
   $("#ad-annales").onclick = () => fenetreAnnales(jours);
   $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment <small class="ad-voir">voir qui ›</small>`;
   $("#ad-direct").setAttribute("role", "button"); $("#ad-direct").tabIndex = 0;
@@ -324,14 +327,16 @@ async function ficheCompte(email) {
   fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Compte</h3><p class="petit-gris">Chargement…</p></div>';
   fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
   document.body.appendChild(fond);
-  const [{ data: d, error }, { data: tps }, { data: ann }] = await Promise.all([
+  const [{ data: d, error }, { data: tps }, { data: ann }, { data: suppr }] = await Promise.all([
     sb.rpc("inscrit_fiche", { p_email: email }),
     sb.rpc("inscrit_temps", { p_email: email }),
-    Promise.resolve(sb.rpc("etudiant_annales", { p_email: email })).then((r) => r, () => ({ data: null }))
+    Promise.resolve(sb.rpc("etudiant_annales", { p_email: email })).then((r) => r, () => ({ data: null })),
+    Promise.resolve(sb.rpc("admin_compte_supprimable", { p_email: email })).then((r) => r, () => ({ data: false }))
   ]);
   if (!fond.isConnected) return;
   const f = fond.querySelector(".fenetre");
   const fermer = '<div class="actions-serie"><button class="bouton secondaire" id="fi-x">Fermer</button></div>';
+  const pied = (payant) => `<div class="actions-serie"><button class="bouton secondaire" id="fi-x">Fermer</button>${payant ? "" : '<button class="bouton danger" id="fi-suppr">Supprimer le compte</button>'}</div>`;
   if (error || !d) { f.innerHTML = `<h3>Compte</h3><p class="ad-vide">Fiche indisponible pour l'instant.</p>${fermer}`; f.querySelector("#fi-x").onclick = () => fond.remove(); return; }
   const date = (x) => x ? new Date(x).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "–";
   const jour = (x) => x ? new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "–";
@@ -364,8 +369,86 @@ async function ficheCompte(email) {
     <h4 style="margin:12px 0 4px">Actions récentes</h4>
     ${(d.evenements || []).length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${d.evenements.map((x) => `<tr><td>${esc(NOMS[x.type] || x.type)}</td><td style="text-align:right">${date(x.le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Rien d\'enregistré.</p>'}
     ${blocAnnales(ann, { date, il, duree, stat })}
-    ${fermer}`;
+    ${pied(suppr !== true)}`;
   f.querySelector("#fi-x").onclick = () => fond.remove();
+  const bs = f.querySelector("#fi-suppr");
+  if (bs) bs.onclick = () => confirmerSuppression(email, [p.prenom, p.nom].filter(Boolean).join(" ") || email, fond);
+}
+
+/* ---------- Suppression d'un compte (corbeille de 30 jours) ---------- */
+function confirmerSuppression(email, nom, fondFiche) {
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-suppr";
+  fond.innerHTML = `<div class="fenetre">
+    <h3>Supprimer ce compte ?</h3>
+    <p style="margin:0 0 6px"><b>${esc(nom)}</b><br><span class="petit-gris">${esc(email)}</span></p>
+    <p class="petit-gris" style="margin:0 0 10px">Le compte part à la corbeille : la connexion est bloquée immédiatement et il disparaît des listes, mais rien n'est effacé pendant <b>30 jours</b>. Tu peux le restaurer à tout moment jusque-là. Passé ce délai, il est supprimé définitivement avec toutes ses données.</p>
+    <div class="champ"><label for="sp-motif">Motif (facultatif, pour ta mémoire)</label><input id="sp-motif" type="text" maxlength="200" placeholder="ex. deuxième compte pour un nouvel essai"></div>
+    <p id="sp-err" class="petit-gris" style="color:var(--rouge);margin:8px 0 0;display:none"></p>
+    <div class="actions-serie"><button class="bouton secondaire" id="sp-non">Annuler</button><button class="bouton danger" id="sp-oui">Mettre à la corbeille</button></div>
+  </div>`;
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  fond.querySelector("#sp-non").onclick = () => fond.remove();
+  const b = fond.querySelector("#sp-oui");
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = "Suppression…";
+    const motif = fond.querySelector("#sp-motif").value.trim();
+    const { data, error } = await sb.rpc("admin_supprimer_compte", { p_email: email, p_motif: motif || null });
+    if (error) {
+      const err = fond.querySelector("#sp-err");
+      err.textContent = /payant/.test(error.message) ? "Ce compte a payé : la suppression est refusée." : error.message;
+      err.style.display = "";
+      b.disabled = false; b.textContent = "Mettre à la corbeille";
+      return;
+    }
+    fond.remove();
+    fondFiche?.remove();
+    remplirInscrits();
+    fenetreCorbeille(`Compte mis à la corbeille, purge le ${new Date(data).toLocaleDateString("fr-FR")}.`);
+  };
+}
+
+/* ---------- Corbeille ---------- */
+async function fenetreCorbeille(message) {
+  document.querySelector(".fenetre-fond.ad-corb")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-corb";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Corbeille</h3><p class="petit-gris">Chargement…</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  const f = fond.querySelector(".fenetre");
+  const dessiner = async () => {
+    const { data, error } = await sb.rpc("admin_corbeille");
+    if (!fond.isConnected) return;
+    const liste = error || !Array.isArray(data)
+      ? '<p class="ad-vide">Corbeille indisponible pour l\'instant.</p>'
+      : data.length
+        ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Compte</th><th>Mis le</th><th>Purge</th><th></th></tr></thead><tbody>
+            ${data.map((c) => `<tr><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}<br><span class="petit-gris">${esc(c.email || "")}</span>${c.motif ? `<br><span class="petit-gris">${esc(c.motif)}</span>` : ""}</td>
+              <td>${new Date(c.mis_le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</td>
+              <td>${c.jours_restants > 0 ? `dans ${c.jours_restants} j` : "imminente"}</td>
+              <td style="text-align:right"><button class="bouton secondaire" data-rest="${esc(c.email || "")}" style="padding:6px 10px">Restaurer</button></td></tr>`).join("")}
+          </tbody></table></div>`
+        : '<p class="ad-vide">Aucun compte à la corbeille.</p>';
+    f.innerHTML = `<h3>Corbeille</h3>
+      ${message ? `<p class="petit-gris" style="margin:0 0 8px">${esc(message)}</p>` : ""}
+      <p class="petit-gris" style="margin:0 0 10px">Les comptes payés ne peuvent pas être supprimés. Un compte à la corbeille ne peut plus se connecter et sort des listes et des classements ; il est effacé définitivement 30 jours après sa mise à la corbeille.</p>
+      ${liste}
+      <div class="actions-serie"><button class="bouton secondaire" id="cb-x">Fermer</button></div>`;
+    f.querySelector("#cb-x").onclick = () => fond.remove();
+    f.querySelectorAll("button[data-rest]").forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true; b.textContent = "…";
+        const { error: e2 } = await sb.rpc("admin_restaurer_compte", { p_email: b.dataset.rest });
+        if (e2) { b.disabled = false; b.textContent = "Restaurer"; return; }
+        message = "Compte restauré.";
+        remplirInscrits();
+        dessiner();
+      };
+    });
+  };
+  await dessiner();
 }
 
 

@@ -1,0 +1,6 @@
+-- Suppression de comptes depuis l'administration (appliqué le 2026-12-09)
+-- Table comptes_corbeille + est_en_corbeille, compte_a_paye, admin_supprimer_compte,
+-- admin_restaurer_compte, admin_corbeille, admin_compte_supprimable, purger_corbeille.
+-- Tâche cron : purge-corbeille-comptes, tous les jours à 03:23 (job 4).
+-- Un compte à la corbeille est banni jusqu'à sa purge et retiré de inscrits_recents,
+-- mes_amis, amis_pour_partage et classement_groupe_ligue ; rien n'est effacé avant 30 jours.
