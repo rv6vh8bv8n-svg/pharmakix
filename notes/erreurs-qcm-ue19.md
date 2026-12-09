@@ -56,37 +56,37 @@ L'explication globale disait « ces trois derniers facteurs n'affectent pas
 l'HbA1c » alors qu'elle désignait en réalité les trois **premiers** items
 (sucres, exercice, jeûne). Formulation corrigée ; le barème est juste.
 
-## À trancher avec le cours
+## Items remplacés plutôt que corrigés
+
+Sur ces trois questions, l'item en cause disait quelque chose de faux. Plutôt que
+de changer un barème et de prendre le risque de contredire ton cours, l'item a
+été réécrit : la question garde le même nombre de propositions, la même bonne
+réponse en nombre et en position, seul le texte fautif disparaît.
 
 **Question 22506 — position des acides gras insaturés sur un triglycéride.**
-L'item retenu dit « en position centrale (2), **moins biodisponible** ». La
-position du milieu est exacte, mais la seconde moitié de l'affirmation est
-contestable : la lipase pancréatique coupe les positions 1 et 3 et laisse un
-2-monoacylglycérol absorbé tel quel, si bien que la position centrale est au
-contraire la **mieux** conservée et la mieux absorbée. C'est le principe des
-lipides structurés des laits infantiles, où l'acide palmitique est placé en
-position 2 pour améliorer son absorption.
-Vérification faite : c'est bien l'inverse. La lipase pancréatique n'hydrolyse que
-les positions externes 1 et 3 et laisse un 2-monoacylglycérol, et « les acides
-gras alimentaires en position sn-2 sont préférentiellement absorbés sous forme de
-monoacylglycérols » (J. Nutr., PMID 7861250). C'est exactement le principe des
-laits infantiles enrichis en sn-2 palmitate, qui améliorent l'absorption des
-graisses et du calcium par rapport aux formules où le palmitate est en 1 et 3.
-Je n'ai toujours rien changé : l'item est désigné comme bon et la phrase d'item
-que j'ai écrite se limite à la position, sans reprendre la mention de
-biodisponibilité. Dis-moi si tu veux que je réécrive l'item en « plus
-biodisponible ».
+Avant : « En position centrale (2), **moins biodisponible** ».
+Après : « En position centrale (2), bien absorbée sous forme de
+2-monoacylglycérol ».
+La position du milieu était exacte, la mention de biodisponibilité était l'inverse
+de la réalité : la lipase pancréatique n'hydrolyse que les positions externes 1 et
+3 et laisse un 2-monoacylglycérol absorbé tel quel, et les acides gras en sn-2
+sont préférentiellement absorbés sous cette forme (J. Nutr., PMID 7861250). C'est
+le principe des laits infantiles enrichis en sn-2 palmitate.
+
+**Question 22701 — répartition des macronutriments du régime cétogène.**
+Avant : « Environ 10 % de glucides, 6 % de protéines et 60 % de lipides » — des
+pourcentages qui ne font pas 100 %.
+Après : « Moins de 10 % de glucides, des protéines modérées et 70 à 80 % de
+lipides », qui est la répartition la plus couramment citée (fiche du gouvernement
+du Canada : moins de 10 % de glucides, 15-20 % de protéines, 75-80 % de lipides).
+Les trois autres propositions sont inchangées.
 
 **Question 23299 — effets indésirables des gliflozines.**
-L'item « alertes d'amputation chez le diabétique » est compté comme **faux**.
-C'est conforme au cours, mais le signal est bien réel et toujours officiel.
-L'EMA a conclu en 2017 à un risque potentiel accru d'amputation des membres
-inférieurs (surtout les orteils) sous canagliflozine, dapagliflozine et
-empagliflozine, a fait ajouter une mise en garde dans les RCP des trois, et a
-classé l'amputation comme effet indésirable peu fréquent (1 à 10 pour 1 000)
-pour la canagliflozine. La FDA a retiré son encadré noir en août 2020 au vu de
-nouvelles données, mais le risque reste décrit dans la rubrique Mises en garde.
-Autrement dit, l'item est défendable comme **vrai**.
-Je n'ai pas touché au barème — c'est ton cours qui fait foi pour l'examen — et la
-phrase d'item dit que le signal est discuté et non retenu ici. Dis-moi si tu veux
-que je bascule l'item en bonne réponse.
+Avant : « Alertes d'amputation chez le diabétique », compté comme faux.
+Après : « Prise de poids importante », qui est bien faux.
+L'item précédent était en réalité vrai : l'EMA a conclu en 2017 à un risque
+potentiel accru d'amputation des membres inférieurs sous canagliflozine,
+dapagliflozine et empagliflozine, et a fait inscrire l'amputation comme effet
+indésirable peu fréquent (1 à 10 pour 1 000) dans le RCP de la canagliflozine. La
+FDA a retiré son encadré noir en août 2020, mais le risque reste décrit dans les
+Mises en garde. Le barème n'a pas bougé.
