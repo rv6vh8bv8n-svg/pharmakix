@@ -1,7 +1,7 @@
 # Erreurs relevées dans les QCM de l'UE 19 (Maladies métaboliques)
 
 Relevées en rédigeant les explications par item, une question après l'autre.
-Mise à jour : 9 décembre 2026, sur les 324 premières questions sur 1 150.
+Mise à jour : 9 décembre 2026, sur l'intégralité de l'UE (1 150 questions sur 1 150).
 
 ## Corrigées
 
@@ -23,6 +23,32 @@ oranges de 100 g apportent environ 22,5 g de sucres simples »).
 C'est la seule modification de barème faite à ce jour ; elle change la notation
 de cette question pour les étudiants qui la referont.
 
+**Question 22974 — hérédité du diabète de type 2.**
+L'item « l'hérédité est mendélienne stricte » était coché comme **vrai**. C'est
+faux : la prédisposition au DT2 est polygénique et multifactorielle, et le même
+QCM contient par ailleurs un item correct qui le dit. Barème corrigé en
+`{0,1,2,4}`.
+
+**Question 23045 — facteurs de risque d'acidose lactique sous metformine.**
+Deux erreurs dans la même question. « Hydratation correcte et fonction rénale
+normale » était compté comme facteur de risque, alors que c'est exactement la
+situation sûre ; et « alcoolisme » était compté comme faux, alors que c'est un
+facteur de risque classique. Barème corrigé en `{0,2,3,4}`.
+
+**Question 23109 — malformations du fœtus de mère diabétique.**
+L'item « le risque est indépendant du diabète » était compté comme **vrai**,
+alors qu'il contredit directement l'item suivant du même QCM (« le risque est
+corrélé à l'HbA1c »), lui aussi compté comme vrai. Barème corrigé en `{0,1,3}`.
+
+**Question 22701 — répartition des macronutriments du régime cétogène.**
+Les pourcentages de l'énoncé (10 % + 6 % + 60 %) ne font pas 100 %. Je n'ai pas
+touché au barème : il me faut le chiffre exact du cours pour corriger l'énoncé.
+
+**Question 23238 — interférences du dosage de l'HbA1c.**
+L'explication globale disait « ces trois derniers facteurs n'affectent pas
+l'HbA1c » alors qu'elle désignait en réalité les trois **premiers** items
+(sucres, exercice, jeûne). Formulation corrigée ; le barème est juste.
+
 ## À trancher avec le cours
 
 **Question 22506 — position des acides gras insaturés sur un triglycéride.**
@@ -36,3 +62,10 @@ position 2 pour améliorer son absorption.
 Je n'ai rien changé : l'item est désigné comme bon et la phrase d'item que j'ai
 écrite se limite à la position, sans reprendre la mention de biodisponibilité.
 Regarde ton cours et dis-moi s'il faut corriger.
+
+**Question 23299 — effets indésirables des gliflozines.**
+L'item « alertes d'amputation chez le diabétique » est compté comme **faux**.
+C'est conforme au cours, mais un signal de pharmacovigilance a bien existé pour
+la canagliflozine (étude CANVAS). Je n'ai pas touché au barème et la phrase
+d'item dit que le signal est discuté et non retenu ici. Si ton cours en parle,
+dis-le-moi.
