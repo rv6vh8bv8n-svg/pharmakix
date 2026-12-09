@@ -86,6 +86,7 @@ function toast(texte) {
 
 function traduire(e) {
   const m = String(e?.message || e || "").toLowerCase();
+  if (m.includes("banned") || e?.code === "user_banned") return "Ce compte a été désactivé. Écris à contact@pharmakix.fr pour en savoir plus.";
   if (m.includes("invalid login")) return "E-mail ou mot de passe incorrect.";
   if (m.includes("already registered") || m.includes("already been registered")) return "Un compte existe déjà avec cette adresse. Connecte-toi.";
   if (m.includes("password should be") || m.includes("at least")) return "Le mot de passe doit contenir au moins 6 caractères.";
@@ -134,6 +135,14 @@ function idAppareil() {
 
 async function chargerDonnees() {
   const uid = etat.session.user.id;
+  // Compte gelé pendant que la personne était connectée : on la déconnecte sans attendre
+  // l'expiration de son jeton, et l'écran de connexion lui explique pourquoi.
+  const { data: desactive } = await sb.rpc("mon_compte_desactive");
+  if (desactive) {
+    try { sessionStorage.setItem("pk_desactive", "1"); } catch {}
+    await sb.auth.signOut();
+    return;
+  }
   // Essai gratuit : démarré à la première connexion, une seule fois par personne (3 jours, réglé côté Supabase).
   // Refusé si la même adresse (points et +alias mis à part) ou le même appareil en a déjà eu un.
   const essai = await sb.rpc("demarrer_essai", { p_appareil: idAppareil() });
@@ -884,7 +893,10 @@ sb.auth.onAuthStateChange(async (evenement, session) => {
     etat.pret = false;
     Object.assign(etat, { profil: null, suivis: {}, questionsConnues: {} });
     // au chargement, on garde l'écran demandé (ex. inscription depuis le site) ; après une déconnexion, retour à la connexion
-    etat.auth = { vue: evenement === "INITIAL_SESSION" ? etat.auth.vue : "connexion", email: etat.auth.email, prenom: "", erreur: "", info: "", enCours: false };
+    let gele = false;
+    try { gele = sessionStorage.getItem("pk_desactive") === "1"; if (gele) sessionStorage.removeItem("pk_desactive"); } catch {}
+    etat.auth = { vue: gele || evenement !== "INITIAL_SESSION" ? "connexion" : etat.auth.vue, email: etat.auth.email, prenom: "",
+      erreur: gele ? "Ce compte a été désactivé. Écris à contact@pharmakix.fr pour en savoir plus." : "", info: "", enCours: false };
     rendre();
     return;
   }

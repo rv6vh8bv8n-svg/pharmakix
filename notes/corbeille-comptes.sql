@@ -4,3 +4,12 @@
 -- Tâche cron : purge-corbeille-comptes, tous les jours à 03:23 (job 4).
 -- Un compte à la corbeille est banni jusqu'à sa purge et retiré de inscrits_recents,
 -- mes_amis, amis_pour_partage et classement_groupe_ligue ; rien n'est effacé avant 30 jours.
+
+-- 2026-12-09, complément : déconnexion immédiate
+-- admin_supprimer_compte supprime aussi auth.sessions du compte, ce qui invalide ses
+-- jetons de renouvellement : plus aucune reconnexion ni prolongation possible.
+-- mon_compte_desactive() est appelée à chaque chargement de l'application ; si elle
+-- répond vrai, le site déconnecte la personne et affiche « Ce compte a été désactivé.
+-- Écris à contact@pharmakix.fr pour en savoir plus. » Le même message apparaît si elle
+-- retente une connexion (erreur user_banned de Supabase, traduite dans app.js).
+-- Après une restauration, la personne doit se reconnecter : ses sessions ont été coupées.
