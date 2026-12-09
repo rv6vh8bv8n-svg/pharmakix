@@ -182,6 +182,11 @@ a.carte:hover, button.carte:hover { transform: translateY(-2px); box-shadow: 0 6
 .choix button.faux { border-color: var(--rouge); background: var(--rouge-pale); }
 .choix button.faux .lettre { background: var(--rouge); color: white; }
 .choix button:disabled { cursor: default; }
+.choix-bloc { display: grid; gap: 6px; }
+.item-expl { font-size: 13.5px; line-height: 1.45; color: var(--doux); padding-left: 56px; padding-right: 8px;
+  border-left: 3px solid var(--trait); margin-left: 2px; }
+.item-expl.vrai { border-left-color: var(--vert); }
+.item-expl.faux { border-left-color: var(--rouge); }
 .correction { margin-top: 18px; border-radius: 14px; padding: 14px 16px; }
 .correction.ok { background: var(--vert-pale); }
 .correction.ko { background: var(--rouge-pale); }

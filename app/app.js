@@ -197,7 +197,7 @@ async function chargerTout(fabrique) {
 
 // Les trois niveaux de difficulté, partagés par la page d'un cours et par la série sur mesure
 const NIVEAUX = [["1", "Niveau 1", "Les bases : définitions et notions à connaître par cœur"], ["2", "Niveau 2", "Comprendre : mécanismes, liens entre les notions, applications"], ["3", "Niveau 3", "Niveau examen : détails fins, pièges, cas et QRM exigeants"], ["tous", "Tout mélangé", "Les trois niveaux mélangés, comme à l'examen"]];
-const COLONNES_Q = "id,ue_id,cours,cours_ordre,partie_ordre,type,enonce,reponses,bonnes,explication,difficulte,premium,cle";
+const COLONNES_Q = "id,ue_id,cours,cours_ordre,partie_ordre,type,enonce,reponses,bonnes,explication,explications,difficulte,premium,cle";
 const cacheQuestions = {};
 async function questionsDuCours(ue, partie, cours) {
   const k = `${ue}-${partie}-${cours}`;
@@ -776,7 +776,11 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         <div class="choix">${q.reponses.map((rep, k) => {
           let cls = s.choix.has(k) ? "choisi" : "";
           if (s.valide) cls = q.bonnes.includes(k) ? "juste" : s.choix.has(k) ? "faux" : "";
-          return `<button data-k="${k}" class="${cls}" ${s.valide ? "disabled" : ""}><span class="lettre">${lettres[k]}</span><span>${esc(rep)}</span></button>`;
+          const bouton = `<button data-k="${k}" class="${cls}" ${s.valide ? "disabled" : ""}><span class="lettre">${lettres[k]}</span><span>${esc(rep)}</span></button>`;
+          // Une fois validé, chaque item porte sa justification, qu'il soit vrai ou faux
+          const phrase = s.valide ? (q.explications || [])[k] : "";
+          if (!phrase) return bouton;
+          return `<div class="choix-bloc">${bouton}<div class="item-expl ${q.bonnes.includes(k) ? "vrai" : "faux"}">${esc(phrase)}</div></div>`;
         }).join("")}</div>
         <div id="corr"></div>
         <div class="actions-serie">${s.valide ? `<button class="bouton" id="suivant" style="background:${couleur}">${s.i + 1 < s.liste.length ? "Question suivante" : "Voir mon score"}</button>`
