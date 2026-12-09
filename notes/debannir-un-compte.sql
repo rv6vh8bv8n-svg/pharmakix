@@ -4,8 +4,9 @@
 -- Rien d'autre à faire.
 --
 -- Avant le déploiement, depuis l'éditeur SQL de Supabase : les fonctions
--- admin_* refusent, car dans l'éditeur auth.uid() est nul et est_admin() renvoie
--- faux. Il faut donc passer par les deux tables directement. Remplace l'adresse.
+-- admin_* refusent, car dans l'éditeur auth.uid() est nul, donc ni est_admin()
+-- ni est_proprietaire() ne répondent vrai. Il faut passer par les deux tables
+-- directement. Remplace l'adresse.
 
 with sorti as (
   delete from public.comptes_corbeille

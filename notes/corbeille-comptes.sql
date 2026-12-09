@@ -13,3 +13,13 @@
 -- Écris à contact@pharmakix.fr pour en savoir plus. » Le même message apparaît si elle
 -- retente une connexion (erreur user_banned de Supabase, traduite dans app.js).
 -- Après une restauration, la personne doit se reconnecter : ses sessions ont été coupées.
+
+-- 2026-12-09, complément : réservé au compte propriétaire
+-- Table proprietaire : une seule ligne possible (clé primaire sur une colonne
+--   contrainte à « vrai »), contenant sachaborgna@gmail.com.
+-- est_proprietaire() remplace est_admin() dans admin_supprimer_compte,
+--   admin_restaurer_compte, admin_corbeille et admin_compte_supprimable :
+--   un futur second administrateur ne pourra ni bannir, ni débannir, ni voir la corbeille.
+-- admin_accorder_essai et admin_comptes_suspects restent ouverts à tout administrateur
+--   (ce n'est pas du bannissement). À basculer aussi si tu le souhaites.
+-- Au passage : la permission d'appel accordée à anon sur admin_corbeille a été retirée.

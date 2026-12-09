@@ -425,14 +425,14 @@ async function fenetreCorbeille(message) {
     const { data, error } = await sb.rpc("admin_corbeille");
     if (!fond.isConnected) return;
     const liste = error || !Array.isArray(data)
-      ? '<p class="ad-vide">Corbeille indisponible pour l\'instant.</p>'
+      ? `<p class="ad-vide">${esc(error?.message || "Corbeille indisponible pour l'instant.")}</p>`
       : data.length
         ? (data.map((c) => `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--trait);padding:10px 0">
             <div style="flex:1 1 180px;min-width:0">
               <div style="word-break:break-all">${esc(c.email || "")}</div>
               <span class="petit-gris">${[[c.prenom, c.nom].filter(Boolean).join(" "),
                 "mis le " + new Date(c.mis_le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }),
-                c.jours_restants > 0 ? `purge dans ${c.jours_restants} j` : "purge imminente",
+                c.jours > 0 ? `purge dans ${c.jours} j` : "purge imminente",
                 c.motif ? esc(c.motif) : null].filter(Boolean).join(" \u00b7 ")}</span>
             </div>
             <button class="bouton secondaire" data-rest="${esc(c.email || "")}" style="padding:6px 12px;width:auto;flex:0 0 auto">Restaurer</button>
