@@ -1,0 +1,20 @@
+-- Essai gratuit : une seule fois par personne (appliqué le 2026-12-09)
+--
+-- essais_empreintes : empreintes déjà servies par un essai. Conservées même si le compte
+--   est supprimé, sinon il suffirait de supprimer son compte pour se réoffrir un essai.
+--   Reprise de l'historique au moment de la migration : 148 empreintes pour 150 essais.
+-- empreinte_email(texte) : partie locale de l'adresse, minuscules, points retirés,
+--   tout ce qui suit un + retiré. noa.peirone@gmail.com et noa.peirone@icloud.com
+--   donnent tous les deux « noapeirone ».
+-- demarrer_essai(p_appareil) : refuse l'essai si l'adresse normalisée ou l'appareil en a
+--   déjà eu un. Le compte se crée quand même, simplement sans jours offerts.
+--   L'identifiant d'appareil est un nombre tiré au hasard gardé dans localStorage
+--   (clé pk_appareil), nettoyé côté serveur ; il ne dit rien de la personne.
+-- appareils_vus : quel appareil a servi à quel compte, pour le repérage seulement.
+-- admin_comptes_suspects() : groupes de comptes qui semblent appartenir à la même personne,
+--   triés par nombre d'essais réellement utilisés. Un groupe à 2 essais ou plus est de la
+--   triche ; un groupe à 1 essai est presque toujours une adresse corrigée après une faute.
+-- admin_accorder_essai(email) : rattrapage à la main quand le garde-fou s'est trompé.
+--
+-- Limite connue : contournable avec une adresse vraiment différente sur un autre appareil.
+-- L'étape suivante, si besoin, serait la vérification par SMS (un numéro = un essai).

@@ -119,10 +119,24 @@ const ICONES = {
 };
 
 /* ---------------------------------------------------------------- Données */
+// Identifiant d'appareil : un nombre tiré au hasard, gardé dans ce navigateur, qui ne dit rien
+// de la personne. Il sert uniquement à ne pas réoffrir l'essai gratuit au même appareil.
+function idAppareil() {
+  try {
+    let v = localStorage.getItem("pk_appareil");
+    if (!v) {
+      v = crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
+      localStorage.setItem("pk_appareil", v);
+    }
+    return v;
+  } catch { return null; }
+}
+
 async function chargerDonnees() {
   const uid = etat.session.user.id;
-  // Essai gratuit : démarré à la première connexion, une seule fois par compte (3 jours, réglé côté Supabase)
-  const essai = await sb.rpc("demarrer_essai");
+  // Essai gratuit : démarré à la première connexion, une seule fois par personne (3 jours, réglé côté Supabase).
+  // Refusé si la même adresse (points et +alias mis à part) ou le même appareil en a déjà eu un.
+  const essai = await sb.rpc("demarrer_essai", { p_appareil: idAppareil() });
   etat.finEssai = essai.data ? new Date(essai.data) : null;
   // Nouveau compte (créé il y a moins d'une heure) : étape « inscription » du parcours, comptée une fois par compte
   const creeLe = new Date(etat.session.user.created_at || 0);

@@ -100,6 +100,7 @@ async function vueAdmin(zone, route, params) {
       <button type="button" class="bouton secondaire" id="ad-annales">📝 Annales consultées</button>
       <button type="button" class="bouton secondaire ad-codes" id="ad-codes">🎁 Codes cadeau</button>
       <button type="button" class="bouton secondaire" id="ad-corbeille">🗑️ Corbeille</button>
+      <button type="button" class="bouton secondaire" id="ad-suspects">👥 Comptes à surveiller</button>
     </div>
     <div id="ad"><div class="vide">Calcul des statistiques…</div></div>`;
   const { data: s, error } = await sb.rpc("stats_admin", { p_jours: jours });
@@ -123,6 +124,8 @@ async function vueAdmin(zone, route, params) {
   $("#ad-codes").onclick = fenetreCodes;
 
   $("#ad-corbeille").onclick = () => fenetreCorbeille();
+
+  $("#ad-suspects").onclick = () => fenetreSuspects();
   $("#ad-annales").onclick = () => fenetreAnnales(jours);
   $("#ad-direct").innerHTML = `<span class="ad-point"></span>${adN(s.en_ligne)} en ce moment <small class="ad-voir">voir qui ›</small>`;
   $("#ad-direct").setAttribute("role", "button"); $("#ad-direct").tabIndex = 0;
@@ -424,12 +427,16 @@ async function fenetreCorbeille(message) {
     const liste = error || !Array.isArray(data)
       ? '<p class="ad-vide">Corbeille indisponible pour l\'instant.</p>'
       : data.length
-        ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Compte</th><th>Mis le</th><th>Purge</th><th></th></tr></thead><tbody>
-            ${data.map((c) => `<tr><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}<br><span class="petit-gris">${esc(c.email || "")}</span>${c.motif ? `<br><span class="petit-gris">${esc(c.motif)}</span>` : ""}</td>
-              <td>${new Date(c.mis_le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</td>
-              <td>${c.jours_restants > 0 ? `dans ${c.jours_restants} j` : "imminente"}</td>
-              <td style="text-align:right"><button class="bouton secondaire" data-rest="${esc(c.email || "")}" style="padding:6px 10px">Restaurer</button></td></tr>`).join("")}
-          </tbody></table></div>`
+        ? (data.map((c) => `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--trait);padding:10px 0">
+            <div style="flex:1 1 180px;min-width:0">
+              <div style="word-break:break-all">${esc(c.email || "")}</div>
+              <span class="petit-gris">${[[c.prenom, c.nom].filter(Boolean).join(" "),
+                "mis le " + new Date(c.mis_le).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }),
+                c.jours_restants > 0 ? `purge dans ${c.jours_restants} j` : "purge imminente",
+                c.motif ? esc(c.motif) : null].filter(Boolean).join(" \u00b7 ")}</span>
+            </div>
+            <button class="bouton secondaire" data-rest="${esc(c.email || "")}" style="padding:6px 12px;width:auto;flex:0 0 auto">Restaurer</button>
+          </div>`).join(""))
         : '<p class="ad-vide">Aucun compte à la corbeille.</p>';
     f.innerHTML = `<h3>Corbeille</h3>
       ${message ? `<p class="petit-gris" style="margin:0 0 8px">${esc(message)}</p>` : ""}
@@ -564,4 +571,60 @@ async function fenetreCodes() {
     };
   };
   charger();
+}
+
+/* ---------- Comptes à surveiller ---------- */
+async function fenetreSuspects() {
+  document.querySelector(".fenetre-fond.ad-susp")?.remove();
+  const fond = document.createElement("div");
+  fond.className = "fenetre-fond ad-susp";
+  fond.innerHTML = '<div class="fenetre fenetre-anc"><h3>Comptes \u00e0 surveiller</h3><p class="petit-gris">Recherche\u2026</p></div>';
+  fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
+  document.body.appendChild(fond);
+  const f = fond.querySelector(".fenetre");
+  const jour = (x) => x ? new Date(x).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "\u2013";
+  const dessiner = async (message) => {
+    const { data, error } = await sb.rpc("admin_comptes_suspects");
+    if (!fond.isConnected) return;
+    let corps;
+    if (error || !Array.isArray(data)) corps = '<p class="ad-vide">Recherche indisponible pour l\'instant.</p>';
+    else if (!data.length) corps = '<p class="ad-vide">Aucun groupe de comptes \u00e0 signaler.</p>';
+    else corps = data.map((g) => {
+      const triche = g.nb_essais >= 2;
+      return `<div class="carte" style="padding:12px;margin-bottom:10px${triche ? ";border-color:var(--rouge)" : ""}">
+        <p style="margin:0 0 6px"><b>${esc(g.motif)}</b> \u00b7 <span class="petit-gris">${esc(g.cle)}</span><br>
+          <span class="petit-gris">${g.nb_essais >= 2
+            ? `<b style="color:var(--rouge)">${g.nb_essais} essais gratuits utilis\u00e9s</b> \u2014 m\u00eame personne, plusieurs essais`
+            : g.nb_essais === 1 ? "1 seul essai utilis\u00e9 \u2014 probablement une adresse corrig\u00e9e" : "aucun essai utilis\u00e9"}</span></p>
+        ${(g.comptes || []).map((c) => `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--trait);padding:8px 0">
+          <div style="flex:1 1 180px;min-width:0">
+            <div style="word-break:break-all">${esc(c.email || "")}</div>
+            <span class="petit-gris">${[c.prenom ? esc(c.prenom) : null, "créé le " + jour(c.cree_le),
+              c.a_paye ? "<b>a payé</b>" : c.corbeille ? "à la corbeille" : c.essai_fin ? "essai jusqu'au " + jour(c.essai_fin) : "sans essai"
+            ].filter(Boolean).join(" · ")}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="bouton secondaire" data-fiche="${esc(c.email || "")}" style="padding:6px 12px;width:auto;flex:0 0 auto">Fiche</button>
+            ${c.essai_fin || c.a_paye || c.corbeille ? "" : `<button class="bouton secondaire" data-essai="${esc(c.email || "")}" style="padding:6px 12px;width:auto;flex:0 0 auto">Offrir l'essai</button>`}
+          </div>
+        </div>`).join("")}
+      </div>`;
+    }).join("");
+    f.innerHTML = `<h3>Comptes \u00e0 surveiller</h3>
+      ${message ? `<p class="petit-gris" style="margin:0 0 8px">${esc(message)}</p>` : ""}
+      <p class="petit-gris" style="margin:0 0 10px">Comptes qui semblent appartenir \u00e0 la m\u00eame personne : adresse identique une fois les points et les +alias retir\u00e9s, adresse \u00e0 un chiffre pr\u00e8s, ou m\u00eame appareil. La plupart sont des adresses corrig\u00e9es apr\u00e8s une faute de frappe, et un seul des comptes a utilis\u00e9 l'essai : regarde d'abord les groupes en rouge, o\u00f9 l'essai a servi plusieurs fois.</p>
+      ${corps}
+      <div class="actions-serie"><button class="bouton secondaire" id="sx-x">Fermer</button></div>`;
+    f.querySelector("#sx-x").onclick = () => fond.remove();
+    f.querySelectorAll("button[data-fiche]").forEach((b) => { b.onclick = () => ficheCompte(b.dataset.fiche); });
+    f.querySelectorAll("button[data-essai]").forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true; b.textContent = "\u2026";
+        const { data, error: e2 } = await sb.rpc("admin_accorder_essai", { p_email: b.dataset.essai });
+        if (e2) { b.disabled = false; b.textContent = "Offrir l'essai"; return; }
+        dessiner(`Essai accord\u00e9 \u00e0 ${b.dataset.essai} jusqu'au ${new Date(data).toLocaleDateString("fr-FR")}.`);
+      };
+    });
+  };
+  await dessiner();
 }
