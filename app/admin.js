@@ -140,10 +140,10 @@ async function vueAdmin(zone, route, params) {
       ${tuileAdmin("Essais gratuits", adN(s.essais_en_cours), `en cours · ${adN(s.essais_termines)} terminés`)}
     </div>
 
-    <section class="carte ad-bloc" id="ad-inscrits">
-      <div class="ad-tete"><h3>Derniers comptes créés</h3><span class="ad-note" id="ad-inscrits-note">Chargement…</span></div>
+    <details class="carte ad-bloc" id="ad-inscrits">
+      <summary class="ad-tete"><h3>Derniers comptes créés<span class="ad-pastille" id="ad-inscrits-neufs" hidden></span></h3><span class="ad-note" id="ad-inscrits-note">Chargement…</span></summary>
       <div id="ad-inscrits-liste"></div>
-    </section>
+    </details>
 
     <section class="carte ad-bloc">
       <div class="ad-tete"><h3>Visiteurs par jour</h3>
@@ -281,6 +281,12 @@ async function remplirDiscussions(tri) {
 }
 
 /* ---------- Liste des comptes créés : mail, nom, année ---------- */
+// Volet repliable : la pastille compte les comptes créés depuis la dernière fois
+// que le volet a été ouvert ou refermé. Le repère est gardé dans ce navigateur.
+const CLE_INSCRITS_VU = "pk_admin_inscrits_vu";
+function repereInscrits() { try { return Number(localStorage.getItem(CLE_INSCRITS_VU)) || 0; } catch { return 0; } }
+function noterInscritsVus() { try { localStorage.setItem(CLE_INSCRITS_VU, String(Date.now())); } catch {} }
+
 async function remplirInscrits() {
   const boite = $("#ad-inscrits-liste");
   if (!boite) return;
@@ -288,6 +294,7 @@ async function remplirInscrits() {
   if (!$("#ad-inscrits-liste")) return;
   if (error || !Array.isArray(data)) { boite.innerHTML = '<p class="ad-vide">Liste indisponible pour l\'instant.</p>'; $("#ad-inscrits-note").textContent = ""; return; }
   $("#ad-inscrits-note").textContent = `${adN(data.length)} derniers · mise à jour automatique`;
+  majPastilleInscrits(data);
   const quand = (d) => new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   boite.innerHTML = data.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>Créé le</th><th>E-mail</th><th>Nom</th><th>Année</th></tr></thead><tbody>
     ${data.map((c) => `<tr class="ad-clic" data-mail="${esc(c.email || "")}" tabindex="0"><td>${quand(c.cree_le)}</td><td>${esc(c.email || "–")}</td><td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}</td><td>${esc(c.annee_etudes || "–")}</td></tr>`).join("")}
@@ -297,6 +304,22 @@ async function remplirInscrits() {
     tr.addEventListener("click", ouvrir);
     tr.addEventListener("keydown", (e) => { if (e.key === "Enter") ouvrir(); });
   });
+}
+
+function majPastilleInscrits(data) {
+  const volet = $("#ad-inscrits"), pastille = $("#ad-inscrits-neufs");
+  if (!volet || !pastille) return;
+  if (!volet.dataset.branche) {                     // ouvrir ou refermer remet le repère à maintenant
+    volet.dataset.branche = "1";
+    volet.addEventListener("toggle", () => { noterInscritsVus(); remplirInscrits().catch(() => {}); });
+  }
+  if (!repereInscrits()) noterInscritsVus();        // première visite : rien n'est « nouveau »
+  if (volet.open) noterInscritsVus();               // volet ouvert : il voit tout, le repère suit
+  const depuis = repereInscrits();
+  const neufs = (data || []).filter((c) => new Date(c.cree_le).getTime() > depuis).length;
+  pastille.hidden = volet.open || !neufs;
+  pastille.textContent = neufs > 99 ? "99+" : String(neufs);
+  pastille.title = `${neufs} nouveau${neufs > 1 ? "x" : ""} compte${neufs > 1 ? "s" : ""} depuis ta dernière ouverture`;
 }
 
 /* ---------- Annales consultées par un compte (bloc de la fiche) ---------- */
