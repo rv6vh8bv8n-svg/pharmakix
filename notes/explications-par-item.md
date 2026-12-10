@@ -27,3 +27,11 @@
 - **Fiabilité.** À ce volume, chaque phrase ne peut pas être vérifiée une par une
   comme une correction d'annale. Une justification fausse est pire qu'une absence :
   d'où la relecture d'une UE avant d'étendre.
+
+## Avancement au 10 décembre 2026
+- **4e année : terminée.** Les 7 332 questions publiées des 7 UE (5, 6, 7, 8, 9,
+  33, 34) portent une phrase sous chaque item. 0 désalignement.
+- 3e année : 5 918 / 12 461 (UE 19, 14, 12, 13, 10).
+- 2e et 5e années : pas commencées.
+- Les corrections d'items fautifs trouvées en route sont dans
+  `notes/erreurs-qcm-ue<N>.md`, une note par UE.
