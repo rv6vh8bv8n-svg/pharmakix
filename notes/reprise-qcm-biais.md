@@ -80,7 +80,26 @@ order by q.id limit 20;
   Vérifié : 0 explication manquante ou vide, 0 désalignement explications/réponses,
   0 index de bonne réponse invalide, 0 item en doublon, positions des bonnes réponses
   équilibrées (214 / 175 / 212 / 209 sur les questions à réponse unique à 4 items).
-- À faire ensuite, pour finir le S1 de 3e année : UE 10 (816).
+- **UE 10 Pharmacie clinique et accompagnement du patient (3e année, S1) : terminée.**
+  816 questions reprises, 0 question biaisée restante sur les 1 009 publiées.
+  Rapport de l'UE passé de 2,57 à **1,03** ; rapport des seules questions reprises : 1,04.
+  Vérifié : 0 explication manquante ou vide, 0 désalignement explications/réponses,
+  0 index de bonne réponse invalide, 0 item en doublon, positions des bonnes réponses
+  équilibrées (160 / 168 / 198 / 177 sur les questions à réponse unique à 4 items).
+- **Semestre 1 de 3e année : les cinq UE ont été parcourues** (UE 19, 12, 14, 13, 10),
+  5 918 questions publiées et 4 426 reprises.
+  Attention : les comptages « 0 question biaisée restante » ci-dessus ne portent que sur les
+  questions *jamais reprises*, parce que la boucle de travail écarte les identifiants déjà
+  inscrits dans `qcm_reprises`. Une mesure sur tout le semestre, sans cette exclusion, trouve
+  **257 questions déjà reprises qui dépassent encore le seuil de 1,35** : UE 14 (110, pire cas
+  2,90), UE 19 (96, pire cas 2,65), UE 12 (44), UE 13 (6), UE 10 (1). Ce sont surtout les deux
+  premières UE traitées, avant que la méthode ne soit stabilisée, et le lot de 923 questions
+  d'UE 14 repris par une seconde session.
+  La requête de contrôle à utiliser pour une UE, sans l'angle mort :
+  `select count(*) from questions_cours q join mesure_biais m on m.id=q.id
+   where q.ue_id = N and m.long_bonnes > 1.35 * m.long_fausses;`
+- À faire ensuite : ce reliquat de 257 questions, puis les UE du semestre 2 de 3e année,
+  puis la 2e année.
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
 aucune mise en ligne n'est nécessaire.
