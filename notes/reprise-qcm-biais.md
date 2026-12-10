@@ -86,20 +86,36 @@ order by q.id limit 20;
   Vérifié : 0 explication manquante ou vide, 0 désalignement explications/réponses,
   0 index de bonne réponse invalide, 0 item en doublon, positions des bonnes réponses
   équilibrées (160 / 168 / 198 / 177 sur les questions à réponse unique à 4 items).
-- **Semestre 1 de 3e année : les cinq UE ont été parcourues** (UE 19, 12, 14, 13, 10),
-  5 918 questions publiées et 4 426 reprises.
-  Attention : les comptages « 0 question biaisée restante » ci-dessus ne portent que sur les
-  questions *jamais reprises*, parce que la boucle de travail écarte les identifiants déjà
-  inscrits dans `qcm_reprises`. Une mesure sur tout le semestre, sans cette exclusion, trouve
-  **257 questions déjà reprises qui dépassent encore le seuil de 1,35** : UE 14 (110, pire cas
-  2,90), UE 19 (96, pire cas 2,65), UE 12 (44), UE 13 (6), UE 10 (1). Ce sont surtout les deux
-  premières UE traitées, avant que la méthode ne soit stabilisée, et le lot de 923 questions
-  d'UE 14 repris par une seconde session.
-  La requête de contrôle à utiliser pour une UE, sans l'angle mort :
-  `select count(*) from questions_cours q join mesure_biais m on m.id=q.id
-   where q.ue_id = N and m.long_bonnes > 1.35 * m.long_fausses;`
-- À faire ensuite : ce reliquat de 257 questions, puis les UE du semestre 2 de 3e année,
-  puis la 2e année.
+- **Le semestre 1 de 3e année est terminé** (UE 19, 12, 14, 13, 10) : 5 918 questions
+  publiées, 4 426 reprises, **0 question biaisée restante** sur l'ensemble du semestre.
+  Rapports par UE : 13 → 1,00 ; 10 → 1,03 ; 14 → 1,04 ; 12 → 1,05 ; 19 → 1,07.
+  Positions des bonnes réponses, sur les 4 218 questions à réponse unique à 4 items :
+  988 / 1 042 / 1 093 / 1 095.
+  Vérifié sur tout le semestre : 0 explication manquante ou vide, 0 désalignement
+  explications/réponses, 0 index de bonne réponse invalide, 0 item vide ou en doublon.
+
+### Un angle mort de la méthode, corrigé
+
+La boucle de travail écarte les identifiants déjà inscrits dans `qcm_reprises`. Une question
+retouchée sans avoir été assez rééquilibrée ne revenait donc jamais, et les comptages
+« 0 question biaisée restante » par UE ne portaient que sur les questions *jamais reprises*.
+Une mesure de fin de semestre sans cette exclusion a trouvé **257 questions déjà reprises
+qui dépassaient encore le seuil de 1,35** : UE 14 (110, pire cas 2,90), UE 19 (96, pire cas
+2,65), UE 12 (44), UE 13 (6), UE 10 (1) — surtout les deux premières UE traitées, avant que
+la méthode ne soit rodée, et le lot repris par une seconde session. Les 257 ont été reprises
+une à une, par ordre de rapport décroissant.
+
+**Requête de contrôle à utiliser désormais pour une UE, sans l'angle mort :**
+
+```sql
+select count(*) from questions_cours q join mesure_biais m on m.id = q.id
+where q.ue_id = N and m.long_bonnes > 1.35 * m.long_fausses;
+```
+
+La boucle de travail peut d'ailleurs se passer de `qcm_reprises` : la mesure elle-même fait
+sortir une question de la liste dès qu'elle est équilibrée, et la remet si elle ne l'est pas.
+
+- À faire ensuite : les UE du semestre 2 de 3e année, puis la 2e année.
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
 aucune mise en ligne n'est nécessaire.
