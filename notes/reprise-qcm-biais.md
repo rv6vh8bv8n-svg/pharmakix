@@ -50,8 +50,12 @@ order by q.id limit 20;
 ```
 
 ## Avancement
-- **UE 19 Maladies métaboliques (3e année, S1)** : 576 questions reprises sur 948.
-  Rapport de l'UE passé de 2,59 à 1,66 ; les questions reprises sont à 1,14.
+- **UE 19 Maladies métaboliques (3e année, S1) : terminée.** 879 questions reprises,
+  0 question biaisée restante sur les 1 150 publiées.
+  Rapport de l'UE passé de 2,59 à **1,10** (repère du lot bien écrit : 1,07).
+  Vérifié : 0 explication manquante, 0 désalignement explications/réponses,
+  0 index de bonne réponse invalide, positions des bonnes réponses équilibrées
+  (160 / 205 / 195 / 150 sur les questions à réponse unique).
 - À faire ensuite, pour finir le S1 de 3e année : UE 12 (1 033), UE 14 (951), UE 10 (816), UE 13 (747).
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
