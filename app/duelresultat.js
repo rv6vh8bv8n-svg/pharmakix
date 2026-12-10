@@ -34,7 +34,7 @@ function phraseDuel(moi, lui, nom, total, graine) {
 const couleurPoint = (p) => (p >= 1 ? "#3FD18A" : p > 0 ? "#F2C14E" : "#E5484D");
 const barrePoints = (detail, total) => `<div class="dr-points">${Array.from({ length: total }, (_, i) =>
   `<i style="background:${detail && detail[i] != null ? couleurPoint(Number(detail[i])) : "rgba(255,255,255,.15)"}"></i>`).join("")}</div>`;
-const initiale = (nom) => esc((String(nom || "?").trim()[0] || "?").toUpperCase());
+const initialeDuel = (nom) => esc((String(nom || "?").trim()[0] || "?").toUpperCase());
 
 function fermerResultatDuel() { document.getElementById("dr-fond")?.remove(); }
 
@@ -57,7 +57,7 @@ async function afficherResultatDuel(duel, scores) {
     const diff = Math.abs(ptsDuel(mien) - ptsDuel(lui));
     const joueur = (s, estMoi) => {
       const gagne = !egalite && s.user_id === premier.user_id;
-      return `<div class="dr-j ${gagne ? "gagne" : "perd"}"><div class="dr-av">${gagne ? '<span class="dr-couronne">👑</span>' : ""}${initiale(estMoi ? etat.profil?.prenom || "Moi" : s.prenom)}</div>
+      return `<div class="dr-j ${gagne ? "gagne" : "perd"}"><div class="dr-av">${gagne ? '<span class="dr-couronne">👑</span>' : ""}${initialeDuel(estMoi ? etat.profil?.prenom || "Moi" : s.prenom)}</div>
         <div class="dr-nom">${estMoi ? "Toi" : esc(s.prenom)}</div><div class="dr-sc">${fmtPoints(ptsDuel(s))}<small>/${s.total}</small></div></div>`;
     };
     corps = `<div class="dr-duo">${joueur(premier, premier.user_id === moi)}<div class="dr-vs">VS</div>${joueur(classes[1], classes[1].user_id === moi)}</div>
@@ -71,7 +71,7 @@ async function afficherResultatDuel(duel, scores) {
     const rang = classes.findIndex((s) => s.user_id === moi) + 1;
     corps = `<div class="dr-phrase">${rang === 1 && !egalite ? "Tu domines le duel." : `${esc(premier.prenom)} remporte le duel. Tu finis ${rang}<sup>e</sup> sur ${classes.length}.`}</div>
       <div class="dr-podium">${classes.slice(0, 6).map((s, i) => `<div class="dr-ligne ${s.user_id === moi ? "moi" : ""}"><span class="dr-rang">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>
-        <span class="dr-av petit">${initiale(s.prenom)}</span><span class="dr-nom">${s.user_id === moi ? "Toi" : esc(s.prenom)}</span><b>${fmtPoints(ptsDuel(s))}<small>/${s.total}</small></b></div>`).join("")}</div>`;
+        <span class="dr-av petit">${initialeDuel(s.prenom)}</span><span class="dr-nom">${s.user_id === moi ? "Toi" : esc(s.prenom)}</span><b>${fmtPoints(ptsDuel(s))}<small>/${s.total}</small></b></div>`).join("")}</div>`;
   }
 
   const fond = document.createElement("div");

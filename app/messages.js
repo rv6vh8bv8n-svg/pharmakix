@@ -21,7 +21,7 @@ function majPastilleMessages() {
 }
 
 /* ------------------------------------------------------------------ Outils d'affichage */
-const initiale = (nom) => (String(nom || "?").trim()[0] || "?").toUpperCase();
+const initialeMsg = (nom) => (String(nom || "?").trim()[0] || "?").toUpperCase();
 
 function heureMessage(iso) {
   const d = new Date(iso), maintenant = new Date();
@@ -57,7 +57,7 @@ async function vueMessages(zone, route) {
 
   $("#ms").innerHTML = `
     ${liste.length ? `<div class="carte sans-pad msg-liste">${liste.map((c) => `<a class="msg-ligne ${c.non_lus ? "non-lue" : ""}" href="#/messages/${c.ami}">
-      <span class="avatar-ami" style="background:${COULEUR_MSG}">${esc(initiale(c.nom))}</span>
+      <span class="avatar-ami" style="background:${COULEUR_MSG}">${esc(initialeMsg(c.nom))}</span>
       <span class="msg-ligne-texte">
         <span class="msg-ligne-haut"><b>${esc(c.nom)}</b>${c.moderateur ? ' <span class="badge-moderateur" title="Modérateur" aria-label="Modérateur">⚔️</span>' : ""}<span class="msg-heure">${esc(depuisQuand(c.dernier_le))}</span></span>
         <span class="msg-apercu">${c.de_moi ? '<span class="msg-de-moi">Toi :</span> ' : ""}${c.partage ? "📎 " : ""}${esc(c.apercu || "")}</span>
@@ -65,7 +65,7 @@ async function vueMessages(zone, route) {
       ${c.non_lus ? `<span class="pastille">${c.non_lus > 9 ? "9+" : c.non_lus}</span>` : ""}</a>`).join("")}</div>`
       : `<div class="carte vide">Pas encore de message. ${tousAmis.length ? "Choisis un ami ci-dessous pour commencer." : "Ajoute d'abord un ami depuis Quiz › Mes amis."}</div>`}
     ${nouveaux.length ? `${titreSection("Écrire à un ami", "✍️", COULEUR_MSG)}<div class="carte sans-pad msg-liste">${nouveaux.map((a) => `<a class="msg-ligne" href="#/messages/${a.user_id}">
-      <span class="avatar-ami">${esc(initiale(a.nom))}</span>
+      <span class="avatar-ami">${esc(initialeMsg(a.nom))}</span>
       <span class="msg-ligne-texte"><span class="msg-ligne-haut"><b>${esc(a.nom)}</b></span>
       <span class="msg-apercu">${a.annee ? esc(a.annee) : "Commencer la discussion"}</span></span></a>`).join("")}</div>` : ""}
     ${!tousAmis.length ? '<div class="carte" style="margin-top:14px"><h3>Comment ça marche</h3><p class="gris">Les messages ne circulent qu\'entre amis. Échange ton code ami, puis reviens ici.</p><a class="bouton" href="#/quiz/amis" style="background:' + COULEUR_MSG + '">Ajouter un ami</a></div>' : ""}
@@ -84,7 +84,7 @@ async function vueFilMessages(zone, amiId) {
   const d = data;
   zone.innerHTML = `<a class="retour" href="#/messages">‹ Messages</a>
     <div class="msg-tete">
-      <span class="avatar-ami" style="background:${COULEUR_MSG}">${esc(initiale(d.nom))}</span>
+      <span class="avatar-ami" style="background:${COULEUR_MSG}">${esc(initialeMsg(d.nom))}</span>
       <div class="msg-tete-nom"><b>${esc(d.nom)}</b>${d.moderateur ? ' <span class="badge-moderateur" title="Modérateur" aria-label="Modérateur">⚔️</span>' : ""}
         <small>${[d.annee, d.faculte].filter(Boolean).map(esc).join(" · ") || "Ami"}${d.premium ? "" : " · sans accès Premium"}</small></div>
       <button class="msg-menu-bouton" id="msg-menu" type="button" aria-haspopup="true" aria-expanded="false" title="Plus d'options" aria-label="Plus d'options">⋯</button>
@@ -232,7 +232,7 @@ async function vueBloques(zone) {
   const liste = data || [];
   $("#bq").innerHTML = liste.length
     ? `<div class="carte sans-pad msg-liste">${liste.map((b) => `<div class="msg-ligne">
-        <span class="avatar-ami">${esc(initiale(b.nom))}</span>
+        <span class="avatar-ami">${esc(initialeMsg(b.nom))}</span>
         <span class="msg-ligne-texte"><span class="msg-ligne-haut"><b>${esc(b.nom)}</b></span>
         <span class="msg-apercu">Bloqué ${esc(depuisQuand(b.cree_le))}</span></span>
         <button class="bouton petit secondaire" type="button" data-debloquer="${b.user_id}">Débloquer</button></div>`).join("")}</div>
@@ -273,7 +273,7 @@ async function choisirAmiPourPartage(partage) {
   fond.className = "fenetre-fond";
   fond.innerHTML = `<div class="fenetre"><h3>Envoyer à…</h3>
     <div class="liste-choix msg-choix" style="--c:${COULEUR_MSG}">${amis.map((a) => `<button type="button" data-a="${a.user_id}" ${a.peut_recevoir ? "" : "disabled"}>
-      <span class="avatar-ami">${esc(initiale(a.nom))}</span><span class="msg-choix-nom">${esc(a.nom)}${a.peut_recevoir ? "" : '<small>sans accès Premium</small>'}</span>
+      <span class="avatar-ami">${esc(initialeMsg(a.nom))}</span><span class="msg-choix-nom">${esc(a.nom)}${a.peut_recevoir ? "" : '<small>sans accès Premium</small>'}</span>
       ${a.peut_recevoir ? "" : '<span class="msg-choix-cadenas" aria-hidden="true">🔒</span>'}</button>`).join("")}</div>
     ${bloques ? `<p class="petit-gris">Ce contenu est réservé à Premium : ${bloques === 1 ? "un ami ne peut pas" : `${bloques} amis ne peuvent pas`} le recevoir.</p>` : ""}
     <label class="msg-mot"><span>Ajouter un mot (facultatif)</span><textarea id="pa-mot" rows="2" maxlength="500" placeholder="Regarde celle-là…"></textarea></label>
