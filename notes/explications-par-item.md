@@ -31,7 +31,11 @@
 ## Avancement au 10 décembre 2026
 - **4e année : terminée.** Les 7 332 questions publiées des 7 UE (5, 6, 7, 8, 9,
   33, 34) portent une phrase sous chaque item. 0 désalignement.
+- **2e année, S1 : terminé.** 4 280 questions des 5 UE (24 Sciences
+  physicochimiques et analytiques appliquées, 22 Pharmacochimie, 23 Physique et
+  formulation, 28 Hématologie-immunologie-microbiologie, 20 Cycle de vie des
+  produits de santé). 0 désalignement.
 - 3e année : 5 918 / 12 461 (UE 19, 14, 12, 13, 10).
-- 2e et 5e années : pas commencées.
+- 5e année : pas commencée (940 questions, UE 37 à 40, tout en S1).
 - Les corrections d'items fautifs trouvées en route sont dans
   `notes/erreurs-qcm-ue<N>.md`, une note par UE.
