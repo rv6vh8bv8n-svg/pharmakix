@@ -56,7 +56,15 @@ order by q.id limit 20;
   Vérifié : 0 explication manquante, 0 désalignement explications/réponses,
   0 index de bonne réponse invalide, positions des bonnes réponses équilibrées
   (160 / 205 / 195 / 150 sur les questions à réponse unique).
-- À faire ensuite, pour finir le S1 de 3e année : UE 12 (1 033), UE 14 (951), UE 10 (816), UE 13 (747).
+- **UE 12 Douleur, inflammation, pathologies respiratoires et digestives (3e année, S1) : terminée.**
+  1 033 questions reprises, 0 question biaisée restante sur les 1 377 publiées.
+  Rapport de l'UE passé de 2,33 à **1,06** (repère du lot bien écrit : 1,07) ;
+  rapport des seules questions reprises : 1,09.
+  Vérifié : 0 explication manquante ou vide, 0 désalignement explications/réponses,
+  0 index de bonne réponse invalide, positions des bonnes réponses équilibrées
+  (236 / 242 / 239 / 274 sur les questions à réponse unique à 4 items).
+- UE 14 : reprise en parallèle par une autre session.
+- À faire ensuite, pour finir le S1 de 3e année : UE 10 (816), UE 13 (747).
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
 aucune mise en ligne n'est nécessaire.
