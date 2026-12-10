@@ -73,7 +73,14 @@ order by q.id limit 20;
   À noter : le lot de 28 transmis par l'autre session gardait des bonnes réponses
   nettement plus longues que les distracteurs (jusqu'à 7×). Contenu et positions conservés,
   longueurs rééquilibrées avant application.
-- À faire ensuite, pour finir le S1 de 3e année : UE 10 (816), UE 13 (747).
+- **UE 13 Bases moléculaires et génétiques des maladies (3e année, S1) : terminée.**
+  747 questions reprises, 0 question biaisée restante sur les 1 061 publiées.
+  Rapport de l'UE passé de 2,16 à **1,00** (repère du lot bien écrit : 1,07) ;
+  rapport des seules questions reprises : 1,03.
+  Vérifié : 0 explication manquante ou vide, 0 désalignement explications/réponses,
+  0 index de bonne réponse invalide, 0 item en doublon, positions des bonnes réponses
+  équilibrées (214 / 175 / 212 / 209 sur les questions à réponse unique à 4 items).
+- À faire ensuite, pour finir le S1 de 3e année : UE 10 (816).
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
 aucune mise en ligne n'est nécessaire.
