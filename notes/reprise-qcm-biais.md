@@ -63,7 +63,16 @@ order by q.id limit 20;
   Vérifié : 0 explication manquante ou vide, 0 désalignement explications/réponses,
   0 index de bonne réponse invalide, positions des bonnes réponses équilibrées
   (236 / 242 / 239 / 274 sur les questions à réponse unique à 4 items).
-- UE 14 : reprise en parallèle par une autre session.
+- **UE 14 Maladies infectieuses et parasitaires (3e année, S1) : terminée.**
+  951 questions reprises (923 par une seconde session en parallèle, les 28 dernières ici),
+  0 question biaisée restante sur les 1 321 publiées.
+  Rapport de l'UE : **1,07** ; rapport des seules questions reprises : 1,09.
+  Vérifié : 0 explication manquante ou vide, 0 désalignement explications/réponses,
+  0 index de bonne réponse invalide, 0 item en doublon, positions des bonnes réponses
+  équilibrées (218 / 252 / 249 / 285 sur les questions à réponse unique à 4 items).
+  À noter : le lot de 28 transmis par l'autre session gardait des bonnes réponses
+  nettement plus longues que les distracteurs (jusqu'à 7×). Contenu et positions conservés,
+  longueurs rééquilibrées avant application.
 - À faire ensuite, pour finir le S1 de 3e année : UE 10 (816), UE 13 (747).
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
