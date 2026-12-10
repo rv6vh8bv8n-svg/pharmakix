@@ -35,7 +35,9 @@
   physicochimiques et analytiques appliquées, 22 Pharmacochimie, 23 Physique et
   formulation, 28 Hématologie-immunologie-microbiologie, 20 Cycle de vie des
   produits de santé). 0 désalignement.
+- **5e année : terminée.** Les 940 questions des 4 UE (37 Conseil à l'officine et
+  maintien à domicile, 38 Pharmacie clinique et exercice coordonné, 39 Gestion et
+  exercice de l'officine, 40 Politiques sociales de santé). 0 désalignement.
 - 3e année : 5 918 / 12 461 (UE 19, 14, 12, 13, 10).
-- 5e année : pas commencée (940 questions, UE 37 à 40, tout en S1).
 - Les corrections d'items fautifs trouvées en route sont dans
   `notes/erreurs-qcm-ue<N>.md`, une note par UE.
