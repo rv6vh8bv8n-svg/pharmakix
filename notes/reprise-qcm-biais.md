@@ -1,0 +1,58 @@
+# Reprise des QCM : le biais de longueur
+
+## Le problème, mesuré le 10/12/2026
+Sur les 21 584 QCM à une seule réponse, **la bonne réponse était la plus longue dans
+78,6 % des cas** (hasard : 25 %) et faisait en moyenne **+72 %** de caractères de plus
+que l'ensemble des propositions. Un étudiant qui coche systématiquement la réponse la
+plus longue avait donc environ 79 % de bonnes réponses sans rien connaître. Des
+étudiants l'avaient signalé : « on voit que c'est généré par IA ».
+
+La position de la bonne réponse, elle, est équilibrée partout : il n'y a pas de second biais.
+
+## La cause
+Les questions ouvertes (« quels sont les effets de… ») appelaient une bonne réponse
+recopiée du cours, face à des distracteurs de trois mots.
+
+## La méthode de reprise
+1. Une question = un point précis. Les questions à énumération sont resserrées.
+2. La bonne réponse est ramenée à l'élément qui discrimine ; le détail passe dans
+   l'explication par item.
+3. Les distracteurs deviennent des notions réelles et voisines (toxicologie alimentaire,
+   malabsorption, autre vitamine du même groupe), aussi précises et aussi longues que la
+   bonne réponse.
+4. Les mots-signaux disparaissent : « uniquement », « seuls », « toujours », « jamais »,
+   « aucun » quand ils désignaient l'intrus à eux seuls.
+5. Les explications par item sont réécrites en même temps, et chaque distracteur enseigne
+   quelque chose (« c'est la toxicologie alimentaire », « c'est une malabsorption »).
+6. La position de la bonne réponse est conservée, pour ne pas déséquilibrer le tirage.
+
+## La mesure
+Vue `mesure_biais` : pour chaque question, longueur moyenne des bonnes réponses sur
+longueur moyenne des fausses. Objectif : **autour de 1,0**.
+
+```sql
+select round(avg(long_bonnes/nullif(long_fausses,0))::numeric,2) from mesure_biais where ue_id = 19;
+```
+
+Repères : S2 de 2e année (le lot bien écrit, non concerné) = 1,07 · UE 19 avant reprise = 2,59.
+
+## Suivi
+- `qcm_avant_reprise` : sauvegarde complète (énoncé, réponses, bonnes, explications) avant modification.
+- `qcm_reprises` : les identifiants déjà repris, pour reprendre le chantier sans refaire deux fois la même question.
+
+Pour lister ce qui reste dans une UE :
+```sql
+select q.id, q.enonce, q.reponses, q.bonnes
+from questions_cours q join mesure_biais m on m.id = q.id
+where q.ue_id = <UE> and m.long_bonnes > 1.35 * m.long_fausses
+  and q.id not in (select question_id from qcm_reprises)
+order by q.id limit 20;
+```
+
+## Avancement
+- **UE 19 Maladies métaboliques (3e année, S1)** : 576 questions reprises sur 948.
+  Rapport de l'UE passé de 2,59 à 1,66 ; les questions reprises sont à 1,14.
+- À faire ensuite, pour finir le S1 de 3e année : UE 12 (1 033), UE 14 (951), UE 10 (816), UE 13 (747).
+
+Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
+aucune mise en ligne n'est nécessaire.
