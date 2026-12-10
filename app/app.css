@@ -750,3 +750,14 @@ a.bouton.petit { text-decoration: none; }
 /* Duels chronométrés : compte à rebours dans l'en-tête de la série */
 .plein-entete .chrono { font-variant-numeric: tabular-nums; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--teinte, #FF9500) 14%, transparent); color: var(--teinte, #FF9500); white-space: nowrap; }
 .plein-entete .chrono.urgent { background: #FF3B30; color: white; }
+/* Bandeau « nouvelle version » (maj.js) */
+#maj-bandeau { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; display: flex; align-items: center; gap: 12px;
+  max-width: 520px; margin: 0 auto; background: var(--vert-nuit); color: #fff; border-radius: 14px; padding: 12px 14px;
+  opacity: 0; transform: translateY(16px); transition: opacity .25s, transform .25s; }
+#maj-bandeau.visible { opacity: 1; transform: translateY(0); }
+#maj-bandeau span { flex: 1; }
+#maj-bandeau b { display: block; font-size: 15px; }
+#maj-bandeau small { color: #A9C2B7; font-size: 13px; }
+#maj-bandeau .bouton { background: #F2C14E; color: #26200B; border: 0; }
+#maj-bandeau .maj-fermer { background: none; border: 0; color: #A9C2B7; font-size: 22px; line-height: 1; padding: 0 2px; }
+@media (max-width: 760px) { #maj-bandeau { bottom: 72px; } }
