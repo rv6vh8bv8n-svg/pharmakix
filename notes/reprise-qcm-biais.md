@@ -121,7 +121,13 @@ sortir une question de la liste dès qu'elle est équilibrée, et la remet si el
 - **4e année S1, en cours.** Sauvegarde faite pour les cinq UE (5 602 questions dans
   `qcm_avant_reprise`). Ordre de travail : Âges extrêmes (3,07), Infectiologie (2,29),
   Biothérapies (1,81), Toxicologie (1,81), Cardiologie (1,53).
-  - UE 5 Âges extrêmes : 168 questions reprises, rapport **3,07 → 2,20**, 405 restantes.
+  - **UE 5 Âges extrêmes : terminée.** 573 questions reprises sur 611 publiées, rapport
+    **3,07 → 1,03**, 0 question biaisée. Vérification complète : aucune explication manquante
+    ou vide, aucun désalignement explications/réponses, aucun index de bonne réponse invalide,
+    aucun item vide ou en doublon. Équilibre des positions sur les QCM à réponse unique et
+    4 items : 28 / 35 / 29 / 29.
+  - Suivantes : Infectiologie (1 227 biaisées), Biothérapies (715), Toxicologie (793),
+    Cardiologie (552).
 - **2e année S1, entamée puis mise de côté** : 14 questions reprises en Physique et formulation
   (les pires de la base, jusqu'à un rapport de 12,46), 608 restantes dans cette UE.
 - Cadence mesurée : environ 14 questions par lot, soit à peu près 170 questions par longue
