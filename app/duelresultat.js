@@ -95,7 +95,7 @@ async function afficherResultatDuel(duel, scores) {
     e.target.disabled = true; e.target.textContent = "Préparation de la revanche…";
     try {
       const ues = [...new Set(duel.questions.map((x) => Number(x.p)))].map(ueParId).filter(Boolean);
-      const nouveau = await creerDuel(ues, duel.questions.length);
+      const nouveau = await creerDuel(ues, duel.questions.length, null, duel.secondes || null);
       // les adversaires qui sont aussi des amis reçoivent le défi (et une notification)
       let envoyes = 0;
       for (const s of autres) {
@@ -114,7 +114,7 @@ async function verifierFinDuel(duelId, { forcer = false } = {}) {
   const moi = etat.session?.user?.id;
   if (!moi || horsLigne.actif) return false;
   const [{ data: duel }, { data: scores }] = await Promise.all([
-    sb.from("duels").select("id,code,titre,questions,createur").eq("id", duelId).maybeSingle(),
+    sb.from("duels").select("id,code,titre,questions,createur,secondes").eq("id", duelId).maybeSingle(),
     sb.from("duel_scores").select("duel_id,user_id,prenom,score,total,points,detail,joue_le").eq("duel_id", duelId)
   ]);
   if (!duel || !scores?.some((s) => s.user_id === moi) || scores.length < 2) return false;

@@ -51,7 +51,7 @@ window.addEventListener("pagehide", envoyerSemaine);
 async function questionsMatiere(ueId) {
   return contenu(`qm-${ueId}`, () => chargerTout(() => sb.from("questions_cours").select(COLONNES_Q).eq("ue_id", ueId).order("id")));
 }
-async function creerDuel(ues, nombre, cours = null) {
+async function creerDuel(ues, nombre, cours = null, secondes = null) {
   if (!ues.length) throw new Error("Choisis au moins une matière.");
   // cours = liste de cours choisis dans la matière (null : toute la matière)
   const choisis = cours?.length ? new Set(cours.map((c) => `${c.ue_id}-${c.partie_ordre}-${c.cours_ordre}`)) : null;
@@ -70,7 +70,7 @@ async function creerDuel(ues, nombre, cours = null) {
   let derniere;
   for (let i = 0; i < 3; i++) {
     const code = Array.from({ length: 6 }, () => ALPHABET_CODE[Math.floor(Math.random() * ALPHABET_CODE.length)]).join("");
-    const { data, error } = await sb.from("duels").insert({ code, titre, questions }).select("id,code,titre,questions,createur,cree_le").single();
+    const { data, error } = await sb.from("duels").insert({ code, titre, questions, secondes: secondes || null }).select("id,code,titre,questions,createur,cree_le,secondes").single();
     if (!error) return data;
     derniere = error;
   }
@@ -97,7 +97,8 @@ function partager(texte, lien) {
 }
 // score d'un joueur : points au barème de fac (anciens duels et appli iPhone : nombre de bonnes réponses)
 const ptsDuel = (s) => Number(s.points ?? s.score ?? 0);
-const messageDuel = (d) => `Je te défie sur PharmaKix ! ${d.questions.length} questions (${d.titre}). Code du duel : ${d.code}`;
+const libelleChrono = (d) => (d.secondes ? ` · ${d.secondes} s par question` : "");
+const messageDuel = (d) => `Je te défie sur PharmaKix ! ${d.questions.length} questions${d.secondes ? `, ${d.secondes} s chacune` : ""} (${d.titre}). Code du duel : ${d.code}`;
 
 /* Choix des matières et du nombre de questions (réutilisé pour les duels, les amis et les groupes) */
 function formulaireDuel({ titre, bouton, avecPlusieurs = true }) {
@@ -110,6 +111,7 @@ function formulaireDuel({ titre, bouton, avecPlusieurs = true }) {
       <div class="choix-pilules" id="fd-mode" style="--c:var(--vert)"><button data-v="tout" class="actif">Toute la matière</button><button data-v="cours">Des cours au choix</button></div>
       <div class="liste-choix" id="fd-cours" style="margin-top:10px;display:none"></div></div>
     <div class="reglage" style="margin-top:14px"><span class="reglage-titre">Nombre de questions</span><div class="choix-pilules" id="fd-nb" style="--c:var(--vert)">${[5, 10, 15, 20].map((n) => `<button data-v="${n}" class="${n === 10 ? "actif" : ""}">${n}</button>`).join("")}</div></div>
+    <div class="reglage" style="margin-top:14px"><span class="reglage-titre">Temps par question</span><div class="choix-pilules" id="fd-temps" style="--c:var(--vert)">${[[0, "Sans limite"], [15, "15 s"], [30, "30 s"], [45, "45 s"], [60, "1 min"]].map(([v, n]) => `<button data-v="${v}" class="${v === 0 ? "actif" : ""}">${n}</button>`).join("")}</div></div>
     <p class="petit-gris" id="fd-msg"></p>
     <div class="actions-serie"><button class="bouton secondaire" id="fd-non">Annuler</button><button class="bouton" id="fd-ok">${bouton}</button></div></div>`;
 }
@@ -118,7 +120,7 @@ function ouvrirFormulaireDuel(options, surValider) {
   fond.className = "fenetre-fond";
   fond.innerHTML = formulaireDuel(options);
   document.body.appendChild(fond);
-  const etatForm = { annee: Number(fond.querySelector("#fd-annee .actif")?.dataset.v || 0), ues: new Set(), nb: 10, mode: "tout", cours: new Set() };
+  const etatForm = { annee: Number(fond.querySelector("#fd-annee .actif")?.dataset.v || 0), ues: new Set(), nb: 10, secondes: 0, mode: "tout", cours: new Set() };
   const coursDe = (ueId) => etat.resumes.filter((r) => r.ue_id === ueId && (etat.premium || !r.premium))
     .sort((a, b) => a.partie_ordre - b.partie_ordre || a.cours_ordre - b.cours_ordre);
   // Une fois la matière choisie : toute la matière, ou un ou plusieurs cours au choix
@@ -162,6 +164,10 @@ function ouvrirFormulaireDuel(options, surValider) {
     etatForm.nb = Number(b.dataset.v);
     fond.querySelectorAll("#fd-nb button").forEach((x) => x.classList.toggle("actif", x === b));
   }));
+  fond.querySelectorAll("#fd-temps button").forEach((b) => b.addEventListener("click", () => {
+    etatForm.secondes = Number(b.dataset.v);
+    fond.querySelectorAll("#fd-temps button").forEach((x) => x.classList.toggle("actif", x === b));
+  }));
   dessinerUes();
   fond.querySelector("#fd-non").onclick = () => fond.remove();
   fond.querySelector("#fd-ok").onclick = async () => {
@@ -171,15 +177,15 @@ function ouvrirFormulaireDuel(options, surValider) {
     if (etatForm.mode === "cours" && !choisis.length) { fond.querySelector("#fd-msg").textContent = "Choisis au moins un cours, ou reviens à « Toute la matière »."; return; }
     fond.querySelector("#fd-ok").disabled = true;
     fond.querySelector("#fd-msg").textContent = "Création du duel…";
-    try { await surValider(ues, etatForm.nb, choisis); fond.remove(); }
+    try { await surValider(ues, etatForm.nb, choisis, etatForm.secondes); fond.remove(); }
     catch (e) { fond.querySelector("#fd-msg").textContent = e.message || "Création impossible, réessaie."; fond.querySelector("#fd-ok").disabled = false; }
   };
 }
 
 /* ---------------------------------------------------------------- Défis entre amis */
 async function defierAmi(ami) {
-  ouvrirFormulaireDuel({ titre: `Défier ${esc(ami.prenom)}`, bouton: "Envoyer le défi" }, async (ues, nb, cours) => {
-    const d = await creerDuel(ues, nb, cours);
+  ouvrirFormulaireDuel({ titre: `Défier ${esc(ami.prenom)}`, bouton: "Envoyer le défi" }, async (ues, nb, cours, secondes) => {
+    const d = await creerDuel(ues, nb, cours, secondes);
     const { error } = await sb.from("defis_amis").insert({ duel_id: d.id, a: ami.user_id, code: d.code, titre: d.titre });
     if (error) throw new Error("Défi créé mais non envoyé. Partage le code " + d.code);
     toast(`Défi envoyé à ${ami.prenom} ✓`);
@@ -236,8 +242,8 @@ async function vueDuels(zone, route) {
     </div>
     ${titreSection("Mes duels", "🏆", "#FF9500")}<div id="d-liste"><div class="vide">Chargement…</div></div>`;
   $("#d-defier").addEventListener("click", choisirAmiPourDefi);
-  $("#d-creer").addEventListener("click", () => ouvrirFormulaireDuel({ titre: "Nouveau duel", bouton: "Créer le duel" }, async (ues, nb, cours) => {
-    const d = await creerDuel(ues, nb, cours);
+  $("#d-creer").addEventListener("click", () => ouvrirFormulaireDuel({ titre: "Nouveau duel", bouton: "Créer le duel" }, async (ues, nb, cours, secondes) => {
+    const d = await creerDuel(ues, nb, cours, secondes);
     location.hash = `#/quiz/duels/${d.code}`;
   }));
   $("#d-form").addEventListener("submit", async (e) => {
@@ -248,7 +254,7 @@ async function vueDuels(zone, route) {
   });
   const moi = etat.session.user.id;
   const [duels, scores, defis, amis] = await Promise.all([
-    sb.from("duels").select("id,code,titre,questions,createur,cree_le").order("cree_le", { ascending: false }).limit(30),
+    sb.from("duels").select("id,code,titre,questions,createur,cree_le,secondes").order("cree_le", { ascending: false }).limit(30),
     sb.from("duel_scores").select("duel_id,user_id,prenom,score,total,points").order("joue_le", { ascending: false }).limit(500),
     sb.from("defis_amis").select("duel_id,de,code,titre").eq("a", moi).is("reponse", null).order("cree_le", { ascending: false }).limit(30),
     sb.rpc("mes_amis")
@@ -265,7 +271,7 @@ async function vueDuels(zone, route) {
     const issue = mien && meilleur ? (ptsDuel(mien) > ptsDuel(meilleur) ? "gagne" : ptsDuel(mien) < ptsDuel(meilleur) ? "perdu" : "egalite") : "";
     const noms = autres.map((s) => s.prenom).slice(0, 2).join(", ") + (autres.length > 2 ? ` +${autres.length - 2}` : "");
     return `<a href="#/quiz/duels/${d.code}" class="duel-${issue}"><span class="num" style="background:${issue === "gagne" ? "#34C759" : issue === "perdu" ? "#FF3B30" : "#FF9500"}">${issue === "gagne" ? "🏆" : issue === "perdu" ? "✕" : "⚔️"}</span>
-      <span style="flex:1;min-width:0"><div class="t">${esc(d.titre)}${noms ? ` <span class="duel-contre">contre ${esc(noms)}</span>` : ""}</div><div class="s">${d.questions.length} questions · ${sc.length} joueur${sc.length > 1 ? "s" : ""}${issue === "gagne" ? " · Gagné" : issue === "perdu" ? " · Perdu" : issue === "egalite" ? " · Égalité" : ""}</div></span>
+      <span style="flex:1;min-width:0"><div class="t">${esc(d.titre)}${noms ? ` <span class="duel-contre">contre ${esc(noms)}</span>` : ""}</div><div class="s">${d.questions.length} questions${libelleChrono(d)} · ${sc.length} joueur${sc.length > 1 ? "s" : ""}${issue === "gagne" ? " · Gagné" : issue === "perdu" ? " · Perdu" : issue === "egalite" ? " · Égalité" : ""}</div></span>
       <span class="s" style="text-align:right">${mien ? `<b>${fmtPoints(ptsDuel(mien))}/${mien.total}</b>${meilleur ? `<br>${esc(meilleur.prenom)} : ${fmtPoints(ptsDuel(meilleur))}` : ""}` : '<span class="etiquette premium">À jouer</span>'}</span></a>`;
   }).join("")}</div>` : '<div class="carte vide">Aucun duel pour l\'instant. Défie un ami pour commencer.</div>';
 }
@@ -279,7 +285,7 @@ async function vueDuel(zone, code) {
   const moi = etat.session.user.id;
   const mien = (scores || []).find((s) => s.user_id === moi);
   zone.innerHTML = `<a class="retour" href="#/quiz/duels">‹ Duels</a>
-    <div class="carte carte-heros orange duel-tete"><div><div class="etiq">Duel · ${duel.questions.length} questions</div><h3>${esc(duel.titre)}</h3>
+    <div class="carte carte-heros orange duel-tete"><div><div class="etiq">Duel · ${duel.questions.length} questions${libelleChrono(duel)}</div><h3>${esc(duel.titre)}</h3>
       <p>Une seule tentative : ton premier score compte.</p></div>
       <div class="code-duel"><small>CODE DU DUEL</small><b>${duel.code}</b></div></div>
     <div class="actions-serie">${mien ? `<div class="carte" style="margin:0"><b>Ta manche : ${fmtPoints(ptsDuel(mien))}/${mien.total}</b> <span class="gris">— attends que tes amis jouent la leur !</span></div>`
@@ -294,7 +300,7 @@ async function vueDuel(zone, code) {
   $("#du-jouer")?.addEventListener("click", async () => {
     let qs;
     try { qs = ordreDuel(await questionsDuel(duel), duel); } catch (e) { return e.message.includes("Premium") ? paywall("Ce duel") : toast(e.message); }
-    lancerSerie({ titre: duel.titre, questions: qs, couleur: "#FF9500", melanger: false,
+    lancerSerie({ titre: duel.titre, questions: qs, couleur: "#FF9500", melanger: false, secondes: duel.secondes || 0,
       fin: async (bonnes, total, points, detail) => {
         const { error } = await sb.from("duel_scores").insert({ duel_id: duel.id, prenom: monPrenom(), score: Math.min(Math.max(bonnes, 0), total), total,
           points: Math.min(Math.max(points ?? bonnes, 0), total), detail: detail?.slice(0, 20) ?? null });
@@ -432,8 +438,8 @@ async function vueGroupe(zone, id) {
       : '<div class="carte vide">Aucun défi pour l\'instant. Lance le premier !</div>'}
     <button class="lien-bouton" id="gr-quitter" style="color:var(--rouge);margin-top:18px">Quitter le groupe</button>`;
   $("#gr-inviter").addEventListener("click", () => partager(`Rejoins notre groupe « ${groupe.nom} » sur PharmaKix ! Code du groupe : ${groupe.code}`, `${location.origin}${location.pathname}#/quiz/groupes`));
-  $("#gr-defi").addEventListener("click", () => ouvrirFormulaireDuel({ titre: `Défi pour ${esc(groupe.nom)}`, bouton: "Lancer le défi" }, async (ues, nb, cours) => {
-    const d = await creerDuel(ues, nb, cours);
+  $("#gr-defi").addEventListener("click", () => ouvrirFormulaireDuel({ titre: `Défi pour ${esc(groupe.nom)}`, bouton: "Lancer le défi" }, async (ues, nb, cours, secondes) => {
+    const d = await creerDuel(ues, nb, cours, secondes);
     const { error } = await sb.from("groupe_duels").insert({ groupe_id: groupe.id, duel_id: d.id, code: d.code, titre: d.titre });
     if (error) throw new Error("Défi créé mais non publié. Partage le code " + d.code);
     toast("Défi lancé au groupe ✓");

@@ -177,7 +177,7 @@ async function infEntrainement(f) {
   if (!bloc.isConnected) return;
   if (!qs.length) { bloc.innerHTML = "<h3>🏋️ S'entraîner sur cette fiche</h3><p class=\"petit-gris\">Aucune question reliée à cette fiche pour l'instant.</p>"; return; }
   const sv = (q) => etat.suivis[q.cle];
-  const jamais = qs.filter((q) => !sv(q)), erreurs = qs.filter((q) => sv(q)?.en_erreur), dues = qs.filter((q) => estDue(sv(q)));
+  const jamais = qs.filter((q) => !sv(q)), erreurs = qs.filter((q) => enErreur(sv(q))), dues = qs.filter((q) => estDue(sv(q)));
   const maitrisees = qs.filter((q) => sv(q)?.derniere_correcte && !sv(q)?.en_erreur).length;
   const pct = Math.round((maitrisees / qs.length) * 100);
   const modes = [["tout", "Mélange", qs.length], ["jamais", "Jamais vues", jamais.length], ["erreurs", "Mes erreurs", erreurs.length], ["dues", "À revoir aujourd'hui", dues.length], ["1", "Facile", qs.filter((q) => q.difficulte === 1).length], ["2", "Moyen", qs.filter((q) => q.difficulte === 2).length], ["3", "Difficile", qs.filter((q) => q.difficulte === 3).length]];
@@ -197,7 +197,7 @@ async function infEntrainement(f) {
 /* ---------------------------------------------------------------- Mes erreurs infectio */
 function infErreursCles() {
   const cles = new Set();
-  Object.values(infStats()).forEach((s) => (s.vus || []).forEach((k) => { if (etat.suivis[k]?.en_erreur) cles.add(k); }));
+  Object.values(infStats()).forEach((s) => (s.vus || []).forEach((k) => { if (enErreur(etat.suivis[k])) cles.add(k); }));
   return [...cles];
 }
 async function infErreurs(zone) {
