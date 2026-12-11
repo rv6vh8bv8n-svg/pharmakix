@@ -128,8 +128,20 @@ sortir une question de la liste dès qu'elle est équilibrée, et la remet si el
     4 items : 28 / 35 / 29 / 29.
   - Suivantes : Infectiologie (1 227 biaisées), Biothérapies (715), Toxicologie (793),
     Cardiologie (552).
-- **2e année S1, entamée puis mise de côté** : 14 questions reprises en Physique et formulation
-  (les pires de la base, jusqu'à un rapport de 12,46), 608 restantes dans cette UE.
+- **2e année S1, UE 23 Physique et formulation : terminée.** 622 questions reprises sur 742
+  publiées, rapport **12,46 au pire → 1,07 en moyenne**, rapport maximal 1,34, 0 question
+  biaisée. Le dernier lot a porté sur 46 questions déjà reprises une fois dont le rapport
+  restait entre 1,36 et 1,50 : la correction a consisté à étoffer les distracteurs plutôt
+  qu'à raccourcir la bonne réponse. Vérification complète : aucune explication manquante ou
+  vide, aucun désalignement explications/réponses, aucun index de bonne réponse invalide,
+  aucun item vide ou en doublon. Équilibre des positions sur les QCM à réponse unique et
+  4 items : 140 / 162 / 165 / 165.
+  - Restantes en 2e année S1 : Cycle de vie des produits de santé (749 biaisées),
+    Hématologie-immunologie-microbiologie (615), Pharmacochimie (559),
+    Sciences physicochimiques et analytiques (474).
+- **Oubli repéré dans le plan : le S2 de 4e année.** Les UE 33 Droit, éthique et santé publique
+  (310 biaisées, rapport moyen 3,07) et 34 Pharmacie clinique (1 097 biaisées, 3,27) ne
+  figuraient dans aucune des listes de travail. À intégrer avec les autres S2.
 - Cadence mesurée : environ 14 questions par lot, soit à peu près 170 questions par longue
   session de travail. Le S1 de 4e année représente donc plusieurs sessions.
 - À faire après les S1 : les UE du semestre 2 de 3e année, puis le S2 de 2e année (déjà
