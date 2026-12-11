@@ -126,8 +126,18 @@ sortir une question de la liste dès qu'elle est équilibrée, et la remet si el
     ou vide, aucun désalignement explications/réponses, aucun index de bonne réponse invalide,
     aucun item vide ou en doublon. Équilibre des positions sur les QCM à réponse unique et
     4 items : 28 / 35 / 29 / 29.
-  - Suivantes : Infectiologie (1 227 biaisées), Biothérapies (715), Toxicologie (793),
-    Cardiologie (552).
+  - Suivantes : Infectiologie (1 227 biaisées), Biothérapies (715), Toxicologie (793).
+- **4e année S1, UE 7 Cardiologie : terminée (12 décembre 2026).** 552 questions biaisées
+  reprises sur 945 publiées, rapport **1,72 en moyenne et 13,33 au pire → 1,035 en moyenne**,
+  rapport maximal 1,35, 0 question biaisée. Les 945 questions étaient déjà sauvegardées dans
+  `qcm_avant_reprise` avant le premier lot. Méthode inchangée : étoffer les distracteurs,
+  déplacer le détail retiré d'un item dans son explication, ne jamais toucher aux index des
+  bonnes réponses, et éviter les qualificatifs qui désignent la bonne réponse. Vérification
+  complète : aucune explication manquante ou vide, aucun désalignement explications/réponses,
+  aucun index invalide, aucun item vide ou en doublon, tous les QCM à 4 items et tous les QRM
+  à 5. Équilibre des positions : 593 / 574 / 587 / 590 / 498.
+  - Restantes en 4e année S1 : Infectiologie (1 227 biaisées), Biothérapies (715),
+    Toxicologie (793).
 - **2e année S1, UE 23 Physique et formulation : terminée.** 622 questions reprises sur 742
   publiées, rapport **12,46 au pire → 1,07 en moyenne**, rapport maximal 1,34, 0 question
   biaisée. Le dernier lot a porté sur 46 questions déjà reprises une fois dont le rapport
