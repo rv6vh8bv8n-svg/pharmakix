@@ -74,7 +74,9 @@ const initiales = (nom) => nom.split(/[\s,']+/).filter((m) => m.length > 2).slic
 const numeroAnnee = (t) => { const m = String(t || "").match(/[1-6]/); return m ? Number(m[0]) : 0; };
 const semestreEnCours = () => (new Date().getMonth() + 1 >= 9 ? 1 : 2);
 const dansJours = (n) => { const d = new Date(); d.setHours(4, 0, 0, 0); d.setDate(d.getDate() + n); return d.toISOString(); };
-const estDue = (s) => s && s.niveau >= 0 && s.echeance && new Date(s.echeance) <= new Date();
+// ignoree : l'étudiant a demandé à ne plus revoir cette question (elle sort des révisions et de « Mes erreurs »)
+const estDue = (s) => s && !s.ignoree && s.niveau >= 0 && s.echeance && new Date(s.echeance) <= new Date();
+const enErreur = (s) => !!s?.en_erreur && !s.ignoree;
 
 function toast(texte) {
   const t = $("#toast");
@@ -346,7 +348,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyerSuivi(); });
 
 const nombreDues = () => ancragesDuJour().length;
-const nombreErreurs = () => Object.values(etat.suivis).filter((s) => s.en_erreur).length;
+const nombreErreurs = () => Object.values(etat.suivis).filter(enErreur).length;
 function bilanCours(r) {
   const lignes = Object.values(etat.suivis).filter((s) => s.ue_id === r.ue_id && s.partie_ordre === r.partie_ordre && s.cours_ordre === r.cours_ordre);
   const total = r.nb_qcm + r.nb_qrm;
@@ -593,7 +595,7 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
   const nbFlash = etat.flashDispo[k] || 0;
   const fiche = FICHES_WEB.has(k);
   const lignes = Object.values(etat.suivis).filter((s) => s.ue_id === ueId && s.partie_ordre === partie && s.cours_ordre === coursOrdre);
-  const nbErreurs = lignes.filter((s) => s.en_erreur).length;
+  const nbErreurs = lignes.filter(enErreur).length;
   const nbJamais = Math.max(0, b.total - b.faites);
   const reussite = b.faites ? Math.round((b.justes / b.faites) * 100) : 0;
   // Réglages retenus d'une visite à l'autre
@@ -664,7 +666,7 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
     zone.querySelectorAll(`#${id} button`).forEach((x) => x.classList.toggle("actif", x === btn));
     majBouton();
   }));
-  const rang = (q) => { const s = etat.suivis[q.cle]; return !s ? 0 : !s.derniere_correcte ? 1 : 2; };
+  const rang = (q) => { const s = etat.suivis[q.cle]; return !s ? 0 : !s.derniere_correcte && !s.ignoree ? 1 : 2; };
   const lancer = async (filtre, nb, titre) => {
     let qs = (await questionsDuCours(ueId, partie, coursOrdre)).filter(filtre);
     if (!qs.length) return toast("Aucune question à proposer.");
@@ -683,7 +685,7 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
     }).catch(() => {});
     $("#go").addEventListener("click", () => lancer((q) => okType(q) && okNiv(q), reglage.nb, reglage.niv === "tous" ? "" : `${r.cours} · niveau ${reglage.niv}`));
     $("#go-choix")?.addEventListener("click", () => ouvrirSelecteurCours(ueId, [`${partie}-${coursOrdre}`]));
-    $("#go-err")?.addEventListener("click", () => lancer((q) => etat.suivis[q.cle]?.en_erreur, 0, "Mes erreurs du cours"));
+    $("#go-err")?.addEventListener("click", () => lancer((q) => enErreur(etat.suivis[q.cle]), 0, "Mes erreurs du cours"));
     $("#go-new")?.addEventListener("click", () => lancer((q) => !etat.suivis[q.cle], 0, "Questions jamais faites"));
   }
   $("#pw")?.addEventListener("click", () => paywall("Ce cours"));
@@ -703,7 +705,7 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
 /* ---------------------------------------------------------------- Révision */
 
 async function vueErreurs(zone) {
-  const erreurs = Object.values(etat.suivis).filter((s) => s.en_erreur);
+  const erreurs = Object.values(etat.suivis).filter(enErreur);
   const parUe = {};
   erreurs.forEach((s) => (parUe[s.ue_id] = (parUe[s.ue_id] || 0) + 1));
   zone.innerHTML = `<a class="retour" href="#/revision">‹ Révision</a>
@@ -745,14 +747,16 @@ const fmtPoints = (x) => (Math.round(x * 100) / 100).toLocaleString("fr-FR", { m
 const libellePoints = (x) => `${fmtPoints(x)} point${x > 1 ? "s" : ""}`;
 
 /* ---------------------------------------------------------------- Série de QCM */
-function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours, onReponse }) {
+// secondes : temps imparti par question (duels chronométrés) ; temps écoulé = question fausse, 0 point
+function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours, onReponse, secondes = 0 }) {
   if (!questions.length) return toast("Aucune question disponible.");
   const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, points: 0, detail: [], ratees: [], termine: false };
   const couche = $("#couche");
-  const fermer = () => { couche.innerHTML = ""; document.body.style.overflow = ""; envoyerSuivi(); rendre(); };
+  const fermer = () => { clearInterval(s.tic); couche.innerHTML = ""; document.body.style.overflow = ""; envoyerSuivi(); rendre(); };
   document.body.style.overflow = "hidden";
 
   const affiche = () => {
+    clearInterval(s.tic);
     const q = s.liste[s.i];
     if (s.termine) {
       const pct = Math.round((s.points / s.liste.length) * 100);
@@ -769,7 +773,7 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
     const qrm = q.type === "qrm";
     const lettres = "ABCDEFGH";
     couche.innerHTML = `<div class="plein" style="--teinte:${couleur}">
-      <div class="plein-entete"><button class="bouton discret" id="x">✕</button><div class="prog"><span style="width:${(s.i / s.liste.length) * 100}%"></span></div><b>${s.i + 1}/${s.liste.length}</b></div>
+      <div class="plein-entete"><button class="bouton discret" id="x">✕</button><div class="prog"><span style="width:${(s.i / s.liste.length) * 100}%"></span></div>${secondes && !s.valide ? `<b class="chrono" id="chrono">⏱ ${secondes} s</b>` : ""}<b>${s.i + 1}/${s.liste.length}</b></div>
       <div class="plein-corps"><span class="etiquette" style="background:color-mix(in srgb, ${couleur} 15%, transparent);color:${couleur}">${qrm ? "QRM · plusieurs réponses" : "QCM · une réponse"}</span>
         <div style="color:var(--doux);font-size:13px;margin-top:8px">${esc(q.cours)}</div>
         <div class="enonce">${esc(q.enonce)}</div>
@@ -794,24 +798,35 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
     if (s.valide) {
       const juste = s.dernierJuste;
       const nbErr = s.dernieresErreurs, pts = s.derniersPoints;
-      $("#corr").innerHTML = `<div class="correction ${juste ? "ok" : "ko"}"><b>${juste ? "Bonne réponse ✓ · 1 point" : qrm ? `${nbErr} erreur${nbErr > 1 ? "s" : ""} · ${libellePoints(pts)}` : "Pas tout à fait · 0 point"}</b>
+      $("#corr").innerHTML = `<div class="correction ${juste ? "ok" : "ko"}"><b>${juste ? "Bonne réponse ✓ · 1 point" : s.tempsEcoule ? "⏱ Temps écoulé · 0 point" : qrm ? `${nbErr} erreur${nbErr > 1 ? "s" : ""} · ${libellePoints(pts)}` : "Pas tout à fait · 0 point"}</b>
         ${juste ? "" : `<div>Réponse${q.bonnes.length > 1 ? "s" : ""} : ${q.bonnes.map((b) => lettres[b]).join(", ")}</div>`}
         ${q.explication ? (localStorage.getItem("explicationAuToucher") === "1"
           ? `<div style="margin-top:6px"><button class="lien-bouton" id="voir-expl">Voir l'explication</button><div id="expl" class="cache">${esc(q.explication)}</div></div>`
           : `<div style="margin-top:6px">${esc(q.explication)}</div>`) : ""}
         <div class="corr-pied"><button class="lien-bouton" id="signaler">Signaler une erreur</button>
+        ${q.cle && etat.suivis[q.cle] ? `<button class="lien-bouton" id="ignorer">${etat.suivis[q.cle].ignoree ? "✓ Retirée de mes révisions · Annuler" : "🙈 Ne plus me proposer cette question"}</button>` : ""}
         ${q.id ? flechePartage({ type: "qcm", question_id: q.id, titre: (q.enonce || "").slice(0, 90), cours: nomCours || q.cours || "" }, "Envoyer cette question à un ami") : ""}</div></div>
         ${boutonDiscussion(q)}`;
       $("#signaler").onclick = () => signaler(q, nomCours || q.cours);
+      // Question sans intérêt pour l'étudiant : elle sort de ses révisions et de « Mes erreurs », même ratée
+      $("#ignorer")?.addEventListener("click", (e) => {
+        const sv = etat.suivis[q.cle];
+        sv.ignoree = !sv.ignoree;
+        enAttente.add(q.cle); persisterAttente();
+        clearTimeout(minuterieEnvoi); minuterieEnvoi = setTimeout(envoyerSuivi, 2500);
+        e.target.textContent = sv.ignoree ? "✓ Retirée de mes révisions · Annuler" : "🙈 Ne plus me proposer cette question";
+        toast(sv.ignoree ? "Cette question ne reviendra plus dans tes révisions." : "Cette question revient dans tes révisions.");
+      });
       brancherBoutonDiscussion(q);
       brancherFleches($("#corr"));
       $("#voir-expl")?.addEventListener("click", () => { $("#expl").classList.remove("cache"); $("#voir-expl").remove(); });
       $("#suivant").onclick = () => { s.i += 1; s.choix = new Set(); s.valide = false; if (s.i >= s.liste.length) { s.termine = true; fin?.(s.justes, s.liste.length, Math.round(s.points * 100) / 100, s.detail); finDeSerie(s.justes, s.liste.length); } affiche(); };
     } else {
-      $("#valider").onclick = () => {
+      const valider = (tempsEcoule) => {
+        clearInterval(s.tic);
         const nbErr = erreursQuestion(q, s.choix);
-        const juste = nbErr === 0;
-        s.valide = true; s.dernierJuste = juste; s.dernieresErreurs = nbErr; s.derniersPoints = pointsQuestion(q, s.choix);
+        const juste = !tempsEcoule && nbErr === 0;
+        s.valide = true; s.tempsEcoule = !!tempsEcoule; s.dernierJuste = juste; s.dernieresErreurs = nbErr; s.derniersPoints = tempsEcoule ? 0 : pointsQuestion(q, s.choix);
         s.points += s.derniersPoints;
         s.detail.push(s.derniersPoints);
         if (juste) s.justes += 1; else s.ratees.push(q);
@@ -820,6 +835,20 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         if (!juste) etat.serieSansFaute = false;
         affiche();
       };
+      $("#valider").onclick = () => valider(false);
+      if (secondes) {
+        if (s.chronoPour !== s.i) { s.chronoPour = s.i; s.limite = Date.now() + secondes * 1000; }
+        const tic = () => {
+          const el = $("#chrono");
+          if (!el) { clearInterval(s.tic); return; }     // série fermée (changement de page)
+          const reste = Math.max(0, Math.ceil((s.limite - Date.now()) / 1000));
+          el.textContent = `⏱ ${reste} s`;
+          el.classList.toggle("urgent", reste <= 5);
+          if (reste <= 0) valider(true);
+        };
+        tic();
+        if (!s.valide) s.tic = setInterval(tic, 250);
+      }
     }
   };
   if (doitMelanger) s.liste = melanger(s.liste);

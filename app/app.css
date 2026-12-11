@@ -746,3 +746,7 @@ a.bouton.petit { text-decoration: none; }
 .ed-explique.ed-entrainement { border-left-color: #D97706; }
 .ed-explique p { margin: 6px 0 0; }
 .ann-appel + .ann-appel { margin-top: 10px; }
+
+/* Duels chronométrés : compte à rebours dans l'en-tête de la série */
+.plein-entete .chrono { font-variant-numeric: tabular-nums; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--teinte, #FF9500) 14%, transparent); color: var(--teinte, #FF9500); white-space: nowrap; }
+.plein-entete .chrono.urgent { background: #FF3B30; color: white; }

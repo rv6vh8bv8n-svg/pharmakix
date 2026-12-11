@@ -119,6 +119,9 @@ const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">
 /* ---------------------------------------------------------------- Rendu et navigation */
 // Les annales ne sont plus un onglet : on y entre par Cours, qui les propose dans ses segments.
 const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["messages", "Messages"], ["profil", "Profil"]];
+// Barre latérale (ordinateur, tablette à l'horizontale) : les annales ont leur propre entrée, juste au-dessus de Messages.
+// La barre du bas (téléphone) garde ses six onglets : les annales y restent sous Cours.
+const ONGLETS_LATERAUX = ONGLETS.flatMap((o) => (o[0] === "messages" ? [["annales", "Annales"], o] : [o]));
 
 function rendre() {
   const racine = $("#racine");
@@ -151,14 +154,13 @@ window.addEventListener("hashchange", () => {
 
 function coquille(onglet) {
   const dues = nombreDues();
-  // Les annales vivent sous Cours : c'est cet onglet qui s'allume quand on y est.
-  const ongletActif = onglet === "annales" ? "cours" : onglet;
-  const lien = ([id, nom], cls) => `<a class="${cls} ${ongletActif === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
+  // Sur téléphone, les annales vivent sous Cours : c'est cet onglet qui s'allume quand on y est.
+  const lien = ([id, nom], cls, lateral) => `<a class="${cls} ${(lateral || onglet !== "annales" ? onglet : "cours") === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
   const p = etat.progression || {};
   const initiale = (etat.profil.prenom || etat.session.user.email || "?")[0].toUpperCase();
   return `<div class="appli">
     <aside class="barre-laterale"><a class="logo" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
-      ${ONGLETS.map((l) => lien(l, "nav-lien")).join("")}
+      ${ONGLETS_LATERAUX.map((l) => lien(l, "nav-lien", true)).join("")}
 
       ${etat.admin ? `<a class="nav-lien ${onglet === "admin" ? "actif" : ""}" href="#/admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></a>` : ""}
       ${!etat.finAcces ? `<a class="encart-premium" href="#/premium">
@@ -442,7 +444,7 @@ function vueQuiz(zone, route) {
   });
   $("#q-faibles").addEventListener("click", async () => {
     // Les questions ratées à la dernière tentative, en priorité celles des cours les moins réussis
-    const ratees = Object.values(etat.suivis).filter((s) => !s.derniere_correcte);
+    const ratees = Object.values(etat.suivis).filter((s) => !s.derniere_correcte && !s.ignoree);
     if (!ratees.length) return toast("Aucun point faible repéré pour l'instant. Fais quelques séries !");
     const qs = await questionsParCles(melanger(ratees).slice(0, 20).map((s) => s.cle));
     lancerSerie({ titre: "Mes points faibles", questions: qs, couleur: "#FF3B30" });
