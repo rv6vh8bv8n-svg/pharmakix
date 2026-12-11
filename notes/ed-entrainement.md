@@ -48,3 +48,13 @@ Fisher et khi-deux), avec les conventions du cours : `s² = (1/n)Σx² − m²` 
 Aucun résultat n'est écrit à la main : pour changer un jeu de données, on modifie les valeurs dans
 le fichier de l'ED et on relance `build.py`, qui recalcule tout, met à jour `index.json` et
 vérifie l'aller-retour du chiffrement.
+
+## Note ajoutée dans l'ED 1 de la fac (décembre 2026)
+
+La Q12 de `ed-1` (test de Student sur les deux contrôles de comprimés) porte désormais un
+encadré « Piège » signalant que d'autres corrections en circulation calculent t avec les deux
+variances séparées (t = 0,43) au lieu de la variance commune du formulaire (t = 0,41). Même
+conclusion, mais ce n'est pas la formule du cours — et c'est justement l'égalité des variances
+vérifiée par Fisher qui autorise la variance commune. Ajout demandé après comparaison avec une
+correction tierce (Galéna) sur les six ED de la fac : conclusions identiques sur les neuf
+exercices communs, seule cette convention différait.
