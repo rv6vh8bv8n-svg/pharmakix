@@ -115,7 +115,19 @@ where q.ue_id = N and m.long_bonnes > 1.35 * m.long_fausses;
 La boucle de travail peut d'ailleurs se passer de `qcm_reprises` : la mesure elle-même fait
 sortir une question de la liste dès qu'elle est équilibrée, et la remet si elle ne l'est pas.
 
-- À faire ensuite : les UE du semestre 2 de 3e année, puis la 2e année.
+- **Priorité donnée aux S1** (11/12/2026) : les étudiants en ont besoin maintenant, les S2 passent
+  en janvier. Reste donc, dans l'ordre : 2e année S1 (3 019 biaisées), 4e année S1 (3 860),
+  5e année S1 (681).
+- **4e année S1, en cours.** Sauvegarde faite pour les cinq UE (5 602 questions dans
+  `qcm_avant_reprise`). Ordre de travail : Âges extrêmes (3,07), Infectiologie (2,29),
+  Biothérapies (1,81), Toxicologie (1,81), Cardiologie (1,53).
+  - UE 5 Âges extrêmes : 168 questions reprises, rapport **3,07 → 2,20**, 405 restantes.
+- **2e année S1, entamée puis mise de côté** : 14 questions reprises en Physique et formulation
+  (les pires de la base, jusqu'à un rapport de 12,46), 608 restantes dans cette UE.
+- Cadence mesurée : environ 14 questions par lot, soit à peu près 170 questions par longue
+  session de travail. Le S1 de 4e année représente donc plusieurs sessions.
+- À faire après les S1 : les UE du semestre 2 de 3e année, puis le S2 de 2e année (déjà
+  presque propre : 572 questions biaisées sur 4 475).
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
 aucune mise en ligne n'est nécessaire.
