@@ -548,6 +548,14 @@ details.chapitre .liste-cours { border-top: 1px solid var(--trait); }
 .ann-cas { background: color-mix(in srgb, #E8B931 13%, var(--carte)); border: 1px solid color-mix(in srgb, #E8B931 40%, transparent); border-radius: 12px; padding: 11px 14px; margin: 10px 0 12px; font-size: 14px; }
 .ann-cas b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #A07A10; margin-bottom: 2px; }
 .ann-cas div { font-style: italic; }
+.ann-methode { background: color-mix(in srgb, #1C8FA6 10%, var(--carte)); border: 1px solid color-mix(in srgb, #1C8FA6 35%, transparent); border-radius: 12px; padding: 11px 14px; margin: 10px 0 12px; font-size: 14px; }
+.ann-methode b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #16798C; margin-bottom: 2px; }
+details.ann-indice { margin: 10px 0 0 50px; font-size: 13.5px; }
+details.ann-indice summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--doux); font-weight: 650; border: 1px dashed var(--trait-fort); border-radius: 999px; padding: 5px 12px; }
+details.ann-indice summary::-webkit-details-marker { display: none; }
+details.ann-indice summary::before { content: "\1F4A1"; }
+details.ann-indice[open] summary { color: var(--accent-txt); border-style: solid; }
+details.ann-indice > div { margin-top: 8px; padding: 9px 12px; border-left: 3px solid color-mix(in srgb, #E8B931 60%, transparent); background: color-mix(in srgb, #E8B931 8%, var(--carte)); border-radius: 0 8px 8px 0; }
 .ann-q { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px 16px; margin-bottom: 10px; }
 .ann-q.ouverte { border-color: color-mix(in srgb, var(--c) 45%, var(--trait)); }
 .ann-q-tete { display: flex; gap: 12px; align-items: flex-start; }
@@ -593,7 +601,7 @@ details.chapitre .liste-cours { border-top: 1px solid var(--trait); }
 .ann .tab-aod thead th { background: #dce9e1; } .ann .tab-aod tbody th { text-align: left; background: #f4f7f5; }
 .ann .tab-aod small { color: #40584e; }
 .ann-nav { display: flex; justify-content: space-between; gap: 10px; margin: 24px 0 10px; flex-wrap: wrap; }
-@media (max-width: 560px) { .ann-voir, .ann-rep { margin-left: 0; } .ann .flux2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .ann-voir, .ann-rep, details.ann-indice { margin-left: 0; } .ann .flux2 { grid-template-columns: 1fr; } }
 a.carte.ann-session { display: flex; }
 a.carte.ann-appel { display: flex; }
 .ann-session .barre-prog { display: block; }

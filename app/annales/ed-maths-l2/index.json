@@ -2,7 +2,7 @@
  "titre": "ED et annales",
  "ue": 24,
  "document": false,
- "total": 398,
+ "total": 445,
  "rubriques": [
   "Sujets complets",
   "Analyse de données et statistiques",
@@ -530,62 +530,71 @@
   },
   {
    "id": "edt-1",
-   "titre": "Entraînement 1 · Estimation et comparaison de deux moyennes",
+   "titre": "Entraînement 1 · Estimation, Fisher et Student",
    "annee": 2026,
-   "questions": 5,
+   "questions": 12,
    "disciplines": [
     "Méthode",
     "Estimation",
-    "Comparaison de deux moyennes"
+    "Comparaison de deux variances",
+    "Comparaison de deux moyennes",
+    "Conformité d'une moyenne"
    ],
    "gratuit": true,
    "rubrique": "ED types"
   },
   {
    "id": "edt-2",
-   "titre": "Entraînement 2 · Échantillons appariés et tests de conformité",
+   "titre": "Entraînement 2 · Régression linéaire et test apparié",
    "annee": 2026,
-   "questions": 3,
+   "questions": 11,
    "disciplines": [
-    "Échantillons appariés",
-    "Conformité d'une moyenne",
-    "Conformité d'une proportion"
+    "Linéarisation",
+    "Régression linéaire",
+    "Corrélation",
+    "Échantillons appariés"
    ],
    "gratuit": false,
    "rubrique": "ED types"
   },
   {
    "id": "edt-3",
-   "titre": "Entraînement 3 · Proportions et test du khi-deux",
+   "titre": "Entraînement 3 · Moyennes appariées et analyse de variance",
    "annee": 2026,
-   "questions": 3,
+   "questions": 11,
    "disciplines": [
-    "Comparaison de deux proportions",
-    "Homogénéité",
-    "Conformité"
-   ],
-   "gratuit": false,
-   "rubrique": "ED types"
-  },
-  {
-   "id": "edt-4",
-   "titre": "Entraînement 4 · Analyse de variance",
-   "annee": 2026,
-   "questions": 2,
-   "disciplines": [
+    "Méthode",
+    "Échantillons appariés",
+    "Comparaison de deux moyennes",
     "Analyse de variance"
    ],
    "gratuit": false,
    "rubrique": "ED types"
   },
   {
-   "id": "edt-5",
-   "titre": "Entraînement 5 · Corrélation et régression linéaire",
+   "id": "edt-4",
+   "titre": "Entraînement 4 · Test du khi-deux",
    "annee": 2026,
-   "questions": 7,
+   "questions": 14,
    "disciplines": [
+    "Méthode",
+    "Conformité",
+    "Homogénéité",
+    "Ajustement à une loi de Poisson"
+   ],
+   "gratuit": false,
+   "rubrique": "ED types"
+  },
+  {
+   "id": "edt-5",
+   "titre": "Entraînement 5 · Corrélation, régression et dosage",
+   "annee": 2026,
+   "questions": 11,
+   "disciplines": [
+    "Corrélation",
     "Régression linéaire",
-    "Corrélation"
+    "Droite d'étalonnage",
+    "Estimation"
    ],
    "gratuit": false,
    "rubrique": "ED types"
@@ -594,12 +603,12 @@
    "id": "edt-6",
    "titre": "Entraînement 6 · Sujet type d'examen",
    "annee": 2026,
-   "questions": 6,
+   "questions": 14,
    "disciplines": [
-    "Khi-deux",
+    "Analyse de variance",
     "Échantillons appariés",
     "Conformité d'une proportion",
-    "Régression linéaire"
+    "Essai clinique"
    ],
    "gratuit": false,
    "rubrique": "ED types"
