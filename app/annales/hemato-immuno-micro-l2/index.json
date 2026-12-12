@@ -75,19 +75,6 @@
    "qcm": true
   },
   {
-   "id": "up2104-2023-2024-s1",
-   "titre": "Décembre 2023 (session 1)",
-   "annee": 2023,
-   "questions": 12,
-   "disciplines": [
-    "Hématologie",
-    "Immunologie",
-    "Microbiologie"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "up2104-cc-2023-12",
    "titre": "Décembre 2023 (contrôle continu 2)",
    "annee": 2023,
@@ -100,6 +87,19 @@
    "gratuit": false,
    "rubrique": "Sujets complets",
    "qcm": true
+  },
+  {
+   "id": "up2104-2023-2024-s1",
+   "titre": "Décembre 2023 (session 1)",
+   "annee": 2023,
+   "questions": 12,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
   },
   {
    "id": "up2104-2023-2024-s2",
