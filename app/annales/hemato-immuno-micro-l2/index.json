@@ -2,11 +2,24 @@
  "titre": "Annales",
  "ue": 28,
  "document": false,
- "total": 275,
+ "total": 392,
  "rubriques": [
   "Sujets complets"
  ],
  "sessions": [
+  {
+   "id": "up2104-2025-2026-s1",
+   "titre": "2025-2026 · Session 1 (décembre 2025)",
+   "annee": 2025,
+   "questions": 17,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
   {
    "id": "up2104-2024-2025-s1",
    "titre": "2024-2025 · Session 1 (décembre 2024)",
@@ -32,6 +45,20 @@
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-cc-2024-10",
+   "titre": "2024-2025 · Contrôle continu 1 (18 octobre 2024)",
+   "annee": 2024,
+   "questions": 20,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets",
+   "qcm": true
   },
   {
    "id": "up2104-2023-2024-s1",
@@ -60,6 +87,34 @@
    "rubrique": "Sujets complets"
   },
   {
+   "id": "up2104-cc-2023-12",
+   "titre": "2023-2024 · Contrôle continu 2 (1er décembre 2023)",
+   "annee": 2023,
+   "questions": 20,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets",
+   "qcm": true
+  },
+  {
+   "id": "up2104-cc-2023-10",
+   "titre": "2023-2024 · Contrôle continu 1 (20 octobre 2023)",
+   "annee": 2023,
+   "questions": 20,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets",
+   "qcm": true
+  },
+  {
    "id": "up2104-2022-2023-s1",
    "titre": "2022-2023 · Session 1 (décembre 2022)",
    "annee": 2022,
@@ -71,6 +126,34 @@
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2104-cc-2022-11",
+   "titre": "2022-2023 · Contrôle continu 2 (29 novembre 2022)",
+   "annee": 2022,
+   "questions": 20,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets",
+   "qcm": true
+  },
+  {
+   "id": "up2104-cc-2022-10",
+   "titre": "2022-2023 · Contrôle continu 1 (18 octobre 2022)",
+   "annee": 2022,
+   "questions": 20,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets",
+   "qcm": true
   },
   {
    "id": "up2104-2021-2022-s1",
