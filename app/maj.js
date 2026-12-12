@@ -9,7 +9,7 @@
    PK_VERSION et version.json sont mis à jour ensemble par outils/avant-mise-en-ligne.py. */
 "use strict";
 
-const PK_VERSION = "44";
+const PK_VERSION = "45";
 
 let majSignalee = false;
 
