@@ -4,16 +4,6 @@
  "total": 122,
  "sessions": [
   {
-   "id": "juin-2026",
-   "titre": "Juin 2026 (session 2)",
-   "annee": 2026,
-   "questions": 8,
-   "disciplines": [
-    "Adhésion thérapeutique"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2025",
    "titre": "Décembre 2025 (session 1)",
    "annee": 2025,
@@ -26,13 +16,12 @@
    "gratuit": false
   },
   {
-   "id": "juin-2025",
-   "titre": "Juin 2025 (session 2)",
+   "id": "juin-2026",
+   "titre": "Juin 2026 (session 2)",
    "annee": 2025,
-   "questions": 7,
+   "questions": 8,
    "disciplines": [
-    "Pharmacie clinique",
-    "Éducation thérapeutique"
+    "Adhésion thérapeutique"
    ],
    "gratuit": false
   },
@@ -49,15 +38,13 @@
    "gratuit": false
   },
   {
-   "id": "juin-2024",
-   "titre": "Juin 2024 (session 2)",
+   "id": "juin-2025",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2024,
-   "questions": 4,
+   "questions": 7,
    "disciplines": [
-    "Dispensation",
-    "Éducation thérapeutique",
-    "Accompagnement pharmaceutique",
-    "Information professionnelle"
+    "Pharmacie clinique",
+    "Éducation thérapeutique"
    ],
    "gratuit": false
   },
@@ -72,8 +59,8 @@
    "gratuit": true
   },
   {
-   "id": "juin-2023",
-   "titre": "Juin 2023 (session 2)",
+   "id": "juin-2024",
+   "titre": "Juin 2024 (session 2)",
    "annee": 2023,
    "questions": 4,
    "disciplines": [
@@ -85,19 +72,22 @@
    "gratuit": false
   },
   {
-   "id": "juin-2022",
-   "titre": "Juin 2022 (session 2)",
+   "id": "juin-2023",
+   "titre": "Juin 2023 (session 2)",
    "annee": 2022,
-   "questions": 25,
+   "questions": 4,
    "disciplines": [
-    "Pharmacie clinique"
+    "Dispensation",
+    "Éducation thérapeutique",
+    "Accompagnement pharmaceutique",
+    "Information professionnelle"
    ],
    "gratuit": false
   },
   {
    "id": "avril-2022",
    "titre": "Avril 2022 (session 1)",
-   "annee": 2022,
+   "annee": 2021,
    "questions": 20,
    "disciplines": [
     "Pharmacie clinique",
@@ -106,10 +96,10 @@
    "gratuit": false
   },
   {
-   "id": "juin-2019",
-   "titre": "Juin 2019 (session 2)",
-   "annee": 2019,
-   "questions": 7,
+   "id": "juin-2022",
+   "titre": "Juin 2022 (session 2)",
+   "annee": 2021,
+   "questions": 25,
    "disciplines": [
     "Pharmacie clinique"
    ],
@@ -126,10 +116,10 @@
    "gratuit": false
   },
   {
-   "id": "juin-2018",
-   "titre": "Juin 2018 (session 2)",
+   "id": "juin-2019",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2018,
-   "questions": 8,
+   "questions": 7,
    "disciplines": [
     "Pharmacie clinique"
    ],
@@ -140,6 +130,16 @@
    "titre": "Décembre 2017 (session 1)",
    "annee": 2017,
    "questions": 10,
+   "disciplines": [
+    "Pharmacie clinique"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2018",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2017,
+   "questions": 8,
    "disciplines": [
     "Pharmacie clinique"
    ],

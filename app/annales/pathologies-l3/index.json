@@ -4,18 +4,6 @@
  "total": 347,
  "sessions": [
   {
-   "id": "juin-2026",
-   "titre": "Juin 2026 (session 2)",
-   "annee": 2026,
-   "questions": 19,
-   "disciplines": [
-    "Douleur et inflammation",
-    "Asthme, BPCO, antiallergiques",
-    "Gastro-entérologie"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2025",
    "titre": "Décembre 2025 (session 1)",
    "annee": 2025,
@@ -28,10 +16,10 @@
    "gratuit": false
   },
   {
-   "id": "juin-2025",
-   "titre": "Juin 2025 (session 2)",
+   "id": "juin-2026",
+   "titre": "Juin 2026 (session 2)",
    "annee": 2025,
-   "questions": 18,
+   "questions": 19,
    "disciplines": [
     "Douleur et inflammation",
     "Asthme, BPCO, antiallergiques",
@@ -52,10 +40,10 @@
    "gratuit": false
   },
   {
-   "id": "mai-2024",
-   "titre": "Mai 2024 (session 2)",
+   "id": "juin-2025",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2024,
-   "questions": 16,
+   "questions": 18,
    "disciplines": [
     "Douleur et inflammation",
     "Asthme, BPCO, antiallergiques",
@@ -76,10 +64,10 @@
    "gratuit": false
   },
   {
-   "id": "juin-2023",
-   "titre": "Juin 2023 (session 2)",
+   "id": "mai-2024",
+   "titre": "Mai 2024 (session 2)",
    "annee": 2023,
-   "questions": 27,
+   "questions": 16,
    "disciplines": [
     "Douleur et inflammation",
     "Asthme, BPCO, antiallergiques",
@@ -100,16 +88,16 @@
    "gratuit": false
   },
   {
-   "id": "juin-2022",
-   "titre": "Juin 2022 (session 2)",
+   "id": "juin-2023",
+   "titre": "Juin 2023 (session 2)",
    "annee": 2022,
-   "questions": 25,
+   "questions": 27,
    "disciplines": [
     "Douleur et inflammation",
     "Asthme, BPCO, antiallergiques",
     "Gastro-entérologie"
    ],
-   "gratuit": true
+   "gratuit": false
   },
   {
    "id": "decembre-2021",
@@ -124,10 +112,22 @@
    "gratuit": false
   },
   {
-   "id": "juin-2021",
-   "titre": "Juin 2021 (session 2)",
+   "id": "juin-2022",
+   "titre": "Juin 2022 (session 2)",
    "annee": 2021,
-   "questions": 19,
+   "questions": 25,
+   "disciplines": [
+    "Douleur et inflammation",
+    "Asthme, BPCO, antiallergiques",
+    "Gastro-entérologie"
+   ],
+   "gratuit": true
+  },
+  {
+   "id": "decembre-2020",
+   "titre": "Décembre 2020 (session 1)",
+   "annee": 2020,
+   "questions": 21,
    "disciplines": [
     "Douleur et inflammation",
     "Asthme, BPCO, antiallergiques",
@@ -136,10 +136,10 @@
    "gratuit": false
   },
   {
-   "id": "decembre-2020",
-   "titre": "Décembre 2020 (session 1)",
+   "id": "juin-2021",
+   "titre": "Juin 2021 (session 2)",
    "annee": 2020,
-   "questions": 21,
+   "questions": 19,
    "disciplines": [
     "Douleur et inflammation",
     "Asthme, BPCO, antiallergiques",
@@ -160,17 +160,6 @@
    "gratuit": false
   },
   {
-   "id": "juin-2019",
-   "titre": "Juin 2019 (session 2)",
-   "annee": 2019,
-   "questions": 17,
-   "disciplines": [
-    "Douleur et inflammation",
-    "Asthme, BPCO, antiallergiques"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2018",
    "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
@@ -182,11 +171,12 @@
    "gratuit": false
   },
   {
-   "id": "juin-2018",
-   "titre": "Juin 2018 (session 2)",
+   "id": "juin-2019",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2018,
-   "questions": 8,
+   "questions": 17,
    "disciplines": [
+    "Douleur et inflammation",
     "Asthme, BPCO, antiallergiques"
    ],
    "gratuit": false
@@ -196,6 +186,16 @@
    "titre": "Décembre 2017 (session 1)",
    "annee": 2017,
    "questions": 9,
+   "disciplines": [
+    "Asthme, BPCO, antiallergiques"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2018",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2017,
+   "questions": 8,
    "disciplines": [
     "Asthme, BPCO, antiallergiques"
    ],

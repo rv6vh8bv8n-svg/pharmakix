@@ -25,20 +25,6 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "pf-2024-2025-s2",
-   "titre": "Juin 2025 (session 2)",
-   "annee": 2025,
-   "questions": 9,
-   "disciplines": [
-    "Émulsions et HLB",
-    "Voie vaginale",
-    "Viscosimétrie",
-    "Rhéologie"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "pf-2024-2025-s1",
    "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
@@ -55,17 +41,14 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "pf-2023-2024-s2",
-   "titre": "Juin 2024 (session 2)",
+   "id": "pf-2024-2025-s2",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2024,
-   "questions": 6,
+   "questions": 9,
    "disciplines": [
-    "Conditionnement",
-    "HLB et émulsions",
+    "Émulsions et HLB",
+    "Voie vaginale",
     "Viscosimétrie",
-    "Microscopie",
-    "Tension superficielle",
-    "Voies d'administration",
     "Rhéologie"
    ],
    "gratuit": false,
@@ -81,6 +64,23 @@
     "Voie locale",
     "Voie rectale",
     "Voie ophtalmique",
+    "Rhéologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pf-2023-2024-s2",
+   "titre": "Juin 2024 (session 2)",
+   "annee": 2023,
+   "questions": 6,
+   "disciplines": [
+    "Conditionnement",
+    "HLB et émulsions",
+    "Viscosimétrie",
+    "Microscopie",
+    "Tension superficielle",
+    "Voies d'administration",
     "Rhéologie"
    ],
    "gratuit": false,
@@ -156,22 +156,6 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "pt-2019-juin",
-   "titre": "Juin 2019 (session 2)",
-   "annee": 2019,
-   "questions": 7,
-   "disciplines": [
-    "Nutrition parentérale",
-    "Voie parentérale",
-    "Émulsions et HLB",
-    "Libération prolongée",
-    "Collyres",
-    "Gélules"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "pt-2018-dec",
    "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
@@ -190,22 +174,17 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "pt-2018-s2",
-   "titre": "Juin 2018 (session 2)",
+   "id": "pt-2019-juin",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2018,
-   "questions": 12,
+   "questions": 7,
    "disciplines": [
-    "Excipients",
-    "Émulsions et HLB",
-    "Gélules",
-    "Capsules molles",
-    "Suspensions",
-    "Formes orales liquides",
-    "Voie ophtalmique",
-    "Vaccins",
     "Nutrition parentérale",
-    "Comprimés",
-    "Injectables"
+    "Voie parentérale",
+    "Émulsions et HLB",
+    "Libération prolongée",
+    "Collyres",
+    "Gélules"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
@@ -226,6 +205,27 @@
     "Libération prolongée",
     "Nutrition parentérale",
     "Comprimés"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pt-2018-s2",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2017,
+   "questions": 12,
+   "disciplines": [
+    "Excipients",
+    "Émulsions et HLB",
+    "Gélules",
+    "Capsules molles",
+    "Suspensions",
+    "Formes orales liquides",
+    "Voie ophtalmique",
+    "Vaccins",
+    "Nutrition parentérale",
+    "Comprimés",
+    "Injectables"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"

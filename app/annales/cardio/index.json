@@ -3,21 +3,6 @@
  "ue": 7,
  "sessions": [
   {
-   "id": "juin-2025",
-   "titre": "Juin 2025 (session 2)",
-   "annee": 2025,
-   "questions": 20,
-   "disciplines": [
-    "Physiologie",
-    "Chimie thérapeutique",
-    "Pharmacologie",
-    "Hématologie",
-    "Thérapeutique (HTA, dyslipidémies)",
-    "Physiopathologie"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2024",
    "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
@@ -33,14 +18,14 @@
    "gratuit": false
   },
   {
-   "id": "mai-2024",
-   "titre": "Mai 2024 (session 2)",
+   "id": "juin-2025",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2024,
-   "questions": 27,
+   "questions": 20,
    "disciplines": [
+    "Physiologie",
     "Chimie thérapeutique",
     "Pharmacologie",
-    "Physiologie",
     "Hématologie",
     "Thérapeutique (HTA, dyslipidémies)",
     "Physiopathologie"
@@ -62,16 +47,17 @@
    "gratuit": false
   },
   {
-   "id": "juin-2023",
-   "titre": "Juin 2023 (session 2)",
+   "id": "mai-2024",
+   "titre": "Mai 2024 (session 2)",
    "annee": 2023,
-   "questions": 24,
+   "questions": 27,
    "disciplines": [
     "Chimie thérapeutique",
     "Pharmacologie",
-    "Thérapeutique (HTA)",
     "Physiologie",
-    "Pharmacologie"
+    "Hématologie",
+    "Thérapeutique (HTA, dyslipidémies)",
+    "Physiopathologie"
    ],
    "gratuit": false
   },
@@ -89,9 +75,23 @@
    "gratuit": false
   },
   {
+   "id": "juin-2023",
+   "titre": "Juin 2023 (session 2)",
+   "annee": 2022,
+   "questions": 24,
+   "disciplines": [
+    "Chimie thérapeutique",
+    "Pharmacologie",
+    "Thérapeutique (HTA)",
+    "Physiologie",
+    "Pharmacologie"
+   ],
+   "gratuit": false
+  },
+  {
    "id": "juin-2022",
    "titre": "Juin 2022 (session 2)",
-   "annee": 2022,
+   "annee": 2021,
    "questions": 24,
    "disciplines": [
     "Médicaments cardiovasculaires",

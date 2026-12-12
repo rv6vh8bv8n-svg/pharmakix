@@ -38,20 +38,6 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "up2106-2023-2024-s2",
-   "titre": "Juin 2024 (session 2)",
-   "annee": 2024,
-   "questions": 10,
-   "disciplines": [
-    "Bio-isostérie",
-    "Allométrie",
-    "Génotoxicité",
-    "Listes de substances vénéneuses"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "up2106-2023-2024-s1",
    "titre": "Décembre 2023 (session 1)",
    "annee": 2023,
@@ -66,15 +52,15 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "up2106-2022-2023-s2",
-   "titre": "Juin 2023 (session 2)",
+   "id": "up2106-2023-2024-s2",
+   "titre": "Juin 2024 (session 2)",
    "annee": 2023,
-   "questions": 13,
+   "questions": 10,
    "disciplines": [
-    "Dossier CTD",
-    "Chimiothèque ciblée",
-    "Hiérarchie des normes",
-    "Substitution générique"
+    "Bio-isostérie",
+    "Allométrie",
+    "Génotoxicité",
+    "Listes de substances vénéneuses"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
@@ -94,9 +80,23 @@
    "rubrique": "Sujets complets"
   },
   {
+   "id": "up2106-2022-2023-s2",
+   "titre": "Juin 2023 (session 2)",
+   "annee": 2022,
+   "questions": 13,
+   "disciplines": [
+    "Dossier CTD",
+    "Chimiothèque ciblée",
+    "Hiérarchie des normes",
+    "Substitution générique"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "ue2204-2021-2022-s1",
    "titre": "Avril 2022 (session 1) · Cycle de vie et Pharmacie Clinique",
-   "annee": 2022,
+   "annee": 2021,
    "questions": 20,
    "disciplines": [
     "Pharmacie clinique",
@@ -122,23 +122,9 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "ue2204-2018-2019-s2",
-   "titre": "Juin 2019 (session 2)",
-   "annee": 2019,
-   "questions": 11,
-   "disciplines": [
-    "Fonctions de reproduction",
-    "Pharmacologie de sécurité",
-    "Technique DEL",
-    "Criblage virtuel"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "ue2204-2018-2019-s1",
    "titre": "Avril 2019 (session 1)",
-   "annee": 2019,
+   "annee": 2018,
    "questions": 11,
    "disciplines": [
     "Potentiel cancérogène",
@@ -150,15 +136,15 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "ue9-2017-2018-s2",
-   "titre": "Juin 2018 (session 2)",
+   "id": "ue2204-2018-2019-s2",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2018,
-   "questions": 13,
+   "questions": 11,
    "disciplines": [
-    "Génotoxicité",
-    "Canal hERG",
-    "Procédures d'AMM",
-    "Générique et princeps"
+    "Fonctions de reproduction",
+    "Pharmacologie de sécurité",
+    "Technique DEL",
+    "Criblage virtuel"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
@@ -166,13 +152,27 @@
   {
    "id": "ue9-2017-2018-s1",
    "titre": "Avril 2018 (session 1)",
-   "annee": 2018,
+   "annee": 2017,
    "questions": 12,
    "disciplines": [
     "Toxicité de la reproduction",
     "Synthèse convergente",
     "Chimie combinatoire",
     "FRET"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ue9-2017-2018-s2",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2017,
+   "questions": 13,
+   "disciplines": [
+    "Génotoxicité",
+    "Canal hERG",
+    "Procédures d'AMM",
+    "Générique et princeps"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"

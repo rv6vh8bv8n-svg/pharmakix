@@ -16,19 +16,6 @@
    "gratuit": false
   },
   {
-   "id": "juin-2025",
-   "titre": "Juin 2025 (session 2)",
-   "annee": 2025,
-   "questions": 14,
-   "disciplines": [
-    "Biomédicaments",
-    "Thérapie génique",
-    "Thérapie cellulaire",
-    "Immuno-intervention"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2024",
    "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
@@ -42,10 +29,10 @@
    "gratuit": false
   },
   {
-   "id": "juin-2024",
-   "titre": "Juin 2024 (session 2)",
+   "id": "juin-2025",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2024,
-   "questions": 18,
+   "questions": 14,
    "disciplines": [
     "Biomédicaments",
     "Thérapie génique",
@@ -69,13 +56,13 @@
    "gratuit": false
   },
   {
-   "id": "juin-2023",
-   "titre": "Juin 2023 (session 2)",
+   "id": "juin-2024",
+   "titre": "Juin 2024 (session 2)",
    "annee": 2023,
-   "questions": 16,
+   "questions": 18,
    "disciplines": [
-    "Biotechnologies",
-    "Biothérapies",
+    "Biomédicaments",
+    "Thérapie génique",
     "Thérapie cellulaire",
     "Immuno-intervention"
    ],
@@ -95,17 +82,17 @@
    "gratuit": false
   },
   {
-   "id": "juin-2022",
-   "titre": "Juin 2022 (session 2)",
+   "id": "juin-2023",
+   "titre": "Juin 2023 (session 2)",
    "annee": 2022,
-   "questions": 21,
+   "questions": 16,
    "disciplines": [
-    "Biomédicaments",
-    "Thérapie génique",
+    "Biotechnologies",
+    "Biothérapies",
     "Thérapie cellulaire",
     "Immuno-intervention"
    ],
-   "gratuit": true
+   "gratuit": false
   },
   {
    "id": "decembre-2021",
@@ -121,6 +108,19 @@
    "gratuit": false
   },
   {
+   "id": "juin-2022",
+   "titre": "Juin 2022 (session 2)",
+   "annee": 2021,
+   "questions": 21,
+   "disciplines": [
+    "Biomédicaments",
+    "Thérapie génique",
+    "Thérapie cellulaire",
+    "Immuno-intervention"
+   ],
+   "gratuit": true
+  },
+  {
    "id": "decembre-2020",
    "titre": "Décembre 2020 (session 1)",
    "annee": 2020,
@@ -130,16 +130,6 @@
     "Biomédicaments",
     "Thérapie génique",
     "Thérapie cellulaire"
-   ],
-   "gratuit": false
-  },
-  {
-   "id": "juin-2020",
-   "titre": "Juin 2020 (session 2)",
-   "annee": 2020,
-   "questions": 1,
-   "disciplines": [
-    "Biotechnologies"
    ],
    "gratuit": false
   },
@@ -154,12 +144,12 @@
    "gratuit": false
   },
   {
-   "id": "juin-2019",
-   "titre": "Juin 2019 (session 2)",
+   "id": "juin-2020",
+   "titre": "Juin 2020 (session 2)",
    "annee": 2019,
-   "questions": 3,
+   "questions": 1,
    "disciplines": [
-    "Thérapie génique"
+    "Biotechnologies"
    ],
    "gratuit": false
   },
@@ -174,10 +164,10 @@
    "gratuit": false
   },
   {
-   "id": "juin-2018",
-   "titre": "Juin 2018 (session 2)",
+   "id": "juin-2019",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2018,
-   "questions": 2,
+   "questions": 3,
    "disciplines": [
     "Thérapie génique"
    ],
@@ -190,6 +180,16 @@
    "questions": 2,
    "disciplines": [
     "Biotechnologies",
+    "Thérapie génique"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2018",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2017,
+   "questions": 2,
+   "disciplines": [
     "Thérapie génique"
    ],
    "gratuit": false

@@ -167,6 +167,11 @@ function ecranAutreAnnee(zone, retour) {
 // Le suivi passe par la mesure d'audience : elle porte déjà le refus du suivi (GPC), les robots et les exclusions
 const suivreAnnales = (type, details) => { try { window.pkMesure?.annales?.(type, details || {}); } catch { /* rien */ } };
 // Type de session d'après son intitulé : décembre, avril-mai ou juin
+// Section d'une année universitaire : « 2022-2023 » réunit décembre 2022 (session 1) et juin 2023 (session 2)
+const MOIS_SESSION = /^(Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Septembre|Octobre|Novembre|Décembre) \d{4}/;
+function libAnneeAnnales(I, a) {
+  return I.sessions.some((s) => s.annee === a && MOIS_SESSION.test(s.titre)) ? `${a}-${a + 1}` : String(a);
+}
 function typeSession(titre) {
   const t = String(titre || "").toLowerCase();
   if (t.includes("décembre") || t.includes("decembre")) return "decembre";
@@ -334,7 +339,7 @@ async function vueAnnales(zone, ueId, route, section = "annales") {
       <span class="ann-doc-t"><b>Ouvrir le document complet</b><small>Les ${I.sessions.length} sessions à la suite, mise en page d'origine. Consultation en ligne : pas de téléchargement.</small></span>
       ${etat.premium ? '<span class="fin">›</span>' : '<span class="etiquette premium">Premium</span>'}
     </a>`}
-    ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
+    ${annees.map((a) => `${titreSection(libAnneeAnnales(I, a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
       const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
       const verrou = !s.gratuit && !etat.premium;
       return `<a class="carte ann-session" href="#/cours/${ueId}/annales/${s.id}" style="--c:${t}">
