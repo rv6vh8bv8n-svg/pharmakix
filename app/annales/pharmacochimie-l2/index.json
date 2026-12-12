@@ -9,34 +9,6 @@
  ],
  "sessions": [
   {
-   "id": "oral-ue2-2024-2025-s2-sujet2",
-   "titre": "Oral · 2024-2025 · Sujet 2",
-   "annee": 2024,
-   "questions": 3,
-   "disciplines": [
-    "Anesthésiques locaux",
-    "Hydrolyse",
-    "Suzuki-Miyaura",
-    "Polymérisation radicalaire"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets d'oral"
-  },
-  {
-   "id": "oral-up2102-sujet3",
-   "titre": "Oral · Sujet 3",
-   "annee": 2021,
-   "questions": 3,
-   "disciplines": [
-    "Atovaquone",
-    "Diels-Alder",
-    "Indole",
-    "Isoniazide"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets d'oral"
-  },
-  {
    "id": "up2102-sd-warfarine",
    "titre": "Année non imprimée · chromone, nicardipine, warfarine",
    "annee": 2025,
@@ -66,6 +38,20 @@
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
+  },
+  {
+   "id": "oral-ue2-2024-2025-s2-sujet2",
+   "titre": "Juin 2025 (session 2) · oral, sujet 2",
+   "annee": 2024,
+   "questions": 3,
+   "disciplines": [
+    "Anesthésiques locaux",
+    "Hydrolyse",
+    "Suzuki-Miyaura",
+    "Polymérisation radicalaire"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets d'oral"
   },
   {
    "id": "up2102-2023-2024-s1",
@@ -108,6 +94,20 @@
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
+  },
+  {
+   "id": "oral-up2102-sujet3",
+   "titre": "Oral (session 2) · sujet 3",
+   "annee": 2021,
+   "questions": 3,
+   "disciplines": [
+    "Atovaquone",
+    "Diels-Alder",
+    "Indole",
+    "Isoniazide"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets d'oral"
   },
   {
    "id": "ue2103-2020-2021-s2",
