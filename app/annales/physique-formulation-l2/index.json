@@ -25,23 +25,6 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "pf-2023-2024-s2",
-   "titre": "Juin 2024 · Session 2",
-   "annee": 2024,
-   "questions": 6,
-   "disciplines": [
-    "Conditionnement",
-    "HLB et émulsions",
-    "Viscosimétrie",
-    "Microscopie",
-    "Tension superficielle",
-    "Voies d'administration",
-    "Rhéologie"
-   ],
-   "gratuit": false,
-   "rubrique": ""
-  },
-  {
    "id": "pf-dfgsp2-s2",
    "titre": "DFG SP2 · Session 2 (année non imprimée)",
    "annee": 2020,
@@ -96,6 +79,23 @@
     "Voie locale",
     "Voie rectale",
     "Voie ophtalmique",
+    "Rhéologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pf-2023-2024-s2",
+   "titre": "2023-2024 · Session 2 (juin 2024)",
+   "annee": 2023,
+   "questions": 6,
+   "disciplines": [
+    "Conditionnement",
+    "HLB et émulsions",
+    "Viscosimétrie",
+    "Microscopie",
+    "Tension superficielle",
+    "Voies d'administration",
     "Rhéologie"
    ],
    "gratuit": false,
