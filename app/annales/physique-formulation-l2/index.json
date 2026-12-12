@@ -25,21 +25,6 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "pf-dfgsp2-s2",
-   "titre": "DFG SP2 · Session 2 (année non imprimée)",
-   "annee": 2020,
-   "questions": 4,
-   "disciplines": [
-    "Contrôles pharmacotechniques",
-    "Excipients",
-    "Vaccins et adjuvants",
-    "Émulsions",
-    "Viscosimétrie"
-   ],
-   "gratuit": false,
-   "rubrique": ""
-  },
-  {
    "id": "pf-2024-2025-s1",
    "titre": "2024-2025 · Session 1",
    "annee": 2024,
@@ -132,6 +117,21 @@
     "Rhéologie",
     "Assurance qualité",
     "Comprimés"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "pf-dfgsp2-s2",
+   "titre": "DFG SP2 · Session 2 (année non imprimée)",
+   "annee": 2020,
+   "questions": 4,
+   "disciplines": [
+    "Contrôles pharmacotechniques",
+    "Excipients",
+    "Vaccins et adjuvants",
+    "Émulsions",
+    "Viscosimétrie"
    ],
    "gratuit": false,
    "rubrique": "Sujets complets"
