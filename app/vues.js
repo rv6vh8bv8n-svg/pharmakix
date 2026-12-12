@@ -407,7 +407,6 @@ function vueQuiz(zone, route) {
     ${titreSection("Cours de fac", "🎓")}
     <div class="tuiles">
       ${tuile({ id: "q-annee", titre: "Série de mon année", detail: `20 questions · ${etat.annee ? etat.annee + "e année" : "toutes les années"}`, icone: "🎯", couleur: "#0D7340" })}
-      ${tuile({ id: "q-defi", titre: "Défi du jour", detail: "5 questions, les mêmes pour tous", icone: "⚡", couleur: "#FF9500" })}
       ${tuile({ id: "q-faibles", titre: "Mes points faibles", detail: "Les cours où tu rates le plus", icone: "📉", couleur: "#FF3B30" })}
     </div>
     ${titreSection("Comptoir", "🧑‍⚕️", "#30B0C7")}
@@ -432,7 +431,7 @@ function vueQuiz(zone, route) {
       ${tuile({ href: "#/quiz/amis", titre: "Mes amis", detail: "Classement de la semaine", icone: "🫶", couleur: "#FF2D55" })}
       ${tuile({ href: "#/quiz/groupes", titre: "Groupes de TD", detail: "Révise avec ta promo", icone: "👥", couleur: "#007AFF" })}
     </div>`;
-  $("#q-defi").addEventListener("click", lancerDefi);
+
   $("#q-annee").addEventListener("click", async () => {
     const ues = new Set(uesDeLAnnee(etat.annee, 0).map((u) => u.id));
     const cours = melanger(etat.resumes.filter((r) => ues.has(r.ue_id) && (etat.premium || !r.premium))).slice(0, 8);
