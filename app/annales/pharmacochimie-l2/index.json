@@ -2,12 +2,29 @@
  "titre": "Annales",
  "ue": 22,
  "document": false,
- "total": 156,
+ "total": 167,
  "rubriques": [
   "Sujets complets",
   "Sujets d'oral"
  ],
  "sessions": [
+  {
+   "id": "up2102-sd-warfarine",
+   "titre": "Année non imprimée · chromone, nicardipine, warfarine",
+   "annee": 2025,
+   "questions": 11,
+   "disciplines": [
+    "Extraction végétale",
+    "RMN et masse",
+    "Azaindoles",
+    "Isoquinoléine",
+    "Atropoisomérie",
+    "Warfarine",
+    "Polymérisation cationique"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
   {
    "id": "up2102-2024-2025-s1",
    "titre": "2024-2025 · Session 1",
