@@ -244,10 +244,10 @@ async function vueStructures(zone, route) {
   zone.innerHTML = `<a class="retour" href="#/revision">‹ Révision</a>${entete("Apprendre", "⬡ Structures chimiques", `Reconnaître une molécule d'un coup d'œil. ${mols.length} structures${record ? ` · record ${record}/10` : ""}.`, "#5856D6")}
     <div class="champ" style="max-width:420px"><label>Famille</label><select id="st-f"><option value="">Toutes les familles</option>${familles.map((x) => `<option>${esc(x)}</option>`).join("")}</select></div>
     <div class="tuiles">
+      ${tuile({ href: "#/revision/structures/galerie", titre: "Galerie", detail: "Toutes les structures par famille", icone: "🖼️", couleur: "#30B0C7" })}
       ${tuile({ id: "st-nom", titre: "Structure → nom", detail: "Quelle est cette molécule ?", icone: "🔍", couleur: "#5856D6" })}
       ${tuile({ id: "st-structure", titre: "Nom → structure", detail: "Retrouve le bon dessin", icone: "⬡", couleur: "#AF52DE" })}
       ${tuile({ id: "st-classe", titre: "Structure → classe", detail: "À quelle classe appartient-elle ?", icone: "🏷️", couleur: "#007AFF" })}
-      ${tuile({ href: "#/revision/structures/galerie", titre: "Galerie", detail: "Toutes les structures par famille", icone: "🖼️", couleur: "#30B0C7" })}
     </div>`;
   ["nom", "structure", "classe"].forEach((mode) => $(`#st-${mode}`).addEventListener("click", () => {
     const f = $("#st-f").value;
