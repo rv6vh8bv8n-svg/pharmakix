@@ -137,7 +137,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -155,7 +155,7 @@ window.addEventListener("hashchange", () => {
 function coquille(onglet) {
   const dues = nombreDues();
   // Sur téléphone, les annales vivent sous Cours : c'est cet onglet qui s'allume quand on y est.
-  const lien = ([id, nom], cls, lateral) => `<a class="${cls} ${(lateral || onglet !== "annales" ? onglet : "cours") === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
+  const lien = ([id, nom], cls, lateral) => `<a class="${cls} ${(onglet === "agenda" ? "accueil" : lateral || onglet !== "annales" ? onglet : "cours") === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
   const p = etat.progression || {};
   const initiale = (etat.profil.prenom || etat.session.user.email || "?")[0].toUpperCase();
   return `<div class="appli">
@@ -275,7 +275,7 @@ async function vueAccueil(zone) {
 /* ---------------------------------------------------------------- Cours : cours de fac et leçons PharmaKix */
 function vueCours(zone, route, params) {
   if (route[0] === "lecons") return vueLecons(zone, route.slice(1));
-  if (route[0] === "agenda") return vueAgenda(zone, route.slice(1), params);
+  if (route[0] === "agenda") { location.replace("#/agenda" + (route[1] ? "/" + route[1] : "")); return; }  // ancien lien : l'emploi du temps vit sur l'accueil
   if (route[0] && (route[1] === "annales" || route[1] === "ed")) return vueAnnales(zone, Number(route[0]), route.slice(2), route[1]);
   if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
   if (route[0]) return vueMatiere(zone, Number(route[0]));

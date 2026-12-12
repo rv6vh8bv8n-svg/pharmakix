@@ -116,7 +116,7 @@ function blocCours(c, compact = false) {
 async function vueAgenda(zone, route, params) {
   if (route[0] === "modifier") return vueSemaineType(zone);
   if (route[0] === "synchroniser") return vueSynchroniser(zone);
-  zone.innerHTML = `${entete("Cours", "Emploi du temps")}${ongletsCours("agenda")}<div id="ag"><div class="vide">Chargement…</div></div>`;
+  zone.innerHTML = `<a class="retour" href="#/accueil">‹ Accueil</a>${entete("Accueil", "Emploi du temps")}<div id="ag"><div class="vide">Chargement…</div></div>`;
   await chargerAgenda();
   if (agendaVide()) return accueilAgenda($("#ag"));
 
@@ -126,13 +126,13 @@ async function vueAgenda(zone, route, params) {
   $("#ag").innerHTML = `
     <div class="ag-barre">
       <div class="ag-nav">
-        <a class="bouton petit secondaire" href="#/cours/agenda?s=${decalageSemaines - 1}" aria-label="Semaine précédente">‹</a>
+        <a class="bouton petit secondaire" href="#/agenda?s=${decalageSemaines - 1}" aria-label="Semaine précédente">‹</a>
         <b>Semaine du ${lundi.getDate()} ${lundi.toLocaleDateString("fr-FR", { month: "long" })}</b>
-        <a class="bouton petit secondaire" href="#/cours/agenda?s=${decalageSemaines + 1}" aria-label="Semaine suivante">›</a>
-        ${decalageSemaines ? '<a class="lien-discret" href="#/cours/agenda">Revenir à cette semaine</a>' : ""}
+        <a class="bouton petit secondaire" href="#/agenda?s=${decalageSemaines + 1}" aria-label="Semaine suivante">›</a>
+        ${decalageSemaines ? '<a class="lien-discret" href="#/agenda">Revenir à cette semaine</a>' : ""}
       </div>
       <div class="ag-source">${agenda.url ? `${ic("boucle")} Synchronisé avec ta fac` : `${ic("calendrier")} Semaine type`}
-        <a class="lien-discret" href="#/cours/agenda/${agenda.url ? "synchroniser" : "modifier"}">Modifier</a>
+        <a class="lien-discret" href="#/agenda/${agenda.url ? "synchroniser" : "modifier"}">Modifier</a>
         <button class="ag-vider" id="ag-vider" aria-label="Supprimer mon emploi du temps" title="Supprimer mon emploi du temps">✕</button></div>
     </div>
     <div id="ag-semaine"><div class="vide">Synchronisation…</div></div>`;
@@ -148,7 +148,7 @@ async function vueAgenda(zone, route, params) {
   const semaine = await coursDeLaSemaine(lundi);
   if (!$("#ag-semaine")) return;
   if (semaine.erreur) {
-    $("#ag-semaine").innerHTML = `<div class="carte vide">${esc(semaine.erreur)}<br><a class="bouton petit secondaire" style="margin-top:12px" href="#/cours/agenda/synchroniser">Vérifier le lien</a></div>`;
+    $("#ag-semaine").innerHTML = `<div class="carte vide">${esc(semaine.erreur)}<br><a class="bouton petit secondaire" style="margin-top:12px" href="#/agenda/synchroniser">Vérifier le lien</a></div>`;
     return;
   }
   const jours = [0, 1, 2, 3, 4, 5, 6].map((i) => plusJours(lundi, i)).filter((d, i) => i < 5 || semaine.cours.some((c) => c.date === iso(d)));
@@ -168,7 +168,7 @@ async function vueAgenda(zone, route, params) {
 }
 
 function ongletsCours(actif) {
-  return `<div class="segments"><a class="${actif === "fac" ? "actif" : ""}" href="#/cours">Cours de fac</a><a class="${actif === "annales" ? "actif" : ""}" href="#/annales">Annales</a><a class="${actif === "lecons" ? "actif" : ""}" href="#/cours/lecons">Leçons PharmaKix</a><a class="${actif === "agenda" ? "actif" : ""}" href="#/cours/agenda">Emploi du temps</a></div>`;
+  return `<div class="segments"><a class="${actif === "fac" ? "actif" : ""}" href="#/cours">Cours de fac</a><a class="${actif === "annales" ? "actif" : ""}" href="#/annales">Annales</a><a class="${actif === "lecons" ? "actif" : ""}" href="#/cours/lecons">Leçons PharmaKix</a></div>`;
 }
 
 // Première visite : deux façons de commencer
@@ -177,7 +177,7 @@ function accueilAgenda(conteneur) {
   conteneur.innerHTML = `
     <p class="ag-intro">Retrouve tes cours de la semaine et, après chaque cours, la matière PharmaKix à réviser.</p>
     <div class="ag-choix">
-      <a class="carte ag-option" href="#/cours/agenda/synchroniser">
+      <a class="carte ag-option" href="#/agenda/synchroniser">
         <span class="ag-option-ic">${ic("boucle")}</span>
         <b>Synchroniser avec ma fac</b>
         <small>Colle le lien iCal de ton emploi du temps (ADE, Hyperplanning, Celcat…). Les changements de salle et d'horaire arrivent tout seuls.</small>
@@ -194,13 +194,13 @@ function accueilAgenda(conteneur) {
     const { error } = await sb.from("creneaux").insert(lignes);
     if (error) { e.currentTarget.disabled = false; return toast("Impossible de créer ta semaine type pour le moment."); }
     await chargerAgenda(true);
-    location.hash = "#/cours/agenda/modifier";
+    location.hash = "#/agenda/modifier";
   });
 }
 
 /* ---------- Synchronisation avec l'ENT ---------- */
 function vueSynchroniser(zone) {
-  zone.innerHTML = `<a class="retour" href="#/cours/agenda">‹ Emploi du temps</a>${entete("Emploi du temps", "Synchroniser avec ma fac")}
+  zone.innerHTML = `<a class="retour" href="#/agenda">‹ Emploi du temps</a>${entete("Emploi du temps", "Synchroniser avec ma fac")}
     <div class="carte formulaire ag-sync">
       <div class="champ"><label for="ag-url">Lien iCal de ton emploi du temps</label>
         <input id="ag-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://… ou webcal://…" value="${esc(agenda.url || "")}"></div>
@@ -216,7 +216,7 @@ function vueSynchroniser(zone) {
       <details><summary>Google Agenda ou Outlook</summary><p>Google : Paramètres de l'agenda, « Adresse secrète au format iCal ». Outlook : Paramètres, Calendrier, Calendriers partagés, « Publier un calendrier », lien ICS.</p></details>
       <details><summary>Je ne trouve pas</summary><p>Demande à ta scolarité ou à ton délégué de promo le « lien iCal » ou « lien d'abonnement » de l'emploi du temps. Sinon, crée ta semaine type : elle suit le rythme habituel de ton année.</p></details>
     </div>
-    ${agenda.url ? "" : '<p class="petit-gris">Pas de lien ? <a href="#/cours/agenda/modifier">Crée plutôt ta semaine type</a>.</p>'}`;
+    ${agenda.url ? "" : '<p class="petit-gris">Pas de lien ? <a href="#/agenda/modifier">Crée plutôt ta semaine type</a>.</p>'}`;
   $("#ag-tester").addEventListener("click", async (e) => {
     const url = $("#ag-url").value.trim();
     if (!/^(https?|webcal):\/\/\S+$/i.test(url)) return toast("Colle un lien qui commence par https:// ou webcal://");
@@ -233,13 +233,13 @@ function vueSynchroniser(zone) {
     await chargerAgenda(true);
     mesurer("agenda_configure", { mode: "ical", cours: n });
     $("#ag-resultat").innerHTML = `<div class="bandeau-info ok">${n ? `C'est bon : ${n} cours trouvés sur les 4 prochaines semaines.` : "Le lien fonctionne, mais aucun cours n'est prévu sur les 4 prochaines semaines. Vérifie la période choisie à l'export."}</div>
-      <a class="bouton" style="margin-top:12px" href="#/cours/agenda">Voir mon emploi du temps</a>`;
+      <a class="bouton" style="margin-top:12px" href="#/agenda">Voir mon emploi du temps</a>`;
   });
   $("#ag-retirer")?.addEventListener("click", async () => {
     await sb.from("agendas").delete().eq("user_id", etat.session.user.id);
     await chargerAgenda(true);
     toast("Synchronisation arrêtée");
-    location.hash = "#/cours/agenda";
+    location.hash = "#/agenda";
   });
 }
 
@@ -264,11 +264,11 @@ async function vueSemaineType(zone) {
         <button class="lien-discret" data-ajout="${j}">+ Ajouter un créneau</button></div>`;
     }).join("");
   };
-  zone.innerHTML = `<a class="retour" href="#/cours/agenda">‹ Emploi du temps</a>${entete("Emploi du temps", "Ma semaine type", explication + " Indique la matière de chaque créneau pour savoir quoi réviser ensuite.")}
+  zone.innerHTML = `<a class="retour" href="#/agenda">‹ Emploi du temps</a>${entete("Emploi du temps", "Ma semaine type", explication + " Indique la matière de chaque créneau pour savoir quoi réviser ensuite.")}
     <div class="carte st" id="st-jours"></div>
     <div class="ag-actions" style="margin-top:16px"><button class="bouton" id="st-ok">Enregistrer</button>
       <button class="bouton secondaire" id="st-modele">Repartir du modèle de mon année</button></div>
-    <p class="petit-gris">Ton emploi du temps change chaque semaine ? <a href="#/cours/agenda/synchroniser">Synchronise-le avec ta fac</a>.</p>`;
+    <p class="petit-gris">Ton emploi du temps change chaque semaine ? <a href="#/agenda/synchroniser">Synchronise-le avec ta fac</a>.</p>`;
   dessiner();
   const conteneur = $("#st-jours");
   conteneur.addEventListener("input", (e) => {
@@ -297,7 +297,7 @@ async function vueSemaineType(zone) {
     await chargerAgenda(true);
     mesurer("agenda_configure", { mode: "semaine_type", creneaux: valides.length });
     toast("Semaine type enregistrée ✓");
-    location.hash = "#/cours/agenda";
+    location.hash = "#/agenda";
   });
 }
 
@@ -307,7 +307,7 @@ async function remplirAujourdhui() {
   if (!boite) return;
   await chargerAgenda().catch(() => {});
   if (agendaVide()) {
-    boite.innerHTML = `<a class="ag-vide-accueil" href="#/cours/agenda">${ic("calendrier")}<span><b>Ajoute ton emploi du temps</b><small>Tes cours du jour ici, avec la matière à réviser après chacun.</small></span><span class="fin">›</span></a>`;
+    boite.innerHTML = `<a class="ag-vide-accueil" href="#/agenda">${ic("calendrier")}<span><b>Ajoute ton emploi du temps</b><small>Tes cours du jour ici, avec la matière à réviser après chacun.</small></span><span class="fin">›</span></a>`;
     return;
   }
   const maintenant = new Date();
@@ -315,7 +315,7 @@ async function remplirAujourdhui() {
   const [cetteSemaine, suivante] = await Promise.all([coursDeLaSemaine(lundi), coursDeLaSemaine(plusJours(lundi, 7))]);
   if (!$("#ag-aujourdhui")) return;
   const semaine = cetteSemaine.erreur ? cetteSemaine : { cours: [...cetteSemaine.cours, ...(suivante.cours || [])] };
-  if (semaine.erreur) { boite.innerHTML = `<div class="ag-tete"><b>Emploi du temps</b><a class="lien-discret" href="#/cours/agenda/synchroniser">Vérifier</a></div><p class="petit-gris">${esc(semaine.erreur)}</p>`; return; }
+  if (semaine.erreur) { boite.innerHTML = `<div class="ag-tete"><b>Emploi du temps</b><a class="lien-discret" href="#/agenda/synchroniser">Vérifier</a></div><p class="petit-gris">${esc(semaine.erreur)}</p>`; return; }
   // Aujourd'hui s'il reste des cours, sinon le prochain jour de cours de la semaine
   const cle = iso(maintenant), heureMaintenant = maintenant.toTimeString().slice(0, 5);
   let jour = cle, titre = "Aujourd'hui";
@@ -329,6 +329,6 @@ async function remplirAujourdhui() {
       titre = iso(plusJours(maintenant, 1)) === jour ? "Demain" : `${JOURS[(d.getDay() + 6) % 7]} ${d.getDate()}`;
     }
   }
-  boite.innerHTML = `<div class="ag-tete"><b>${titre}</b><a class="lien-discret" href="#/cours/agenda">Toute la semaine</a></div>
+  boite.innerHTML = `<div class="ag-tete"><b>${titre}</b><a class="lien-discret" href="#/agenda">Toute la semaine</a></div>
     ${cours.length ? `<div class="ag-liste">${cours.map((c) => blocCours(c, true)).join("")}</div>` : '<p class="ag-libre">Pas de cours cette semaine. Profites-en pour avancer tes révisions.</p>'}`;
 }
