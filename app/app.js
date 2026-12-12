@@ -748,9 +748,10 @@ const libellePoints = (x) => `${fmtPoints(x)} point${x > 1 ? "s" : ""}`;
 
 /* ---------------------------------------------------------------- Série de QCM */
 // secondes : temps imparti par question (duels chronométrés) ; temps écoulé = question fausse, 0 point
-function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours, onReponse, secondes = 0 }) {
+// annale : série tirée d'une annale QCM (pas de « Mes erreurs », correction déroulée de tous les items à la fin)
+function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = true, nomCours, onReponse, secondes = 0, annale = false }) {
   if (!questions.length) return toast("Aucune question disponible.");
-  const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, points: 0, detail: [], ratees: [], termine: false };
+  const s = { liste: questions, i: 0, choix: new Set(), valide: false, justes: 0, points: 0, detail: [], ratees: [], reponses: [], termine: false };
   const couche = $("#couche");
   const fermer = () => { clearInterval(s.tic); couche.innerHTML = ""; document.body.style.overflow = ""; envoyerSuivi(); rendre(); };
   document.body.style.overflow = "hidden";
@@ -763,19 +764,28 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
       couche.innerHTML = `<div class="plein" style="--teinte:${couleur}"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>${esc(titre)}</b></div>
         <div class="plein-corps resultat"><div class="score">${fmtPoints(s.points)}/${s.liste.length}</div><h2>${pct >= 80 ? "Excellent !" : pct >= 50 ? "Bien joué" : "Continue, ça rentre !"}</h2>
           <p style="color:var(--doux)">${s.justes} question${s.justes > 1 ? "s" : ""} sans faute · barème de fac : 1 erreur = 0,5 point, 2 erreurs = 0,2, au-delà 0.</p>
-          <p style="color:var(--doux)">Les questions ratées sont ajoutées à « Mes erreurs » et reviendront demain.</p>
-          <div class="actions-serie" style="justify-content:center">${s.ratees.length ? '<button class="bouton petit" id="refaire">Refaire mes erreurs</button>' : ""}
+          ${annale ? "" : '<p style="color:var(--doux)">Les questions ratées sont ajoutées à « Mes erreurs » et reviendront demain.</p>'}
+          <div class="actions-serie" style="justify-content:center">${annale ? '<button class="bouton petit" id="deroule">Voir la correction de tous les items</button>' : ""}
+            ${s.ratees.length ? `<button class="bouton petit${annale ? " secondaire" : ""}" id="refaire">Refaire mes erreurs</button>` : ""}
             <button class="bouton petit secondaire" id="x2">Terminer</button></div></div></div>`;
       $("#x").onclick = fermer; $("#x2").onclick = fermer;
-      $("#refaire")?.addEventListener("click", () => { couche.innerHTML = ""; lancerSerie({ titre, questions: [...s.ratees], couleur, nomCours, onReponse }); });
+      $("#refaire")?.addEventListener("click", () => { couche.innerHTML = ""; lancerSerie({ titre, questions: [...s.ratees], couleur, nomCours, onReponse, annale, melanger: !annale }); });
+      $("#deroule")?.addEventListener("click", () => {
+        couche.innerHTML = `<div class="plein" style="--teinte:${couleur}"><div class="plein-entete"><button class="bouton discret" id="x">✕ Fermer</button><b>${esc(titre)} · correction</b><b>${fmtPoints(s.points)}/${s.liste.length}</b></div>
+          <div class="plein-corps deroule-corps">${correctionDeroulee(s.liste, s.reponses)}
+          <div class="actions-serie" style="justify-content:center"><button class="bouton petit secondaire" id="x2">Terminer</button></div></div></div>`;
+        couche.querySelector(".plein-corps").scrollTop = 0;
+        $("#x").onclick = fermer; $("#x2").onclick = fermer;
+      });
       return;
     }
     const qrm = q.type === "qrm";
-    const lettres = "ABCDEFGH";
+    const lettres = LETTRES;
     couche.innerHTML = `<div class="plein" style="--teinte:${couleur}">
       <div class="plein-entete"><button class="bouton discret" id="x">✕</button><div class="prog"><span style="width:${(s.i / s.liste.length) * 100}%"></span></div>${secondes && !s.valide ? `<b class="chrono" id="chrono">⏱ ${secondes} s</b>` : ""}<b>${s.i + 1}/${s.liste.length}</b></div>
-      <div class="plein-corps"><span class="etiquette" style="background:color-mix(in srgb, ${couleur} 15%, transparent);color:${couleur}">${qrm ? "QRM · plusieurs réponses" : "QCM · une réponse"}</span>
+      <div class="plein-corps"><span class="etiquette" style="background:color-mix(in srgb, ${couleur} 15%, transparent);color:${couleur}">${annale ? "Une ou plusieurs réponses exactes" : qrm ? "QRM · plusieurs réponses" : "QCM · une réponse"}</span>
         <div style="color:var(--doux);font-size:13px;margin-top:8px">${esc(q.cours)}</div>
+        ${q.contexte ? `<div class="enonce-contexte">${esc(q.contexte)}</div>` : ""}
         <div class="enonce">${esc(q.enonce)}</div>
         <div class="choix">${q.reponses.map((rep, k) => {
           let cls = s.choix.has(k) ? "choisi" : "";
@@ -788,7 +798,7 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         }).join("")}</div>
         <div id="corr"></div>
         <div class="actions-serie">${s.valide ? `<button class="bouton" id="suivant" style="background:${couleur}">${s.i + 1 < s.liste.length ? "Question suivante" : "Voir mon score"}</button>`
-          : `<button class="bouton" id="valider" style="background:${couleur}" ${s.choix.size ? "" : "disabled"}>Valider</button>`}</div></div></div>`;
+          : `<button class="bouton" id="valider" style="background:${couleur}" ${s.choix.size || annale ? "" : "disabled"}>${annale && !s.choix.size ? "Valider sans rien cocher" : "Valider"}</button>`}</div></div></div>`;
     $("#x").onclick = () => { if (s.i === 0 && !s.valide || confirm("Quitter la série ? Tes réponses sont déjà enregistrées.")) fermer(); };
     couche.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => {
       const k = Number(b.dataset.k);
@@ -829,6 +839,7 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
         s.valide = true; s.tempsEcoule = !!tempsEcoule; s.dernierJuste = juste; s.dernieresErreurs = nbErr; s.derniersPoints = tempsEcoule ? 0 : pointsQuestion(q, s.choix);
         s.points += s.derniersPoints;
         s.detail.push(s.derniersPoints);
+        s.reponses.push(tempsEcoule ? [] : [...s.choix]);
         if (juste) s.justes += 1; else s.ratees.push(q);
         (onReponse || noter)(q, juste, s.derniersPoints);
         noterSemaine(juste);
@@ -854,6 +865,32 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
   if (doitMelanger) s.liste = melanger(s.liste);
   chargerComptesDiscussions(s.liste.filter((x) => x.cle).map((x) => x.id)).catch(() => {});
   affiche();
+}
+
+/* Correction déroulée : toutes les questions, tous les items, avec la justification de chacun.
+   reponses (facultatif) : les lettres cochées par l'étudiant, question par question. */
+const LETTRES = "ABCDEFGHIJKL";
+function correctionDeroulee(questions, reponses) {
+  return questions.map((q, i) => {
+    const coche = reponses ? new Set(reponses[i] || []) : null;
+    const pts = coche ? pointsQuestion(q, coche) : null;
+    const items = q.reponses.map((rep, k) => {
+      const vrai = q.bonnes.includes(k);
+      const marque = coche ? (coche.has(k) ? (vrai ? "✓ cochée" : "✗ cochée à tort") : (vrai ? "oubliée" : "")) : "";
+      const phrase = (q.explications || [])[k];
+      return `<li class="der-item ${vrai ? "vrai" : "faux"}${coche?.has(k) ? " coche" : ""}">
+        <div class="der-ligne"><span class="lettre">${LETTRES[k]}</span><span class="der-txt">${esc(rep)}</span><span class="der-verdict">${vrai ? "Vrai" : "Faux"}</span></div>
+        ${marque ? `<div class="der-marque">${marque}</div>` : ""}${phrase ? `<div class="der-expl">${esc(phrase)}</div>` : ""}</li>`;
+    }).join("");
+    return `<article class="der-q">
+      <div class="der-tete"><span class="der-num">Q${q.num || i + 1}</span>${pts === null ? "" : `<span class="der-pts ${pts === 1 ? "ok" : pts > 0 ? "moyen" : "ko"}">${libellePoints(pts)}</span>`}</div>
+      ${q.contexte ? `<div class="enonce-contexte">${esc(q.contexte)}</div>` : ""}
+      <div class="der-enonce">${esc(q.enonce)}</div>
+      <ul class="der-items">${items}</ul>
+      <div class="der-bonnes">Réponse${q.bonnes.length > 1 ? "s" : ""} exacte${q.bonnes.length > 1 ? "s" : ""} : <b>${q.bonnes.map((b) => LETTRES[b]).join(", ") || "aucune"}</b></div>
+      ${q.explication ? `<div class="der-synthese">${esc(q.explication)}</div>` : ""}
+    </article>`;
+  }).join("");
 }
 
 function signaler(q, lecon) {
