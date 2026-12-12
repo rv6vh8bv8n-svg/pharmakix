@@ -2,11 +2,27 @@
  "titre": "Annales",
  "ue": 20,
  "document": false,
- "total": 134,
+ "total": 144,
  "rubriques": [
   "Sujets complets"
  ],
  "sessions": [
+  {
+   "id": "up2106-2025-2026-s1",
+   "titre": "2025-2026 · Session 1",
+   "annee": 2025,
+   "questions": 10,
+   "disciplines": [
+    "De novo design",
+    "First in human",
+    "Génotoxicité",
+    "AMM",
+    "Monopole pharmaceutique",
+    "Stupéfiants"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
   {
    "id": "up2106-2024-2025-s1",
    "titre": "2024-2025 · Session 1",

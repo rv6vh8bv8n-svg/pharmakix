@@ -2,12 +2,28 @@
  "titre": "Annales",
  "ue": 23,
  "document": false,
- "total": 116,
+ "total": 125,
  "rubriques": [
   "Sujets complets",
   ""
  ],
  "sessions": [
+  {
+   "id": "pf-2025-2026",
+   "titre": "2025-2026",
+   "annee": 2025,
+   "questions": 9,
+   "disciplines": [
+    "Rhéologie",
+    "Émulsions et suspensions",
+    "Préformulation",
+    "Comprimés",
+    "Libération prolongée",
+    "Viscosimétrie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
   {
    "id": "pf-2023-2024-s2",
    "titre": "Juin 2024 · Session 2",
