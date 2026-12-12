@@ -14,240 +14,6 @@
  ],
  "sessions": [
   {
-   "id": "up2101-2025-2026-s1",
-   "titre": "2025-2026 · Session 1",
-   "annee": 2025,
-   "questions": 14,
-   "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "Statistiques"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
-   "id": "up2101-2020-2021-s1",
-   "titre": "2020-2021 · Session 1 (décembre 2020)",
-   "annee": 2020,
-   "questions": 1,
-   "disciplines": [
-    "Séries appariées",
-    "Test de Student",
-    "Analyse de données"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
-  {
-   "id": "up2101-2020-2021-s2",
-   "titre": "2020-2021 · Session 2 (juin 2021)",
-   "annee": 2020,
-   "questions": 2,
-   "disciplines": [
-    "Comparaison de proportions",
-    "Régression linéaire",
-    "Analyse de données"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
-  {
-   "id": "up2101-2019-2020-s1",
-   "titre": "2019-2020 · Session 1 (décembre 2019)",
-   "annee": 2019,
-   "questions": 3,
-   "disciplines": [
-    "Corrélation",
-    "Test du khi-deux",
-    "Analyse de données"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
-  {
-   "id": "up2101-2018-2019-s1",
-   "titre": "2018-2019 · Session 1 (décembre 2018)",
-   "annee": 2018,
-   "questions": 4,
-   "disciplines": [
-    "Régression linéaire",
-    "Analyse de variance",
-    "Spectrophotométrie"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
-  {
-   "id": "up2101-2018-2019-s2",
-   "titre": "2018-2019 · Session 2 (juin 2019)",
-   "annee": 2018,
-   "questions": 4,
-   "disciplines": [
-    "Régression et corrélation",
-    "Tests de conformité",
-    "Estimation"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
-  {
-   "id": "up2101-2017-2018-s1",
-   "titre": "2017-2018 · Session 1 (décembre 2017)",
-   "annee": 2017,
-   "questions": 2,
-   "disciplines": [
-    "Corrélation",
-    "Régression linéaire",
-    "Séries appariées"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
-  {
-   "id": "up2101-2017-2018-s2",
-   "titre": "2017-2018 · Session 2 (juin 2018)",
-   "annee": 2017,
-   "questions": 2,
-   "disciplines": [
-    "Régression et corrélation",
-    "Tests de conformité",
-    "Estimation"
-   ],
-   "gratuit": false,
-   "rubrique": "Analyse de données et statistiques"
-  },
-  {
-   "id": "bio-avril-2018",
-   "titre": "Avril 2018 · épreuve complète",
-   "annee": 2018,
-   "questions": 12,
-   "disciplines": [
-    "Polarimétrie",
-    "Ultracentrifugation",
-    "Fluorescence",
-    "Thermodynamique",
-    "Distillation"
-   ],
-   "gratuit": true,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-juin-2018",
-   "titre": "Juin 2018 · épreuve complète",
-   "annee": 2018,
-   "questions": 9,
-   "disciplines": [
-    "Interactions moléculaires",
-    "Fluorescence",
-    "Ultracentrifugation",
-    "Microcalorimétrie",
-    "Thermodynamique"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-avril-2017",
-   "titre": "Mai 2017 · épreuve complète",
-   "annee": 2017,
-   "questions": 11,
-   "disciplines": [
-    "Ultracentrifugation",
-    "Polarimétrie",
-    "Fluorescence",
-    "Interactions moléculaires",
-    "Thermodynamique",
-    "Distillation"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-avril-2016",
-   "titre": "Avril 2016",
-   "annee": 2016,
-   "questions": 7,
-   "disciplines": [
-    "Interactions moléculaires",
-    "Ultracentrifugation",
-    "Fluorescence"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-avril-2015",
-   "titre": "Avril 2015",
-   "annee": 2015,
-   "questions": 6,
-   "disciplines": [
-    "Ultracentrifugation",
-    "Fluorescence"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-juin-2015",
-   "titre": "Juin 2015",
-   "annee": 2015,
-   "questions": 6,
-   "disciplines": [
-    "Ultracentrifugation",
-    "Fluorescence"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-juin-2014",
-   "titre": "Juin 2014",
-   "annee": 2014,
-   "questions": 2,
-   "disciplines": [
-    "Fluorescence"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-juin-2013",
-   "titre": "Juin 2013",
-   "annee": 2013,
-   "questions": 5,
-   "disciplines": [
-    "Polarimétrie",
-    "Ultracentrifugation"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-avril-2012",
-   "titre": "Avril 2012",
-   "annee": 2012,
-   "questions": 3,
-   "disciplines": [
-    "Interactions moléculaires",
-    "Fluorescence"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
-   "id": "bio-juin-2012",
-   "titre": "Juin 2012",
-   "annee": 2012,
-   "questions": 4,
-   "disciplines": [
-    "Polarimétrie",
-    "Ultracentrifugation"
-   ],
-   "gratuit": false,
-   "rubrique": "Biophysique"
-  },
-  {
    "id": "ch-formulaire",
    "titre": "Formulaire de chimie analytique",
    "annee": 2026,
@@ -259,208 +25,6 @@
     "Électrochimie"
    ],
    "gratuit": true,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2021-2022-s2",
-   "titre": "2021-2022 · Session 2 (acide tranexamique)",
-   "annee": 2021,
-   "questions": 10,
-   "disciplines": [
-    "Analyse thermique",
-    "Réfractométrie",
-    "pH et ionisation",
-    "HPLC",
-    "Absorption atomique",
-    "Spectrométrie Raman",
-    "Titrage non aqueux",
-    "Démarche qualité"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2020-2021",
-   "titre": "2020-2021",
-   "annee": 2020,
-   "questions": 12,
-   "disciplines": [
-    "Spectrométrie",
-    "Acides et bases",
-    "Électrochimie",
-    "Chromatographie",
-    "Management de la qualité"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2019-2020",
-   "titre": "2019-2020 · Session 1 (comprimé pelliculé)",
-   "annee": 2019,
-   "questions": 10,
-   "disciplines": [
-    "Management de la qualité",
-    "Acides et bases",
-    "Électrochimie",
-    "Spectrométrie",
-    "Dissolution",
-    "Raman",
-    "Absorption atomique",
-    "Chromatographie"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2018-2019-s1",
-   "titre": "2018-2019 · Session 1 (atorvastatine)",
-   "annee": 2018,
-   "questions": 10,
-   "disciplines": [
-    "Spectrométrie",
-    "Analyse thermique",
-    "Acides et bases",
-    "Électrochimie",
-    "Chromatographie",
-    "Absorption atomique",
-    "Management de la qualité"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2018-2019-s2",
-   "titre": "2018-2019 · Session 2 (clorazépate)",
-   "annee": 2018,
-   "questions": 10,
-   "disciplines": [
-    "Fluorimétrie",
-    "Spectrométrie",
-    "Acides et bases",
-    "Chromatographie",
-    "Émission de flamme",
-    "Extraction",
-    "Management de la qualité"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2017-2018-s1",
-   "titre": "2017-2018 · Session 1",
-   "annee": 2017,
-   "questions": 10,
-   "disciplines": [
-    "Infrarouge",
-    "Spectrométrie atomique",
-    "Démarche qualité",
-    "Extraction",
-    "Titrage spectrophotométrique",
-    "Potentiométrie",
-    "pH",
-    "CLHP",
-    "Van Deemter"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2017-2018-s2",
-   "titre": "2017-2018 · Session 2",
-   "annee": 2017,
-   "questions": 10,
-   "disciplines": [
-    "Démarche qualité",
-    "Infrarouge",
-    "Beer-Lambert",
-    "pH et tampons",
-    "Potentiométrie",
-    "Méthodes séparatives",
-    "Extraction",
-    "HPLC"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2016-2017-s1",
-   "titre": "2016-2017 · Session 1",
-   "annee": 2016,
-   "questions": 6,
-   "disciplines": [
-    "Spectrométrie",
-    "Management de la qualité",
-    "Chromatographie"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2016-2017-s2",
-   "titre": "2016-2017 · Session 2",
-   "annee": 2016,
-   "questions": 5,
-   "disciplines": [
-    "Analyse thermique",
-    "Management de la qualité",
-    "Chromatographie"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2015-2016-s1",
-   "titre": "2015-2016 · Session 1",
-   "annee": 2015,
-   "questions": 7,
-   "disciplines": [
-    "Électrochimie",
-    "Management de la qualité",
-    "Extraction",
-    "Spectrométrie",
-    "Chromatographie"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2015-2016-s2",
-   "titre": "2015-2016 · Session 2",
-   "annee": 2015,
-   "questions": 5,
-   "disciplines": [
-    "Management de la qualité",
-    "Oxydoréduction",
-    "Extraction",
-    "Chromatographie"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2014-2015-s1",
-   "titre": "2014-2015 · Session 1",
-   "annee": 2014,
-   "questions": 4,
-   "disciplines": [
-    "Management de la qualité",
-    "Chromatographie"
-   ],
-   "gratuit": false,
-   "rubrique": "Chimie analytique"
-  },
-  {
-   "id": "ch-2013-2014-s1",
-   "titre": "2013-2014 · Session 1",
-   "annee": 2013,
-   "questions": 5,
-   "disciplines": [
-    "Management de la qualité",
-    "Chromatographie",
-    "Oxydoréduction"
-   ],
-   "gratuit": false,
    "rubrique": "Chimie analytique"
   },
   {
@@ -627,6 +191,120 @@
    "rubrique": "ED types"
   },
   {
+   "id": "up2101-2025-2026-s1",
+   "titre": "Décembre 2025 (session 1)",
+   "annee": 2025,
+   "questions": 14,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2024-2025-s2",
+   "titre": "Juin 2025 (session 2)",
+   "annee": 2025,
+   "questions": 11,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2024-2025-s1",
+   "titre": "Décembre 2024 (session 1)",
+   "annee": 2024,
+   "questions": 14,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2023-2024-s2",
+   "titre": "Juin 2024 (session 2)",
+   "annee": 2024,
+   "questions": 11,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Spectrophotométrie",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2023-2024-s1",
+   "titre": "Décembre 2023 (session 1)",
+   "annee": 2023,
+   "questions": 10,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2022-2023-s2",
+   "titre": "Juin 2023 (session 2)",
+   "annee": 2023,
+   "questions": 13,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "pH et ionisation",
+    "Analyse thermique",
+    "Statistiques"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "up2101-2022-2023-s1",
+   "titre": "Décembre 2022 (session 1)",
+   "annee": 2022,
+   "questions": 13,
+   "disciplines": [
+    "Chimie analytique",
+    "Thermodynamique des solutions",
+    "pH et ionisation",
+    "Statistiques",
+    "Spectrophotométrie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
+   "id": "ch-2021-2022-s2",
+   "titre": "Juin 2022 (session 2) · acide tranexamique",
+   "annee": 2022,
+   "questions": 10,
+   "disciplines": [
+    "Analyse thermique",
+    "Réfractométrie",
+    "pH et ionisation",
+    "HPLC",
+    "Absorption atomique",
+    "Spectrométrie Raman",
+    "Titrage non aqueux",
+    "Démarche qualité"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
    "id": "pc-2022-s1",
    "titre": "2022 · Session 1 · partie sciences physicochimiques (15/45)",
    "annee": 2022,
@@ -656,8 +334,124 @@
    "rubrique": "Sciences physicochimiques"
   },
   {
+   "id": "up2101-2020-2021-s2",
+   "titre": "Juin 2021 (session 2)",
+   "annee": 2021,
+   "questions": 2,
+   "disciplines": [
+    "Comparaison de proportions",
+    "Régression linéaire",
+    "Analyse de données"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "up2101-2020-2021-s1",
+   "titre": "Décembre 2020 (session 1)",
+   "annee": 2020,
+   "questions": 1,
+   "disciplines": [
+    "Séries appariées",
+    "Test de Student",
+    "Analyse de données"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "ch-2020-2021",
+   "titre": "Décembre 2020 (session 1)",
+   "annee": 2020,
+   "questions": 12,
+   "disciplines": [
+    "Spectrométrie",
+    "Acides et bases",
+    "Électrochimie",
+    "Chromatographie",
+    "Management de la qualité"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "up2101-2019-2020-s1",
+   "titre": "Décembre 2019 (session 1)",
+   "annee": 2019,
+   "questions": 3,
+   "disciplines": [
+    "Corrélation",
+    "Test du khi-deux",
+    "Analyse de données"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "ch-2019-2020",
+   "titre": "Décembre 2019 (session 1) · comprimé pelliculé",
+   "annee": 2019,
+   "questions": 10,
+   "disciplines": [
+    "Management de la qualité",
+    "Acides et bases",
+    "Électrochimie",
+    "Spectrométrie",
+    "Dissolution",
+    "Raman",
+    "Absorption atomique",
+    "Chromatographie"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "up2101-2018-2019-s2",
+   "titre": "Juin 2019 (session 2)",
+   "annee": 2019,
+   "questions": 4,
+   "disciplines": [
+    "Régression et corrélation",
+    "Tests de conformité",
+    "Estimation"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "ch-2018-2019-s2",
+   "titre": "Juin 2019 (session 2) · clorazépate",
+   "annee": 2019,
+   "questions": 10,
+   "disciplines": [
+    "Fluorimétrie",
+    "Spectrométrie",
+    "Acides et bases",
+    "Chromatographie",
+    "Émission de flamme",
+    "Extraction",
+    "Management de la qualité"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "pc-juin-2019",
+   "titre": "Juin 2019 (session 2)",
+   "annee": 2019,
+   "questions": 4,
+   "disciplines": [
+    "Dialyse à l'équilibre",
+    "Scatchard",
+    "Force ionique",
+    "Interactions moléculaires"
+   ],
+   "gratuit": false,
+   "rubrique": "Sciences physicochimiques"
+  },
+  {
    "id": "pc-avril-2019",
-   "titre": "Avril 2019 · épreuve complète (/30)",
+   "titre": "Avril 2019 (session 1)",
    "annee": 2019,
    "questions": 11,
    "disciplines": [
@@ -671,18 +465,95 @@
    "rubrique": "Sciences physicochimiques"
   },
   {
-   "id": "pc-juin-2019",
-   "titre": "Juin 2019",
-   "annee": 2019,
+   "id": "up2101-2018-2019-s1",
+   "titre": "Décembre 2018 (session 1)",
+   "annee": 2018,
    "questions": 4,
    "disciplines": [
-    "Dialyse à l'équilibre",
-    "Scatchard",
-    "Force ionique",
-    "Interactions moléculaires"
+    "Régression linéaire",
+    "Analyse de variance",
+    "Spectrophotométrie"
    ],
    "gratuit": false,
-   "rubrique": "Sciences physicochimiques"
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "ch-2018-2019-s1",
+   "titre": "Décembre 2018 (session 1) · atorvastatine",
+   "annee": 2018,
+   "questions": 10,
+   "disciplines": [
+    "Spectrométrie",
+    "Analyse thermique",
+    "Acides et bases",
+    "Électrochimie",
+    "Chromatographie",
+    "Absorption atomique",
+    "Management de la qualité"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "up2101-2017-2018-s2",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2018,
+   "questions": 2,
+   "disciplines": [
+    "Régression et corrélation",
+    "Tests de conformité",
+    "Estimation"
+   ],
+   "gratuit": false,
+   "rubrique": "Analyse de données et statistiques"
+  },
+  {
+   "id": "bio-juin-2018",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2018,
+   "questions": 9,
+   "disciplines": [
+    "Interactions moléculaires",
+    "Fluorescence",
+    "Ultracentrifugation",
+    "Microcalorimétrie",
+    "Thermodynamique"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "ch-2017-2018-s2",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2018,
+   "questions": 10,
+   "disciplines": [
+    "Démarche qualité",
+    "Infrarouge",
+    "Beer-Lambert",
+    "pH et tampons",
+    "Potentiométrie",
+    "Méthodes séparatives",
+    "Extraction",
+    "HPLC"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "bio-avril-2018",
+   "titre": "Avril 2018 (session 1)",
+   "annee": 2018,
+   "questions": 12,
+   "disciplines": [
+    "Polarimétrie",
+    "Ultracentrifugation",
+    "Fluorescence",
+    "Thermodynamique",
+    "Distillation"
+   ],
+   "gratuit": true,
+   "rubrique": "Biophysique"
   },
   {
    "id": "bio-ue2205-sd",
@@ -697,87 +568,216 @@
    "rubrique": "Sciences physicochimiques"
   },
   {
-   "id": "up2101-2024-2025-s1",
-   "titre": "2024-2025 · Session 1",
-   "annee": 2024,
-   "questions": 14,
+   "id": "up2101-2017-2018-s1",
+   "titre": "Décembre 2017 (session 1)",
+   "annee": 2017,
+   "questions": 2,
    "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "Statistiques"
+    "Corrélation",
+    "Régression linéaire",
+    "Séries appariées"
    ],
    "gratuit": false,
-   "rubrique": "Sujets complets"
+   "rubrique": "Analyse de données et statistiques"
   },
   {
-   "id": "up2101-2024-2025-s2",
-   "titre": "2024-2025 · Session 2",
-   "annee": 2024,
-   "questions": 11,
-   "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "Statistiques"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
-   "id": "up2101-2023-2024-s1",
-   "titre": "2023-2024 · Session 1 (décembre 2023)",
-   "annee": 2023,
+   "id": "ch-2017-2018-s1",
+   "titre": "Décembre 2017 (session 1)",
+   "annee": 2017,
    "questions": 10,
    "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "Statistiques"
+    "Infrarouge",
+    "Spectrométrie atomique",
+    "Démarche qualité",
+    "Extraction",
+    "Titrage spectrophotométrique",
+    "Potentiométrie",
+    "pH",
+    "CLHP",
+    "Van Deemter"
    ],
    "gratuit": false,
-   "rubrique": "Sujets complets"
+   "rubrique": "Chimie analytique"
   },
   {
-   "id": "up2101-2023-2024-s2",
-   "titre": "2023-2024 · Session 2 (juin 2024)",
-   "annee": 2023,
+   "id": "ch-2016-2017-s2",
+   "titre": "Juin 2017 (session 2)",
+   "annee": 2017,
+   "questions": 5,
+   "disciplines": [
+    "Analyse thermique",
+    "Management de la qualité",
+    "Chromatographie"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "bio-avril-2017",
+   "titre": "Mai 2017 (session 1)",
+   "annee": 2017,
    "questions": 11,
    "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "Spectrophotométrie",
-    "Statistiques"
+    "Ultracentrifugation",
+    "Polarimétrie",
+    "Fluorescence",
+    "Interactions moléculaires",
+    "Thermodynamique",
+    "Distillation"
    ],
    "gratuit": false,
-   "rubrique": "Sujets complets"
+   "rubrique": "Biophysique"
   },
   {
-   "id": "up2101-2022-2023-s1",
-   "titre": "2022-2023 · Session 1",
-   "annee": 2022,
-   "questions": 13,
+   "id": "ch-2016-2017-s1",
+   "titre": "Décembre 2016 (session 1)",
+   "annee": 2016,
+   "questions": 6,
    "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "pH et ionisation",
-    "Statistiques",
-    "Spectrophotométrie"
+    "Spectrométrie",
+    "Management de la qualité",
+    "Chromatographie"
    ],
    "gratuit": false,
-   "rubrique": "Sujets complets"
+   "rubrique": "Chimie analytique"
   },
   {
-   "id": "up2101-2022-2023-s2",
-   "titre": "2022-2023 · Session 2",
-   "annee": 2022,
-   "questions": 13,
+   "id": "ch-2015-2016-s2",
+   "titre": "Juin 2016 (session 2)",
+   "annee": 2016,
+   "questions": 5,
    "disciplines": [
-    "Chimie analytique",
-    "Thermodynamique des solutions",
-    "pH et ionisation",
-    "Analyse thermique",
-    "Statistiques"
+    "Management de la qualité",
+    "Oxydoréduction",
+    "Extraction",
+    "Chromatographie"
    ],
    "gratuit": false,
-   "rubrique": "Sujets complets"
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "bio-avril-2016",
+   "titre": "Avril 2016 (session 1)",
+   "annee": 2016,
+   "questions": 7,
+   "disciplines": [
+    "Interactions moléculaires",
+    "Ultracentrifugation",
+    "Fluorescence"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "ch-2015-2016-s1",
+   "titre": "Décembre 2015 (session 1)",
+   "annee": 2015,
+   "questions": 7,
+   "disciplines": [
+    "Électrochimie",
+    "Management de la qualité",
+    "Extraction",
+    "Spectrométrie",
+    "Chromatographie"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "bio-juin-2015",
+   "titre": "Juin 2015 (session 2)",
+   "annee": 2015,
+   "questions": 6,
+   "disciplines": [
+    "Ultracentrifugation",
+    "Fluorescence"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "bio-avril-2015",
+   "titre": "Avril 2015 (session 1)",
+   "annee": 2015,
+   "questions": 6,
+   "disciplines": [
+    "Ultracentrifugation",
+    "Fluorescence"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "ch-2014-2015-s1",
+   "titre": "Décembre 2014 (session 1)",
+   "annee": 2014,
+   "questions": 4,
+   "disciplines": [
+    "Management de la qualité",
+    "Chromatographie"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "bio-juin-2014",
+   "titre": "Juin 2014 (session 2)",
+   "annee": 2014,
+   "questions": 2,
+   "disciplines": [
+    "Fluorescence"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "ch-2013-2014-s1",
+   "titre": "Décembre 2013 (session 1)",
+   "annee": 2013,
+   "questions": 5,
+   "disciplines": [
+    "Management de la qualité",
+    "Chromatographie",
+    "Oxydoréduction"
+   ],
+   "gratuit": false,
+   "rubrique": "Chimie analytique"
+  },
+  {
+   "id": "bio-juin-2013",
+   "titre": "Juin 2013 (session 2)",
+   "annee": 2013,
+   "questions": 5,
+   "disciplines": [
+    "Polarimétrie",
+    "Ultracentrifugation"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "bio-juin-2012",
+   "titre": "Juin 2012 (session 2)",
+   "annee": 2012,
+   "questions": 4,
+   "disciplines": [
+    "Polarimétrie",
+    "Ultracentrifugation"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
+  },
+  {
+   "id": "bio-avril-2012",
+   "titre": "Avril 2012 (session 1)",
+   "annee": 2012,
+   "questions": 3,
+   "disciplines": [
+    "Interactions moléculaires",
+    "Fluorescence"
+   ],
+   "gratuit": false,
+   "rubrique": "Biophysique"
   }
  ]
 }

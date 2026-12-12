@@ -5,7 +5,7 @@
  "sessions": [
   {
    "id": "juin-2026",
-   "titre": "Juin 2026",
+   "titre": "Juin 2026 (session 2)",
    "annee": 2026,
    "questions": 12,
    "disciplines": [
@@ -16,7 +16,7 @@
   },
   {
    "id": "decembre-2025",
-   "titre": "Décembre 2025",
+   "titre": "Décembre 2025 (session 1)",
    "annee": 2025,
    "questions": 12,
    "disciplines": [
@@ -27,7 +27,7 @@
   },
   {
    "id": "juin-2025",
-   "titre": "Juin 2025",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2025,
    "questions": 12,
    "disciplines": [
@@ -38,7 +38,7 @@
   },
   {
    "id": "decembre-2024",
-   "titre": "Décembre 2024",
+   "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
    "questions": 14,
    "disciplines": [
@@ -48,7 +48,7 @@
   },
   {
    "id": "juin-2024",
-   "titre": "Juin 2024",
+   "titre": "Juin 2024 (session 2)",
    "annee": 2024,
    "questions": 11,
    "disciplines": [
@@ -59,7 +59,7 @@
   },
   {
    "id": "decembre-2023",
-   "titre": "Décembre 2023",
+   "titre": "Décembre 2023 (session 1)",
    "annee": 2023,
    "questions": 18,
    "disciplines": [
@@ -70,7 +70,7 @@
   },
   {
    "id": "juin-2023",
-   "titre": "Juin 2023",
+   "titre": "Juin 2023 (session 2)",
    "annee": 2023,
    "questions": 18,
    "disciplines": [
@@ -82,7 +82,7 @@
   },
   {
    "id": "decembre-2022",
-   "titre": "Décembre 2022",
+   "titre": "Décembre 2022 (session 1)",
    "annee": 2022,
    "questions": 15,
    "disciplines": [
@@ -93,7 +93,7 @@
   },
   {
    "id": "juin-2022",
-   "titre": "Juin 2022",
+   "titre": "Juin 2022 (session 2)",
    "annee": 2022,
    "questions": 14,
    "disciplines": [
@@ -104,7 +104,7 @@
   },
   {
    "id": "decembre-2021",
-   "titre": "Décembre 2021",
+   "titre": "Décembre 2021 (session 1)",
    "annee": 2021,
    "questions": 15,
    "disciplines": [
@@ -115,7 +115,7 @@
   },
   {
    "id": "juin-2021",
-   "titre": "Juin 2021",
+   "titre": "Juin 2021 (session 2)",
    "annee": 2021,
    "questions": 18,
    "disciplines": [
@@ -126,7 +126,7 @@
   },
   {
    "id": "decembre-2020",
-   "titre": "Décembre 2020",
+   "titre": "Décembre 2020 (session 1)",
    "annee": 2020,
    "questions": 10,
    "disciplines": [
@@ -137,7 +137,7 @@
   },
   {
    "id": "decembre-2019",
-   "titre": "Décembre 2019",
+   "titre": "Décembre 2019 (session 1)",
    "annee": 2019,
    "questions": 16,
    "disciplines": [
@@ -148,7 +148,7 @@
   },
   {
    "id": "juin-2019",
-   "titre": "Juin 2019",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2019,
    "questions": 19,
    "disciplines": [
@@ -160,7 +160,7 @@
   },
   {
    "id": "decembre-2018",
-   "titre": "Décembre 2018",
+   "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
    "questions": 17,
    "disciplines": [
@@ -171,7 +171,7 @@
   },
   {
    "id": "juin-2018",
-   "titre": "Juin 2018",
+   "titre": "Juin 2018 (session 2)",
    "annee": 2018,
    "questions": 7,
    "disciplines": [
@@ -181,7 +181,7 @@
   },
   {
    "id": "decembre-2017",
-   "titre": "Décembre 2017",
+   "titre": "Décembre 2017 (session 1)",
    "annee": 2017,
    "questions": 12,
    "disciplines": [

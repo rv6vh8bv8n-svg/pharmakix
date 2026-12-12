@@ -9,7 +9,7 @@
  "sessions": [
   {
    "id": "up2104-2025-2026-s1",
-   "titre": "2025-2026 · Session 1 (décembre 2025)",
+   "titre": "Décembre 2025 (session 1)",
    "annee": 2025,
    "questions": 17,
    "disciplines": [
@@ -21,8 +21,21 @@
    "rubrique": "Sujets complets"
   },
   {
+   "id": "up2104-2024-2025-s2",
+   "titre": "Mai 2025 (session 2)",
+   "annee": 2025,
+   "questions": 8,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "up2104-2024-2025-s1",
-   "titre": "2024-2025 · Session 1 (décembre 2024)",
+   "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
    "questions": 15,
    "disciplines": [
@@ -34,21 +47,8 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "up2104-2024-2025-s2",
-   "titre": "2024-2025 · Session 2 (mai 2025)",
-   "annee": 2024,
-   "questions": 8,
-   "disciplines": [
-    "Hématologie",
-    "Immunologie",
-    "Microbiologie"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "up2104-cc-2024-10",
-   "titre": "2024-2025 · Contrôle continu 1 (18 octobre 2024)",
+   "titre": "Octobre 2024 (contrôle continu 1)",
    "annee": 2024,
    "questions": 20,
    "disciplines": [
@@ -61,8 +61,21 @@
    "qcm": true
   },
   {
+   "id": "up2104-2023-2024-s2",
+   "titre": "Juin 2024 (session 2)",
+   "annee": 2024,
+   "questions": 10,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "up2104-2023-2024-s1",
-   "titre": "2023-2024 · Session 1 (décembre 2023)",
+   "titre": "Décembre 2023 (session 1)",
    "annee": 2023,
    "questions": 12,
    "disciplines": [
@@ -74,21 +87,8 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "up2104-2023-2024-s2",
-   "titre": "2023-2024 · Session 2",
-   "annee": 2023,
-   "questions": 10,
-   "disciplines": [
-    "Hématologie",
-    "Immunologie",
-    "Microbiologie"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "up2104-cc-2023-12",
-   "titre": "2023-2024 · Contrôle continu 2 (1er décembre 2023)",
+   "titre": "Décembre 2023 (contrôle continu 2)",
    "annee": 2023,
    "questions": 20,
    "disciplines": [
@@ -102,7 +102,7 @@
   },
   {
    "id": "up2104-cc-2023-10",
-   "titre": "2023-2024 · Contrôle continu 1 (20 octobre 2023)",
+   "titre": "Octobre 2023 (contrôle continu 1)",
    "annee": 2023,
    "questions": 20,
    "disciplines": [
@@ -116,7 +116,7 @@
   },
   {
    "id": "up2104-2022-2023-s1",
-   "titre": "2022-2023 · Session 1 (décembre 2022)",
+   "titre": "Décembre 2022 (session 1)",
    "annee": 2022,
    "questions": 10,
    "disciplines": [
@@ -129,7 +129,7 @@
   },
   {
    "id": "up2104-cc-2022-11",
-   "titre": "2022-2023 · Contrôle continu 2 (29 novembre 2022)",
+   "titre": "Novembre 2022 (contrôle continu 2)",
    "annee": 2022,
    "questions": 20,
    "disciplines": [
@@ -143,7 +143,7 @@
   },
   {
    "id": "up2104-cc-2022-10",
-   "titre": "2022-2023 · Contrôle continu 1 (18 octobre 2022)",
+   "titre": "Octobre 2022 (contrôle continu 1)",
    "annee": 2022,
    "questions": 20,
    "disciplines": [
@@ -156,8 +156,21 @@
    "qcm": true
   },
   {
+   "id": "up2104-2021-2022-s2",
+   "titre": "Juin 2022 (session 2)",
+   "annee": 2022,
+   "questions": 32,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "up2104-2021-2022-s1",
-   "titre": "2021-2022 · Session 1 (décembre 2021)",
+   "titre": "Décembre 2021 (session 1)",
    "annee": 2021,
    "questions": 40,
    "disciplines": [
@@ -169,21 +182,8 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "up2104-2021-2022-s2",
-   "titre": "2021-2022 · Session 2 (juin 2022)",
-   "annee": 2021,
-   "questions": 32,
-   "disciplines": [
-    "Hématologie",
-    "Immunologie",
-    "Microbiologie"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "up2104-2019-2020-s1",
-   "titre": "2019-2020 · Session 1 (décembre 2019)",
+   "titre": "Décembre 2019 (session 1)",
    "annee": 2019,
    "questions": 34,
    "disciplines": [
@@ -195,8 +195,21 @@
    "rubrique": "Sujets complets"
   },
   {
+   "id": "up2104-2018-2019-s2",
+   "titre": "Juin 2019 (session 2)",
+   "annee": 2019,
+   "questions": 33,
+   "disciplines": [
+    "Hématologie",
+    "Immunologie",
+    "Microbiologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "up2104-2018-2019-s1",
-   "titre": "2018-2019 · Session 1 (décembre 2018)",
+   "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
    "questions": 40,
    "disciplines": [
@@ -208,21 +221,8 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "up2104-2018-2019-s2",
-   "titre": "2018-2019 · Session 2 (juin 2019)",
-   "annee": 2018,
-   "questions": 33,
-   "disciplines": [
-    "Hématologie",
-    "Immunologie",
-    "Microbiologie"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "up2104-2017-2018-s1",
-   "titre": "2017-2018 · Session 1 (décembre 2017)",
+   "titre": "Décembre 2017 (session 1)",
    "annee": 2017,
    "questions": 41,
    "disciplines": [

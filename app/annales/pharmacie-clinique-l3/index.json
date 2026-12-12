@@ -5,7 +5,7 @@
  "sessions": [
   {
    "id": "juin-2026",
-   "titre": "Juin 2026",
+   "titre": "Juin 2026 (session 2)",
    "annee": 2026,
    "questions": 8,
    "disciplines": [
@@ -15,7 +15,7 @@
   },
   {
    "id": "decembre-2025",
-   "titre": "Décembre 2025",
+   "titre": "Décembre 2025 (session 1)",
    "annee": 2025,
    "questions": 10,
    "disciplines": [
@@ -27,7 +27,7 @@
   },
   {
    "id": "juin-2025",
-   "titre": "Juin 2025",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2025,
    "questions": 7,
    "disciplines": [
@@ -38,7 +38,7 @@
   },
   {
    "id": "decembre-2024",
-   "titre": "Décembre 2024",
+   "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
    "questions": 5,
    "disciplines": [
@@ -50,7 +50,7 @@
   },
   {
    "id": "juin-2024",
-   "titre": "Juin 2024",
+   "titre": "Juin 2024 (session 2)",
    "annee": 2024,
    "questions": 4,
    "disciplines": [
@@ -63,7 +63,7 @@
   },
   {
    "id": "decembre-2023",
-   "titre": "Décembre 2023",
+   "titre": "Décembre 2023 (session 1)",
    "annee": 2023,
    "questions": 7,
    "disciplines": [
@@ -73,7 +73,7 @@
   },
   {
    "id": "juin-2023",
-   "titre": "Juin 2023",
+   "titre": "Juin 2023 (session 2)",
    "annee": 2023,
    "questions": 4,
    "disciplines": [
@@ -86,7 +86,7 @@
   },
   {
    "id": "juin-2022",
-   "titre": "Juin 2022",
+   "titre": "Juin 2022 (session 2)",
    "annee": 2022,
    "questions": 25,
    "disciplines": [
@@ -96,7 +96,7 @@
   },
   {
    "id": "avril-2022",
-   "titre": "Avril 2022",
+   "titre": "Avril 2022 (session 1)",
    "annee": 2022,
    "questions": 20,
    "disciplines": [
@@ -107,7 +107,7 @@
   },
   {
    "id": "juin-2019",
-   "titre": "Juin 2019",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2019,
    "questions": 7,
    "disciplines": [
@@ -117,7 +117,7 @@
   },
   {
    "id": "decembre-2018",
-   "titre": "Décembre 2018",
+   "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
    "questions": 7,
    "disciplines": [
@@ -127,7 +127,7 @@
   },
   {
    "id": "juin-2018",
-   "titre": "Juin 2018",
+   "titre": "Juin 2018 (session 2)",
    "annee": 2018,
    "questions": 8,
    "disciplines": [
@@ -137,7 +137,7 @@
   },
   {
    "id": "decembre-2017",
-   "titre": "Décembre 2017",
+   "titre": "Décembre 2017 (session 1)",
    "annee": 2017,
    "questions": 10,
    "disciplines": [
