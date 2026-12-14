@@ -1,8 +1,20 @@
 {
  "titre": "Annales corrigées",
  "ue": 12,
- "total": 347,
+ "total": 368,
  "sessions": [
+  {
+   "id": "decembre-2026",
+   "titre": "Décembre 2026",
+   "annee": 2026,
+   "questions": 21,
+   "disciplines": [
+    "Douleur et inflammation",
+    "Asthme, BPCO, antiallergiques",
+    "Gastro-entérologie"
+   ],
+   "gratuit": false
+  },
   {
    "id": "juin-2026",
    "titre": "Juin 2026",
