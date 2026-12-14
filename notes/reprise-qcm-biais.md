@@ -136,7 +136,6 @@ sortir une question de la liste dès qu'elle est équilibrée, et la remet si el
   complète : aucune explication manquante ou vide, aucun désalignement explications/réponses,
   aucun index invalide, aucun item vide ou en doublon, tous les QCM à 4 items et tous les QRM
   à 5. Équilibre des positions : 593 / 574 / 587 / 590 / 498.
-  - Restantes en 4e année S1 : Infectiologie (1 227 biaisées), Biothérapies (715).
 - **4e année S1, UE 9 Toxicologie environnementale et addictologie : terminée (14 décembre 2026).**
   777 questions reprises sur 1 040 publiées, rapport **1,92 en moyenne et 7,50 au pire →
   1,014 en moyenne**, rapport maximal 1,35, 0 question biaisée. Les 1 040 questions étaient
@@ -147,7 +146,28 @@ sortir une question de la liste dès qu'elle est équilibrée, et la remet si el
   Vérification complète : aucune explication manquante ou vide, aucun désalignement
   explications/réponses, aucun index invalide, aucun item vide ou en doublon, tous les QCM à
   4 items et tous les QRM à 5. Équilibre des positions : 796 / 778 / 781 / 789 / 774.
-  - Restantes en 4e année S1 : Infectiologie (1 227 biaisées), Biothérapies (715).
+- **4e année S1, UE 6 Infectiologie : terminée (14 décembre 2026).** 1 227 questions reprises
+  sur 1 645 publiées, rapport **1,97 en moyenne et 18,63 au pire → 0,882 en moyenne**, rapport
+  maximal 1,35, 0 question biaisée. Les 1 645 questions étaient sauvegardées dans
+  `qcm_avant_reprise` avant le premier lot. Trois défauts de contenu préexistants ont été
+  corrigés au passage : la question 3831 (fièvre de Pontiac) avait ses explications décalées
+  d'un rang, la question 4830 (paludisme congénital) portait un « Oui » sur un item faux, et la
+  question 5072 (enfuvirtide) comportait une faute de frappe. Vérification complète : aucune
+  explication manquante ou vide, aucun désalignement explications/réponses, aucun index
+  invalide, aucun item vide ou en doublon. 294 QRM n'ont que 4 items et une question (4128) est
+  un QCM à 5 items : ces écarts sont **préexistants** (`nb_items_change = 0` par rapport à
+  `qcm_avant_reprise`), aucun item n'a été ajouté ni retiré. Équilibre des positions :
+  928 / 942 / 926 / 925 / 558 (la position 5 est plus basse parce que seuls les QRM à 5 items
+  en ont une).
+- **4e année S1, UE 8 Biothérapies et vaccination : terminée (15 décembre 2026).** 715 questions
+  reprises sur 1 361 publiées, rapport **1,96 en moyenne et 18,46 au pire → 0,854 en moyenne**,
+  rapport maximal 1,35, 0 question biaisée. Les 1 361 questions étaient sauvegardées dans
+  `qcm_avant_reprise` avant le premier lot. Vérification complète : aucune explication manquante
+  ou vide, aucun désalignement explications/réponses, aucun index invalide, aucun item vide ou
+  en doublon, tous les QCM à 4 items. 776 QRM n'ont que 4 items, écart **préexistant**
+  (`nb_items_change = 0`, `nb_bonnes_changees = 0`). Équilibre des positions :
+  841 / 795 / 820 / 835 / 49.
+  - **Le S1 de 4e année est donc entièrement repris** : UE 6, 7, 8 et 9 à 0 question biaisée.
 - **2e année S1, UE 23 Physique et formulation : terminée.** 622 questions reprises sur 742
   publiées, rapport **12,46 au pire → 1,07 en moyenne**, rapport maximal 1,34, 0 question
   biaisée. Le dernier lot a porté sur 46 questions déjà reprises une fois dont le rapport
