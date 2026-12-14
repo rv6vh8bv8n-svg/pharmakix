@@ -136,8 +136,18 @@ sortir une question de la liste dès qu'elle est équilibrée, et la remet si el
   complète : aucune explication manquante ou vide, aucun désalignement explications/réponses,
   aucun index invalide, aucun item vide ou en doublon, tous les QCM à 4 items et tous les QRM
   à 5. Équilibre des positions : 593 / 574 / 587 / 590 / 498.
-  - Restantes en 4e année S1 : Infectiologie (1 227 biaisées), Biothérapies (715),
-    Toxicologie (793).
+  - Restantes en 4e année S1 : Infectiologie (1 227 biaisées), Biothérapies (715).
+- **4e année S1, UE 9 Toxicologie environnementale et addictologie : terminée (14 décembre 2026).**
+  777 questions reprises sur 1 040 publiées, rapport **1,92 en moyenne et 7,50 au pire →
+  1,014 en moyenne**, rapport maximal 1,35, 0 question biaisée. Les 1 040 questions étaient
+  sauvegardées dans `qcm_avant_reprise` avant le premier lot. Une erreur d'alignement a été
+  corrigée au passage : la question 1571 (parasites des eaux usées et des boues) portait
+  `bonnes = {1,2,3,4}` alors que ses explications désignaient les items 0, 1, 2 et 4 ;
+  même chose pour la question 2133 (cancer de l'ovaire), passée de `{1,2,3,4}` à `{0,1,3,4}`.
+  Vérification complète : aucune explication manquante ou vide, aucun désalignement
+  explications/réponses, aucun index invalide, aucun item vide ou en doublon, tous les QCM à
+  4 items et tous les QRM à 5. Équilibre des positions : 796 / 778 / 781 / 789 / 774.
+  - Restantes en 4e année S1 : Infectiologie (1 227 biaisées), Biothérapies (715).
 - **2e année S1, UE 23 Physique et formulation : terminée.** 622 questions reprises sur 742
   publiées, rapport **12,46 au pire → 1,07 en moyenne**, rapport maximal 1,34, 0 question
   biaisée. Le dernier lot a porté sur 46 questions déjà reprises une fois dont le rapport
