@@ -240,3 +240,73 @@ Une question gardait une explication dépendante de l'ordre d'affichage après l
   biaisée.
 - Restantes : 2e année S1 (UE 20 : 749, 28 : 615, 22 : 559, 24 : 474), 4e année S2 (UE 34 :
   1 097, 33 : 310), 5e année S1 (UE 39 : 378, 37 : 145, 38 : 79, 40 : 79), 2e année S2 (572).
+
+---
+
+## Reprise du S2 de 2e année — UE 25 Pharmacognosie (15 décembre 2026)
+
+Nouveauté de ce semestre : **une explication par item** (`explications` jsonb), les
+4 475 questions du S2 de 2e année n'en avaient aucune.
+
+Règles appliquées, identiques aux UE précédentes :
+
+- niveaux réévalués question par question (N1 « les bases », N2 « comprendre », N3 « niveau examen ») ;
+- progression des QRM : **N1 ≈ 25 %, N2 ≈ 50 %, N3 ≈ 75 %** ;
+- QCM = 4 items / 1 bonne, QRM = 5 items / 3 bonnes ;
+- biais de longueur sous le seuil de 1,35 (vue `mesure_biais`) ;
+- une explication par item, courte, dans le registre terse de la matière (items de 15 à 25 caractères) ;
+- items sans dépendance de position, puis **mélange aléatoire des positions** en fin d'UE ;
+- sauvegarde préalable des 540 lignes dans `qcm_avant_reprise`.
+
+### Résultat
+
+| Contrôle | Valeur |
+|---|---|
+| Questions publiées | 540 |
+| Biaisées (> 1,35) | 0 |
+| Ratio moyen bonnes/fausses | 0,99 |
+| Ratio max | 1,17 |
+| Sans explication par item | 0 |
+| Explications désalignées | 0 |
+| Explications vides | 0 |
+| Sans bonne réponse | 0 |
+| Index de bonne invalide | 0 |
+| Items en doublon | 0 |
+| Items vides | 0 |
+| QCM non conformes (4/1) | 0 |
+| QRM non conformes (5/3) | 0 |
+| Non reprises | 0 |
+
+### Répartition par niveau
+
+| Niveau | Questions | dont QRM | % QRM |
+|---|---|---|---|
+| N1 | 132 | 33 | 25,0 % |
+| N2 | 291 | 146 | 50,2 % |
+| N3 | 117 | 88 | 75,2 % |
+
+### Positions après mélange
+
+- QCM (216) : A 69 · B 65 · C 72 · D 67
+- QRM (324) : A 147 · B 154 · C 174 · D 160 · E 166
+
+### Comparaison avec `qcm_avant_reprise`
+
+- 212 changements de type (QCM ↔ QRM)
+- 0 changement de niveau (les niveaux d'origine se sont tous révélés justes après réévaluation)
+- 3 énoncés reformulés (32663, 32910, 33006)
+- 540 questions sans explication par item avant la reprise, 0 après
+
+### Points corrigés à la relecture
+
+- 32798 : l'item `Aesculus hippocastanum` (marronnier) n'avait rien à faire dans une question sur
+  le petit houx, remplacé par `Ilex aculeatus`.
+- 33006 : 6 items dont 4 bonnes, ramené au format QRM 5/3, énoncé adapté.
+- 32651 : explication « du premier » reformulée en « d'un autre composé », indépendante de l'ordre.
+- 32910 : énoncé « Quel système le parasympathique met-il au repos ? » corrigé en
+  « Quel organe le parasympathique ralentit-il ? ».
+
+### Reste du S2 de 2e année
+
+UE 27 Bases de physiologie (1 325), UE 29 Biodiversité (1 080), UE 21 Biochimie (855),
+UE 26 Méthodes instrumentales (675) — 3 935 questions, toutes sans explication par item.
