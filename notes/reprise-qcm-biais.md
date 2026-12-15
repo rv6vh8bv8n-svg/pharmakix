@@ -189,3 +189,54 @@ sortir une question de la liste dès qu'elle est équilibrée, et la remet si el
 
 Les corrections sont immédiatement visibles par les étudiants : les QCM viennent de la base,
 aucune mise en ligne n'est nécessaire.
+
+## Reprise complète du S2 de 3e année (15 décembre 2026)
+
+Travail demandé : reprendre les cinq UE du semestre 2 de 3e année en réévaluant le niveau de
+chaque question, en insérant progressivement de plus en plus de QRM selon le niveau, et en
+écrivant une explication par item pour les 6 543 questions publiées.
+
+Règles appliquées, identiques pour les cinq UE :
+
+- **Niveaux réévalués un par un** contre les définitions du site (`app/app.js:201`) : N1 les
+  bases, N2 comprendre, N3 niveau examen.
+- **Progression QRM par niveau** : environ 25 % de QRM en N1, 50 % en N2, 75 % en N3. Les QCM
+  ont 4 items et une seule bonne réponse, les QRM 5 items et trois bonnes réponses.
+- **Une explication par item**, vraie comme fausse, le détail de cours étant porté par
+  l'explication d'un des items justes.
+- **Biais de longueur** : rapport `long_bonnes / long_fausses` maintenu sous 1,35, calculé item
+  par item avant écriture.
+- **Positions mélangées** : les bonnes réponses étaient toutes rangées en tête (QRM) ou en
+  dernier (QCM), ce qui était devinable sans lire, le moteur de série n'opérant aucun mélange
+  (`app/app.js:780`). Une permutation aléatoire par question a été appliquée aux cinq UE, les
+  explications suivant leur item. L'alignement est conservé.
+
+Résultat au 15 décembre 2026, sur les 6 543 questions publiées :
+
+| UE | Nom | Publiées | Biaisées | Rapport moyen | Rapport max |
+|---|---|---|---|---|---|
+| 11 | Pathologies et marqueurs en biologie clinique | 1 437 | 0 | 1,02 | 1,35 |
+| 15 | Plaies et pansements | 1 138 | 0 | 0,99 | 1,34 |
+| 16 | Pharmacocinétique et toxicologie | 1 063 | 0 | 1,01 | 1,34 |
+| 17 | Neurologie et psychiatrie | 1 272 | 0 | 0,99 | 1,31 |
+| 18 | Immunologie et cancérologie | 1 633 | 0 | 0,99 | 1,18 |
+
+Répartition finale des niveaux : N1 1 777 questions dont 25,0 % de QRM, N2 3 079 dont 49,9 %,
+N3 1 687 dont 75,0 %.
+
+Vérification complète sur les 6 543 questions : aucune explication manquante, vide ou
+désalignée, aucun index de bonne réponse invalide, aucun item vide ou en doublon, tous les QCM
+à 4 items et une bonne réponse, tous les QRM à 5 items et trois bonnes réponses. Équilibre des
+positions après mélange : QCM 814 / 829 / 827 / 827, QRM 1 961 / 1 928 / 1 945 / 1 991 / 1 913.
+
+Comparaison avec la sauvegarde `qcm_avant_reprise` : 2 701 questions ont changé de type (QCM
+devenu QRM ou l'inverse), 245 ont changé de niveau (106 montées, 139 descendues) et 249 ont vu
+leur énoncé reformulé, le plus souvent pour qu'une question à réponse unique fonctionne en QRM.
+
+Une question gardait une explication dépendante de l'ordre d'affichage après le mélange
+(« les deux premiers », id 12000, UE 16) : elle a été réécrite.
+
+- **Le S2 de 3e année est donc entièrement repris** : UE 11, 15, 16, 17 et 18 à 0 question
+  biaisée.
+- Restantes : 2e année S1 (UE 20 : 749, 28 : 615, 22 : 559, 24 : 474), 4e année S2 (UE 34 :
+  1 097, 33 : 310), 5e année S1 (UE 39 : 378, 37 : 145, 38 : 79, 40 : 79), 2e année S2 (572).
