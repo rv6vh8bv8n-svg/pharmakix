@@ -137,7 +137,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -155,7 +155,7 @@ window.addEventListener("hashchange", () => {
 function coquille(onglet) {
   const dues = nombreDues();
   // Sur téléphone, les annales vivent sous Cours : c'est cet onglet qui s'allume quand on y est.
-  const lien = ([id, nom], cls, lateral) => `<a class="${cls} ${(lateral || onglet !== "annales" ? onglet : "cours") === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
+  const lien = ([id, nom], cls, lateral) => `<a class="${cls} ${(onglet === "agenda" ? "accueil" : lateral || onglet !== "annales" ? onglet : "cours") === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
   const p = etat.progression || {};
   const initiale = (etat.profil.prenom || etat.session.user.email || "?")[0].toUpperCase();
   return `<div class="appli">
@@ -275,7 +275,7 @@ async function vueAccueil(zone) {
 /* ---------------------------------------------------------------- Cours : cours de fac et leçons PharmaKix */
 function vueCours(zone, route, params) {
   if (route[0] === "lecons") return vueLecons(zone, route.slice(1));
-  if (route[0] === "agenda") return vueAgenda(zone, route.slice(1), params);
+  if (route[0] === "agenda") { location.replace("#/agenda" + (route[1] ? "/" + route[1] : "")); return; }  // ancien lien : l'emploi du temps vit sur l'accueil
   if (route[0] && (route[1] === "annales" || route[1] === "ed")) return vueAnnales(zone, Number(route[0]), route.slice(2), route[1]);
   if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
   if (route[0]) return vueMatiere(zone, Number(route[0]));
@@ -407,7 +407,6 @@ function vueQuiz(zone, route) {
     ${titreSection("Cours de fac", "🎓")}
     <div class="tuiles">
       ${tuile({ id: "q-annee", titre: "Série de mon année", detail: `20 questions · ${etat.annee ? etat.annee + "e année" : "toutes les années"}`, icone: "🎯", couleur: "#0D7340" })}
-      ${tuile({ id: "q-defi", titre: "Défi du jour", detail: "5 questions, les mêmes pour tous", icone: "⚡", couleur: "#FF9500" })}
       ${tuile({ id: "q-faibles", titre: "Mes points faibles", detail: "Les cours où tu rates le plus", icone: "📉", couleur: "#FF3B30" })}
     </div>
     ${titreSection("Comptoir", "🧑‍⚕️", "#30B0C7")}
@@ -432,7 +431,7 @@ function vueQuiz(zone, route) {
       ${tuile({ href: "#/quiz/amis", titre: "Mes amis", detail: "Classement de la semaine", icone: "🫶", couleur: "#FF2D55" })}
       ${tuile({ href: "#/quiz/groupes", titre: "Groupes de TD", detail: "Révise avec ta promo", icone: "👥", couleur: "#007AFF" })}
     </div>`;
-  $("#q-defi").addEventListener("click", lancerDefi);
+
   $("#q-annee").addEventListener("click", async () => {
     const ues = new Set(uesDeLAnnee(etat.annee, 0).map((u) => u.id));
     const cours = melanger(etat.resumes.filter((r) => ues.has(r.ue_id) && (etat.premium || !r.premium))).slice(0, 8);

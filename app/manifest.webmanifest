@@ -19,6 +19,6 @@
   "shortcuts": [
     { "name": "Mes révisions du jour", "short_name": "Réviser", "url": "/app/#/revision" },
     { "name": "Faire un quiz", "short_name": "Quiz", "url": "/app/#/quiz" },
-    { "name": "Mon emploi du temps", "short_name": "Emploi du temps", "url": "/app/#/cours/agenda" }
+    { "name": "Mon emploi du temps", "short_name": "Emploi du temps", "url": "/app/#/agenda" }
   ]
 }

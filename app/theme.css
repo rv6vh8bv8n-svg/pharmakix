@@ -872,3 +872,36 @@ a.msg-ligne:hover { background: var(--vert-pale); }
   .barre-bas .pastille { left: calc(50% + 4px); }
 }
 @media (max-width: 360px) { .barre-bas a { font-size: 9.5px; } }
+
+/* Annales QCM : choix du mode, puis correction déroulée de tous les items */
+.etiquette.ann-qcm { background: color-mix(in srgb, var(--c, #1C8FA6) 15%, transparent); color: var(--c, #1C8FA6); }
+.ann-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 6px; }
+button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; text-align: left; font: inherit; color: inherit; cursor: pointer; border-left: 5px solid var(--c) !important; }
+.ann-choix-btn:hover { transform: translateY(-1px); border-color: var(--c); }
+.ann-choix-ic { font-size: 28px; line-height: 1; }
+.ann-choix-btn b { font-size: 17px; }
+.ann-choix-btn small { color: var(--doux); font-size: 13.5px; line-height: 1.45; }
+.enonce-contexte { white-space: pre-line; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; background: color-mix(in srgb, var(--teinte, var(--c, #1C8FA6)) 7%, var(--carte)); border: 1px solid var(--trait); border-radius: 10px; padding: 9px 12px; margin: 10px 0 0; }
+.deroule-corps { padding-bottom: 30px; }
+.der-q { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px 16px; margin-bottom: 12px; text-align: left; }
+.der-tete { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.der-num { min-width: 38px; text-align: center; border-radius: 8px; padding: 3px 8px; background: var(--teinte, var(--c, var(--vert))); color: #fff; font-weight: 800; font-size: 13px; }
+.der-pts { font-size: 12.5px; font-weight: 750; border-radius: 999px; padding: 3px 10px; }
+.der-pts.ok { background: var(--vert-pale); color: var(--vert); } .der-pts.moyen { background: color-mix(in srgb, #E8B931 20%, var(--carte)); color: #A07A10; } .der-pts.ko { background: var(--rouge-pale); color: var(--rouge); }
+.der-enonce { font-weight: 700; margin: 10px 0 8px; }
+.der-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.der-item { border: 1.5px solid var(--trait); border-radius: 10px; padding: 8px 10px; }
+.der-item.vrai { border-color: color-mix(in srgb, var(--vert) 55%, var(--trait)); background: color-mix(in srgb, var(--vert-pale) 60%, var(--carte)); }
+.der-item.faux.coche { border-color: var(--rouge); background: var(--rouge-pale); }
+.der-ligne { display: flex; gap: 10px; align-items: flex-start; }
+.der-ligne .lettre { flex: none; width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; background: var(--trait); }
+.der-item.vrai .lettre { background: var(--vert); color: #fff; }
+.der-item.faux.coche .lettre { background: var(--rouge); color: #fff; }
+.der-txt { flex: 1; }
+.der-verdict { flex: none; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--doux); }
+.der-item.vrai .der-verdict { color: var(--vert); }
+.der-marque { margin: 4px 0 0 34px; font-size: 12.5px; font-weight: 700; color: var(--doux); }
+.der-item.coche.vrai .der-marque { color: var(--vert); } .der-item.coche.faux .der-marque { color: var(--rouge); }
+.der-expl { margin: 4px 0 0 34px; font-size: 13.5px; color: var(--doux); }
+.der-bonnes { margin-top: 10px; font-size: 14px; }
+.der-synthese { margin-top: 6px; font-size: 14px; color: var(--doux); }

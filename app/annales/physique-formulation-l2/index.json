@@ -2,47 +2,31 @@
  "titre": "Annales",
  "ue": 23,
  "document": false,
- "total": 116,
+ "total": 125,
  "rubriques": [
   "Sujets complets",
   ""
  ],
  "sessions": [
   {
-   "id": "pf-2023-2024-s2",
-   "titre": "Juin 2024 · Session 2",
-   "annee": 2024,
-   "questions": 6,
+   "id": "pf-2025-2026",
+   "titre": "Décembre 2025 (session 1)",
+   "annee": 2025,
+   "questions": 9,
    "disciplines": [
-    "Conditionnement",
-    "HLB et émulsions",
-    "Viscosimétrie",
-    "Microscopie",
-    "Tension superficielle",
-    "Voies d'administration",
-    "Rhéologie"
-   ],
-   "gratuit": false,
-   "rubrique": ""
-  },
-  {
-   "id": "pf-dfgsp2-s2",
-   "titre": "DFG SP2 · Session 2 (année non imprimée)",
-   "annee": 2020,
-   "questions": 4,
-   "disciplines": [
-    "Contrôles pharmacotechniques",
-    "Excipients",
-    "Vaccins et adjuvants",
-    "Émulsions",
+    "Rhéologie",
+    "Émulsions et suspensions",
+    "Préformulation",
+    "Comprimés",
+    "Libération prolongée",
     "Viscosimétrie"
    ],
    "gratuit": false,
-   "rubrique": ""
+   "rubrique": "Sujets complets"
   },
   {
    "id": "pf-2024-2025-s1",
-   "titre": "2024-2025 · Session 1",
+   "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
    "questions": 17,
    "disciplines": [
@@ -58,7 +42,7 @@
   },
   {
    "id": "pf-2024-2025-s2",
-   "titre": "2024-2025 · Session 2",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2024,
    "questions": 9,
    "disciplines": [
@@ -72,7 +56,7 @@
   },
   {
    "id": "pf-2023-2024",
-   "titre": "2023-2024",
+   "titre": "Décembre 2023 (session 1)",
    "annee": 2023,
    "questions": 5,
    "disciplines": [
@@ -86,8 +70,25 @@
    "rubrique": "Sujets complets"
   },
   {
+   "id": "pf-2023-2024-s2",
+   "titre": "Juin 2024 (session 2)",
+   "annee": 2023,
+   "questions": 6,
+   "disciplines": [
+    "Conditionnement",
+    "HLB et émulsions",
+    "Viscosimétrie",
+    "Microscopie",
+    "Tension superficielle",
+    "Voies d'administration",
+    "Rhéologie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "pf-2022-2023",
-   "titre": "2022-2023",
+   "titre": "Décembre 2022 (session 1)",
    "annee": 2022,
    "questions": 12,
    "disciplines": [
@@ -121,8 +122,23 @@
    "rubrique": "Sujets complets"
   },
   {
+   "id": "pf-dfgsp2-s2",
+   "titre": "DFG SP2 · Session 2 (année non imprimée)",
+   "annee": 2020,
+   "questions": 4,
+   "disciplines": [
+    "Contrôles pharmacotechniques",
+    "Excipients",
+    "Vaccins et adjuvants",
+    "Émulsions",
+    "Viscosimétrie"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "pt-2019-dec",
-   "titre": "Décembre 2019",
+   "titre": "Décembre 2019 (session 1)",
    "annee": 2019,
    "questions": 12,
    "disciplines": [
@@ -140,24 +156,8 @@
    "rubrique": "Sujets complets"
   },
   {
-   "id": "pt-2019-juin",
-   "titre": "Juin 2019",
-   "annee": 2019,
-   "questions": 7,
-   "disciplines": [
-    "Nutrition parentérale",
-    "Voie parentérale",
-    "Émulsions et HLB",
-    "Libération prolongée",
-    "Collyres",
-    "Gélules"
-   ],
-   "gratuit": false,
-   "rubrique": "Sujets complets"
-  },
-  {
    "id": "pt-2018-dec",
-   "titre": "Décembre 2018",
+   "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
    "questions": 8,
    "disciplines": [
@@ -174,8 +174,24 @@
    "rubrique": "Sujets complets"
   },
   {
+   "id": "pt-2019-juin",
+   "titre": "Juin 2019 (session 2)",
+   "annee": 2018,
+   "questions": 7,
+   "disciplines": [
+    "Nutrition parentérale",
+    "Voie parentérale",
+    "Émulsions et HLB",
+    "Libération prolongée",
+    "Collyres",
+    "Gélules"
+   ],
+   "gratuit": false,
+   "rubrique": "Sujets complets"
+  },
+  {
    "id": "pt-2017-dec",
-   "titre": "Décembre 2017",
+   "titre": "Décembre 2017 (session 1)",
    "annee": 2017,
    "questions": 11,
    "disciplines": [
@@ -195,7 +211,7 @@
   },
   {
    "id": "pt-2018-s2",
-   "titre": "2017-2018 · Session 2",
+   "titre": "Juin 2018 (session 2)",
    "annee": 2017,
    "questions": 12,
    "disciplines": [

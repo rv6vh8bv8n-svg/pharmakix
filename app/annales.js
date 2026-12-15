@@ -167,6 +167,11 @@ function ecranAutreAnnee(zone, retour) {
 // Le suivi passe par la mesure d'audience : elle porte déjà le refus du suivi (GPC), les robots et les exclusions
 const suivreAnnales = (type, details) => { try { window.pkMesure?.annales?.(type, details || {}); } catch { /* rien */ } };
 // Type de session d'après son intitulé : décembre, avril-mai ou juin
+// Section d'une année universitaire : « 2022-2023 » réunit décembre 2022 (session 1) et juin 2023 (session 2)
+const MOIS_SESSION = /^(Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Septembre|Octobre|Novembre|Décembre) \d{4}/;
+function libAnneeAnnales(I, a) {
+  return I.sessions.some((s) => s.annee === a && MOIS_SESSION.test(s.titre)) ? `${a}-${a + 1}` : String(a);
+}
 function typeSession(titre) {
   const t = String(titre || "").toLowerCase();
   if (t.includes("décembre") || t.includes("decembre")) return "decembre";
@@ -230,7 +235,7 @@ async function vueToutesAnnales(zone) {
   suivreAnnales("annales_page", { cle: "page", annee: autor.annee });
   const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS && annaleAutorisee(id, autor)).map(ueParId).filter(Boolean);
   if (!ues.length) {
-    zone.innerHTML = `${entete("Cours", "Annales corrigées")}${ongletsCours("annales")}
+    zone.innerHTML = `${entete("Annales", "Annales corrigées")}
       <div class="carte vide" style="text-align:center;padding:26px 20px"><span style="font-size:30px;display:block;margin-bottom:8px">📝</span>
       <h3 style="margin:0 0 8px">Pas encore d'annales pour ton année</h3>
       <p class="gris" style="margin:0">Elles arrivent. En attendant, les QCM de tes cours sont dans l'onglet Cours.</p></div>`;
@@ -249,8 +254,7 @@ async function vueToutesAnnales(zone) {
     return `<a class="carte ann-matiere" href="#/cours/${u.id}/annales" style="--c:${teinte(u)}"><b>${esc(u.nom)}</b>
         <small>${I ? `${I.sessions.length} sessions · ${I.total} questions` : "Annales corrigées"}</small></a>`;
   };
-  zone.innerHTML = `${entete("Cours", "Annales corrigées", "Entraîne-toi sur les sujets des années passées, avec la correction détaillée de chaque question.")}
-    ${ongletsCours("annales")}
+  zone.innerHTML = `${entete("Annales", "Annales corrigées", "Entraîne-toi sur les sujets des années passées, avec la correction détaillée de chaque question.")}
     ${annees.map((a) => `${titreSection(`${a}${a === 1 ? "re" : "e"} année${a === etat.annee ? " · ton année" : ""}`, "📝", "#0E9F5B")}${[1, 2].map((sem) => {
       const l = ues.filter((u) => u.annee === a && dansSemestre(u, sem));
       return l.length ? `<h3 class="ann-sem">Semestre ${sem}</h3><div class="ann-liste">${l.map(carte).join("")}</div>` : "";
@@ -327,21 +331,21 @@ async function vueAnnales(zone, ueId, route, section = "annales") {
   const annees = [...new Set(I.sessions.map((s) => s.annee))];
   const qcm = (COURS_ANNALES[ueId] || []).map((o) => etat.resumes.find((r) => r.ue_id === ueId && r.cours_ordre === o)).filter(Boolean);
   zone.innerHTML = `<a class="retour" href="${lienRetour(ueId)}">‹ ${libRetour(u)}</a>
-    ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions rédactionnelles · ${annees.at(-1)} à ${annees[0]}`, t)}
+    ${entete(esc(u.nom), "Annales corrigées", `${I.sessions.length} sessions · ${I.total} questions${I.sessions.some((s) => s.qcm) ? "" : " rédactionnelles"} · ${annees.at(-1)} à ${annees[0]}`, t)}
     <div class="carte ann-mode"><b>Comment s'en servir</b><p>Lis la question, rédige ta réponse de tête ou sur papier, puis ouvre la correction. C'est ce qui ancre le mieux le cours.</p></div>
     ${ueId === UE_CSP ? '<div class="carte ann-mode"><b>Corrigés proposés par PharmaKix</b><p>Les sujets sont recopiés tels qu\'ils ont été posés. Les corrigés sont rédigés par PharmaKix, pas par la faculté : vérifie-les toujours avec tes cours. Pour t\'entraîner sur des cas inédits, va dans Cours > CSP.</p></div>' : I.document === false ? "" : `<a class="carte ann-doc" href="#/cours/${ueId}/annales/document" style="--c:${t}">
       <span class="ann-doc-ic">📕</span>
       <span class="ann-doc-t"><b>Ouvrir le document complet</b><small>Les ${I.sessions.length} sessions à la suite, mise en page d'origine. Consultation en ligne : pas de téléchargement.</small></span>
       ${etat.premium ? '<span class="fin">›</span>' : '<span class="etiquette premium">Premium</span>'}
     </a>`}
-    ${annees.map((a) => `${titreSection(String(a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
+    ${annees.map((a) => `${titreSection(libAnneeAnnales(I, a), "🗓️", t)}<div class="ann-sessions">${I.sessions.filter((s) => s.annee === a).map((s) => {
       const vu = nbVues(s.id), pct = Math.round((vu / s.questions) * 100);
       const verrou = !s.gratuit && !etat.premium;
       return `<a class="carte ann-session" href="#/cours/${ueId}/annales/${s.id}" style="--c:${t}">
-        <span class="ann-session-t"><b>${esc(s.titre)}</b>${s.gratuit && !etat.premium ? '<span class="etiquette">Gratuit</span>' : verrou ? '<span class="etiquette premium">Premium</span>' : ""}</span>
-        <small>${s.questions} questions · ${s.disciplines.map(esc).join(", ")}</small>
+        <span class="ann-session-t"><b>${esc(s.titre)}</b>${s.qcm ? '<span class="etiquette ann-qcm">QCM</span>' : ""}${s.gratuit && !etat.premium ? '<span class="etiquette">Gratuit</span>' : verrou ? '<span class="etiquette premium">Premium</span>' : ""}</span>
+        <small>${s.questions} ${s.qcm ? "QCM" : "questions"} · ${s.disciplines.map(esc).join(", ")}</small>
         <span class="barre-prog"><span style="width:${pct}%;background:${t}"></span></span>
-        <small class="gris">${vu ? `${vu} / ${s.questions} corrections lues` : "Pas encore commencée"}</small></a>`;
+        <small class="gris">${vu ? `${vu} / ${s.questions} ${s.qcm ? "questions faites" : "corrections lues"}` : "Pas encore commencée"}</small></a>`;
     }).join("")}</div>`).join("")}
     ${qcm.length ? `${titreSection("QCM d'annales", "🎯", t)}<div class="carte sans-pad liste-cours">${qcm.map((r) => `<a href="#/cours/${ueId}/${r.partie_ordre}/${r.cours_ordre}"><span class="num" style="background:${t}">${r.cours_ordre}</span><span style="flex:1"><div class="t">${esc(r.cours)}</div><div class="s">${r.nb_qcm + r.nb_qrm} questions</div></span><span class="fin">›</span></a>`).join("")}</div>` : ""}`;
 }
@@ -449,11 +453,13 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
       return;
     }
     const f = await (await fetch(`annales/${dossier}/${sid}.json`)).json();
-    html = f.clair ? f.clair.html : JSON.parse(new TextDecoder().decode(await dechiffrer(f.chiffre))).html;
+    const contenu = f.clair || JSON.parse(new TextDecoder().decode(await dechiffrer(f.chiffre)));
+    if (contenu.qcm) { html = null; S.qcmContenu = contenu.qcm; } else html = contenu.html;
   } catch (e) {
     zone.innerHTML = `${retour}<div class="carte vide">${e.message === "premium" ? "Cette session est réservée à Premium." : "Session indisponible pour l'instant."}</div>`;
     return;
   }
+  if (html === null) return vueAnnaleQCM(zone, u, dossier, I, S, retour);
   const idx = I.sessions.findIndex((s) => s.id === sid);
   const ed = ED_UES.has(u.id);   // ED : ordre naturel (ED 1, ED 2) ; annales : de la plus récente à la plus ancienne
   const rub = S.rubrique || "";
@@ -519,6 +525,68 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
   if (S.annee) suivreAnnales("annales_annee", { cle: `${u.id}-${S.annee}`, ue: u.id, matiere: u.nom, annee_univ: S.annee });
   if (u.semestre) suivreAnnales("annales_semestre", { cle: `${u.id}-s${u.semestre}`, ue: u.id, matiere: u.nom, semestre: u.semestre });
   suivreTempsAnnale(`${u.id}-${sid}`, u, S);
+}
+
+/* ---------------------------------------------------------------- Une annale QCM
+   L'étudiant choisit : faire l'annale (série de QCM comme dans les cours, correction après chaque
+   question, puis correction déroulée de tous les items), ou lire directement la correction. */
+function questionsAnnaleQCM(S) {
+  return S.qcmContenu.questions.map((q, i) => ({
+    type: "qrm", num: q.num || i + 1, k: `${S.id}-q${q.num || i + 1}`, cours: `${S.titre} · Q${q.num || i + 1}`,
+    contexte: q.contexte || "", enonce: q.enonce, reponses: q.reponses, bonnes: q.bonnes,
+    explications: q.explications || [], explication: q.explication || ""
+  }));
+}
+function vueAnnaleQCM(zone, u, dossier, I, S, retour) {
+  const t = teinte(u);
+  const qs = questionsAnnaleQCM(S);
+  const groupe = I.sessions.filter((s) => (s.rubrique || "") === (S.rubrique || ""));
+  const gi = groupe.findIndex((s) => s.id === S.id);
+  const prec = groupe[gi + 1], suiv = groupe[gi - 1];    // de la plus récente à la plus ancienne
+  const nav = `<div class="ann-nav">${prec ? `<a class="bouton secondaire" href="#/cours/${u.id}/annales/${prec.id}">‹ ${esc(prec.titre)}</a>` : "<span></span>"}
+      ${suiv ? `<a class="bouton secondaire" href="#/cours/${u.id}/annales/${suiv.id}">${esc(suiv.titre)} ›</a>` : ""}</div>`;
+  const tete = `${retour}${entete(`Annales QCM · ${esc(u.nom)}`, esc(S.titre), `${qs.length} QCM · ${S.disciplines.map(esc).join(", ")}`, t)}`;
+  const faire = () => {
+    lancerSerie({ titre: S.titre, questions: qs, couleur: t, melanger: false, nomCours: `${u.nom} · ${S.titre}`, annale: true,
+      onReponse: (q) => marquerVue(q.k) });
+  };
+  const choix = () => {
+    zone.innerHTML = `${tete}
+      ${S.qcmContenu.consigne ? `<div class="carte ann-mode"><b>Consigne de l'épreuve</b><p>${esc(S.qcmContenu.consigne)}</p></div>` : ""}
+      <div class="ann-choix" style="--c:${t}">
+        <button type="button" class="carte ann-choix-btn" id="qcm-faire"><span class="ann-choix-ic">✍️</span><b>Faire l'annale</b>
+          <small>Les ${qs.length} questions dans l'ordre du sujet, comme les quiz des matières : la correction de chaque item s'affiche après chaque question, puis ton score au barème de la fac et la correction complète en déroulé.</small></button>
+        <button type="button" class="carte ann-choix-btn" id="qcm-corr"><span class="ann-choix-ic">📖</span><b>Voir la correction</b>
+          <small>Toutes les questions avec les bonnes réponses et la justification de chaque item, à lire d'un bout à l'autre.</small></button>
+      </div>
+      <p class="gris" style="margin-top:12px">Barème de la fac : 1 point par question sans faute, 0,5 avec une erreur, 0,2 avec deux erreurs, 0 au-delà. Les corrections sont rédigées par PharmaKix : vérifie-les avec tes cours.</p>
+      ${nav}`;
+    $("#qcm-faire").addEventListener("click", faire);
+    $("#qcm-corr").addEventListener("click", correction);
+  };
+  const correction = () => {
+    qs.forEach((q) => marquerVue(q.k));
+    zone.innerHTML = `${tete}
+      <div class="ann-barre"><button class="bouton secondaire petit" id="qcm-retour-choix">‹ Faire l'annale plutôt</button><span>${qs.length} QCM corrigés</span></div>
+      <div class="ann deroule-corps" style="--c:${t};--teinte:${t}">${correctionDeroulee(qs)}</div>
+      ${nav}`;
+    $("#qcm-retour-choix").addEventListener("click", () => { choix(); scrollTo(0, 0); });
+    const ann = zone.querySelector(".ann");
+    ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => ann.addEventListener(ev, (e) => e.preventDefault()));
+    zone.querySelectorAll(".der-q").forEach((art, i) => {
+      const pied = document.createElement("div");
+      pied.className = "ann-pied";
+      pied.innerHTML = `<button type="button" class="lien-bouton">Signaler une erreur</button>`;
+      pied.querySelector("button").addEventListener("click", () => signaler({ enonce: `[${S.titre} · Q${qs[i].num}] ${qs[i].enonce}`, ue_id: u.id }, `${u.nom} · ${S.titre}`));
+      art.appendChild(pied);
+    });
+  };
+  choix();
+  suivreAnnales("annales_session", {
+    cle: `${u.id}-${S.id}`, ue: u.id, matiere: u.nom, session: S.id, titre: S.titre,
+    annee_univ: S.annee ?? null, type_session: typeSession(S.titre), semestre: u.semestre ?? null, section: "annales"
+  });
+  suivreTempsAnnale(`${u.id}-${S.id}`, u, S);
 }
 
 /* Temps passé sur une session : une seule mesure, à la sortie de la page */

@@ -3,21 +3,8 @@
  "ue": 6,
  "sessions": [
   {
-   "id": "juin-2026",
-   "titre": "Juin 2026",
-   "annee": 2026,
-   "questions": 22,
-   "disciplines": [
-    "Infections de l’immunodéprimé",
-    "Infections du tube digestif",
-    "Infections ORL et bronchopulmonaires",
-    "Infections et grossesse"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2025",
-   "titre": "Décembre 2025",
+   "titre": "Décembre 2025 (session 1)",
    "annee": 2025,
    "questions": 28,
    "disciplines": [
@@ -29,22 +16,21 @@
    "gratuit": false
   },
   {
-   "id": "juin-2025",
-   "titre": "Juin 2025",
+   "id": "juin-2026",
+   "titre": "Juin 2026 (session 2)",
    "annee": 2025,
-   "questions": 29,
+   "questions": 22,
    "disciplines": [
-    "Infectiologie à l'officine",
+    "Infections de l’immunodéprimé",
+    "Infections du tube digestif",
     "Infections ORL et bronchopulmonaires",
-    "Infections hépatiques",
-    "IST",
-    "Infections ORL et bronchopulmonaires"
+    "Infections et grossesse"
    ],
    "gratuit": false
   },
   {
    "id": "decembre-2024",
-   "titre": "Décembre 2024",
+   "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
    "questions": 30,
    "disciplines": [
@@ -57,23 +43,22 @@
    "gratuit": false
   },
   {
-   "id": "juin-2024",
-   "titre": "Juin 2024",
+   "id": "juin-2025",
+   "titre": "Juin 2025 (session 2)",
    "annee": 2024,
-   "questions": 26,
+   "questions": 29,
    "disciplines": [
-    "Infections et grossesse",
+    "Infectiologie à l'officine",
     "Infections ORL et bronchopulmonaires",
-    "Infections du tube digestif",
-    "Infections ORL et bronchopulmonaires",
-    "Infections et immunodépression",
-    "Infections du tube digestif"
+    "Infections hépatiques",
+    "IST",
+    "Infections ORL et bronchopulmonaires"
    ],
    "gratuit": false
   },
   {
    "id": "decembre-2023",
-   "titre": "Décembre 2023",
+   "titre": "Décembre 2023 (session 1)",
    "annee": 2023,
    "questions": 31,
    "disciplines": [
@@ -86,22 +71,23 @@
    "gratuit": false
   },
   {
-   "id": "juin-2023",
-   "titre": "Juin 2023",
+   "id": "juin-2024",
+   "titre": "Juin 2024 (session 2)",
    "annee": 2023,
-   "questions": 25,
+   "questions": 26,
    "disciplines": [
-    "Infections respiratoires",
+    "Infections et grossesse",
+    "Infections ORL et bronchopulmonaires",
     "Infections du tube digestif",
-    "Infections de l'immunodéprimé et IST",
-    "Infections du tube digestif",
-    "Infections et grossesse"
+    "Infections ORL et bronchopulmonaires",
+    "Infections et immunodépression",
+    "Infections du tube digestif"
    ],
    "gratuit": false
   },
   {
    "id": "decembre-2022",
-   "titre": "Décembre 2022",
+   "titre": "Décembre 2022 (session 1)",
    "annee": 2022,
    "questions": 33,
    "disciplines": [
@@ -114,21 +100,22 @@
    "gratuit": false
   },
   {
-   "id": "juin-2022",
-   "titre": "Juin 2022",
+   "id": "juin-2023",
+   "titre": "Juin 2023 (session 2)",
    "annee": 2022,
-   "questions": 26,
+   "questions": 25,
    "disciplines": [
-    "Infections ORL et bronchopulmonaires",
+    "Infections respiratoires",
     "Infections du tube digestif",
-    "Infections et immunodépression",
-    "Infections du tube digestif"
+    "Infections de l'immunodéprimé et IST",
+    "Infections du tube digestif",
+    "Infections et grossesse"
    ],
-   "gratuit": true
+   "gratuit": false
   },
   {
    "id": "decembre-2021",
-   "titre": "Décembre 2021",
+   "titre": "Décembre 2021 (session 1)",
    "annee": 2021,
    "questions": 28,
    "disciplines": [
@@ -140,8 +127,21 @@
    "gratuit": false
   },
   {
+   "id": "juin-2022",
+   "titre": "Juin 2022 (session 2)",
+   "annee": 2021,
+   "questions": 26,
+   "disciplines": [
+    "Infections ORL et bronchopulmonaires",
+    "Infections du tube digestif",
+    "Infections et immunodépression",
+    "Infections du tube digestif"
+   ],
+   "gratuit": true
+  },
+  {
    "id": "decembre-2018",
-   "titre": "Décembre 2018",
+   "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
    "questions": 7,
    "disciplines": [

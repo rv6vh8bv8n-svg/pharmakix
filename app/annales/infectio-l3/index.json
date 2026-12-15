@@ -5,7 +5,7 @@
  "sessions": [
   {
    "id": "decembre-2026",
-   "titre": "Décembre 2026",
+   "titre": "Décembre 2026 (session 1)",
    "annee": 2026,
    "questions": 15,
    "disciplines": [
@@ -16,20 +16,8 @@
    "gratuit": false
   },
   {
-   "id": "juin-2026",
-   "titre": "Juin 2026",
-   "annee": 2026,
-   "questions": 15,
-   "disciplines": [
-    "Parasitologie",
-    "Mycologie",
-    "Bactériologie"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2025",
-   "titre": "Décembre 2025",
+   "titre": "Décembre 2025 (session 1)",
    "annee": 2025,
    "questions": 20,
    "disciplines": [
@@ -40,10 +28,10 @@
    "gratuit": false
   },
   {
-   "id": "juin-2025",
-   "titre": "Juin 2025",
+   "id": "juin-2026",
+   "titre": "Juin 2026 (session 2)",
    "annee": 2025,
-   "questions": 17,
+   "questions": 15,
    "disciplines": [
     "Parasitologie",
     "Mycologie",
@@ -53,8 +41,32 @@
   },
   {
    "id": "decembre-2024",
-   "titre": "Décembre 2024",
+   "titre": "Décembre 2024 (session 1)",
    "annee": 2024,
+   "questions": 22,
+   "disciplines": [
+    "Parasitologie",
+    "Mycologie",
+    "Bactériologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2025",
+   "titre": "Juin 2025 (session 2)",
+   "annee": 2024,
+   "questions": 17,
+   "disciplines": [
+    "Parasitologie",
+    "Mycologie",
+    "Bactériologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "decembre-2023",
+   "titre": "Décembre 2023 (session 1)",
+   "annee": 2023,
    "questions": 22,
    "disciplines": [
     "Parasitologie",
@@ -65,8 +77,8 @@
   },
   {
    "id": "juin-2024",
-   "titre": "Juin 2024",
-   "annee": 2024,
+   "titre": "Juin 2024 (session 2)",
+   "annee": 2023,
    "questions": 26,
    "disciplines": [
     "Parasitologie",
@@ -76,32 +88,8 @@
    "gratuit": false
   },
   {
-   "id": "decembre-2023",
-   "titre": "Décembre 2023",
-   "annee": 2023,
-   "questions": 22,
-   "disciplines": [
-    "Parasitologie",
-    "Mycologie",
-    "Bactériologie"
-   ],
-   "gratuit": false
-  },
-  {
-   "id": "juin-2023",
-   "titre": "Juin 2023",
-   "annee": 2023,
-   "questions": 23,
-   "disciplines": [
-    "Mycologie",
-    "Parasitologie",
-    "Bactériologie"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2022",
-   "titre": "Décembre 2022",
+   "titre": "Décembre 2022 (session 1)",
    "annee": 2022,
    "questions": 27,
    "disciplines": [
@@ -112,20 +100,20 @@
    "gratuit": false
   },
   {
-   "id": "juin-2022",
-   "titre": "Juin 2022",
+   "id": "juin-2023",
+   "titre": "Juin 2023 (session 2)",
    "annee": 2022,
-   "questions": 29,
+   "questions": 23,
    "disciplines": [
     "Mycologie",
     "Parasitologie",
     "Bactériologie"
    ],
-   "gratuit": true
+   "gratuit": false
   },
   {
    "id": "decembre-2021",
-   "titre": "Décembre 2021",
+   "titre": "Décembre 2021 (session 1)",
    "annee": 2021,
    "questions": 28,
    "disciplines": [
@@ -136,20 +124,20 @@
    "gratuit": false
   },
   {
-   "id": "juin-2021",
-   "titre": "Juin 2021",
+   "id": "juin-2022",
+   "titre": "Juin 2022 (session 2)",
    "annee": 2021,
-   "questions": 30,
+   "questions": 29,
    "disciplines": [
-    "Bactériologie",
     "Mycologie",
-    "Parasitologie"
+    "Parasitologie",
+    "Bactériologie"
    ],
-   "gratuit": false
+   "gratuit": true
   },
   {
    "id": "decembre-2020",
-   "titre": "Décembre 2020",
+   "titre": "Décembre 2020 (session 1)",
    "annee": 2020,
    "questions": 26,
    "disciplines": [
@@ -160,8 +148,20 @@
    "gratuit": false
   },
   {
+   "id": "juin-2021",
+   "titre": "Juin 2021 (session 2)",
+   "annee": 2020,
+   "questions": 30,
+   "disciplines": [
+    "Bactériologie",
+    "Mycologie",
+    "Parasitologie"
+   ],
+   "gratuit": false
+  },
+  {
    "id": "decembre-2019",
-   "titre": "Décembre 2019",
+   "titre": "Décembre 2019 (session 1)",
    "annee": 2019,
    "questions": 35,
    "disciplines": [
@@ -172,20 +172,8 @@
    "gratuit": false
   },
   {
-   "id": "juin-2019",
-   "titre": "Juin 2019",
-   "annee": 2019,
-   "questions": 32,
-   "disciplines": [
-    "Bactériologie",
-    "Mycologie",
-    "Parasitologie"
-   ],
-   "gratuit": false
-  },
-  {
    "id": "decembre-2018",
-   "titre": "Décembre 2018",
+   "titre": "Décembre 2018 (session 1)",
    "annee": 2018,
    "questions": 37,
    "disciplines": [
@@ -196,11 +184,12 @@
    "gratuit": false
   },
   {
-   "id": "juin-2018",
-   "titre": "Juin 2018",
+   "id": "juin-2019",
+   "titre": "Juin 2019 (session 2)",
    "annee": 2018,
-   "questions": 19,
+   "questions": 32,
    "disciplines": [
+    "Bactériologie",
     "Mycologie",
     "Parasitologie"
    ],
@@ -208,11 +197,22 @@
   },
   {
    "id": "decembre-2017",
-   "titre": "Décembre 2017",
+   "titre": "Décembre 2017 (session 1)",
    "annee": 2017,
    "questions": 41,
    "disciplines": [
     "Bactériologie",
+    "Mycologie",
+    "Parasitologie"
+   ],
+   "gratuit": false
+  },
+  {
+   "id": "juin-2018",
+   "titre": "Juin 2018 (session 2)",
+   "annee": 2017,
+   "questions": 19,
+   "disciplines": [
     "Mycologie",
     "Parasitologie"
    ],
