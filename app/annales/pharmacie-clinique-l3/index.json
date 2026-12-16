@@ -1,8 +1,21 @@
 {
  "titre": "Annales corrigées",
  "ue": 10,
- "total": 122,
+ "total": 133,
  "sessions": [
+  {
+   "id": "decembre-2026",
+   "titre": "Décembre 2026 (session 1)",
+   "annee": 2026,
+   "questions": 11,
+   "disciplines": [
+    "Adhésion thérapeutique",
+    "Accompagnement pharmaceutique",
+    "Entretien motivationnel",
+    "Asthme"
+   ],
+   "gratuit": false
+  },
   {
    "id": "decembre-2025",
    "titre": "Décembre 2025 (session 1)",

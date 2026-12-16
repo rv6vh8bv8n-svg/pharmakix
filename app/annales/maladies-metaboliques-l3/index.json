@@ -1,8 +1,19 @@
 {
  "titre": "Annales corrigées",
  "ue": 19,
- "total": 240,
+ "total": 253,
  "sessions": [
+  {
+   "id": "decembre-2026",
+   "titre": "Décembre 2026 (session 1)",
+   "annee": 2026,
+   "questions": 13,
+   "disciplines": [
+    "Maladies métaboliques",
+    "Nutrition"
+   ],
+   "gratuit": false
+  },
   {
    "id": "decembre-2025",
    "titre": "Décembre 2025 (session 1)",
