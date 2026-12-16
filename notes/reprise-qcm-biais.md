@@ -310,3 +310,74 @@ Règles appliquées, identiques aux UE précédentes :
 
 UE 27 Bases de physiologie (1 325), UE 29 Biodiversité (1 080), UE 21 Biochimie (855),
 UE 26 Méthodes instrumentales (675) — 3 935 questions, toutes sans explication par item.
+
+## UE 29 — Biodiversité et bioévolution (2e année, S2)
+
+Reprise terminée le 16/12/2026. 1 080 questions publiées, toutes réécrites.
+
+### Règles appliquées
+
+- Sauvegarde intégrale dans `qcm_avant_reprise` avant toute écriture (1 080 lignes, insertion
+  non destructive qui préserve les lignes de Pharmacognosie).
+- Items réécrits à longueur quasi égale pour supprimer le biais de longueur (le moteur de séries
+  rend `reponses` dans l'ordre de la base, sans mélange).
+- Une explication par item, sur les 5 (QRM) ou 4 (QCM) propositions.
+- Types réattribués : QCM 4 items / 1 bonne, QRM 5 items / 3 bonnes.
+- Mélange des positions en fin d'UE, bonnes réponses et explications suivant leur item.
+- Travail par lots de 16 questions dans l'ordre `cours_ordre, id`, 67 lots.
+
+### Résultat des contrôles
+
+| Contrôle | Valeur |
+|---|---|
+| Questions publiées | 1 080 |
+| Questions biaisées (> 1,35) | 0 |
+| Ratio moyen bonnes / fausses | 0,99 |
+| Ratio maximal | 1,14 |
+| Sans explication générale | 0 |
+| Explications désalignées | 0 |
+| Explications vides | 0 |
+| Sans bonne réponse | 0 |
+| Index de bonne réponse invalide | 0 |
+| Items en doublon | 0 |
+| Items vides | 0 |
+| QCM hors format 4/1 | 0 |
+| QRM hors format 5/3 | 0 |
+| Questions non reprises | 0 |
+
+### Répartition par niveau
+
+| Niveau | Questions | QRM | Part de QRM |
+|---|---|---|---|
+| N1 | 316 | 79 | 25,0 % |
+| N2 | 525 | 263 | 50,1 % |
+| N3 | 239 | 178 | 74,5 % |
+
+Total : 1 080 questions, 520 QRM.
+
+### Positions des bonnes réponses après mélange
+
+- QCM : A 154 · B 127 · C 134 · D 145
+- QRM : A 306 · B 298 · C 321 · D 302 · E 333
+
+### Comparaison avec `qcm_avant_reprise`
+
+- 395 changements de type (393 QCM → QRM, 2 QRM → QCM)
+- 17 changements de niveau après réévaluation (définitions simples descendues en N1,
+  questions de raisonnement montées en N3)
+- 0 énoncé reformulé
+- 1 080 questions sans explication par item avant la reprise, 0 après
+
+### Points corrigés à la relecture
+
+- 31278 : « Quels sont les quatre modes de vie des champignons ? » comptait 4 bonnes réponses ;
+  ramenée au format QRM 5/3 en gardant saprotrophe / parasite / symbiotique, le commensalisme
+  étant nommé dans l'explication.
+- Les 9 explications contenant un ordinal (« la deuxième », « la troisième paire ») ont été
+  vérifiées une à une : toutes désignent un rang biologique ou une paire de ganglions, aucune ne
+  dépend de la position de l'item.
+
+### Reste du S2 de 2e année
+
+UE 27 Bases de physiologie (1 325), UE 21 Biochimie (855), UE 26 Méthodes instrumentales (675)
+— 2 855 questions, toutes sans explication par item.
