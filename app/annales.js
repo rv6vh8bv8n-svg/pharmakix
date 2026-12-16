@@ -123,7 +123,9 @@ const COURS_ANNALES = { 7: [38] };
 
 /* ------------------------------------------------ Annales de son année seulement
    L'année vient du profil ; elle est aussi vérifiée côté serveur (annales_autorisees)
-   et la clé des sessions Premium n'est plus remise si l'année n'est pas renseignée. */
+   et la clé des sessions Premium n'est plus remise si l'année n'est pas renseignée.
+   Exception : les comptes administrateurs reçoivent toutes_annees = true et voient
+   toutes les années d'un coup, sans avoir à changer l'année de leur profil. */
 const anneeEtudiant = () => numeroAnnee(etat.profil?.annee_etudes);
 let autorisationsAnnales = null;      // { annee, ues:[ue_id] } renvoyé par le serveur
 async function chargerAutorisations() {
@@ -136,6 +138,7 @@ async function chargerAutorisations() {
 }
 // Une matière est-elle accessible à cet étudiant ? (ues = null : on se fie à l'année de l'UE)
 function annaleAutorisee(ueId, autor) {
+  if (autor?.toutes_annees) return true;   // compte administrateur : toutes les années d'un coup
   const annee = autor?.annee || anneeEtudiant();
   if (!annee) return false;
   if (ANNALES_SANS_PROMO.has(ueId)) return annee >= 4;
@@ -231,7 +234,7 @@ const nbVues = (sid) => Object.keys(vuesAnnales()).filter((k) => k.startsWith(si
 /* ---------------------------------------------------------------- Toutes les annales (onglet ordinateur / tablette) */
 async function vueToutesAnnales(zone) {
   const autor = await chargerAutorisations();
-  if (!autor.annee) return ecranChoisirAnnee(zone);
+  if (!autor.annee && !autor.toutes_annees) return ecranChoisirAnnee(zone);
   suivreAnnales("annales_page", { cle: "page", annee: autor.annee });
   const ues = Object.keys(ANNALES).map(Number).filter((id) => id !== UE_CSP_COURS && annaleAutorisee(id, autor)).map(ueParId).filter(Boolean);
   if (!ues.length) {
@@ -269,7 +272,7 @@ async function vueAnnales(zone, ueId, route, section = "annales") {
   // Annales de son année seulement : l'accès direct par l'adresse est refusé comme le reste
   const autor = await chargerAutorisations();
   const retourFiltre = `<a class="retour" href="#/annales">‹ Annales</a>`;
-  if (!autor.annee) return ecranChoisirAnnee(zone, retourFiltre);
+  if (!autor.annee && !autor.toutes_annees) return ecranChoisirAnnee(zone, retourFiltre);
   if (!annaleAutorisee(ueId, autor)) return ecranAutreAnnee(zone, retourFiltre);
   if (!route[0]) suivreAnnales("annales_matiere", { cle: `ue-${ueId}`, ue: ueId, matiere: u.nom, section });
   if (route[0] === "document") return vueDocumentAnnale(zone, u, dossier);
