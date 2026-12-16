@@ -145,6 +145,11 @@ async function vueAdmin(zone, route, params) {
       <div id="ad-inscrits-liste"></div>
     </details>
 
+    <details class="carte ad-bloc" id="ad-premium">
+      <summary class="ad-tete"><h3>Comptes Premium</h3><span class="ad-note" id="ad-premium-note">${adN(s.premium_actifs)} actif${s.premium_actifs > 1 ? "s" : ""}</span></summary>
+      <div id="ad-premium-liste"></div>
+    </details>
+
     <section class="carte ad-bloc">
       <div class="ad-tete"><h3>Visiteurs par jour</h3>
         <span class="ad-legende"><i style="background:${C.a}"></i>Site vitrine <i style="background:${C.b}"></i>Espace étudiant</span></div>
@@ -238,6 +243,7 @@ async function vueAdmin(zone, route, params) {
     <p class="petit-gris">Mis à jour le ${new Date(s.genere_le).toLocaleString("fr-FR")}. Mesure anonyme, sans cookie : les visiteurs qui refusent le suivi dans leur navigateur et les robots ne sont pas comptés. Ton propre compte est exclu des statistiques d'inscription.</p>`;
   brancherSurvol($("#ad"));
   remplirInscrits().catch(() => {});
+  $("#ad-premium")?.addEventListener("toggle", (ev) => { if (ev.target.open) remplirPremium().catch(() => {}); });
   // La liste se rafraîchit toute seule tant que la page est ouverte
   clearInterval(window.__adInscrits);
   window.__adInscrits = setInterval(() => { if (!$("#ad-inscrits")) return clearInterval(window.__adInscrits); remplirInscrits().catch(() => {}); }, 60000);
@@ -320,6 +326,40 @@ function majPastilleInscrits(data) {
   pastille.hidden = volet.open || !neufs;
   pastille.textContent = neufs > 99 ? "99+" : String(neufs);
   pastille.title = `${neufs} nouveau${neufs > 1 ? "x" : ""} compte${neufs > 1 ? "s" : ""} depuis ta dernière ouverture`;
+}
+
+/* ---------- Comptes Premium (volet dépliable) ---------- */
+const PREMIUM_CLASSE = { "Année": "pk-annee", "Semestre": "pk-semestre" };
+
+async function remplirPremium() {
+  const boite = $("#ad-premium-liste");
+  if (!boite) return;
+  if (!boite.innerHTML.trim()) boite.innerHTML = '<p class="ad-vide">Chargement…</p>';
+  const { data, error } = await sb.rpc("premium_comptes");
+  if (!$("#ad-premium-liste")) return;
+  const note = $("#ad-premium-note");
+  if (error || !Array.isArray(data)) { boite.innerHTML = '<p class="ad-vide">Liste indisponible pour l\'instant.</p>'; return; }
+  if (note) {
+    const parFormule = data.reduce((o, c) => { o[c.formule] = (o[c.formule] || 0) + 1; return o; }, {});
+    const detail = Object.entries(parFormule).sort((a, b) => b[1] - a[1]).map(([f, n]) => `${adN(n)} ${f.toLowerCase()}`).join(" · ");
+    note.textContent = data.length ? `${adN(data.length)} actif${data.length > 1 ? "s" : ""} · ${detail}` : "aucun pour l'instant";
+  }
+  const jour = (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
+  const restant = (d) => {
+    const j = Math.ceil((new Date(d) - Date.now()) / 86400000);
+    return j <= 0 ? "se termine aujourd'hui" : j === 1 ? "encore 1 jour" : `encore ${adN(j)} jours`;
+  };
+  boite.innerHTML = data.length ? `<div class="ad-table-scroll"><table class="ad-table"><thead><tr><th>E-mail</th><th>Formule</th><th>Jusqu'au</th><th>Nom</th><th>Année</th></tr></thead><tbody>
+    ${data.map((c) => `<tr class="ad-clic" data-mail="${esc(c.email || "")}" tabindex="0"><td>${esc(c.email || "–")}</td>
+      <td><span class="etiquette ${PREMIUM_CLASSE[c.formule] || "pk-essai"}">${esc(c.formule || "–")}</span>${c.origine ? `<br><small>${esc(c.origine)}</small>` : ""}</td>
+      <td>${c.fin ? `${jour(c.fin)}<br><small>${restant(c.fin)}</small>` : "sans limite"}</td>
+      <td>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "–")}</td><td>${esc(c.annee_etudes || "–")}</td></tr>`).join("")}
+  </tbody></table></div>` : '<p class="ad-vide">Aucun compte Premium pour l\'instant.</p>';
+  boite.querySelectorAll("tr[data-mail]").forEach((tr) => {
+    const ouvrir = () => tr.dataset.mail && ficheCompte(tr.dataset.mail);
+    tr.addEventListener("click", ouvrir);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") ouvrir(); });
+  });
 }
 
 /* ---------- Annales consultées par un compte (bloc de la fiche) ---------- */

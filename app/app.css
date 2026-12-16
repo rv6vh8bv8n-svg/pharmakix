@@ -742,6 +742,9 @@ a.bouton.petit { text-decoration: none; }
 /* ED : distinguer les corrigés de la fac et les sujets d'entraînement */
 .etiquette.ed-corriges { background: #E6F0FF; color: #1D4ED8; }
 .etiquette.ed-entrainement { background: #FFF1E0; color: #B45309; }
+.etiquette.pk-annee { background: #E6F0FF; color: #1D4ED8; }
+.etiquette.pk-semestre { background: #FFF1E0; color: #B45309; }
+.etiquette.pk-essai { background: var(--trait); color: var(--doux); }
 .ed-explique { border-left: 4px solid #1D4ED8; }
 .ed-explique.ed-entrainement { border-left-color: #D97706; }
 .ed-explique p { margin: 6px 0 0; }
