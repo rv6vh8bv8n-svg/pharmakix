@@ -381,3 +381,92 @@ Total : 1 080 questions, 520 QRM.
 
 UE 27 Bases de physiologie (1 325), UE 21 Biochimie (855), UE 26 Méthodes instrumentales (675)
 — 2 855 questions, toutes sans explication par item.
+
+## Campagne UE 27 — Bases de physiologie (2e année, S2)
+
+1 325 questions publiées reprises une par une, dans l'ordre `cours_ordre, id`, par lots de
+16 questions, du 17/12/2026. Mêmes règles que les campagnes Pharmacognosie et Biodiversité :
+
+- QCM 4 items / 1 bonne réponse, QRM 5 items / 3 bonnes réponses ;
+- longueur des items égalisée, ratio longueur moyenne des bonnes / longueur moyenne des fausses
+  calculé avant chaque écriture et maintenu sous le seuil de biais de 1,35 ;
+- une explication par item, jamais une explication globale ;
+- énoncé conservé chaque fois que possible ;
+- sauvegarde intégrale dans `qcm_avant_reprise` avant toute modification (1 325 lignes,
+  insertion non destructive) ;
+- mélange des positions à la fin de l'UE, le moteur de séries affichant `reponses` dans
+  l'ordre de la base.
+
+### Contrôles d'intégrité après mélange
+
+| Contrôle | Résultat |
+|---|---|
+| Questions publiées | 1 325 |
+| Questions biaisées (ratio > 1,35) | 0 |
+| Ratio moyen bonnes / fausses | 1,014 |
+| Ratio maximal | 1,33 |
+| Sans explication par item | 0 |
+| Explications désalignées | 0 |
+| Explications vides | 0 |
+| Sans bonne réponse | 0 |
+| Index de bonne réponse invalide | 0 |
+| Items en doublon | 0 |
+| Items vides | 0 |
+| QCM hors format 4/1 | 0 |
+| QRM hors format 5/3 | 0 |
+| Questions non reprises | 0 |
+| Explication « oui » sur un item faux | 0 |
+| Bonne réponse sans marqueur d'explication | 0 |
+
+### Répartition par niveau
+
+| Niveau | Questions | QRM | Part de QRM |
+|---|---|---|---|
+| N1 | 344 | 62 | 18,0 % |
+| N2 | 619 | 159 | 25,7 % |
+| N3 | 362 | 61 | 16,9 % |
+
+Total : 1 325 questions, 282 QRM (21,3 %).
+
+Les cibles habituelles (25 / 50 / 75 % de QRM selon le niveau) ne sont pas atteintes sur cette
+UE : la physiologie se prête mal au format 5/3. Une très large part des questions porte sur une
+valeur, un siège anatomique, une enzyme ou un transporteur uniques, pour lesquels il n'existe
+qu'une seule bonne réponse vraie. Les niveaux ont été attribués d'après le contenu (définition,
+mécanisme, raisonnement) et non d'après le format, plutôt que de gonfler artificiellement la
+part de QRM en inventant de faux items corrects.
+
+### Positions des bonnes réponses après mélange
+
+- QCM : A 252 (24,2 %) · B 254 (24,4 %) · C 281 (26,9 %) · D 256 (24,5 %)
+- QRM : A 166 · B 169 · C 163 · D 164 · E 184
+
+### Comparaison avec `qcm_avant_reprise`
+
+- 1 325 questions sauvegardées, 1 310 items réécrits (15 listes d'items déjà équilibrées
+  conservées telles quelles, le mélange ayant redonné leur ordre d'origine)
+- 78 changements de type (QRM à 2 ou 4 bonnes réponses ramenés au format, et inversement)
+- 78 changements de niveau après réévaluation du contenu
+- 29 énoncés reformulés, tous parce que leur formulation (« les deux », « les trois classes »,
+  « dans quel ordre », « quelles hormones ») était incompatible avec le format 4/1 ou 5/3, ou
+  dépendait de l'ordre d'affichage des items
+- 1 325 questions sans explication par item avant la reprise, 0 après
+
+### Points corrigés à la relecture
+
+- 28633 : items réduits à des nombres nus (« 11 » contre « 3 »), ratio de longueur à 1,50 ;
+  réécrits en « 11 familles », « 3 familles »…
+- 29035 : bonne réponse « Une vasoconstriction périphérique » trop longue (ratio 1,38),
+  raccourcie en « Une vasoconstriction ».
+- 29390, 29594 : énoncés qui imposaient un ordre de citation (« de la lumière vers la chambre
+  urinaire », « les deux missions ») reformulés, le mélange rendant l'ordre aléatoire.
+- 29363, 29431, 29629, 29665, 29671, 29713, 29733, 29741, 29751, 29764, 29678 : questions dont
+  le contenu ne comportait que deux faits vrais ou un seul, converties en QCM 4/1 avec énoncé au
+  singulier plutôt que d'inventer un troisième item correct.
+- Les 12 explications contenant un ordinal (« la première étape », « la 14e génération »,
+  « après la première division ») ont été vérifiées une à une : toutes désignent un rang
+  biologique, aucune ne dépend de la position de l'item.
+
+### Reste du S2 de 2e année
+
+UE 21 Biochimie (855), UE 26 Méthodes instrumentales (675) — 1 530 questions, toutes sans
+explication par item.
