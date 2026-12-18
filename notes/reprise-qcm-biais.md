@@ -588,3 +588,81 @@ corrects pour atteindre un quota, les questions à fait unique ont été laissé
 Les UE de 3e, 4e et 5e année (3e année S1 et suivantes) ont déjà des explications par item et
 pas de biais de longueur mesurable ; il n'y reste que la mise au format QRM 5/3 des questions
 à 2 ou 4 réponses exactes.
+
+## UE 34 Pharmacie clinique et UE 33 Droit, éthique et santé publique (4e année S2)
+
+Reprise intégrale des deux UE du semestre 2 de 4e année, les seules UE de S2 encore biaisées.
+Sauvegarde préalable dans `qcm_avant_reprise` : 1 348 questions pour l'UE 34 et 382 pour
+l'UE 33, soit 1 730 lignes ajoutées (28 548 au total dans la table).
+
+### Règles appliquées
+
+- 4 items et 1 seule bonne réponse par QCM, items réécrits un par un.
+- Bonne réponse jamais la plus longue : ratio longueur moyenne bonne / longueur moyenne fausses
+  calculé pour chaque question et maintenu sous 1,35.
+- Une explication par item : « Oui : … » sur la bonne réponse, motif de l'erreur sur chaque item
+  faux, sans référence à une position.
+- Niveau réévalué (N1 / N2 / N3) question par question.
+- Énoncés par oui ou non reformulés en questions ouvertes.
+- Mélange aléatoire des positions en fin d'UE, explications et index des bonnes réponses
+  déplacés avec les items.
+
+### Contrôles d'intégrité
+
+| Contrôle | UE 34 | UE 33 |
+|---|---|---|
+| Questions publiées | 1 348 | 382 |
+| Questions biaisées (ratio > 1,35) | 0 | 0 |
+| Ratio moyen | 1,003 | 0,940 |
+| Ratio maximum | 1,304 | 1,275 |
+| Questions sans explication | 0 | 0 |
+| Explications désalignées | 0 | 0 |
+| Explications vides | 0 | 0 |
+| Questions sans bonne réponse | 0 | 0 |
+| Index de bonne réponse invalides | 0 | 0 |
+| Items en doublon | 0 | 0 |
+| Items vides | 0 | 0 |
+| QCM hors format 4/1 | 0 | 0 |
+| « Oui » sur un item faux | 0 | 0 |
+| Bonne réponse sans « Oui » | 0 | 0 |
+| Énoncés par oui ou non restants | 0 | 0 |
+| Questions non reprises | 0 | 0 |
+
+### Répartition
+
+- UE 34 — niveaux : N1 338, N2 673, N3 337 ; positions après mélange : 330 / 375 / 308 / 335.
+- UE 33 — niveaux : N1 97, N2 188, N3 97 ; positions après mélange : 95 / 101 / 102 / 84.
+- Aucune QRM dans ces deux UE : les deux sont intégralement en QCM 4/1.
+
+### Comparaison avec la sauvegarde
+
+- UE 34 : 1 344 listes d'items réécrites sur 1 348, 24 énoncés reformulés, 1 changement de
+  niveau, 0 changement de type. Les 4 questions dont la liste d'items est identique à l'avant
+  sont des listes très courtes (nombres, sigles) retombées sur le même ordre après mélange.
+- UE 33 : 381 listes d'items réécrites sur 382, 9 énoncés reformulés.
+
+### Points corrigés à la relecture
+
+- Biais initial extrême dans l'UE 34 : la bonne réponse était souvent une phrase complète face à
+  des items faux de deux ou trois mots. Les items faux ont été allongés en restant plausibles
+  (« Une constipation nette », « Environ 150 cm », « Les antibiotiques courants ») et les bonnes
+  réponses raccourcies.
+- Énoncés reformulés en questions ouvertes : substitution apixaban/rivaroxaban dans l'AOMI,
+  AINS dans les MICI, chirurgie des MICI, anti-TNF et tuberculose active, csDMARDs face aux
+  thérapies ciblées, bêtabloquants dans la BPCO, mélange au biberon, doublement de dose après
+  oubli, prise en charge des franchises par la complémentaire, nature juridique d'AXA, acte sans
+  nécessité thérapeutique, durée du statut de produit innovant, marge d'action de l'ARS, portée
+  de l'avis de la HAS, périmètre de la T2A, lien cotisations/risques en système bismarckien.
+- Fautes d'énoncé corrigées : « que envisage-t-on » (16028), « Pourquoi faut-il ne pas
+  prescrire » (16042), antibiotique « sans facteur de risque » complété en « en l'absence de
+  facteur de risque » (16131).
+- Les occurrences de « première / deuxième / troisième » dans les explications sont médicales
+  (première intention, deuxième trimestre, troisième bruit) et non des renvois de position ;
+  aucune explication ne dépend de l'ordre des items.
+
+### Reste à faire
+
+Tous les semestres 2 de la 2e à la 5e année sont désormais repris. Restent les UE de semestre 1
+de 3e, 4e et 5e année, qui ont déjà des explications par item et pas de biais de longueur
+mesurable : il n'y subsiste que la mise au format QRM 5/3 des questions à 2 ou 4 réponses
+exactes.
