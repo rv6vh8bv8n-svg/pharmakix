@@ -470,3 +470,121 @@ part de QRM en inventant de faux items corrects.
 
 UE 21 Biochimie (855), UE 26 Méthodes instrumentales (675) — 1 530 questions, toutes sans
 explication par item.
+
+## UE 21 Biochimie, biologie moléculaire et cellulaire — 2e année S2 (décembre 2026)
+
+855 questions publiées, 855 reprises.
+
+### Règles appliquées
+
+Mêmes règles que pour les UE précédentes : QCM à 4 items et 1 réponse exacte, QRM à 5 items et
+3 réponses exactes, une explication par item (« Oui : … » sur la bonne réponse, motif de
+l'erreur sur chaque item faux), ratio de longueur moyen des bonnes réponses sur les fausses
+maintenu sous 1,35, puis mélange aléatoire des positions sur toute l'UE.
+
+### Contrôles d'intégrité après mélange
+
+| Contrôle | Valeur |
+|---|---|
+| Questions publiées | 855 |
+| Questions biaisées (ratio > 1,35) | 0 |
+| Ratio de longueur moyen | 1,001 |
+| Ratio maximal | 1,32 |
+| Sans explications par item | 0 |
+| Explications désalignées | 0 |
+| Explications vides | 0 |
+| Questions sans bonne réponse | 0 |
+| Index de bonne réponse invalides | 0 |
+| Items en doublon | 0 |
+| Items vides | 0 |
+| QCM hors format 4/1 | 0 |
+| QRM hors format 5/3 | 0 |
+| « Oui » sur un item faux | 0 |
+| Bonne réponse sans « Oui » | 0 |
+| Questions non reprises | 0 |
+
+### Répartition
+
+- Niveaux : N1 209, N2 464, N3 182
+- QRM : 62 sur 855, soit 7,3 % (N1 5, N2 47, N3 10)
+- Position de la bonne réponse (QCM) : 217 / 196 / 198 / 182
+
+La part de QRM reste faible : la majorité des questions de biochimie du cours portent sur un
+fait unique (une enzyme, un cofacteur, une localisation). Plutôt que d'inventer des items
+corrects pour atteindre un quota, les questions à fait unique ont été laissées en QCM 4/1.
+
+### Comparaison avec la sauvegarde
+
+- 9 changements de type (QRM mal formés ramenés à QCM 4/1 faute de trois faits vrais)
+- 0 changement de niveau : les niveaux d'origine ont été réévalués question par question et
+  jugés corrects
+- 46 énoncés reformulés, tous parce qu'ils appelaient une réponse par oui ou non, imposaient un
+  ordre de citation ou disaient « les deux »/« les trois » de façon incompatible avec 4/1 ou 5/3
+- 848 listes d'items réécrites
+- 855 questions sans explication par item avant la reprise, 0 après
+
+### Points corrigés à la relecture
+
+- Les 5 explications contenant un ordinal (« la première oxydation », « la cinquième position
+  de coordination », « elle vient en deuxième ») ont été vérifiées une à une : toutes désignent
+  un rang biochimique ou une position de coordination, aucune ne dépend de la position de
+  l'item.
+- Plusieurs dizaines d'items numériques nus (« 3 NADH », « 2 ATP », « 70 eV ») ont été
+  complétés (« 3 NADH produits », « 2 ATP consommés ») pour éviter qu'un chiffre isolé ne
+  trahisse la bonne réponse par sa longueur.
+
+## UE 26 Méthodes instrumentales, principes physiques — 2e année S2 (décembre 2026)
+
+675 questions publiées, 675 reprises.
+
+### Contrôles d'intégrité après mélange
+
+| Contrôle | Valeur |
+|---|---|
+| Questions publiées | 675 |
+| Questions biaisées (ratio > 1,35) | 0 |
+| Ratio de longueur moyen | 0,996 |
+| Ratio maximal | 1,32 |
+| Sans explications par item | 0 |
+| Explications désalignées | 0 |
+| Explications vides | 0 |
+| Questions sans bonne réponse | 0 |
+| Index de bonne réponse invalides | 0 |
+| Items en doublon | 0 |
+| Items vides | 0 |
+| QCM hors format 4/1 | 0 |
+| QRM hors format 5/3 | 0 |
+| « Oui » sur un item faux | 0 |
+| Bonne réponse sans « Oui » | 0 |
+| Questions non reprises | 0 |
+
+### Répartition
+
+- Niveaux : N1 179, N2 308, N3 188
+- QRM : 117 sur 675, soit 17,3 % (N1 17, N2 86, N3 14)
+- Position de la bonne réponse (QCM) : 123 / 138 / 163 / 134
+
+### Comparaison avec la sauvegarde
+
+- 1 changement de type (QRM à deux faits vrais ramené à QCM 4/1)
+- 0 changement de niveau après réévaluation
+- 6 énoncés reformulés (questions par oui ou non : loi de Beer-Lambert en IR, coexistence
+  synthèse/bêta-oxydation, polarisation de la lumière naturelle, maximum d'émission, colonne
+  capillaire pleine ou creuse, photoluminescence)
+- 667 listes d'items réécrites
+- 675 questions sans explication par item avant la reprise, 0 après
+
+### Points corrigés à la relecture
+
+- 30012 et 30069 : ratios de 1,348 et 1,338, à la limite du seuil ; items faux allongés pour
+  revenir à 1,17 et 1,08.
+- Les 2 explications contenant un ordinal (« le quatrième [nombre quantique] », « c'est la
+  deuxième espèce ») désignent un rang conceptuel, pas une position d'item.
+- Nombreux items courts à symboles (« E = hν », « 1/λ⁴ », « m/z de 69 », « A < 0,05 ») préfixés
+  (« Le calcul… », « En… », « Un m/z de… », « A inférieure à… ») pour égaliser les longueurs.
+
+### Reste à faire
+
+Les UE de 3e, 4e et 5e année (3e année S1 et suivantes) ont déjà des explications par item et
+pas de biais de longueur mesurable ; il n'y reste que la mise au format QRM 5/3 des questions
+à 2 ou 4 réponses exactes.
