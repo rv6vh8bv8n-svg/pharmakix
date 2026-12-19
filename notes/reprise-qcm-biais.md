@@ -666,3 +666,78 @@ Tous les semestres 2 de la 2e à la 5e année sont désormais repris. Restent le
 de 3e, 4e et 5e année, qui ont déjà des explications par item et pas de biais de longueur
 mesurable : il n'y subsiste que la mise au format QRM 5/3 des questions à 2 ou 4 réponses
 exactes.
+
+## 5e année, semestre 1 — UE 37, 38, 39, 40 (19/12/2026)
+
+Reprise intégrale des quatre UE du semestre 1 de 5e année, soit 940 questions publiées :
+UE 37 (205), UE 38 (107), UE 39 Exploiter et gérer une officine (494) et UE 40 (134).
+Sauvegarde préalable dans `qcm_avant_reprise` : 940 lignes copiées, portant la table de
+sauvegarde à 29 488 lignes.
+
+### Règles appliquées
+- QCM : 4 items, 1 seule réponse exacte. QRM : 5 items, 3 réponses exactes.
+- Chaque item réécrit pour que la bonne réponse ne soit jamais la plus longue
+  (ratio longueur bonne/fausses recalculé à la main, maintenu sous 1,35).
+- Une explication par item : « Oui : … » sur la bonne, motif de l'erreur sur chaque fausse.
+- Niveau réévalué (N1/N2/N3) sur l'ensemble des questions.
+- Énoncés fermés (oui/non) reformulés en questions ouvertes.
+- QRM à 2 ou 4 réponses exactes recoupés en 5/3, ou convertis en QCM 4/1 quand le cours
+  ne fournit pas trois affirmations exactes (cas de la suspension temporaire, id 17387).
+- Mélange aléatoire des positions des items une fois chaque UE terminée.
+
+### Contrôles d'intégrité
+
+| Contrôle | UE 37 | UE 38 | UE 39 | UE 40 |
+|---|---|---|---|---|
+| Questions publiées | 205 | 107 | 494 | 134 |
+| Biaisées (ratio > 1,35) | 0 | 0 | 0 | 0 |
+| Ratio moyen | 0,889 | 0,885 | 0,991 | 0,853 |
+| Ratio maximal | 1,238 | 1,273 | 1,343 | 1,200 |
+| Sans explication | 0 | 0 | 0 | 0 |
+| Explications désalignées | 0 | 0 | 0 | 0 |
+| Explications vides | 0 | 0 | 0 | 0 |
+| Sans bonne réponse | 0 | 0 | 0 | 0 |
+| Index invalides | 0 | 0 | 0 | 0 |
+| Items en doublon | 0 | 0 | 0 | 0 |
+| Items vides | 0 | 0 | 0 | 0 |
+| Format QCM non conforme | 0 | 0 | 0 | 0 |
+| Format QRM non conforme | 0 | 0 | 0 | 0 |
+| Non enregistrées comme reprises | 0 | 0 | 0 | 0 |
+| « Oui » sur un item faux | 0 | 0 | 0 | 0 |
+| Bonne réponse sans « Oui » | 0 | 0 | 0 | 0 |
+| Énoncés fermés restants | 0 | 0 | 0 | 0 |
+
+### Répartition
+
+| | UE 37 | UE 38 | UE 39 | UE 40 |
+|---|---|---|---|---|
+| N1 / N2 / N3 | 52 / 101 / 52 | 28 / 52 / 27 | 126 / 242 / 126 | 35 / 64 / 35 |
+| QCM / QRM | 167 / 38 | 84 / 23 | 378 / 116 | 115 / 19 |
+| Position de la bonne réponse (QCM) | 46 / 34 / 43 / 44 | 23 / 29 / 17 / 15 | 112 / 98 / 92 / 76 | 28 / 28 / 40 / 19 |
+
+### Comparaison avec la sauvegarde
+
+| | UE 37 | UE 38 | UE 39 | UE 40 |
+|---|---|---|---|---|
+| Questions comparées | 205 | 107 | 494 | 134 |
+| Changements de type | 4 | 2 | 1 | 6 |
+| Changements de niveau | 0 | 1 | 0 | 0 |
+| Énoncés reformulés | 11 | 6 | 47 | 6 |
+| Listes d'items réécrites | 204 | 107 | 494 | 133 |
+
+### Points corrigés à la relecture
+- UE 39 : 66 QRM étaient restés au format 5 items / 4 réponses exactes (ou 5/2) après la
+  première passe. Tous recoupés en 5/3 en remplaçant un item vrai par un distracteur clair,
+  sauf l'id 17387 converti en QCM 4/1.
+- UE 39 : 38 questions dont la bonne réponse restait la plus longue après le mélange
+  (ratio jusqu'à 2,77 pour l'id 17183). Items faux allongés jusqu'à repasser sous 1,35.
+- UE 39, id 17029 : un item exact de trop (« Une finalité précise ») portant une explication
+  « Oui : … » hors des bonnes réponses, remplacé par un distracteur.
+- UE 39 : second mélange des positions après ces corrections.
+
+### Reste à faire
+Avec les quatre UE de 5e année, le chantier « biais de longueur » est terminé pour les UE
+qui en souffraient. Restent les UE de semestre 1 de 2e, 3e et 4e année (UE 20, 22, 23, 24,
+28 ; UE 10, 12, 13, 14, 19 ; UE 5, 6, 7, 8, 9), qui portent déjà des explications par item :
+il y subsiste surtout la mise au format QRM 5/3 et, pour les UE de 2e année, la reprise des
+biais de longueur mesurés en novembre.
