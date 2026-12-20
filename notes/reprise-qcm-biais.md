@@ -818,3 +818,85 @@ Positions de la bonne réponse pour les 917 QCM de l'UE 20 : 216 / 261 / 238 / 2
 ### Reste à faire
 Le semestre 1 de 2e année est terminé. Restent les semestres 1 de 3e et 4e année
 (UE 10, 12, 13, 14, 19 ; UE 5, 6, 7, 8, 9).
+
+## Semestre 1 de 3e année (UE 10, 12, 13, 14, 19)
+
+Reprise complète des QCM du semestre 1 de 3e année : UE 10 (Pharmacie clinique),
+UE 12 (Pathologies et thérapeutiques générales), UE 13 (Génétique et biotechnologies
+en santé), UE 14 (Infectiologie) et UE 19 (Maladies métaboliques), soit 5 918 questions
+publiées.
+
+### Règles appliquées
+- QCM : 4 items, une seule réponse exacte ; QRM : 5 items, trois réponses exactes.
+- Niveau (N1 / N2 / N3) réévalué question par question.
+- Items réécrits pour que la bonne réponse ne soit jamais la plus longue (ratio de
+  longueur moyenne bonnes / fausses maintenu sous 1,35).
+- Une explication par item : « Oui : … » sur chaque réponse exacte, motif de l'erreur
+  sur chaque item faux, « Exact(e) mais écarté(e) de cette série. » sur un item vrai
+  rétrogradé pour tenir le format 5/3.
+- Énoncés fermés (oui / non) et énoncés tronqués reformulés en questions ouvertes.
+- Positions des items mélangées une fois toute l'UE réécrite, le moteur de séries
+  affichant les réponses dans l'ordre de la base.
+
+### Contrôles d'intégrité
+| | UE 10 | UE 12 | UE 13 | UE 14 | UE 19 |
+|---|---|---|---|---|---|
+| Questions publiées | 1009 | 1377 | 1061 | 1321 | 1150 |
+| Questions biaisées | 0 | 0 | 0 | 0 | 0 |
+| Ratio moyen | 1,021 | 1,022 | 1,003 | 1,025 | 1,055 |
+| Ratio maximal | 1,343 | 1,350 | 1,348 | 1,348 | 1,350 |
+| Explications désalignées | 0 | 0 | 0 | 0 | 0 |
+| Explications vides | 0 | 0 | 0 | 0 | 0 |
+| Questions sans bonne réponse | 0 | 0 | 0 | 0 | 0 |
+| Index invalides | 0 | 0 | 0 | 0 | 0 |
+| Items en doublon | 0 | 0 | 0 | 0 | 0 |
+| QCM hors format | 0 | 0 | 0 | 0 | 0 |
+| QRM hors format | 0 | 0 | 0 | 0 | 0 |
+| « Oui » sur un item faux | 0 | 0 | 0 | 0 | 0 |
+| Bonne réponse sans « Oui » | 0 | 0 | 0 | 0 | 0 |
+| Énoncés fermés | 0 | 0 | 0 | 0 | 0 |
+| Questions non reprises | 0 | 0 | 0 | 0 | 0 |
+
+### Répartition
+| | UE 10 | UE 12 | UE 13 | UE 14 | UE 19 |
+|---|---|---|---|---|---|
+| N1 / N2 / N3 | 254 / 508 / 247 | 345 / 677 / 355 | 279 / 510 / 272 | 332 / 659 / 330 | 287 / 560 / 303 |
+| QCM / QRM | 703 / 306 | 991 / 386 | 810 / 251 | 1004 / 317 | 710 / 440 |
+| Positions de la bonne réponse (QCM) | 169 / 192 / 158 / 184 | 261 / 256 / 231 / 243 | 190 / 215 / 189 / 216 | 241 / 267 / 254 / 242 | 173 / 195 / 177 / 165 |
+
+### Comparaison avec la sauvegarde
+| | UE 10 | UE 12 | UE 13 | UE 14 | UE 19 |
+|---|---|---|---|---|---|
+| Questions comparées | 1009 | 1377 | 1061 | 1321 | 1150 |
+| Changements de type | 0 | 0 | 0 | 0 | 0 |
+| Changements de niveau | 0 | 1 | 1 | 2 | 1 |
+| Énoncés reformulés | 44 | 71 | 48 | 243 | 147 |
+| Listes d'items réécrites | 1009 | 1377 | 1061 | 1319 | 1150 |
+
+### Points corrigés à la relecture
+- UE 10, id 22214 : « Jamais de quadrithérapie » et « Toujours quadrithérapie » étaient
+  toutes deux exactes, question recoupée pour ne garder que les trois items cohérents.
+- UE 10, id 21502 : un item portant « Exact mais écarté de cette série. » figurait dans
+  les bonnes réponses, retiré de la liste.
+- UE 12, id 19427 : l'explication attribuait le retrait de la ranitidine à son noyau
+  furane, corrigée en nitrosamines.
+- UE 12, id 19202 : énoncé élargi aux anticorps ciblant la voie de l'interleukine 5,
+  pour que le benralizumab (anti-IL-5R) compte comme réponse exacte.
+- UE 13, id 20802 : énoncé tronqué (« Quelles cellules ne réplicant pas… ») reformulé.
+- UE 13, id 21145 : l'Hb O-Arab, exacte, était comptée comme fausse ; elle est désormais
+  écartée explicitement de la série.
+- UE 14 : 582 questions issues d'une passe antérieure portaient des explications justes
+  mais sans le préfixe « Oui : » sur les réponses exactes ; préfixe ajouté sans toucher
+  au texte.
+- UE 14 : 5 énoncés fermés subsistants reformulés (ids 18642, 18138, 18057, 18478, 18534).
+- UE 14, id 17882 : QRM à 4 items, complété à 5 (un examen normal n'élimine pas le
+  diagnostic).
+- UE 19 : de nombreux QRM étaient à 2 ou 4 réponses exactes, tous recoupés en 5/3.
+- UE 19, id 23226 : une explication surnuméraire violait la contrainte d'alignement,
+  corrigée avant écriture.
+- Après le mélange des positions, 8 questions biaisées en UE 13, 13 en UE 14 et 18 en
+  UE 19 ont été reprises par allongement des seuls items faux.
+
+### Reste à faire
+Les semestres 1 de 2e et de 3e année sont terminés. Reste le semestre 1 de 4e année
+(UE 5, 6, 7, 8, 9).
