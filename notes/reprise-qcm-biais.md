@@ -741,3 +741,80 @@ qui en souffraient. Restent les UE de semestre 1 de 2e, 3e et 4e année (UE 20, 
 28 ; UE 10, 12, 13, 14, 19 ; UE 5, 6, 7, 8, 9), qui portent déjà des explications par item :
 il y subsiste surtout la mise au format QRM 5/3 et, pour les UE de 2e année, la reprise des
 biais de longueur mesurés en novembre.
+
+## Semestre 1 de 2e année (UE 24, 22, 23, 28, 20)
+
+Reprise intégrale des QCM du semestre 1 de 2e année : 3 658 questions publiées, toutes
+sauvegardées dans `qcm_avant_reprise` avant modification et tracées dans `qcm_reprises`.
+
+### Règles appliquées
+- QCM : 4 items, 1 seule réponse exacte. QRM : 5 items, exactement 3 réponses exactes.
+  Les QRM à 2, 4 ou 5 réponses exactes ont été recoupés en 5/3, en remplaçant les items
+  vrais excédentaires par des distracteurs clairs ou en les écartant explicitement.
+- Niveau (N1/N2/N3) réévalué question par question.
+- Items réécrits pour que la bonne réponse ne soit jamais la plus longue : ratio
+  longueur moyenne des bonnes / longueur moyenne des fausses maintenu sous 1,35.
+- Une explication par item : « Oui : … » sur la bonne réponse, motif de l'erreur sur
+  chaque item faux.
+- Énoncés fermés (oui/non) reformulés en questions ouvertes.
+- Mélange aléatoire des positions une fois l'UE terminée, puis nouvelle passe de
+  correction des biais réapparus au mélange.
+
+### Contrôles d'intégrité
+| Contrôle | UE 24 | UE 22 | UE 23 | UE 28 | UE 20 |
+|---|---|---|---|---|---|
+| Questions publiées | 746 | 696 | 742 | 993 | 1103 |
+| Questions biaisées | 0 | 0 | 0 | 0 | 0 |
+| Ratio moyen | 1,041 | 1,063 | 1,064 | 1,023 | 1,030 |
+| Ratio maximal | 1,350 | 1,350 | 1,344 | 1,348 | 1,350 |
+| Explications désalignées | 0 | 0 | 0 | 0 | 0 |
+| Explications vides | 0 | 0 | 0 | 0 | 0 |
+| Questions sans bonne réponse | 0 | 0 | 0 | 0 | 0 |
+| Index de réponse invalides | 0 | 0 | 0 | 0 | 0 |
+| Items en doublon | 0 | 0 | 0 | 0 | 0 |
+| QCM hors format 4/1 | 0 | 0 | 0 | 0 | 0 |
+| QRM hors format 5/3 | 0 | 0 | 0 | 0 | 0 |
+| « Oui » sur un item faux | 0 | 0 | 0 | 0 | 0 |
+| Bonne réponse sans « Oui » | 0 | 0 | 0 | 0 | 0 |
+| Énoncés fermés restants | 0 | 0 | 0 | 0 | 0 |
+| Questions non reprises | 0 | 0 | 0 | 0 | 0 |
+
+### Répartition
+| | UE 24 | UE 22 | UE 23 | UE 28 | UE 20 |
+|---|---|---|---|---|---|
+| N1 | 188 | 173 | 180 | 247 | 299 |
+| N2 | 362 | 342 | 370 | 492 | 504 |
+| N3 | 196 | 181 | 192 | 254 | 300 |
+| QCM | 632 | 620 | 632 | 834 | 917 |
+| QRM | 114 | 76 | 110 | 159 | 186 |
+
+Positions de la bonne réponse pour les 917 QCM de l'UE 20 : 216 / 261 / 238 / 202.
+
+### Comparaison avec la sauvegarde
+| | UE 24 | UE 22 | UE 23 | UE 28 | UE 20 |
+|---|---|---|---|---|---|
+| Questions comparées | 746 | 696 | 742 | 993 | 1103 |
+| Changements de type | 1 | 0 | 0 | 0 | 0 |
+| Changements de niveau | 0 | 0 | 1 | 1 | 0 |
+| Énoncés reformulés | 12 | 137 | 35 | 182 | 174 |
+| Listes d'items réécrites | 745 | 693 | 742 | 992 | 1102 |
+
+### Points corrigés à la relecture
+- UE 28, id 27503 : QRM resté à 5 items / 2 réponses exactes, recoupé en 5/3 (LMC et
+  BCR-ABL, Vaquez et JAK2 V617F, thrombocytémie essentielle et JAK2).
+- UE 28 : 4 énoncés fermés subsistant après le mélange, reformulés en questions ouvertes
+  (ids 27608, 27657, 27528, 27665).
+- UE 28 : 203 questions redevenues biaisées après le mélange (ratio jusqu'à 2,494),
+  corrigées en six lots par allongement des seuls items faux.
+- UE 28, id 28075 : l'énoncé situait l'action des cytokines pyrogènes sur le thalamus,
+  corrigé en hypothalamus.
+- UE 20 : de nombreux QRM étaient à 4 ou 5 réponses exactes, tous recoupés en 5/3.
+- UE 20 : 203 questions redevenues biaisées après le mélange (ratio jusqu'à 2,221),
+  corrigées en six lots.
+- UE 20, id 26588 : énoncé fermé sur le QSAR reformulé en question ouverte.
+- UE 20, id 26379 : un cinquième item exact (la HAS) portait une explication « Oui : … »
+  hors des bonnes réponses, écarté explicitement de la série.
+
+### Reste à faire
+Le semestre 1 de 2e année est terminé. Restent les semestres 1 de 3e et 4e année
+(UE 10, 12, 13, 14, 19 ; UE 5, 6, 7, 8, 9).
