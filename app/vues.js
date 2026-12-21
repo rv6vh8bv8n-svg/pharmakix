@@ -280,14 +280,20 @@ function vueCours(zone, route, params) {
   if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
   if (route[0]) return vueMatiere(zone, Number(route[0]));
   const annees = [...new Set(etat.ues.filter((u) => etat.resumes.some((r) => r.ue_id === u.id)).map((u) => u.annee))].sort();
-  const choix = etat.annee;
-  const sems = [1, 2].map((s) => ({ s, ues: uesDeLAnnee(choix, s) })).filter((x) => x.ues.length);
+  /* Comptes administrateurs : l'onglet s'ouvre sur toutes les années d'un coup, comme les annales,
+     tant qu'ils n'ont pas choisi une année eux-mêmes sur cet appareil. Rien ne change pour les étudiants. */
+  const choix = etat.admin && !localStorage.getItem("coursAnnee") ? 0 : etat.annee;
+  // La matière CSP n'existe qu'au semestre 1 de 4e année
+  const matieres = (a, s) => [...uesDeLAnnee(a, s), ...(a === 4 && s === 1 ? [ueParId(UE_CSP_COURS)] : [])];
+  const blocSemestres = (a, avecAnnee) => [1, 2].map((s) => ({ s, ues: matieres(a, s) })).filter((x) => x.ues.length)
+    .map((x) => `${titreSection(avecAnnee ? `${a}${a === 1 ? "re" : "e"} année · semestre ${x.s}` : `Semestre ${x.s}`,
+      !avecAnnee && x.s === semestreEnCours() ? "📍" : "📅")}<div class="grille">${x.ues.map(carteMatiere).join("")}</div>`).join("");
   zone.innerHTML = `${entete("Cours", "Mes cours")}
     ${ongletsCours("fac")}
     <div class="puces">${annees.map((a) => `<button class="puce ${a === choix ? "actif" : ""}" data-a="${a}">${a}<sup>e</sup> année</button>`).join("")}
       <button class="puce ${!choix ? "actif" : ""}" data-a="0">Toutes</button></div>
-    ${choix ? [1, 2].map((s) => ({ s, ues: [...uesDeLAnnee(choix, s), ...(choix === 4 ? [ueParId(UE_CSP_COURS)] : [])] })).filter((x) => x.ues.length).map((x) => `${titreSection(`Semestre ${x.s}`, x.s === semestreEnCours() ? "📍" : "📅")}<div class="grille">${x.ues.map(carteMatiere).join("")}</div>`).join("") || '<div class="vide">Pas encore de matière pour cette année.</div>'
-      : `<div class="grille">${uesDeLAnnee(0, 0).map(carteMatiere).join("")}</div>`}`;
+    ${choix ? blocSemestres(choix) || '<div class="vide">Pas encore de matière pour cette année.</div>'
+      : annees.map((a) => blocSemestres(a, true)).join("") || '<div class="vide">Pas encore de matière.</div>'}`;
   zone.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => {
     etat.annee = Number(b.dataset.a); localStorage.setItem("coursAnnee", etat.annee); rendre();
   }));
