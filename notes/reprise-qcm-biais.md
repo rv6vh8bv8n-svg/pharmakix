@@ -898,5 +898,83 @@ publiées.
   UE 19 ont été reprises par allongement des seuls items faux.
 
 ### Reste à faire
-Les semestres 1 de 2e et de 3e année sont terminés. Reste le semestre 1 de 4e année
-(UE 5, 6, 7, 8, 9).
+Les semestres 1 de 2e et de 3e année sont terminés.
+
+## Semestre 1 de 4e année (UE 5, 6, 7, 8, 9)
+
+Reprise complète des QCM du semestre 1 de 4e année : UE 5 (Âges extrêmes de la vie),
+UE 6 (Infectiologie), UE 7 (Cardiologie), UE 8 (Biothérapies et vaccination) et
+UE 9 (Toxicologie environnementale et addictologie), soit 5 592 questions publiées.
+
+### Règles appliquées
+- QCM : 4 items, une seule réponse exacte ; QRM : 5 items, trois réponses exactes.
+- Niveau (N1 / N2 / N3) réévalué question par question.
+- Items réécrits pour que la bonne réponse ne soit jamais la plus longue (ratio de
+  longueur moyenne bonnes / fausses maintenu sous 1,35).
+- Une explication par item : « Oui : … » sur chaque réponse exacte, motif de l'erreur
+  sur chaque item faux, « Vraie, mais écartée de cette série. » sur un item vrai
+  rétrogradé pour tenir le format 5/3.
+- Énoncés fermés (oui / non) et énoncés tronqués reformulés en questions ouvertes.
+- Positions des items mélangées une fois toute l'UE réécrite, le moteur de séries
+  affichant les réponses dans l'ordre de la base.
+
+### Contrôles d'intégrité
+| | UE 5 | UE 6 | UE 7 | UE 8 | UE 9 |
+|---|---|---|---|---|---|
+| Questions publiées | 611 | 1645 | 945 | 1361 | 1040 |
+| Questions biaisées | 0 | 0 | 0 | 0 | 0 |
+| Ratio moyen | 0,996 | 0,977 | 0,995 | 0,952 | 1,013 |
+| Ratio maximal | 1,344 | 1,344 | 1,350 | 1,350 | 1,325 |
+| Explications désalignées | 0 | 0 | 0 | 0 | 0 |
+| Explications vides | 0 | 0 | 0 | 0 | 0 |
+| Questions sans bonne réponse | 0 | 0 | 0 | 0 | 0 |
+| Index invalides | 0 | 0 | 0 | 0 | 0 |
+| Items en doublon | 0 | 0 | 0 | 0 | 0 |
+| QCM hors format | 0 | 0 | 0 | 0 | 0 |
+| QRM hors format | 0 | 0 | 0 | 0 | 0 |
+| « Oui » sur un item faux | 0 | 0 | 0 | 0 | 0 |
+| Bonne réponse sans « Oui » | 0 | 0 | 0 | 0 | 0 |
+| Énoncés fermés | 0 | 0 | 0 | 0 | 0 |
+| Questions non reprises | 0 | 0 | 0 | 0 | 0 |
+
+### Répartition
+| | UE 5 | UE 6 | UE 7 | UE 8 | UE 9 |
+|---|---|---|---|---|---|
+| N1 | 157 | 405 | 243 | 341 | 263 |
+| N2 | 297 | 825 | 457 | 679 | 514 |
+| N3 | 157 | 415 | 245 | 341 | 263 |
+| QCM | 121 | 638 | 257 | 518 | 79 |
+| QRM | 490 | 1007 | 688 | 843 | 961 |
+| Position 1 | 32 | 139 | 52 | 141 | 24 |
+| Position 2 | 31 | 169 | 62 | 112 | 12 |
+| Position 3 | 30 | 159 | 72 | 130 | 24 |
+| Position 4 | 28 | 171 | 71 | 135 | 19 |
+
+### Points corrigés à la relecture
+- UE 6, id 4062 : énoncé fermé reformulé en question ouverte.
+- UE 7, id 71 : « Dans les artérioles, c'est surtout l'endothélium qui prédomine »
+  était faux, item remplacé par une proposition portant sur les capillaires.
+- UE 7, id 583 : l'hypokaliémie était comptée fausse pour les diurétiques de l'anse et
+  thiazidiques, rendue exacte.
+- UE 7, id 254 : « Diminution du retour veineux » dans l'insuffisance cardiaque droite,
+  item reformulé en signes de stase veineuse.
+- UE 7 : 172 questions d'une passe antérieure portaient des explications justes sans le
+  préfixe « Oui : » sur les réponses exactes ; préfixe ajouté sans toucher au texte.
+- UE 8, id 2834 : l'affirmation selon laquelle la transcriptase inverse n'existe que
+  chez les virus a été retirée.
+- UE 8, id 3209 : la granulomatose septique chronique était présentée comme un défaut
+  de production des polynucléaires, corrigée en défaut fonctionnel de la bactéricidie.
+- UE 8, ids 3401, 3407, 3470 : énoncés annonçant un nombre fixe d'items (« les quatre
+  couches… ») reformulés, le format 5/3 n'en retenant que trois.
+- UE 8, ids 3334 et 3503 : énoncés fermés reformulés en questions ouvertes.
+- UE 9, id 1515 : énoncé fermé reformulé en question ouverte.
+- UE 9, id 1108 : mention « (important ++) » retirée de l'énoncé.
+- UE 9 : 695 QRM issus d'une passe antérieure étaient au format 5 items / 4 réponses
+  exactes ; un item vrai par question a été rétrogradé avec la mention « Vraie, mais
+  écartée de cette série. », puis 65 explications ont reçu le préfixe « Oui : ».
+- Après le mélange des positions, 76 questions biaisées en UE 8 et 16 en UE 9 ont été
+  reprises par allongement des seuls items faux.
+
+### Reste à faire
+Les semestres 1 et 2 de 2e année, le semestre 1 de 3e année, le semestre 1 de 4e année
+et la 5e année sont terminés.
