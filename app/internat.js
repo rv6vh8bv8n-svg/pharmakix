@@ -126,7 +126,7 @@ async function vueSujetInternat(zone, f, id) {
   zone.innerHTML = `${retour}<div class="vide">Chargement du sujet…</div>`;
   const [s, q] = await Promise.all([
     sb.from("internat_sessions").select("id,annee,titre,duree_min").eq("id", id).maybeSingle(),
-    sb.from("internat_questions").select("id,numero,type,enonce,figure,propositions,bonnes,justifications,explication")
+    sb.from("internat_questions").select("id,numero,type,enonce,figure,propositions,bonnes,justifications,explication,notee")
       .eq("session_id", id).eq("publie", true).order("numero")
   ]);
   const session = s.data, questions = q.data || [];
@@ -134,13 +134,19 @@ async function vueSujetInternat(zone, f, id) {
     zone.innerHTML = `${retour}<div class="vide">Ce sujet n'est pas disponible.</div>`;
     return;
   }
+  const notees = questions.filter((q) => q.notee !== false);
   zone.innerHTML = `${retour}
     <div class="sujet-tete carte">
       <div class="sur">Annales du concours · ${session.annee}</div>
       <h1>${esc(session.titre)}</h1>
-      <p class="gris">${questions.length} questions, ${questions.length * 2} points.
+      <p class="gris">${notees.length} questions notées, ${notees.length * 2} points.
         Barème du concours : 2 points sans erreur, 1 point pour une erreur, 0,4 point pour deux, 0 au-delà.
-        Une question laissée blanche vaut 0.${session.duree_min ? ` Durée de l'épreuve : ${session.duree_min} minutes.` : ""}</p>
+        Une question laissée blanche vaut 0.${session.duree_min ? ` Durée de l'épreuve : ${session.duree_min} minutes.` : ""}
+        ${questions.length > notees.length
+          ? `Le sujet compte ${questions.length} questions : ${questions.length - notees.length === 1
+              ? "l'une d'elles a été neutralisée au concours et reste hors barème"
+              : `${questions.length - notees.length} d'entre elles ont été neutralisées au concours et restent hors barème`}.`
+          : ""}</p>
     </div>
     <form id="copie-internat" class="copie-internat">
       ${questions.map(blocQuestion).join("")}
@@ -154,8 +160,10 @@ async function vueSujetInternat(zone, f, id) {
 
 function blocQuestion(q) {
   const champ = q.type === "qru" ? "radio" : "checkbox";
-  return `<section class="carte question-internat" id="q-${q.id}" data-question="${q.id}">
+  const hors = q.notee === false;
+  return `<section class="carte question-internat${hors ? " question-neutralisee" : ""}" id="q-${q.id}" data-question="${q.id}">
     <div class="sur">Question ${q.numero} · ${q.type === "qru" ? "QRU, une seule réponse" : "QCM, plusieurs réponses possibles"}</div>
+    ${hors ? '<p class="mention-neutralisee">Question neutralisée au concours : elle reste au sujet, mais ne compte pas dans la note.</p>' : ""}
     <p class="enonce-internat">${esc(q.enonce)}</p>
     ${q.figure || ""}
     <div class="propositions-internat">
@@ -216,24 +224,29 @@ function afficherCorrection(zone, questions, reponses, resultat) {
     if (!bloc) return;
     const choix = reponses[q.id] || [];
     const bonnes = q.bonnes || [];
-    const points = noteInternat(q.type, bonnes, choix);
+    const hors = q.notee === false;
+    const points = hors ? 0 : noteInternat(q.type, bonnes, choix);
     bloc.querySelectorAll("input").forEach((i) => (i.disabled = true));
-    bloc.querySelectorAll(".proposition-internat").forEach((l, i) => {
-      const juste = bonnes.includes(i), coche = choix.includes(i);
-      l.classList.add(juste ? "est-bonne" : coche ? "est-fausse" : "est-neutre");
-    });
+    // Une question neutralisée n'a pas de clé : rien n'y est marqué juste ou faux.
+    if (!hors) {
+      bloc.querySelectorAll(".proposition-internat").forEach((l, i) => {
+        const juste = bonnes.includes(i), coche = choix.includes(i);
+        l.classList.add(juste ? "est-bonne" : coche ? "est-fausse" : "est-neutre");
+      });
+    }
     const just = Array.isArray(q.justifications) ? q.justifications : [];
     const corr = bloc.querySelector(".correction-internat");
     corr.hidden = false;
     corr.innerHTML = `
-      <div class="score-question ${points === 2 ? "plein" : points ? "partiel" : "nul"}">
-        ${points.toLocaleString("fr-FR")} / 2 ·
-        ${choix.length ? `réponse${choix.length > 1 ? "s" : ""} ${lettresInternat(choix)}` : "copie blanche"} ·
-        clé : ${lettresInternat(bonnes)}
+      <div class="score-question ${hors ? "hors" : points === 2 ? "plein" : points ? "partiel" : "nul"}">
+        ${hors ? `hors barème · ${choix.length ? `réponse${choix.length > 1 ? "s" : ""} ${lettresInternat(choix)}` : "sans réponse"} · aucune proposition exacte`
+          : `${points.toLocaleString("fr-FR")} / 2 ·
+             ${choix.length ? `réponse${choix.length > 1 ? "s" : ""} ${lettresInternat(choix)}` : "copie blanche"} ·
+             clé : ${lettresInternat(bonnes)}`}
       </div>
       <ul class="justifications-internat">
         ${(q.propositions || []).map((p, i) => `
-          <li class="${bonnes.includes(i) ? "juste" : "faux"}">
+          <li class="${hors ? "faux" : bonnes.includes(i) ? "juste" : "faux"}">
             <b>${LETTRES_INTERNAT[i]}.</b> ${esc(just[i] || "")}
           </li>`).join("")}
       </ul>

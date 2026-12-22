@@ -976,3 +976,7 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .actions-copie p { margin: 8px 0 0; }
 .actions-copie .total-internat { font-size: 34px; font-weight: 800; letter-spacing: -0.02em;
   color: var(--accent-txt); margin: 6px 0 2px; }
+.question-neutralisee { border-style: dashed; }
+.question-internat .mention-neutralisee { margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 600;
+  color: var(--orange); }
+.score-question.hors { color: var(--orange); }
