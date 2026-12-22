@@ -44,24 +44,26 @@ function offreInternat() {
 function vueInternat(zone, route = []) {
   entrerInternat();
   if (!accesInternat()) { zone.innerHTML = offreInternat(); return; }
-  const r = rubriqueInternat(route[0]);
-  zone.innerHTML = r ? vueRubriqueInternat(r) : accueilInternat();
+  const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
+  zone.innerHTML = `${entete("Internat", "Préparer le concours")}
+    ${bandeInternat(r.cle)}
+    ${contenuRubrique(r)}`;
+  // La bande défile : on ramène la rubrique ouverte sous les yeux, utile sur téléphone.
+  const active = zone.querySelector(".puce.actif");
+  if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
-function accueilInternat() {
-  const carte = (r) => `<a class="carte carte-internat" href="#/internat/${r.cle}">
-    <span class="carte-ic" aria-hidden="true">${r.emoji}</span>
-    <b>${esc(r.nom)}</b><small>${esc(r.texte)}</small></a>`;
-  return `${entete("Internat", "Préparer le concours", "Huit espaces de travail. Le contenu arrive au fur et à mesure.")}
-    ${titreSection("Travailler", "🩺")}
-    <div class="grille grille-internat">${RUBRIQUES_INTERNAT.map(carte).join("")}</div>`;
+/* La bande de rubriques, sur le modèle des puces d'années de l'onglet Cours :
+   elle reste affichée, et c'est elle qui fait passer d'une rubrique à l'autre. */
+function bandeInternat(actif) {
+  return `<div class="puces defile">${RUBRIQUES_INTERNAT.map((r) =>
+    `<a class="puce ${r.cle === actif ? "actif" : ""}" href="#/internat/${r.cle}">${r.emoji} ${esc(r.nom)}</a>`).join("")}</div>`;
 }
 
-function vueRubriqueInternat(r) {
-  return `${entete("Internat", esc(r.nom), esc(r.texte))}
+function contenuRubrique(r) {
+  return `${titreSection(esc(r.nom), r.emoji)}
     <div class="vide vide-internat">
       <p><b>Cette rubrique est en préparation.</b></p>
-      <p>L'emplacement existe, le contenu n'est pas encore écrit.</p>
-      <a class="bouton" href="#/internat">Retour à l'internat</a>
+      <p>${esc(r.texte)}</p>
     </div>`;
 }

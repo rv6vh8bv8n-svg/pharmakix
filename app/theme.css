@@ -913,12 +913,8 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
   background: var(--vert-clair); color: var(--vert-nuit); border-radius: 6px; padding: 2px 6px; margin-left: 6px; }
 .nav-quitter { width: 100%; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
 .quitter-pastille { border: 0; font: inherit; cursor: pointer; }
-.grille-internat { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-.carte-internat { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-.carte-internat:hover { border-color: var(--accent-txt); transform: translateY(-2px); }
-.carte-internat .carte-ic { font-size: 24px; display: block; margin-bottom: 8px; }
-.carte-internat b { display: block; font-size: 16px; font-weight: 750; }
-.carte-internat small { display: block; margin-top: 4px; color: var(--doux); font-size: 13.5px; line-height: 1.35; }
+.puces.defile .puce { text-decoration: none; color: inherit; }
+.puces.defile .puce.actif { color: white; }
 .internat-offre { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 20px; max-width: 620px; }
 .internat-offre p { margin: 0 0 10px; }
 .internat-offre .bouton { width: auto; margin-top: 6px; }
