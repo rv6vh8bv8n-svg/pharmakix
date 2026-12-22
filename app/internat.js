@@ -81,8 +81,9 @@ function contenuRubrique(r, sous = []) {
 
 function contenuAnnales(sous) {
   const f = familleAnnales(sous[0]);
-  const onglets = `<div class="puces puces-familles">${FAMILLES_ANNALES.map((x) =>
-    `<a class="puce ${f && x.cle === f.cle ? "actif" : ""}" href="#/internat/annales/${x.cle}">${x.emoji} ${esc(x.nom)}</a>`).join("")}</div>`;
+  // Même sélecteur segmenté que l'onglet Cours, pour que l'étudiant retrouve ses repères.
+  const onglets = `<div class="segments">${FAMILLES_ANNALES.map((x) =>
+    `<a class="${f && x.cle === f.cle ? "actif" : ""}" href="#/internat/annales/${x.cle}">${esc(x.nom)}</a>`).join("")}</div>`;
   if (!f) {
     return `${titreSection("Annales du concours", "📄")}${onglets}
       <div class="vide vide-internat"><p>Choisis le type d'épreuve que tu veux travailler.</p></div>`;
