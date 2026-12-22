@@ -47,9 +47,9 @@ function vueInternat(zone, route = []) {
   const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
   zone.innerHTML = `${entete("Internat", "Préparer le concours")}
     ${bandeInternat(r.cle)}
-    ${contenuRubrique(r)}`;
+    ${contenuRubrique(r, route.slice(1))}`;
   // La bande défile : on ramène la rubrique ouverte sous les yeux, utile sur téléphone.
-  const active = zone.querySelector(".puce.actif");
+  const active = zone.querySelector(".bande-internat .puce.actif");
   if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
@@ -61,10 +61,36 @@ function bandeInternat(actif) {
     `<a class="puce ${r.cle === actif ? "actif" : ""}" href="#/internat/${r.cle}">${r.emoji} ${esc(r.nom)}</a>`).join("")}</div>`;
 }
 
-function contenuRubrique(r) {
+/* Les annales du concours se rangent d'abord par famille d'épreuve, puis par année :
+   l'étudiant choisit ce qu'il veut travailler avant de choisir la session. */
+const FAMILLES_ANNALES = [
+  { cle: "qcm", nom: "QCM", emoji: "💊", texte: "Les épreuves de QCM et de QRU, notées sur le barème du concours." },
+  { cle: "dossier", nom: "Dossiers", emoji: "📋", texte: "Les dossiers thérapeutiques et biologiques, sur 60 points." },
+  { cle: "exercice", nom: "Exercices", emoji: "🧮", texte: "Les exercices de calcul, sur 40 points." }
+];
+const familleAnnales = (cle) => FAMILLES_ANNALES.find((f) => f.cle === cle);
+
+function contenuRubrique(r, sous = []) {
+  if (r.cle === "annales") return contenuAnnales(sous);
   return `${titreSection(esc(r.nom), r.emoji)}
     <div class="vide vide-internat">
       <p><b>Cette rubrique est en préparation.</b></p>
       <p>${esc(r.texte)}</p>
+    </div>`;
+}
+
+function contenuAnnales(sous) {
+  const f = familleAnnales(sous[0]);
+  const onglets = `<div class="puces puces-familles">${FAMILLES_ANNALES.map((x) =>
+    `<a class="puce ${f && x.cle === f.cle ? "actif" : ""}" href="#/internat/annales/${x.cle}">${x.emoji} ${esc(x.nom)}</a>`).join("")}</div>`;
+  if (!f) {
+    return `${titreSection("Annales du concours", "📄")}${onglets}
+      <div class="vide vide-internat"><p>Choisis le type d'épreuve que tu veux travailler.</p></div>`;
+  }
+  return `${titreSection("Annales · " + esc(f.nom), f.emoji)}${onglets}
+    ${titreSection("Par année", "📅")}
+    <div class="vide vide-internat">
+      <p><b>Aucune annale de cette famille pour l'instant.</b></p>
+      <p>${esc(f.texte)}</p>
     </div>`;
 }

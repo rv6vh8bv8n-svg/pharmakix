@@ -925,3 +925,4 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .internat-offre .bouton { width: auto; margin-top: 6px; }
 .vide-internat p { margin: 0 0 8px; }
 .vide-internat .bouton { width: auto; margin-top: 10px; }
+.puces-familles { margin-top: 2px; }
