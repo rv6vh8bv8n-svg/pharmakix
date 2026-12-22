@@ -132,7 +132,9 @@ function quitterInternat() {
   try { localStorage.removeItem("pk_internat"); } catch { /* rien */ }
   location.hash = "#/accueil";
 }
-const dansInternat = (onglet) => onglet === "internat" || (modeInternat() && onglet === "profil");
+const dansInternat = (onglet) => accesInternat() && (onglet === "internat" || (modeInternat() && onglet === "profil"));
+/* Sans accès à l'internat, l'onglet n'apparaît nulle part. */
+const sansInternatFerme = (onglets) => (accesInternat() ? onglets : onglets.filter(([id]) => id !== "internat"));
 
 function rendre() {
   const racine = $("#racine");
@@ -144,6 +146,8 @@ function rendre() {
   if (!anneeConnue || !String(etat.profil.faculte || "").trim()) { racine.innerHTML = vueChoixEtudes(); brancherChoixEtudes(); return; }
   const [chemin, requete] = location.hash.replace(/^#\/?/, "").split("?");
   const route = (chemin || "accueil").split("/").map(decodeURIComponent);
+  // Espace internat fermé au public : une adresse tapée à la main ramène à l'accueil.
+  if (route[0] === "internat" && !accesInternat()) { location.replace("#/accueil"); return; }
   const onglet = route[0];
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
@@ -174,8 +178,8 @@ function coquille(onglet) {
      elle liste les rubriques du concours, puis le profil et la sortie. */
   const rubriqueOuverte = (location.hash.replace(/^#\/?/, "").split("?")[0].split("/")[1] || "") || RUBRIQUES_INTERNAT[0].cle;
   const lienRubrique = (r) => `<a class="nav-lien ${onglet === "internat" && r.cle === rubriqueOuverte ? "actif" : ""}" href="#/internat/${r.cle}"><span class="nav-emoji" aria-hidden="true">${r.emoji}</span><span>${esc(r.nom)}</span></a>`;
-  const lateraux = internat ? [["profil", "Profil"]] : ONGLETS_LATERAUX;
-  const basses = internat ? ONGLETS_INTERNAT : ONGLETS;
+  const lateraux = internat ? [["profil", "Profil"]] : sansInternatFerme(ONGLETS_LATERAUX);
+  const basses = internat ? ONGLETS_INTERNAT : sansInternatFerme(ONGLETS);
   return `<div class="appli${internat ? " mode-internat" : ""}">
     <aside class="barre-laterale"><a class="logo" href="${internat ? "#/internat" : "#/accueil"}"><img src="../logo.svg" alt="">PharmaKix${internat ? ' <span class="logo-internat">Internat</span>' : ""}</a>
       ${internat ? RUBRIQUES_INTERNAT.map(lienRubrique).join("") + '<div class="nav-separation"></div>' : ""}

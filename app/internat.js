@@ -30,20 +30,10 @@ const rubriqueInternat = (cle) => RUBRIQUES_INTERNAT.find((r) => r.cle === cle);
 /* ---------------------------------------------------------------- Accès */
 const accesInternat = () => etat.admin || (etat.finInternat && etat.finInternat > new Date());
 
-function offreInternat() {
-  return `${entete("Internat", "L'internat, à part")}
-    <div class="internat-offre">
-      <p>L'espace internat est vendu séparément du Premium : il a ses propres QCM, ses dossiers,
-        ses annales et ses concours blancs.</p>
-      <p>Il n'est pas encore ouvert. Laisse-moi ton accord et tu seras prévenu dès l'ouverture.</p>
-      <a class="bouton" href="#/profil">Revenir à mon profil</a>
-    </div>`;
-}
-
 /* ---------------------------------------------------------------- Vues */
 async function vueInternat(zone, route = []) {
+  if (!accesInternat()) return;          // rendre() a déjà renvoyé à l'accueil
   entrerInternat();
-  if (!accesInternat()) { zone.innerHTML = offreInternat(); return; }
   const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
   if (r.cle === "annales") await contenuAnnales(zone, route.slice(1));
   else {

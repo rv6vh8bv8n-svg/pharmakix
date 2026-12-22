@@ -866,7 +866,8 @@ a.msg-ligne:hover { background: var(--vert-pale); }
 /* La barre du bas compte sept onglets : Internat s'est ajouté après Profil.
    Dans l'espace internat elle n'en garde que deux, d'où le réglage par le nombre d'enfants. */
 @media (max-width: 900px) {
-  .barre-bas { grid-template-columns: repeat(7, 1fr); }
+  .barre-bas { grid-template-columns: repeat(6, 1fr); }
+  .barre-bas:has(a[href="#/internat"]) { grid-template-columns: repeat(7, 1fr); }
   .mode-internat .barre-bas { grid-template-columns: repeat(2, 1fr); }
   .barre-bas a { font-size: 10.5px; padding: 4px 1px; min-width: 0; }
   .barre-bas a > span:not(.pastille) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -920,9 +921,6 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .nav-emoji { font-size: 17px; width: 24px; text-align: center; }
 .nav-separation { height: 1px; background: var(--trait); opacity: .5; margin: 10px 12px; }
 @media (max-width: 820px) { .bande-internat { display: flex; } }
-.internat-offre { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 20px; max-width: 620px; }
-.internat-offre p { margin: 0 0 10px; }
-.internat-offre .bouton { width: auto; margin-top: 6px; }
 .vide-internat p { margin: 0 0 8px; }
 .vide-internat .bouton { width: auto; margin-top: 10px; }
 
