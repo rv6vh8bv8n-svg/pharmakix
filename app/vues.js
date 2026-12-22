@@ -170,10 +170,15 @@ function coquille(onglet) {
   const p = etat.progression || {};
   const initiale = (etat.profil.prenom || etat.session.user.email || "?")[0].toUpperCase();
   const internat = dansInternat(onglet);
-  const lateraux = internat ? ONGLETS_INTERNAT : ONGLETS_LATERAUX;
+  /* Dans l'internat, la barre latérale ne garde plus les onglets de l'espace étudiant :
+     elle liste les rubriques du concours, puis le profil et la sortie. */
+  const rubriqueOuverte = (location.hash.replace(/^#\/?/, "").split("?")[0].split("/")[1] || "") || RUBRIQUES_INTERNAT[0].cle;
+  const lienRubrique = (r) => `<a class="nav-lien ${onglet === "internat" && r.cle === rubriqueOuverte ? "actif" : ""}" href="#/internat/${r.cle}"><span class="nav-emoji" aria-hidden="true">${r.emoji}</span><span>${esc(r.nom)}</span></a>`;
+  const lateraux = internat ? [["profil", "Profil"]] : ONGLETS_LATERAUX;
   const basses = internat ? ONGLETS_INTERNAT : ONGLETS;
   return `<div class="appli${internat ? " mode-internat" : ""}">
     <aside class="barre-laterale"><a class="logo" href="${internat ? "#/internat" : "#/accueil"}"><img src="../logo.svg" alt="">PharmaKix${internat ? ' <span class="logo-internat">Internat</span>' : ""}</a>
+      ${internat ? RUBRIQUES_INTERNAT.map(lienRubrique).join("") + '<div class="nav-separation"></div>' : ""}
       ${lateraux.map((l) => lien(l, "nav-lien", true)).join("")}
       ${internat ? '<button class="nav-lien nav-quitter" id="quitter-internat" type="button">' + ICONES.accueil + "<span>Quitter l'internat</span></button>" : ""}
 

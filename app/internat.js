@@ -9,7 +9,7 @@
 const RUBRIQUES_INTERNAT = [
   { cle: "qcm", nom: "QCM par discipline", emoji: "💊",
     texte: "Les QCM du concours, classés par discipline, avec les trois niveaux habituels." },
-  { cle: "dossiers", nom: "Dossiers", emoji: "🗂️",
+  { cle: "dossiers", nom: "Dossiers", emoji: "📋",
     texte: "Des dossiers progressifs : un cas, puis les questions qui s'enchaînent." },
   { cle: "annales", nom: "Annales du concours", emoji: "📄",
     texte: "Les sujets des années passées, corrigés question par question." },
@@ -53,10 +53,11 @@ function vueInternat(zone, route = []) {
   if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
-/* La bande de rubriques, sur le modèle des puces d'années de l'onglet Cours :
-   elle reste affichée, et c'est elle qui fait passer d'une rubrique à l'autre. */
+/* Sur ordinateur, les rubriques vivent dans la barre latérale, à la place des onglets
+   habituels. Sur téléphone, où cette barre n'existe pas, elles reprennent la forme d'une
+   bande de puces en haut de la page : ce bloc n'est affiché que là. */
 function bandeInternat(actif) {
-  return `<div class="puces defile">${RUBRIQUES_INTERNAT.map((r) =>
+  return `<div class="puces defile bande-internat">${RUBRIQUES_INTERNAT.map((r) =>
     `<a class="puce ${r.cle === actif ? "actif" : ""}" href="#/internat/${r.cle}">${r.emoji} ${esc(r.nom)}</a>`).join("")}</div>`;
 }
 
