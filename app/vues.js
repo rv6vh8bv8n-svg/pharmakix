@@ -118,10 +118,21 @@ const cadenas = (libre) => (libre ? "" : '<span class="cadenas" title="Premium">
 
 /* ---------------------------------------------------------------- Rendu et navigation */
 // Les annales ne sont plus un onglet : on y entre par Cours, qui les propose dans ses segments.
-const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["messages", "Messages"], ["profil", "Profil"]];
+const ONGLETS = [["accueil", "Accueil"], ["revision", "Révision"], ["cours", "Cours"], ["quiz", "Quiz"], ["messages", "Messages"], ["profil", "Profil"], ["internat", "Internat"]];
 // Barre latérale (ordinateur, tablette à l'horizontale) : les annales ont leur propre entrée, juste au-dessus de Messages.
 // La barre du bas (téléphone) garde ses six onglets : les annales y restent sous Cours.
 const ONGLETS_LATERAUX = ONGLETS.flatMap((o) => (o[0] === "messages" ? [["annales", "Annales"], o] : [o]));
+/* Dans l'espace internat, la navigation se réduit à l'internat et au profil : tout le reste de
+   l'espace étudiant disparaît tant qu'on n'a pas quitté le mode. */
+const ONGLETS_INTERNAT = [["internat", "Internat"], ["profil", "Profil"]];
+/* Le mode reste actif quand on passe sur le profil : on n'en sort que par « Quitter l'internat ». */
+const modeInternat = () => { try { return localStorage.getItem("pk_internat") === "1"; } catch { return false; } };
+const entrerInternat = () => { try { localStorage.setItem("pk_internat", "1"); } catch { /* rien */ } };
+function quitterInternat() {
+  try { localStorage.removeItem("pk_internat"); } catch { /* rien */ }
+  location.hash = "#/accueil";
+}
+const dansInternat = (onglet) => onglet === "internat" || (modeInternat() && onglet === "profil");
 
 function rendre() {
   const racine = $("#racine");
@@ -137,7 +148,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion, internat: vueInternat };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -158,12 +169,16 @@ function coquille(onglet) {
   const lien = ([id, nom], cls, lateral) => `<a class="${cls} ${(onglet === "agenda" ? "accueil" : lateral || onglet !== "annales" ? onglet : "cours") === id ? "actif" : ""}" href="#/${id}">${ICONES[id]}<span>${nom}</span>${id === "revision" && dues ? `<span class="pastille">${dues}</span>` : ""}${id === "messages" && etat.nonLus > 0 ? `<span class="pastille">${etat.nonLus > 9 ? "9+" : etat.nonLus}</span>` : ""}</a>`;
   const p = etat.progression || {};
   const initiale = (etat.profil.prenom || etat.session.user.email || "?")[0].toUpperCase();
-  return `<div class="appli">
-    <aside class="barre-laterale"><a class="logo" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
-      ${ONGLETS_LATERAUX.map((l) => lien(l, "nav-lien", true)).join("")}
+  const internat = dansInternat(onglet);
+  const lateraux = internat ? ONGLETS_INTERNAT : ONGLETS_LATERAUX;
+  const basses = internat ? ONGLETS_INTERNAT : ONGLETS;
+  return `<div class="appli${internat ? " mode-internat" : ""}">
+    <aside class="barre-laterale"><a class="logo" href="${internat ? "#/internat" : "#/accueil"}"><img src="../logo.svg" alt="">PharmaKix${internat ? ' <span class="logo-internat">Internat</span>' : ""}</a>
+      ${lateraux.map((l) => lien(l, "nav-lien", true)).join("")}
+      ${internat ? '<button class="nav-lien nav-quitter" id="quitter-internat" type="button">' + ICONES.accueil + "<span>Quitter l'internat</span></button>" : ""}
 
-      ${etat.admin ? `<a class="nav-lien ${onglet === "admin" ? "actif" : ""}" href="#/admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></a>` : ""}
-      ${!etat.finAcces ? `<a class="encart-premium" href="#/premium">
+      ${etat.admin && !internat ? `<a class="nav-lien ${onglet === "admin" ? "actif" : ""}" href="#/admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></a>` : ""}
+      ${!etat.finAcces && !internat ? `<a class="encart-premium" href="#/premium">
         <span class="encart-sur">${joursEssai() ? `Essai gratuit · ${joursEssai()} j restant${joursEssai() > 1 ? "s" : ""}` : "Version gratuite"}</span>
         <b>Devenir Premium</b>
         <small>Tous les cours, les fiches et les annales corrigées. Dès 24,99 € le semestre.</small>
@@ -171,18 +186,22 @@ function coquille(onglet) {
       <div class="bas"><a class="mini-profil" href="#/profil"><span class="avatar">${esc(initiale)}</span>
         <span><b>${esc(etat.profil.prenom || "Mon profil")}</b><small>${joursEssai() ? `Essai gratuit · ${joursEssai()} j` : etat.premium ? "Premium ✦" : "Version gratuite"}</small></span></a></div></aside>
     <main class="principal">
-      <div class="barre-haut"><a class="logo-mobile-haut" href="#/accueil"><img src="../logo.svg" alt="">PharmaKix</a>
-        <form class="recherche-globale" id="form-recherche" role="search"><span>🔍</span>
-          <input id="champ-recherche" type="search" placeholder="Rechercher un médicament, une leçon, un cours…" autocomplete="off"></form>
-        ${joursEssai() ? `<a class="essai-pastille" href="#/premium" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : !etat.premium ? `<a class="essai-pastille premium-pastille" href="#/premium">Premium</a>` : ""}
+      <div class="barre-haut"><a class="logo-mobile-haut" href="${internat ? "#/internat" : "#/accueil"}"><img src="../logo.svg" alt="">PharmaKix${internat ? ' <span class="logo-internat">Internat</span>' : ""}</a>
+        ${internat ? "" : `<form class="recherche-globale" id="form-recherche" role="search"><span>🔍</span>
+          <input id="champ-recherche" type="search" placeholder="Rechercher un médicament, une leçon, un cours…" autocomplete="off"></form>`}
+        ${internat ? '<button class="essai-pastille quitter-pastille" id="quitter-internat-haut" type="button">Quitter l\'internat</button>'
+          : joursEssai() ? `<a class="essai-pastille" href="#/premium" title="Essai gratuit : accès complet">🎁 Essai · ${joursEssai()} j</a>` : !etat.premium ? `<a class="essai-pastille premium-pastille" href="#/premium">Premium</a>` : ""}
         <span class="flamme" title="Jours de suite">🔥 ${p.streak_jours || 1}</span></div>
-      ${bandeauFinEssai(onglet)}
+      ${internat ? "" : bandeauFinEssai(onglet)}
       <div class="principal-contenu"></div></main>
-    <nav class="barre-bas">${ONGLETS.map((l) => lien(l, "")).join("")}</nav></div>`;
+    <nav class="barre-bas">${basses.map((l) => lien(l, "")).join("")}</nav></div>`;
 }
 function brancherCoquille() {
+  for (const b of document.querySelectorAll("#quitter-internat, #quitter-internat-haut")) b.onclick = quitterInternat;
+  const recherche = $("#form-recherche");
+  if (!recherche) return;          // espace internat : pas de barre de recherche ni de rappel d'essai
   fenetreFinEssai();
-  $("#form-recherche").addEventListener("submit", (e) => {
+  recherche.addEventListener("submit", (e) => {
     e.preventDefault();
     const q = $("#champ-recherche").value.trim();
     if (q) location.hash = "#/recherche?q=" + encodeURIComponent(q);

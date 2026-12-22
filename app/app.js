@@ -26,6 +26,7 @@ const mesurer = (type, details) => { try { window.pkMesure?.evenement(type, deta
 const etat = {
   session: null,
   profil: null,            // { prenom, nom, annee_etudes, faculte }
+  finInternat: null,       // fin de l'accès à l'espace internat (offre vendue à part)
   premium: false,
   ues: [],                 // matières (table ue)
   resumes: [],             // cours (liste_cours_questions)
@@ -118,7 +119,8 @@ const ICONES = {
   quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg>',
   annales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
   messages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-8.5 8.5 9 9 0 01-3.8-.8L3 21l1.9-5.1A8.3 8.3 0 014 11.5 8.4 8.4 0 0112.5 3 8.4 8.4 0 0121 11.5z"/></svg>',
-  profil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>'
+  profil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  internat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a5 5 0 0010 0V3"/><path d="M4 3h3M13 3h3M11 13v2a5 5 0 005 5 4 4 0 004-4v-2"/><circle cx="20" cy="11" r="2"/></svg>'
 };
 
 /* ---------------------------------------------------------------- Données */
@@ -153,7 +155,7 @@ async function chargerDonnees() {
   const creeLe = new Date(etat.session.user.created_at || 0);
   if (Date.now() - creeLe < 3600e3) mesurer("inscription", { espace: "site", parrainage: !!codeParrainEnAttente() });
   if (codeParrainEnAttente()) appliquerParrainage().catch(() => {});
-  const [profil, premium, ues, resumes, flash, suivis, acces, admin] = await Promise.all([
+  const [profil, premium, ues, resumes, flash, suivis, acces, admin, internat] = await Promise.all([
     sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte, emails_ok, notif_rappel, notif_heure, notif_social, ancrage").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),
     sb.from("ue").select("*").order("ordre"),
@@ -161,10 +163,13 @@ async function chargerDonnees() {
     sb.rpc("liste_flashcards"),
     chargerTout(() => sb.from("suivi_cours").select("*").eq("user_id", uid)),
     sb.rpc("fin_acces_web"),
-    sb.rpc("est_admin")
+    sb.rpc("est_admin"),
+    sb.rpc("fin_acces_internat")
   ]);
   etat.finAcces = acces.data ? new Date(acces.data) : null;
   etat.admin = admin.data === true;
+  // L'internat se vend à part : son accès ne vient pas de Premium et n'y donne pas droit non plus.
+  etat.finInternat = internat?.data ? new Date(internat.data) : null;
   // ce navigateur appartient à un compte exclu des statistiques : on ne le compte plus, même déconnecté
   sb.rpc("est_hors_stats").then((r) => { try { if (r.data === true) localStorage.setItem("pk_sans_mesure", "1"); } catch { /* rien */ } });
   etat.profil = profil.data || { prenom: "", nom: "", annee_etudes: "", faculte: "" };

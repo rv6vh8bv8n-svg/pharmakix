@@ -863,9 +863,11 @@ a.msg-ligne:hover { background: var(--vert-pale); }
   padding: 8px 12px; border-radius: 7px; cursor: pointer; color: #FF3B30; white-space: nowrap; }
 .msg-menu button:hover { background: #FFF4F4; }
 
-/* La barre du bas compte maintenant six onglets : Messages s'est ajouté avant Profil. */
+/* La barre du bas compte sept onglets : Internat s'est ajouté après Profil.
+   Dans l'espace internat elle n'en garde que deux, d'où le réglage par le nombre d'enfants. */
 @media (max-width: 900px) {
-  .barre-bas { grid-template-columns: repeat(6, 1fr); }
+  .barre-bas { grid-template-columns: repeat(7, 1fr); }
+  .mode-internat .barre-bas { grid-template-columns: repeat(2, 1fr); }
   .barre-bas a { font-size: 10.5px; padding: 4px 1px; min-width: 0; }
   .barre-bas a > span:not(.pastille) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .barre-bas svg { width: 22px; height: 22px; }
@@ -905,3 +907,20 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .der-expl { margin: 4px 0 0 34px; font-size: 13.5px; color: var(--doux); }
 .der-bonnes { margin-top: 10px; font-size: 14px; }
 .der-synthese { margin-top: 6px; font-size: 14px; color: var(--doux); }
+
+/* ---------------------------------------------------------------- Espace internat */
+.logo-internat { font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--vert-clair); color: var(--vert-nuit); border-radius: 6px; padding: 2px 6px; margin-left: 6px; }
+.nav-quitter { width: 100%; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.quitter-pastille { border: 0; font: inherit; cursor: pointer; }
+.grille-internat { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.carte-internat { display: block; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.carte-internat:hover { border-color: var(--accent-txt); transform: translateY(-2px); }
+.carte-internat .carte-ic { font-size: 24px; display: block; margin-bottom: 8px; }
+.carte-internat b { display: block; font-size: 16px; font-weight: 750; }
+.carte-internat small { display: block; margin-top: 4px; color: var(--doux); font-size: 13.5px; line-height: 1.35; }
+.internat-offre { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 20px; max-width: 620px; }
+.internat-offre p { margin: 0 0 10px; }
+.internat-offre .bouton { width: auto; margin-top: 6px; }
+.vide-internat p { margin: 0 0 8px; }
+.vide-internat .bouton { width: auto; margin-top: 10px; }
