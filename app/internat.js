@@ -41,13 +41,16 @@ function offreInternat() {
 }
 
 /* ---------------------------------------------------------------- Vues */
-function vueInternat(zone, route = []) {
+async function vueInternat(zone, route = []) {
   entrerInternat();
   if (!accesInternat()) { zone.innerHTML = offreInternat(); return; }
   const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
-  zone.innerHTML = `${entete("Internat", "Préparer le concours")}
-    ${bandeInternat(r.cle)}
-    ${contenuRubrique(r, route.slice(1))}`;
+  if (r.cle === "annales") await contenuAnnales(zone, route.slice(1));
+  else {
+    zone.innerHTML = `${entete("Internat", "Préparer le concours")}
+      ${bandeInternat(r.cle)}
+      ${contenuRubrique(r)}`;
+  }
   // La bande défile : on ramène la rubrique ouverte sous les yeux, utile sur téléphone.
   const active = zone.querySelector(".bande-internat .puce.actif");
   if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
@@ -70,8 +73,7 @@ const FAMILLES_ANNALES = [
 ];
 const familleAnnales = (cle) => FAMILLES_ANNALES.find((f) => f.cle === cle);
 
-function contenuRubrique(r, sous = []) {
-  if (r.cle === "annales") return contenuAnnales(sous);
+function contenuRubrique(r) {
   return `${titreSection(esc(r.nom), r.emoji)}
     <div class="vide vide-internat">
       <p><b>Cette rubrique est en préparation.</b></p>
@@ -79,19 +81,172 @@ function contenuRubrique(r, sous = []) {
     </div>`;
 }
 
-function contenuAnnales(sous) {
-  const f = familleAnnales(sous[0]);
+function segmentsAnnales(f) {
   // Même sélecteur segmenté que l'onglet Cours, pour que l'étudiant retrouve ses repères.
-  const onglets = `<div class="segments">${FAMILLES_ANNALES.map((x) =>
+  return `<div class="segments">${FAMILLES_ANNALES.map((x) =>
     `<a class="${f && x.cle === f.cle ? "actif" : ""}" href="#/internat/annales/${x.cle}">${esc(x.nom)}</a>`).join("")}</div>`;
+}
+
+/* La liste des sessions d'une famille, puis, si une année est choisie, le sujet lui-même. */
+async function contenuAnnales(zone, sous) {
+  const f = familleAnnales(sous[0]);
   if (!f) {
-    return `${titreSection("Annales du concours", "📄")}${onglets}
+    zone.innerHTML = `${entete("Internat", "Préparer le concours")}${bandeInternat("annales")}
+      ${titreSection("Annales du concours", "📄")}${segmentsAnnales(null)}
       <div class="vide vide-internat"><p>Choisis le type d'épreuve que tu veux travailler.</p></div>`;
+    return;
   }
-  return `${titreSection("Annales · " + esc(f.nom), f.emoji)}${onglets}
-    ${titreSection("Par année", "📅")}
-    <div class="vide vide-internat">
-      <p><b>Aucune annale de cette famille pour l'instant.</b></p>
-      <p>${esc(f.texte)}</p>
-    </div>`;
+  if (sous[1]) { await vueSujetInternat(zone, f, Number(sous[1])); return; }
+
+  const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat("annales")}
+    ${titreSection("Annales · " + esc(f.nom), f.emoji)}${segmentsAnnales(f)}`;
+  zone.innerHTML = `${tete}<div class="vide">Chargement des sujets…</div>`;
+  const { data, error } = await sb.from("internat_sessions")
+    .select("id,annee,titre,duree_min").eq("famille", f.cle).eq("publie", true).order("ordre", { ascending: false });
+  if (error) { zone.innerHTML = `${tete}<div class="vide">Impossible de charger les sujets. Réessaie dans un instant.</div>`; return; }
+  const sessions = data || [];
+  zone.innerHTML = `${tete}${titreSection("Par année", "📅")}
+    ${sessions.length ? `<div class="liste-annales-internat">${sessions.map((s) => `
+      <a class="carte annale-internat" href="#/internat/annales/${f.cle}/${s.id}">
+        <span class="annee-internat">${s.annee}</span>
+        <span class="titre-internat">${esc(s.titre)}</span>
+        ${s.duree_min ? `<span class="petit-gris">${s.duree_min} min</span>` : ""}
+      </a>`).join("")}</div>`
+      : `<div class="vide vide-internat">
+          <p><b>Aucune annale de cette famille pour l'instant.</b></p>
+          <p>${esc(f.texte)}</p>
+        </div>`}`;
+}
+
+/* ------------------------------------------------- Le sujet et sa correction */
+const LETTRES_INTERNAT = ["A", "B", "C", "D", "E"];
+
+async function vueSujetInternat(zone, f, id) {
+  const retour = `<a class="retour" href="#/internat/annales/${f.cle}">‹ Annales · ${esc(f.nom)}</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Chargement du sujet…</div>`;
+  const [s, q] = await Promise.all([
+    sb.from("internat_sessions").select("id,annee,titre,duree_min").eq("id", id).maybeSingle(),
+    sb.from("internat_questions").select("id,numero,type,enonce,figure,propositions,bonnes,justifications,explication")
+      .eq("session_id", id).eq("publie", true).order("numero")
+  ]);
+  const session = s.data, questions = q.data || [];
+  if (!session || !questions.length) {
+    zone.innerHTML = `${retour}<div class="vide">Ce sujet n'est pas disponible.</div>`;
+    return;
+  }
+  zone.innerHTML = `${retour}
+    <div class="sujet-tete carte">
+      <div class="sur">Annales du concours · ${session.annee}</div>
+      <h1>${esc(session.titre)}</h1>
+      <p class="gris">${questions.length} questions, ${questions.length * 2} points.
+        Barème du concours : 2 points sans erreur, 1 point pour une erreur, 0,4 point pour deux, 0 au-delà.
+        Une question laissée blanche vaut 0.${session.duree_min ? ` Durée de l'épreuve : ${session.duree_min} minutes.` : ""}</p>
+    </div>
+    <form id="copie-internat" class="copie-internat">
+      ${questions.map(blocQuestion).join("")}
+      <div class="carte actions-copie">
+        <button type="submit" class="bouton" id="corriger-copie">Corriger ma copie</button>
+        <p class="petit-gris" id="etat-copie"></p>
+      </div>
+    </form>`;
+  brancherCopieInternat(zone, session, questions);
+}
+
+function blocQuestion(q) {
+  const champ = q.type === "qru" ? "radio" : "checkbox";
+  return `<section class="carte question-internat" id="q-${q.id}" data-question="${q.id}">
+    <div class="sur">Question ${q.numero} · ${q.type === "qru" ? "QRU, une seule réponse" : "QCM, plusieurs réponses possibles"}</div>
+    <p class="enonce-internat">${esc(q.enonce)}</p>
+    ${q.figure || ""}
+    <div class="propositions-internat">
+      ${(q.propositions || []).map((p, i) => `
+        <label class="proposition-internat" for="p-${q.id}-${i}">
+          <input type="${champ}" id="p-${q.id}-${i}" name="q-${q.id}" value="${i}">
+          <span class="lettre-internat">${LETTRES_INTERNAT[i]}</span>
+          <span class="texte-internat">${esc(p)}</span>
+        </label>`).join("")}
+    </div>
+    <div class="correction-internat" hidden></div>
+  </section>`;
+}
+
+function brancherCopieInternat(zone, session, questions) {
+  const form = zone.querySelector("#copie-internat");
+  if (!form) return;
+  const etatCopie = zone.querySelector("#etat-copie");
+  // Une case déjà cochée d'un QRU se décoche : on peut revenir à une réponse blanche.
+  zone.querySelectorAll('input[type="radio"]').forEach((r) => {
+    r.addEventListener("click", () => {
+      if (r.dataset.cochee === "1") { r.checked = false; r.dataset.cochee = ""; }
+      else {
+        zone.querySelectorAll(`input[name="${r.name}"]`).forEach((a) => (a.dataset.cochee = ""));
+        r.dataset.cochee = "1";
+      }
+    });
+  });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.dataset.corrige === "1") return;
+    const bouton = zone.querySelector("#corriger-copie");
+    const reponses = {};
+    questions.forEach((q) => {
+      reponses[q.id] = [...zone.querySelectorAll(`input[name="q-${q.id}"]:checked`)].map((i) => Number(i.value));
+    });
+    const repondues = questions.filter((q) => reponses[q.id].length).length;
+    if (!repondues) { etatCopie.textContent = "Réponds à au moins une question avant de corriger."; return; }
+    if (repondues < questions.length &&
+        !confirm(`${questions.length - repondues} question(s) sans réponse, comptée(s) 0. Corriger quand même ?`)) return;
+    bouton.disabled = true;
+    etatCopie.textContent = "Correction en cours…";
+    const { data, error } = await sb.rpc("remettre_copie_internat", { p_session_id: session.id, p_reponses: reponses });
+    const resultat = Array.isArray(data) ? data[0] : data;
+    if (error || !resultat) {
+      bouton.disabled = false;
+      etatCopie.textContent = "La copie n'a pas pu être enregistrée. Réessaie dans un instant.";
+      return;
+    }
+    form.dataset.corrige = "1";
+    afficherCorrection(zone, questions, reponses, resultat);
+  });
+}
+
+function afficherCorrection(zone, questions, reponses, resultat) {
+  questions.forEach((q) => {
+    const bloc = zone.querySelector(`#q-${q.id}`);
+    if (!bloc) return;
+    const choix = reponses[q.id] || [];
+    const bonnes = q.bonnes || [];
+    const points = noteInternat(q.type, bonnes, choix);
+    bloc.querySelectorAll("input").forEach((i) => (i.disabled = true));
+    bloc.querySelectorAll(".proposition-internat").forEach((l, i) => {
+      const juste = bonnes.includes(i), coche = choix.includes(i);
+      l.classList.add(juste ? "est-bonne" : coche ? "est-fausse" : "est-neutre");
+    });
+    const just = Array.isArray(q.justifications) ? q.justifications : [];
+    const corr = bloc.querySelector(".correction-internat");
+    corr.hidden = false;
+    corr.innerHTML = `
+      <div class="score-question ${points === 2 ? "plein" : points ? "partiel" : "nul"}">
+        ${points.toLocaleString("fr-FR")} / 2 ·
+        ${choix.length ? `réponse${choix.length > 1 ? "s" : ""} ${lettresInternat(choix)}` : "copie blanche"} ·
+        clé : ${lettresInternat(bonnes)}
+      </div>
+      <ul class="justifications-internat">
+        ${(q.propositions || []).map((p, i) => `
+          <li class="${bonnes.includes(i) ? "juste" : "faux"}">
+            <b>${LETTRES_INTERNAT[i]}.</b> ${esc(just[i] || "")}
+          </li>`).join("")}
+      </ul>
+      ${q.explication ? `<p class="synthese-internat">${esc(q.explication)}</p>` : ""}`;
+  });
+  const points = Number(resultat.points), sur = Number(resultat.sur);
+  const actions = zone.querySelector(".actions-copie");
+  actions.innerHTML = `
+    <h3>Copie corrigée</h3>
+    <p class="total-internat">${points.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} / ${sur}</p>
+    <p class="gris">Moyenne de ${(points / sur * 20).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} sur 20.
+      Les justifications sont dépliées sous chaque question.</p>
+    <button type="button" class="bouton secondaire" id="refaire-copie">Refaire ce sujet</button>`;
+  zone.querySelector("#refaire-copie").addEventListener("click", () => rendre());
+  zone.querySelector(".sujet-tete").scrollIntoView({ behavior: "smooth", block: "start" });
 }

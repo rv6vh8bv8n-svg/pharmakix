@@ -925,3 +925,52 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .internat-offre .bouton { width: auto; margin-top: 6px; }
 .vide-internat p { margin: 0 0 8px; }
 .vide-internat .bouton { width: auto; margin-top: 10px; }
+
+/* ------------------------------------------- Internat : annales et copies */
+.liste-annales-internat { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.annale-internat { display: flex; flex-direction: column; gap: 4px; padding: 16px; text-decoration: none; color: inherit; }
+.annale-internat .annee-internat { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-txt); }
+.annale-internat .titre-internat { font-size: 14.5px; font-weight: 600; }
+
+.sujet-tete { padding: 18px 20px; margin-bottom: 14px; }
+.sujet-tete h1 { margin: 2px 0 8px; font-size: 22px; }
+.sujet-tete p { margin: 0; font-size: 14px; line-height: 1.5; }
+
+.copie-internat { display: grid; gap: 12px; }
+.question-internat { padding: 16px 18px; }
+.enonce-internat { margin: 6px 0 12px; font-size: 15.5px; line-height: 1.5; font-weight: 600; }
+.question-internat .schema { margin: 0 0 12px; text-align: center; }
+.question-internat .schema img { max-width: 100%; height: auto; }
+.question-internat .schema figcaption { font-size: 12.5px; color: var(--doux); margin-top: 2px; }
+
+.propositions-internat { display: grid; gap: 6px; }
+.proposition-internat { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; cursor: pointer;
+  border: 1px solid var(--trait); border-radius: 10px; font-size: 14.5px; line-height: 1.45; }
+.proposition-internat:hover { border-color: var(--trait-fort); }
+.proposition-internat input { margin: 2px 0 0; flex: none; accent-color: var(--vert); }
+.lettre-internat { flex: none; width: 20px; font-weight: 800; color: var(--doux); }
+.texte-internat { flex: 1; }
+/* Après correction : la clé en vert, les cases cochées à tort en rouge. */
+.proposition-internat.est-bonne { border-color: var(--vert); background: color-mix(in srgb, var(--vert) 8%, transparent); }
+.proposition-internat.est-bonne .lettre-internat { color: var(--vert); }
+.proposition-internat.est-fausse { border-color: var(--rouge); background: color-mix(in srgb, var(--rouge) 8%, transparent); }
+.proposition-internat.est-fausse .lettre-internat { color: var(--rouge); }
+.proposition-internat input:disabled { cursor: default; }
+
+.correction-internat { margin-top: 12px; border-top: 1px solid var(--trait); padding-top: 10px; }
+.score-question { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--doux); }
+.score-question.plein { color: var(--vert); }
+.score-question.nul { color: var(--rouge); }
+.justifications-internat { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.justifications-internat li { font-size: 13.5px; line-height: 1.5; color: var(--doux); padding-left: 2px; }
+.justifications-internat li.juste { color: var(--encre); }
+.justifications-internat li b { color: var(--doux); }
+.justifications-internat li.juste b { color: var(--vert); }
+.synthese-internat { margin: 10px 0 0; font-size: 14px; line-height: 1.5; padding: 9px 11px;
+  background: var(--vert-pale); border-radius: 10px; }
+
+.actions-copie { padding: 18px 20px; text-align: center; }
+.actions-copie h3 { margin: 0 0 4px; }
+.actions-copie .bouton { width: auto; min-width: 220px; }
+.actions-copie p { margin: 8px 0 0; }
+.total-internat { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-txt); margin: 6px 0 2px !important; }
