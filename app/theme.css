@@ -1041,7 +1041,36 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .a-venir h3 { margin: 0 0 4px; font-size: 15.5px; }
 .a-venir p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--doux); }
 
+/* Le contenu rattaché à une matière : les questions d'annales, par année. */
+.compte-questions:not(:empty) { color: var(--t, var(--doux)); }
+.compte-questions:not(:empty)::before { content: " · "; color: var(--doux); }
+.carte-section .compte-questions:not(:empty) { display: block; margin-top: 2px; }
+.carte-section .compte-questions:not(:empty)::before { content: none; }
+
+.contenu-matiere { margin-top: 18px; }
+.contenu-matiere > h3 { margin: 0 0 2px; font-size: 16px; letter-spacing: -0.01em; }
+.contenu-matiere > .petit-gris { margin: 0 0 14px; max-width: 62ch; }
+.annee-matiere { margin-bottom: 14px; }
+.annee-matiere h4 { margin: 0 0 6px; font-size: 13px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--t, var(--encre)); }
+.annee-matiere h4 .petit-gris { font-weight: 600; text-transform: none; letter-spacing: 0; }
+.questions-matiere { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px;
+  background: var(--trait); border: 1px solid var(--trait); border-radius: var(--rayon); overflow: hidden; }
+.questions-matiere a { display: flex; gap: 12px; align-items: baseline; padding: 11px 15px;
+  background: var(--carte); text-decoration: none; color: inherit; font-size: 14px; line-height: 1.45; }
+.questions-matiere a:hover { background: var(--tf); }
+.questions-matiere .num-question { flex: none; min-width: 58px; font-size: 11.5px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .03em; color: var(--t, var(--doux)); font-variant-numeric: tabular-nums; }
+.questions-matiere .enonce-court { flex: 1 1 auto; }
+.questions-matiere .hors-bareme { flex: none; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--doux); }
+
+/* La question ouverte depuis une matière : un repère le temps d'y arriver. */
+.question-visee { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+
 @media (max-width: 560px) {
+  .questions-matiere a { flex-wrap: wrap; gap: 4px 10px; }
+  .questions-matiere .enonce-court { flex-basis: 100%; }
   .grille-sections, .grille-matieres { grid-template-columns: 1fr; }
   .carte-section .romain { font-size: 34px; }
   .tete-section .romain { font-size: 40px; }

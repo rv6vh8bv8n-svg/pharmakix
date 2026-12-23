@@ -87,7 +87,7 @@ async function contenuAnnales(zone, sous) {
       <div class="vide vide-internat"><p>Choisis le type d'épreuve que tu veux travailler.</p></div>`;
     return;
   }
-  if (sous[1]) { await vueSujetInternat(zone, f, Number(sous[1])); return; }
+  if (sous[1]) { await vueSujetInternat(zone, f, Number(sous[1]), sous[2]); return; }
 
   const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat("annales")}
     ${titreSection("Annales · " + esc(f.nom), f.emoji)}${segmentsAnnales(f)}`;
@@ -116,9 +116,51 @@ async function contenuAnnales(zone, sous) {
 function vuePlanning(zone, sous = []) {
   const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat("planning")}`;
   const s = sectionInternat(sous[0]);
-  if (!s) { zone.innerHTML = tete + listeSections(); return; }
+  if (!s) { zone.innerHTML = tete + listeSections(); poserComptes(zone); return; }
   const m = matiereInternat(s, sous[1]);
-  zone.innerHTML = m ? vueMatiereInternat(s, m) : vueSection(s);
+  if (!m) { zone.innerHTML = vueSection(s); poserComptes(zone); return; }
+  zone.innerHTML = vueMatiereInternat(s, m);
+  chargerContenuMatiere(zone, m);
+}
+
+/* Combien de questions d'annales portent sur chaque matière. Une seule requête pour
+   toute la visite : les cartes du programme s'en servent, et le compte ne bouge pas
+   d'une page à l'autre. */
+let promesseComptes = null;
+function comptesMatieres() {
+  if (!promesseComptes) {
+    promesseComptes = (async () => {
+      const [d, q] = await Promise.all([
+        sb.from("internat_disciplines").select("id,cle"),
+        sb.from("internat_questions").select("discipline_id").eq("publie", true)
+      ]);
+      const cles = new Map((d.data || []).map((x) => [x.id, x.cle]));
+      const n = {};
+      for (const x of q.data || []) {
+        const cle = cles.get(x.discipline_id);
+        if (cle) n[cle] = (n[cle] || 0) + 1;
+      }
+      return n;
+    })().catch(() => ({}));
+  }
+  return promesseComptes;
+}
+
+const motQuestions = (n) => `${n} question${n > 1 ? "s" : ""}`;
+
+/* Les comptes arrivent après l'affichage : la page est lisible tout de suite, les
+   pastilles se remplissent ensuite. */
+async function poserComptes(zone) {
+  const n = await comptesMatieres();
+  zone.querySelectorAll("[data-compte-matiere]").forEach((el) => {
+    const c = n[el.dataset.compteMatiere] || 0;
+    if (c) el.textContent = motQuestions(c);
+  });
+  zone.querySelectorAll("[data-compte-section]").forEach((el) => {
+    const s = SECTIONS_INTERNAT.find((x) => x.cle === el.dataset.compteSection);
+    const c = s ? s.matieres.reduce((t, m) => t + (n[m.cle] || 0), 0) : 0;
+    if (c) el.textContent = motQuestions(c);
+  });
 }
 
 function listeSections() {
@@ -126,7 +168,8 @@ function listeSections() {
   return `${titreSection("Le programme du concours", "📅")}
     <p class="intro-planning">Les cinq sections de l'arrêté, leurs ${total} items répartis en
       ${SECTIONS_INTERNAT.reduce((n, s) => n + s.matieres.length, 0)} matières.
-      Ouvre une section pour retrouver une discipline par son nom.</p>
+      Chaque matière porte les questions d'annales qui l'interrogent : ouvre une section
+      pour retrouver une discipline par son nom.</p>
     <div class="grille-sections">
       ${SECTIONS_INTERNAT.map((s) => `
         <a class="carte carte-section teinte-${s.teinte}" href="#/internat/planning/${s.cle}">
@@ -136,6 +179,7 @@ function listeSections() {
           ${s.nom === s.court ? "" : `<p class="nom-long">${esc(s.nom)}</p>`}
           <p class="resume-section">${esc(s.resume)}</p>
           <span class="compte-section">${s.matieres.length} matières · ${compterItems(s)} items</span>
+          <span class="compte-questions" data-compte-section="${s.cle}"></span>
         </a>`).join("")}
     </div>`;
 }
@@ -162,7 +206,8 @@ function vueSection(s) {
           <h3>${esc(m.nom)}</h3>
           ${m.items.length === 1 && m.items[0][1] === m.nom ? ""
             : `<p class="apercu-items">${esc(apercuMatiere(m))}</p>`}
-          <span class="compte-matiere">${m.items.length} item${m.items.length > 1 ? "s" : ""}</span>
+          <span class="compte-matiere">${m.items.length} item${m.items.length > 1 ? "s" : ""}<span
+            class="compte-questions" data-compte-matiere="${m.cle}"></span></span>
         </a>`).join("")}
     </div>`;
 }
@@ -180,17 +225,107 @@ function vueMatiereInternat(s, m) {
       ${m.items.map(([n, texte]) => `
         <li><span class="num-item">${n}</span><span>${esc(texte)}</span></li>`).join("")}
     </ol>
-    <div class="carte a-venir">
-      <h3>Le contenu de cette matière</h3>
-      <p>Les annales, les fiches, les QCM et les exercices qui portent sur
-        ${esc(m.nom.toLowerCase())} se rangeront ici. Rien n'y est encore rattaché.</p>
-    </div>
+    <div id="contenu-matiere"><div class="vide">Chargement du contenu…</div></div>
     </div>`;
+}
+
+/* Le contenu rattaché à une matière. Pour l'instant les questions d'annales : elles
+   sont rangées par année, et chaque lien ouvre le sujet sur la question visée. Les
+   fiches et les QCM par discipline viendront s'ajouter ici. */
+async function chargerContenuMatiere(zone, m) {
+  const bloc = zone.querySelector("#contenu-matiere");
+  if (!bloc) return;
+  const { data: d } = await sb.from("internat_disciplines").select("id").eq("cle", m.cle).maybeSingle();
+  const { data, error } = d
+    ? await sb.from("internat_questions")
+        .select("id,numero,type,enonce,notee,session_id,internat_sessions(annee,titre,famille)")
+        .eq("discipline_id", d.id).eq("publie", true).order("numero")
+    : { data: [], error: null };
+  if (error) {
+    bloc.innerHTML = `<div class="carte a-venir"><h3>Le contenu de cette matière</h3>
+      <p>Impossible de charger les questions pour l'instant. Réessaie dans un instant.</p></div>`;
+    return;
+  }
+  const questions = data || [];
+  if (!questions.length) {
+    bloc.innerHTML = `<div class="carte a-venir">
+      <h3>Le contenu de cette matière</h3>
+      <p>Aucune question d'annales ne porte encore sur ${esc(m.nom.toLowerCase())}.
+        Les fiches et les QCM par discipline viendront aussi se ranger ici.</p>
+    </div>`;
+    return;
+  }
+  // Par année décroissante : la session la plus récente d'abord.
+  const annees = new Map();
+  for (const q of questions) {
+    const s = q.internat_sessions || {};
+    const cle = s.annee || 0;
+    if (!annees.has(cle)) annees.set(cle, { annee: s.annee, famille: s.famille || "qcm", liste: [] });
+    annees.get(cle).liste.push(q);
+  }
+  const groupes = [...annees.values()].sort((a, b) => (b.annee || 0) - (a.annee || 0));
+  const bornes = groupes.length > 1
+    ? ` de ${groupes[groupes.length - 1].annee} à ${groupes[0].annee}`
+    : ` de ${groupes[0].annee}`;
+  bloc.innerHTML = `<section class="contenu-matiere">
+    <h3>${motQuestions(questions.length)} d'annales${bornes}</h3>
+    <p class="petit-gris">Chaque lien ouvre le sujet de l'année sur la question.
+      Les fiches et les QCM par discipline viendront se ranger ici.</p>
+    ${groupes.map((g) => `
+      <div class="annee-matiere">
+        <h4>${g.annee} <span class="petit-gris">· ${motQuestions(g.liste.length)}</span></h4>
+        <ul class="questions-matiere">
+          ${g.liste.map((q) => `
+            <li><a href="#/internat/annales/${g.famille}/${q.session_id}/${q.id}">
+              <span class="num-question">${q.type === "qru" ? "QRU" : "QCM"} ${q.numero}</span>
+              <span class="enonce-court">${esc(extrait(q.enonce))}</span>
+              ${q.notee === false ? '<span class="hors-bareme">hors barème</span>' : ""}
+            </a></li>`).join("")}
+        </ul>
+      </div>`).join("")}
+  </section>`;
+}
+
+/* L'énoncé réduit à ce qui distingue la question. Les sujets du concours ouvrent presque
+   tous sur la même tournure (« Parmi les propositions suivantes… ») et se ferment sur la
+   même interrogation (« …laquelle est exacte ? ») : on retire l'une et l'autre. Mais
+   certains énoncés portent tout leur sens dans cette fin de phrase — « lequel est utile au
+   diagnostic d'une polyarthrite rhumatoïde ? » — et la couper reviendrait à ne plus rien
+   dire. La fin n'est donc retirée que si elle ne contient aucun mot propre à la question :
+   chacun de ses mots doit appartenir au vocabulaire de la consigne. */
+const TETE = /^(?:parmi\s+(?:les|ces)\s+(?:propositions|affirmations|assertions)(?:\s+suivantes)?|une\s+des\s+(?:affirmations|propositions)\s+suivantes)[\s,]*/i;
+const QUEUE = /[,.;]?\s*(?:(?:est|sont)\s+)?(?:laquelle|lequel|lesquelles|lesquels|quelle|quel|quelles|quels|indiquer|indiquez)\b[^?]*\??\s*$/i;
+const MOTS_CONSIGNE = new Set(("laquelle lequel lesquelles lesquels quelle quel quelles quels indiquer indiquez " +
+  "est sont ne pas celle celles celui ceux qui que la le les l un une seul seule d de des du " +
+  "proposition propositions affirmation affirmations assertion assertions reponse reponses " +
+  "exact exacte exacts exactes juste justes vrai vraie vrais vraies faux fausse fausses " +
+  "inexact inexacte inexacts inexactes suivante suivantes s e es ent").split(" "));
+
+/* Sans accents ni ponctuation : « exacte(s) » et « exactes » doivent se valoir. */
+const motsNus = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[^a-z\s]+/g, " ").split(/\s+/).filter(Boolean);
+
+function extrait(enonce, max = 130) {
+  const entier = String(enonce || "").replace(/\s+/g, " ").trim();
+  let t = entier.replace(TETE, "");
+  const queue = t.match(QUEUE);
+  if (queue && motsNus(queue[0]).every((m) => MOTS_CONSIGNE.has(m))) t = t.slice(0, queue.index);
+  // La consigne se place parfois en tête, suivie de la proposition à juger.
+  const tete = t.match(/^[^?]{0,70}\?\s*/);
+  if (tete && motsNus(tete[0]).every((m) => MOTS_CONSIGNE.has(m))) t = t.slice(tete[0].length);
+  // « …concernant le cortisol est fausse » : le verdict appartient aussi à la consigne.
+  t = t.replace(/\s+(?:est|sont)\s+(?:exacte?s?|justes?|vraies?|fausses?|inexacte?s?)\s*$/i, "");
+  t = t.replace(/^[,;:·\s]+/, "").replace(/[,;:·\s]+$/, "");
+  if (t.length < 12) t = entier;
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  if (t.length <= max) return t;
+  const coupe = t.slice(0, max);
+  return coupe.slice(0, Math.max(coupe.lastIndexOf(" "), max - 20)).replace(/[ ,;:·]+$/, "") + "…";
 }
 
 const LETTRES_INTERNAT = ["A", "B", "C", "D", "E"];
 
-async function vueSujetInternat(zone, f, id) {
+async function vueSujetInternat(zone, f, id, visee) {
   const retour = `<a class="retour" href="#/internat/annales/${f.cle}">‹ Annales · ${esc(f.nom)}</a>`;
   zone.innerHTML = `${retour}<div class="vide">Chargement du sujet…</div>`;
   const [s, q] = await Promise.all([
@@ -225,6 +360,14 @@ async function vueSujetInternat(zone, f, id) {
       </div>
     </form>`;
   brancherCopieInternat(zone, session, questions);
+  // Arrivée depuis une matière du planning : on ouvre le sujet sur la question visée.
+  if (visee) {
+    const bloc = zone.querySelector(`#q-${Number(visee)}`);
+    if (bloc) {
+      bloc.classList.add("question-visee");
+      if (bloc.scrollIntoView) bloc.scrollIntoView({ block: "center" });
+    }
+  }
 }
 
 function blocQuestion(q) {
