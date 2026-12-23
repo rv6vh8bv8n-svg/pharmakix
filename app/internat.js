@@ -22,7 +22,7 @@ const RUBRIQUES_INTERNAT = [
   { cle: "exercices", nom: "Exercices", emoji: "🧮",
     texte: "Les calculs et les raisonnements à refaire jusqu'à ce qu'ils soient acquis." },
   { cle: "planning", nom: "Planning", emoji: "📅",
-    texte: "Le programme des semaines qui restent avant le concours." }
+    texte: "Les cinq sections du programme, leurs matières et leurs items." }
 ];
 
 const rubriqueInternat = (cle) => RUBRIQUES_INTERNAT.find((r) => r.cle === cle);
@@ -36,6 +36,7 @@ async function vueInternat(zone, route = []) {
   entrerInternat();
   const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
   if (r.cle === "annales") await contenuAnnales(zone, route.slice(1));
+  else if (r.cle === "planning") vuePlanning(zone, route.slice(1));
   else {
     zone.innerHTML = `${entete("Internat", "Préparer le concours")}
       ${bandeInternat(r.cle)}
@@ -109,6 +110,84 @@ async function contenuAnnales(zone, sous) {
 }
 
 /* ------------------------------------------------- Le sujet et sa correction */
+/* ------------------------------------------------- Planning : le programme */
+/* Trois niveaux : les cinq sections, les matières d'une section, les items
+   d'une matière. Le contenu viendra s'accrocher aux matières au fur et à mesure. */
+function vuePlanning(zone, sous = []) {
+  const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat("planning")}`;
+  const s = sectionInternat(sous[0]);
+  if (!s) { zone.innerHTML = tete + listeSections(); return; }
+  const m = matiereInternat(s, sous[1]);
+  zone.innerHTML = m ? vueMatiere(s, m) : vueSection(s);
+}
+
+function listeSections() {
+  const total = SECTIONS_INTERNAT.reduce((n, s) => n + compterItems(s), 0);
+  return `${titreSection("Le programme du concours", "📅")}
+    <p class="intro-planning">Les cinq sections de l'arrêté, leurs ${total} items répartis en
+      ${SECTIONS_INTERNAT.reduce((n, s) => n + s.matieres.length, 0)} matières.
+      Ouvre une section pour retrouver une discipline par son nom.</p>
+    <div class="grille-sections">
+      ${SECTIONS_INTERNAT.map((s) => `
+        <a class="carte carte-section teinte-${s.teinte}" href="#/internat/planning/${s.cle}">
+          <span class="romain">${s.romain}</span>
+          <span class="emoji-section" aria-hidden="true">${s.emoji}</span>
+          <h3>${esc(s.court)}</h3>
+          ${s.nom === s.court ? "" : `<p class="nom-long">${esc(s.nom)}</p>`}
+          <p class="resume-section">${esc(s.resume)}</p>
+          <span class="compte-section">${s.matieres.length} matières · ${compterItems(s)} items</span>
+        </a>`).join("")}
+    </div>`;
+}
+
+/* Un aperçu de même longueur d'une carte à l'autre, coupé sur un mot entier. */
+function apercuMatiere(m, max = 108) {
+  const tout = m.items.map((i) => i[1]).join(" · ");
+  if (tout.length <= max) return tout;
+  const coupe = tout.slice(0, max);
+  return coupe.slice(0, Math.max(coupe.lastIndexOf(" "), max - 18)).replace(/[ ·,:]+$/, "") + "…";
+}
+
+function vueSection(s) {
+  return `<a class="retour" href="#/internat/planning">‹ Le programme</a>
+    <header class="tete-section teinte-${s.teinte}">
+      <span class="romain">${s.romain}</span>
+      <h1>${esc(s.nom)}</h1>
+      <p>${esc(s.resume)}</p>
+      <span class="compte-section">${s.matieres.length} matières · ${compterItems(s)} items</span>
+    </header>
+    <div class="grille-matieres">
+      ${s.matieres.map((m) => `
+        <a class="carte carte-matiere" href="#/internat/planning/${s.cle}/${m.cle}">
+          <h3>${esc(m.nom)}</h3>
+          ${m.items.length === 1 && m.items[0][1] === m.nom ? ""
+            : `<p class="apercu-items">${esc(apercuMatiere(m))}</p>`}
+          <span class="compte-matiere">${m.items.length} item${m.items.length > 1 ? "s" : ""}</span>
+        </a>`).join("")}
+    </div>`;
+}
+
+function vueMatiere(s, m) {
+  // La teinte porte sur tout le bloc : l'en-tête et les numéros d'items la reprennent.
+  return `<a class="retour" href="#/internat/planning/${s.cle}">‹ ${esc(s.court)}</a>
+    <div class="teinte-${s.teinte}">
+    <header class="tete-matiere">
+      <span class="sur">Section ${s.romain} · ${esc(s.court)}</span>
+      <h1>${esc(m.nom)}</h1>
+      ${m.plage ? `<p class="gris">${esc(m.plage)} du programme</p>` : ""}
+    </header>
+    <ol class="liste-items">
+      ${m.items.map(([n, texte]) => `
+        <li><span class="num-item">${n}</span><span>${esc(texte)}</span></li>`).join("")}
+    </ol>
+    <div class="carte a-venir">
+      <h3>Le contenu de cette matière</h3>
+      <p>Les annales, les fiches, les QCM et les exercices qui portent sur
+        ${esc(m.nom.toLowerCase())} se rangeront ici. Rien n'y est encore rattaché.</p>
+    </div>
+    </div>`;
+}
+
 const LETTRES_INTERNAT = ["A", "B", "C", "D", "E"];
 
 async function vueSujetInternat(zone, f, id) {
