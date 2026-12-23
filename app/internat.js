@@ -118,7 +118,7 @@ function vuePlanning(zone, sous = []) {
   const s = sectionInternat(sous[0]);
   if (!s) { zone.innerHTML = tete + listeSections(); return; }
   const m = matiereInternat(s, sous[1]);
-  zone.innerHTML = m ? vueMatiere(s, m) : vueSection(s);
+  zone.innerHTML = m ? vueMatiereInternat(s, m) : vueSection(s);
 }
 
 function listeSections() {
@@ -167,7 +167,7 @@ function vueSection(s) {
     </div>`;
 }
 
-function vueMatiere(s, m) {
+function vueMatiereInternat(s, m) {
   // La teinte porte sur tout le bloc : l'en-tête et les numéros d'items la reprennent.
   return `<a class="retour" href="#/internat/planning/${s.cle}">‹ ${esc(s.court)}</a>
     <div class="teinte-${s.teinte}">
