@@ -53,7 +53,9 @@ async function vueInternat(zone, route = []) {
   const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
   if (r.cle === "annales") await contenuAnnales(zone, route.slice(1));
   else if (r.cle === "planning") vuePlanning(zone, route.slice(1));
-  else if (r.cle === "dossiers" && route[1] !== "methodologie") { await contenuEntrainement(zone, r, route.slice(1)); return; }
+  else if ((r.cle === "dossiers" || r.cle === "exercices") && route[1] !== "methodologie") {
+    await contenuEntrainement(zone, r, route.slice(1)); return;
+  }
   else {
     zone.innerHTML = `${entete("Internat", "Préparer le concours")}
       ${bandeInternat(r.cle)}
@@ -98,21 +100,41 @@ const CTX_ENTRAINEMENT = {
   conseil: "la grille note des mots-clés, pas une rédaction parfaite."
 };
 
+/* Les exercices d'application : mêmes trois niveaux que les cas, mais une
+   correction qui détaille le barème étape par étape. */
+const CTX_EXERCICES = {
+  base: "#/internat/exercices",
+  retourNom: "Exercices",
+  sur: "Exercices d'application",
+  parDiscipline: true,
+  famille: "exercice",
+  attente: "Chargement des exercices…",
+  absent: "Cet exercice n'est pas disponible.",
+  liste: ["Les exercices à travailler", "🧮"],
+  mot: "Exercice",
+  corrige: "Correction et barème",
+  annonce: "corrigés étape par étape avec leur barème",
+  bouton: "Voir la correction",
+  bilan: "Correction",
+  conseil: "le barème note les étapes du raisonnement, pas seulement le résultat."
+};
+
 /* Trois niveaux : les disciplines, les cas d'une discipline, puis le cas lui-même.
    Les deux derniers passent par la vue des dossiers, la même que pour les annales. */
 async function contenuEntrainement(zone, r, sous) {
+  const ctx = r.cle === "exercices" ? CTX_EXERCICES : CTX_ENTRAINEMENT;
   const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat(r.cle)}`;
   if (sous[0]) {
     zone.innerHTML = tete;
     const z = document.createElement("div");
     zone.appendChild(z);
-    await vueEpreuveDossiers(z, null, Number(sous[0]), sous[1], CTX_ENTRAINEMENT);
+    await vueEpreuveDossiers(z, null, Number(sous[0]), sous[1], ctx);
     return;
   }
   const entete2 = `${tete}${titreSection(esc(r.nom), r.emoji)}${segmentsMethode(r, "")}`;
   zone.innerHTML = `${entete2}<div class="vide">Chargement des disciplines…</div>`;
   const { data, error } = await sb.from("internat_dossiers_par_discipline")
-    .select("id,titre,cas").order("ordre");
+    .select("id,titre,cas,famille").eq("famille", ctx.famille || "dossier").order("ordre");
   const disciplines = (data || []).filter((d) => d.cas > 0);
   if (error || !disciplines.length) {
     zone.innerHTML = `${entete2}
@@ -123,13 +145,15 @@ async function contenuEntrainement(zone, r, sous) {
     return;
   }
   const total = disciplines.reduce((n, d) => n + d.cas, 0);
+  const mot = (ctx.mot || "Cas").toLowerCase();
+  const pluriel = (n) => `${n} ${mot}${mot.endsWith("s") || n < 2 ? "" : "s"}`;
   zone.innerHTML = `${entete2}
-    <p class="petit-gris">${total} cas à composer, corrigés par une grille de mots-clés.
-      Choisis la discipline que tu veux travailler.</p>
+    <p class="petit-gris">${pluriel(total)} à composer, ${esc(ctx.annonce
+      || "corrigés par une grille de mots-clés")}. Choisis la discipline que tu veux travailler.</p>
     <div class="grille-matieres">${disciplines.map((d) => `
-      <a class="carte carte-matiere" href="#/internat/dossiers/${d.id}">
+      <a class="carte carte-matiere" href="${ctx.base}/${d.id}">
         <h3>${esc(d.titre)}</h3>
-        <span class="compte-matiere">${d.cas} cas</span>
+        <span class="compte-matiere">${pluriel(d.cas)}</span>
       </a>`).join("")}</div>`;
 }
 
@@ -433,7 +457,7 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
   zone.innerHTML = `${retour}<div class="vide">${esc(c.attente)}</div>`;
   const [s, d] = await Promise.all([
     sb.from("internat_sessions").select("id,annee,annee_epreuve,titre,duree_min").eq("id", id).maybeSingle(),
-    sb.from("internat_dossiers").select("id,numero,titre,enonce,source").eq("session_id", id)
+    sb.from("internat_dossiers").select("id,numero,titre,enonce,figure,source").eq("session_id", id)
       .eq("publie", true).order("numero")
   ]);
   const session = s.data, dossiers = d.data || [];
@@ -469,7 +493,8 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
     return;
   }
   const { data: qs } = await sb.from("internat_dossier_questions")
-    .select("id,numero,enonce,reponse,points").eq("dossier_id", dossier.id).order("numero");
+    .select("id,numero,enonce,figure,reponse,figure_reponse,points")
+    .eq("dossier_id", dossier.id).order("numero");
   const questions = qs || [];
   const corrige = c.corrige || "Proposition de réponse du jury";
   zone.innerHTML = `${tete}
@@ -477,6 +502,7 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
       <div class="sur">${esc(c.mot || "Dossier")} n°${dossier.numero}</div>
       ${dossier.titre ? `<h2>${esc(dossier.titre)}</h2>` : ""}
       <div class="enonce-dossier">${paragraphes(dossier.enonce)}</div>
+      ${dossier.figure || ""}
     </div>
     <form id="copie-dossier" class="copie-internat">
       ${questions.map((q) => blocQuestionDossier(q, corrige)).join("")}
@@ -500,11 +526,13 @@ function blocQuestionDossier(q, corrige) {
   return `<section class="carte question-internat" id="qd-${q.id}">
     <div class="sur">Question ${q.numero}${q.points ? ` · ${q.points} points` : ""}</div>
     <div class="enonce-internat">${paragraphes(q.enonce)}</div>
+    ${q.figure || ""}
     <textarea class="reponse-dossier" rows="6" placeholder="Compose ta réponse…"
       aria-label="Réponse à la question ${q.numero}"></textarea>
     <div class="correction-internat" hidden>
       <div class="score-question">${esc(corrige || "Proposition de réponse du jury")}</div>
       <div class="corrige-dossier">${paragraphes(q.reponse)}</div>
+      ${q.figure_reponse || ""}
     </div>
   </section>`;
 }
