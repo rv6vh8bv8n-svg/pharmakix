@@ -87,7 +87,7 @@ const CTX_ENTRAINEMENT = {
   base: "#/internat/dossiers",
   retourNom: "Dossiers",
   sur: "Cas cliniques d'entraînement",
-  titre: "Cas cliniques d'entraînement",
+  parDiscipline: true,
   attente: "Chargement des cas…",
   absent: "Ce cas n'est pas disponible.",
   liste: ["Les cas à travailler", "📋"],
@@ -98,22 +98,23 @@ const CTX_ENTRAINEMENT = {
   conseil: "la grille note des mots-clés, pas une rédaction parfaite."
 };
 
+/* Trois niveaux : les disciplines, les cas d'une discipline, puis le cas lui-même.
+   Les deux derniers passent par la vue des dossiers, la même que pour les annales. */
 async function contenuEntrainement(zone, r, sous) {
   const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat(r.cle)}`;
-  if (sous[0] && sous[1]) {
+  if (sous[0]) {
     zone.innerHTML = tete;
     const z = document.createElement("div");
     zone.appendChild(z);
     await vueEpreuveDossiers(z, null, Number(sous[0]), sous[1], CTX_ENTRAINEMENT);
     return;
   }
-  zone.innerHTML = `${tete}${titreSection(esc(r.nom), r.emoji)}${segmentsMethode(r, "")}
-    <div class="vide">Chargement des cas…</div>`;
-  const { data, error } = await sb.from("internat_sessions")
-    .select("id").eq("famille", "dossier").eq("type", "blanc").eq("publie", true)
-    .order("ordre", { ascending: false }).limit(1).maybeSingle();
   const entete2 = `${tete}${titreSection(esc(r.nom), r.emoji)}${segmentsMethode(r, "")}`;
-  if (error || !data) {
+  zone.innerHTML = `${entete2}<div class="vide">Chargement des disciplines…</div>`;
+  const { data, error } = await sb.from("internat_dossiers_par_discipline")
+    .select("id,titre,cas").order("ordre");
+  const disciplines = (data || []).filter((d) => d.cas > 0);
+  if (error || !disciplines.length) {
     zone.innerHTML = `${entete2}
       <div class="vide vide-internat">
         <p><b>Les cas d'entraînement arrivent.</b></p>
@@ -121,21 +122,15 @@ async function contenuEntrainement(zone, r, sous) {
       </div>`;
     return;
   }
-  const { data: cas } = await sb.from("internat_dossiers")
-    .select("id,numero,titre,enonce").eq("session_id", data.id).eq("publie", true).order("numero");
-  const liste = cas || [];
+  const total = disciplines.reduce((n, d) => n + d.cas, 0);
   zone.innerHTML = `${entete2}
-    ${liste.length ? `<p class="petit-gris">${liste.length} cas à composer, corrigés par une grille de mots-clés.</p>
-      <div class="liste-annales-internat">${liste.map((x) => `
-        <a class="carte annale-internat" href="#/internat/dossiers/${data.id}/${x.numero}">
-          <span class="annee-internat">N°${x.numero}</span>
-          ${x.titre ? `<span class="titre-internat">${esc(x.titre)}</span>` : ""}
-          <span class="petit-gris">${esc(premiereLigne(x.enonce))}</span>
-        </a>`).join("")}</div>`
-      : `<div class="vide vide-internat">
-          <p><b>Les cas d'entraînement arrivent.</b></p>
-          <p>${esc(r.texte)}</p>
-        </div>`}`;
+    <p class="petit-gris">${total} cas à composer, corrigés par une grille de mots-clés.
+      Choisis la discipline que tu veux travailler.</p>
+    <div class="grille-matieres">${disciplines.map((d) => `
+      <a class="carte carte-matiere" href="#/internat/dossiers/${d.id}">
+        <h3>${esc(d.titre)}</h3>
+        <span class="compte-matiere">${d.cas} cas</span>
+      </a>`).join("")}</div>`;
 }
 
 function contenuRubrique(r, volet = "") {
@@ -434,7 +429,7 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
     absent: "Cette épreuve n'est pas disponible.",
     liste: ["Les dossiers de l'épreuve", "📋"]
   };
-  const retour = `<a class="retour" href="${c.base}">‹ ${esc(c.retourNom)}</a>`;
+  let retour = `<a class="retour" href="${c.base}">‹ ${esc(c.retourNom)}</a>`;
   zone.innerHTML = `${retour}<div class="vide">${esc(c.attente)}</div>`;
   const [s, d] = await Promise.all([
     sb.from("internat_sessions").select("id,annee,annee_epreuve,titre,duree_min").eq("id", id).maybeSingle(),
@@ -442,6 +437,15 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
       .eq("publie", true).order("numero")
   ]);
   const session = s.data, dossiers = d.data || [];
+  // Les cas d'entraînement se rangent par discipline : le titre et le retour
+  // dépendent alors de la session ouverte, et non d'un libellé fixe.
+  let titre = c.titre;
+  if (session && c.parDiscipline) {
+    titre = session.titre;
+    retour = choisi
+      ? `<a class="retour" href="${c.base}/${id}">‹ ${esc(session.titre)}</a>`
+      : `<a class="retour" href="${c.base}">‹ ${esc(c.retourNom)}</a>`;
+  }
   if (!session || !dossiers.length) {
     zone.innerHTML = `${retour}<div class="vide">${esc(c.absent)}</div>`;
     return;
@@ -449,8 +453,8 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
   const tete = `${retour}
     <div class="sujet-tete carte">
       <div class="sur">${esc(c.sur)}</div>
-      <h1>${esc(c.titre || "Session " + session.annee)}</h1>
-      ${!c.titre && epreuveDe(session) ? `<p class="sous-titre-sujet">${epreuveDe(session)}</p>` : ""}
+      <h1>${esc(titre || "Session " + session.annee)}</h1>
+      ${!titre && epreuveDe(session) ? `<p class="sous-titre-sujet">${epreuveDe(session)}</p>` : ""}
     </div>`;
   const dossier = choisi ? dossiers.find((x) => x.numero === Number(choisi)) : null;
   if (!dossier) {
@@ -461,7 +465,7 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
           ${x.titre ? `<span class="titre-internat">${esc(x.titre)}</span>` : ""}
           <span class="petit-gris">${esc(premiereLigne(x.enonce))}</span>
         </a>`).join("")}</div>
-      ${!c.titre && dossiers.length < 5 ? `<p class="petit-gris">Les autres dossiers de cette session seront ajoutés au fur et à mesure.</p>` : ""}`;
+      ${!titre && dossiers.length < 5 ? `<p class="petit-gris">Les autres dossiers de cette session seront ajoutés au fur et à mesure.</p>` : ""}`;
     return;
   }
   const { data: qs } = await sb.from("internat_dossier_questions")
