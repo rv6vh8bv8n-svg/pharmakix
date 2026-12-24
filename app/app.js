@@ -155,7 +155,7 @@ async function chargerDonnees() {
   const creeLe = new Date(etat.session.user.created_at || 0);
   if (Date.now() - creeLe < 3600e3) mesurer("inscription", { espace: "site", parrainage: !!codeParrainEnAttente() });
   if (codeParrainEnAttente()) appliquerParrainage().catch(() => {});
-  const [profil, premium, ues, resumes, flash, suivis, acces, admin, internat] = await Promise.all([
+  const [profil, premium, ues, resumes, flash, suivis, acces, admin, internat, publication] = await Promise.all([
     sb.from("profils").select("prenom, nom, pseudo, annee_etudes, faculte, emails_ok, notif_rappel, notif_heure, notif_social, ancrage").eq("id", uid).maybeSingle(),
     sb.rpc("est_premium"),
     sb.from("ue").select("*").order("ordre"),
@@ -164,10 +164,13 @@ async function chargerDonnees() {
     chargerTout(() => sb.from("suivi_cours").select("*").eq("user_id", uid)),
     sb.rpc("fin_acces_web"),
     sb.rpc("est_admin"),
-    sb.rpc("fin_acces_internat")
+    sb.rpc("fin_acces_internat"),
+    sb.rpc("peut_publier")
   ]);
   etat.finAcces = acces.data ? new Date(acces.data) : null;
   etat.admin = admin.data === true;
+  // Des deux comptes administrateurs, seul le créateur du site publie : le tuteur soumet à relecture.
+  etat.peutPublier = publication.data === true;
   // L'internat se vend à part : son accès ne vient pas de Premium et n'y donne pas droit non plus.
   etat.finInternat = internat?.data ? new Date(internat.data) : null;
   // ce navigateur appartient à un compte exclu des statistiques : on ne le compte plus, même déconnecté

@@ -132,7 +132,7 @@ function comptesMatieres() {
     promesseComptes = (async () => {
       const [d, q] = await Promise.all([
         sb.from("internat_disciplines").select("id,cle"),
-        sb.from("internat_questions").select("discipline_id").eq("publie", true)
+        sb.from("internat_questions").select("discipline_id").eq("publie", true).not("session_id", "is", null)
       ]);
       const cles = new Map((d.data || []).map((x) => [x.id, x.cle]));
       const n = {};
@@ -239,7 +239,10 @@ async function chargerContenuMatiere(zone, m) {
   const { data, error } = d
     ? await sb.from("internat_questions")
         .select("id,numero,type,enonce,notee,session_id,internat_sessions(annee,titre,famille)")
-        .eq("discipline_id", d.id).eq("publie", true).order("numero")
+        .eq("discipline_id", d.id).eq("publie", true)
+        // Seules les questions tirées d'une annale se rangent ici : celles écrites au mode
+        // tuteur n'appartiennent à aucune session et iront aux QCM par discipline.
+        .not("session_id", "is", null).order("numero")
     : { data: [], error: null };
   if (error) {
     bloc.innerHTML = `<div class="carte a-venir"><h3>Le contenu de cette matière</h3>

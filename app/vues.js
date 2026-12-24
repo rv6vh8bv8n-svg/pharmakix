@@ -148,11 +148,13 @@ function rendre() {
   const route = (chemin || "accueil").split("/").map(decodeURIComponent);
   // Espace internat fermé au public : une adresse tapée à la main ramène à l'accueil.
   if (route[0] === "internat" && !accesInternat()) { location.replace("#/accueil"); return; }
+  // Le mode tuteur est réservé aux comptes administrateurs ; la base le vérifie aussi.
+  if (route[0] === "tuteur" && !etat.admin) { location.replace("#/accueil"); return; }
   const onglet = route[0];
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion, internat: vueInternat };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion, internat: vueInternat, tuteur: vueTuteur };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);
@@ -186,6 +188,7 @@ function coquille(onglet) {
       ${lateraux.map((l) => lien(l, "nav-lien", true)).join("")}
       ${internat ? '<button class="nav-lien nav-quitter" id="quitter-internat" type="button">' + ICONES.accueil + "<span>Quitter l'internat</span></button>" : ""}
 
+      ${etat.admin && !internat ? `<a class="nav-lien ${onglet === "tuteur" ? "actif" : ""}" href="#/tuteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Mode tuteur</span></a>` : ""}
       ${etat.admin && !internat ? `<a class="nav-lien ${onglet === "admin" ? "actif" : ""}" href="#/admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></a>` : ""}
       ${!etat.finAcces && !internat ? `<a class="encart-premium" href="#/premium">
         <span class="encart-sur">${joursEssai() ? `Essai gratuit · ${joursEssai()} j restant${joursEssai() > 1 ? "s" : ""}` : "Version gratuite"}</span>
