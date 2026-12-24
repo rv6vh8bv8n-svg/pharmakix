@@ -93,7 +93,7 @@ async function contenuAnnales(zone, sous) {
     ${titreSection("Annales · " + esc(f.nom), f.emoji)}${segmentsAnnales(f)}`;
   zone.innerHTML = `${tete}<div class="vide">Chargement des sujets…</div>`;
   const { data, error } = await sb.from("internat_sessions")
-    .select("id,annee,titre,duree_min").eq("famille", f.cle).eq("publie", true).order("ordre", { ascending: false });
+    .select("id,annee,annee_epreuve,titre,duree_min").eq("famille", f.cle).eq("publie", true).order("ordre", { ascending: false });
   if (error) { zone.innerHTML = `${tete}<div class="vide">Impossible de charger les sujets. Réessaie dans un instant.</div>`; return; }
   const sessions = data || [];
   zone.innerHTML = `${tete}${titreSection("Par année", "📅")}
@@ -101,6 +101,7 @@ async function contenuAnnales(zone, sous) {
       <a class="carte annale-internat" href="#/internat/annales/${f.cle}/${s.id}">
         <span class="annee-internat">${s.annee}</span>
         <span class="titre-internat">${esc(s.titre)}</span>
+        ${epreuveDe(s) ? `<span class="petit-gris">${epreuveDe(s)}</span>` : ""}
         ${s.duree_min ? `<span class="petit-gris">${s.duree_min} min</span>` : ""}
       </a>`).join("")}</div>`
       : `<div class="vide vide-internat">
@@ -326,13 +327,19 @@ function extrait(enonce, max = 130) {
   return coupe.slice(0, Math.max(coupe.lastIndexOf(" "), max - 20)).replace(/[ ,;:·]+$/, "") + "…";
 }
 
+/* Deux conventions coexistent pour nommer une session : le CNG publie ses recueils par
+   mois de composition (« Annales PHA Décembre 2021 »), les étudiants et les préparations
+   parlent de la session de l'année universitaire suivante (« concours 2022 »). On affiche
+   les deux, pour que l'étudiant s'y retrouve quelle que soit la source qu'il consulte. */
+const epreuveDe = (s) => (s && s.annee_epreuve ? `épreuves de décembre ${s.annee_epreuve}` : "");
+
 const LETTRES_INTERNAT = ["A", "B", "C", "D", "E"];
 
 async function vueSujetInternat(zone, f, id, visee) {
   const retour = `<a class="retour" href="#/internat/annales/${f.cle}">‹ Annales · ${esc(f.nom)}</a>`;
   zone.innerHTML = `${retour}<div class="vide">Chargement du sujet…</div>`;
   const [s, q] = await Promise.all([
-    sb.from("internat_sessions").select("id,annee,titre,duree_min").eq("id", id).maybeSingle(),
+    sb.from("internat_sessions").select("id,annee,annee_epreuve,titre,duree_min").eq("id", id).maybeSingle(),
     sb.from("internat_questions").select("id,numero,type,enonce,figure,propositions,bonnes,justifications,explication,notee")
       .eq("session_id", id).eq("publie", true).order("numero")
   ]);
@@ -344,7 +351,7 @@ async function vueSujetInternat(zone, f, id, visee) {
   const notees = questions.filter((q) => q.notee !== false);
   zone.innerHTML = `${retour}
     <div class="sujet-tete carte">
-      <div class="sur">Annales du concours · ${session.annee}</div>
+      <div class="sur">Annales du concours · session ${session.annee}${epreuveDe(session) ? ` · ${epreuveDe(session)}` : ""}</div>
       <h1>${esc(session.titre)}</h1>
       <p class="gris">${notees.length} questions notées, ${notees.length * 2} points.
         Barème du concours : 2 points sans erreur, 1 point pour une erreur, 0,4 point pour deux, 0 au-delà.
