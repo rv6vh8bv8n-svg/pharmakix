@@ -360,7 +360,103 @@ const epreuveDe = (s) => (s && s.annee_epreuve ? `épreuves de décembre ${s.ann
 
 const LETTRES_INTERNAT = ["A", "B", "C", "D", "E"];
 
+/* ------------------------------------------------- Les dossiers thérapeutiques */
+/* Une épreuve de dossiers porte cinq cas, chacun avec ses questions rédactionnelles.
+   L'étudiant compose, puis découvre d'un coup les propositions de réponses du jury :
+   même règle que pour les QCM, on ne corrige qu'une fois la copie rendue. */
+async function vueEpreuveDossiers(zone, f, id, choisi) {
+  const retour = `<a class="retour" href="#/internat/annales/${f.cle}">‹ Annales · ${esc(f.nom)}</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Chargement de l'épreuve…</div>`;
+  const [s, d] = await Promise.all([
+    sb.from("internat_sessions").select("id,annee,annee_epreuve,titre,duree_min").eq("id", id).maybeSingle(),
+    sb.from("internat_dossiers").select("id,numero,titre,enonce,source").eq("session_id", id)
+      .eq("publie", true).order("numero")
+  ]);
+  const session = s.data, dossiers = d.data || [];
+  if (!session || !dossiers.length) {
+    zone.innerHTML = `${retour}<div class="vide">Cette épreuve n'est pas disponible.</div>`;
+    return;
+  }
+  const tete = `${retour}
+    <div class="sujet-tete carte">
+      <div class="sur">Annales du concours · ${esc(f.nom)}</div>
+      <h1>Session ${session.annee}</h1>
+      ${epreuveDe(session) ? `<p class="sous-titre-sujet">${epreuveDe(session)}</p>` : ""}
+    </div>`;
+  const dossier = choisi ? dossiers.find((x) => x.numero === Number(choisi)) : null;
+  if (!dossier) {
+    zone.innerHTML = `${tete}${titreSection("Les dossiers de l'épreuve", "📋")}
+      <div class="liste-annales-internat">${dossiers.map((x) => `
+        <a class="carte annale-internat" href="#/internat/annales/${f.cle}/${id}/${x.numero}">
+          <span class="annee-internat">N°${x.numero}</span>
+          ${x.titre ? `<span class="titre-internat">${esc(x.titre)}</span>` : ""}
+          <span class="petit-gris">${esc(premiereLigne(x.enonce))}</span>
+        </a>`).join("")}</div>
+      ${dossiers.length < 5 ? `<p class="petit-gris">Les autres dossiers de cette session seront ajoutés au fur et à mesure.</p>` : ""}`;
+    return;
+  }
+  const { data: qs } = await sb.from("internat_dossier_questions")
+    .select("id,numero,enonce,reponse,points").eq("dossier_id", dossier.id).order("numero");
+  const questions = qs || [];
+  zone.innerHTML = `${tete}
+    <div class="carte cas-dossier">
+      <div class="sur">Dossier n°${dossier.numero}</div>
+      ${dossier.titre ? `<h2>${esc(dossier.titre)}</h2>` : ""}
+      <div class="enonce-dossier">${paragraphes(dossier.enonce)}</div>
+    </div>
+    <form id="copie-dossier" class="copie-internat">
+      ${questions.map(blocQuestionDossier).join("")}
+      <div class="carte actions-copie">
+        <button type="submit" class="bouton" id="voir-corrige">Voir les propositions de réponses</button>
+        <p class="petit-gris">Compose d'abord tes réponses : la correction s'affiche d'un seul coup, comme à l'épreuve.</p>
+      </div>
+    </form>
+    ${dossier.source ? `<p class="source-dossier">${esc(dossier.source)}</p>` : ""}`;
+  brancherCopieDossier(zone, questions);
+}
+
+const premiereLigne = (t) => {
+  const l = String(t || "").split("\n").find((x) => x.trim().length > 30) || String(t || "");
+  return l.trim().slice(0, 110) + (l.trim().length > 110 ? "…" : "");
+};
+const paragraphes = (t) => String(t || "").split(/\n/).filter((l) => l.trim())
+  .map((l) => `<p>${esc(l.trim())}</p>`).join("");
+
+function blocQuestionDossier(q) {
+  return `<section class="carte question-internat" id="qd-${q.id}">
+    <div class="sur">Question ${q.numero}${q.points ? ` · ${q.points} points` : ""}</div>
+    <p class="enonce-internat">${esc(q.enonce)}</p>
+    <textarea class="reponse-dossier" rows="6" placeholder="Compose ta réponse…"
+      aria-label="Réponse à la question ${q.numero}"></textarea>
+    <div class="correction-internat" hidden>
+      <div class="score-question">Proposition de réponse du jury</div>
+      <div class="corrige-dossier">${paragraphes(q.reponse)}</div>
+    </div>
+  </section>`;
+}
+
+function brancherCopieDossier(zone, questions) {
+  const form = zone.querySelector("#copie-dossier");
+  if (!form) return;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (form.dataset.corrige === "1") return;
+    form.dataset.corrige = "1";
+    zone.querySelectorAll(".correction-internat").forEach((c) => (c.hidden = false));
+    zone.querySelectorAll(".reponse-dossier").forEach((t) => (t.readOnly = true));
+    const actions = zone.querySelector(".actions-copie");
+    const ecrites = [...zone.querySelectorAll(".reponse-dossier")].filter((t) => t.value.trim()).length;
+    actions.innerHTML = `<h3>Propositions de réponses</h3>
+      <p class="gris">${ecrites} réponse${ecrites > 1 ? "s" : ""} composée${ecrites > 1 ? "s" : ""} sur ${questions.length}.
+        Compare point par point : le jury attend des mots-clés, pas une rédaction parfaite.</p>
+      <button type="button" class="bouton secondaire" id="refaire-dossier">Refaire ce dossier</button>`;
+    zone.querySelector("#refaire-dossier").addEventListener("click", () => rendre());
+    zone.querySelector(".sujet-tete").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
 async function vueSujetInternat(zone, f, id, visee) {
+  if (f.cle === "dossier") return vueEpreuveDossiers(zone, f, id, visee);
   const retour = `<a class="retour" href="#/internat/annales/${f.cle}">‹ Annales · ${esc(f.nom)}</a>`;
   zone.innerHTML = `${retour}<div class="vide">Chargement du sujet…</div>`;
   const [s, q] = await Promise.all([

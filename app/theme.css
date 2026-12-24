@@ -963,6 +963,21 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .score-question.faible { color: var(--orange); }
 .score-question.nul { color: var(--rouge); }
 .sous-titre-sujet { margin: 2px 0 0; font-size: 14px; color: var(--doux); }
+
+/* ------------------------------------------ Internat : dossiers rédactionnels */
+.cas-dossier h2 { margin: 2px 0 8px; font-size: 18px; }
+.enonce-dossier p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; }
+.enonce-dossier p:last-child { margin-bottom: 0; }
+.reponse-dossier {
+  width: 100%; margin-top: 8px; padding: 10px 12px; font: inherit; font-size: 14.5px;
+  line-height: 1.5; color: var(--encre); background: var(--fond); border: 1px solid var(--trait);
+  border-radius: 12px; resize: vertical; box-sizing: border-box;
+}
+.reponse-dossier:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(14,159,91,.15); }
+.reponse-dossier[readonly] { opacity: .75; }
+.corrige-dossier p { margin: 0 0 7px; font-size: 14px; line-height: 1.55; color: var(--doux); }
+.corrige-dossier p:last-child { margin-bottom: 0; }
+.source-dossier { margin: 10px 2px 0; font-size: 12px; line-height: 1.5; color: var(--doux); }
 .justifications-internat { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
 .justifications-internat li { font-size: 13.5px; line-height: 1.5; color: var(--doux); padding-left: 2px; }
 .justifications-internat li.juste { color: var(--encre); }
