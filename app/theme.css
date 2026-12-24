@@ -959,7 +959,10 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .correction-internat { margin-top: 12px; border-top: 1px solid var(--trait); padding-top: 10px; }
 .score-question { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--doux); }
 .score-question.plein { color: var(--vert); }
+.score-question.partiel { color: var(--jaune); }
+.score-question.faible { color: var(--orange); }
 .score-question.nul { color: var(--rouge); }
+.sous-titre-sujet { margin: 2px 0 0; font-size: 14px; color: var(--doux); }
 .justifications-internat { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
 .justifications-internat li { font-size: 13.5px; line-height: 1.5; color: var(--doux); padding-left: 2px; }
 .justifications-internat li.juste { color: var(--encre); }
@@ -977,7 +980,7 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 .question-neutralisee { border-style: dashed; }
 .question-internat .mention-neutralisee { margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 600;
   color: var(--orange); }
-.score-question.hors { color: var(--orange); }
+.score-question.hors { color: var(--doux); }
 
 /* ------------------------------------------ Internat : le programme par section */
 /* Une teinte par section, déclinée en clair et en sombre : --t sert au trait et

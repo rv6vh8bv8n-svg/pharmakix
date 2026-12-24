@@ -11,6 +11,8 @@ const RUBRIQUES_INTERNAT = [
     texte: "Les QCM du concours, classés par discipline, avec les trois niveaux habituels." },
   { cle: "dossiers", nom: "Dossiers", emoji: "📋",
     texte: "Des dossiers progressifs : un cas, puis les questions qui s'enchaînent." },
+  { cle: "exercices", nom: "Exercices", emoji: "🧮",
+    texte: "Les calculs et les raisonnements à refaire jusqu'à ce qu'ils soient acquis." },
   { cle: "annales", nom: "Annales du concours", emoji: "📄",
     texte: "Les sujets des années passées, corrigés question par question." },
   { cle: "concours-blanc", nom: "Concours blanc", emoji: "⏱️",
@@ -19,13 +21,27 @@ const RUBRIQUES_INTERNAT = [
     texte: "L'essentiel de chaque item, à relire la veille." },
   { cle: "ancrage", nom: "Ancrage", emoji: "🔁",
     texte: "Les questions reviennent au bon moment pour ne plus les oublier." },
-  { cle: "exercices", nom: "Exercices", emoji: "🧮",
-    texte: "Les calculs et les raisonnements à refaire jusqu'à ce qu'ils soient acquis." },
   { cle: "planning", nom: "Planning", emoji: "📅",
     texte: "Les cinq sections du programme, leurs matières et leurs items." }
 ];
 
 const rubriqueInternat = (cle) => RUBRIQUES_INTERNAT.find((r) => r.cle === cle);
+
+/* Deux rubriques se travaillent en deux temps : les sujets eux-mêmes, et la méthode
+   pour les aborder. L'onglet Méthodologie existe avant son contenu, pour que la place
+   soit prise et que l'étudiant sache qu'elle est prévue. */
+const VOLETS_METHODE = {
+  dossiers: { sujets: "Dossiers", methode: "Comment aborder un dossier : lire l'énoncé, repérer ce qui est demandé, construire la réponse." },
+  exercices: { sujets: "Exercices", methode: "Comment poser un calcul : les unités, les ordres de grandeur, la vérification du résultat." }
+};
+const aMethodologie = (cle) => Object.prototype.hasOwnProperty.call(VOLETS_METHODE, cle);
+
+function segmentsMethode(r, volet) {
+  const V = VOLETS_METHODE[r.cle];
+  const onglets = [["", V.sujets], ["methodologie", "Méthodologie"]];
+  return `<div class="segments">${onglets.map(([cle, nom]) =>
+    `<a class="${cle === volet ? "actif" : ""}" href="#/internat/${r.cle}${cle ? "/" + cle : ""}">${esc(nom)}</a>`).join("")}</div>`;
+}
 
 /* ---------------------------------------------------------------- Accès */
 const accesInternat = () => etat.admin || (etat.finInternat && etat.finInternat > new Date());
@@ -40,7 +56,7 @@ async function vueInternat(zone, route = []) {
   else {
     zone.innerHTML = `${entete("Internat", "Préparer le concours")}
       ${bandeInternat(r.cle)}
-      ${contenuRubrique(r)}`;
+      ${contenuRubrique(r, route[1] === "methodologie" ? "methodologie" : "")}`;
   }
   // La bande défile : on ramène la rubrique ouverte sous les yeux, utile sur téléphone.
   const active = zone.querySelector(".bande-internat .puce.actif");
@@ -64,11 +80,20 @@ const FAMILLES_ANNALES = [
 ];
 const familleAnnales = (cle) => FAMILLES_ANNALES.find((f) => f.cle === cle);
 
-function contenuRubrique(r) {
-  return `${titreSection(esc(r.nom), r.emoji)}
+function contenuRubrique(r, volet = "") {
+  if (!aMethodologie(r.cle)) {
+    return `${titreSection(esc(r.nom), r.emoji)}
+      <div class="vide vide-internat">
+        <p><b>Cette rubrique est en préparation.</b></p>
+        <p>${esc(r.texte)}</p>
+      </div>`;
+  }
+  const V = VOLETS_METHODE[r.cle];
+  const annonce = volet === "methodologie" ? V.methode : r.texte;
+  return `${titreSection(esc(r.nom), r.emoji)}${segmentsMethode(r, volet)}
     <div class="vide vide-internat">
-      <p><b>Cette rubrique est en préparation.</b></p>
-      <p>${esc(r.texte)}</p>
+      <p><b>${volet === "methodologie" ? "La méthodologie est en préparation." : "Cette rubrique est en préparation."}</b></p>
+      <p>${esc(annonce)}</p>
     </div>`;
 }
 
@@ -100,7 +125,7 @@ async function contenuAnnales(zone, sous) {
     ${sessions.length ? `<div class="liste-annales-internat">${sessions.map((s) => `
       <a class="carte annale-internat" href="#/internat/annales/${f.cle}/${s.id}">
         <span class="annee-internat">${s.annee}</span>
-        <span class="titre-internat">${esc(s.titre)}</span>
+        ${f.cle === "qcm" ? "" : `<span class="titre-internat">${esc(s.titre)}</span>`}
         ${epreuveDe(s) ? `<span class="petit-gris">${epreuveDe(s)}</span>` : ""}
         ${s.duree_min ? `<span class="petit-gris">${s.duree_min} min</span>` : ""}
       </a>`).join("")}</div>`
@@ -351,8 +376,10 @@ async function vueSujetInternat(zone, f, id, visee) {
   const notees = questions.filter((q) => q.notee !== false);
   zone.innerHTML = `${retour}
     <div class="sujet-tete carte">
-      <div class="sur">Annales du concours · session ${session.annee}${epreuveDe(session) ? ` · ${epreuveDe(session)}` : ""}</div>
-      <h1>${esc(session.titre)}</h1>
+      <div class="sur">Annales du concours · ${esc(f.nom)}</div>
+      <h1>Session ${session.annee}</h1>
+      ${epreuveDe(session) ? `<p class="sous-titre-sujet">${epreuveDe(session)}</p>` : ""}
+      ${f.cle === "qcm" ? "" : `<p class="sous-titre-sujet">${esc(session.titre)}</p>`}
       <p class="gris">${notees.length} questions notées, ${notees.length * 2} points.
         Barème du concours : 2 points sans erreur, 1 point pour une erreur, 0,4 point pour deux, 0 au-delà.
         Une question laissée blanche vaut 0.${session.duree_min ? ` Durée de l'épreuve : ${session.duree_min} minutes.` : ""}
@@ -440,6 +467,15 @@ function brancherCopieInternat(zone, session, questions) {
   });
 }
 
+/* Le barème du concours a quatre paliers, et chacun sa couleur : tout juste en vert,
+   une erreur en jaune, deux en orange, au-delà en rouge. */
+function classeScoreInternat(points) {
+  if (points === 2) return "plein";
+  if (points === 1) return "partiel";
+  if (points > 0) return "faible";
+  return "nul";
+}
+
 function afficherCorrection(zone, questions, reponses, resultat) {
   questions.forEach((q) => {
     const bloc = zone.querySelector(`#q-${q.id}`);
@@ -460,7 +496,7 @@ function afficherCorrection(zone, questions, reponses, resultat) {
     const corr = bloc.querySelector(".correction-internat");
     corr.hidden = false;
     corr.innerHTML = `
-      <div class="score-question ${hors ? "hors" : points === 2 ? "plein" : points ? "partiel" : "nul"}">
+      <div class="score-question ${hors ? "hors" : classeScoreInternat(points)}">
         ${hors ? `hors barème · ${choix.length ? `réponse${choix.length > 1 ? "s" : ""} ${lettresInternat(choix)}` : "sans réponse"} · aucune proposition exacte`
           : `${points.toLocaleString("fr-FR")} / 2 ·
              ${choix.length ? `réponse${choix.length > 1 ? "s" : ""} ${lettresInternat(choix)}` : "copie blanche"} ·

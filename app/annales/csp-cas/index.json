@@ -18,7 +18,7 @@
     "Infection par le VIH et prophylaxie",
     "Mycoses cutanées et unguéales"
    ],
-   "gratuit": false
+   "gratuit": true
   },
   {
    "id": "cas-cardiologie-et-thrombose",
@@ -82,7 +82,7 @@
     "Sevrage tabagique",
     "Vaccinations de l'adulte et du nourrisson"
    ],
-   "gratuit": true
+   "gratuit": false
   },
   {
    "id": "cas-cancerologie-gynecologie-et-os",

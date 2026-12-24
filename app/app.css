@@ -14,6 +14,7 @@
   --rouge: #D64545;
   --rouge-pale: #FDECEC;
   --orange: #E07A1F;
+  --jaune: #B8860B;
   --rayon: 16px;
   --ombre: 0 1px 2px rgba(13, 43, 34, .06), 0 4px 16px rgba(13, 43, 34, .06);
   --police: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -22,13 +23,13 @@
 }
 :root[data-theme="sombre"] {
     --fond: #0B1512; --carte: #13211C; --encre: #EAF2EE; --doux: #9AB1A6; --trait: #22352E;
-    --vert-pale: #12352A; --rouge-pale: #3A1A1A;
+    --vert-pale: #12352A; --rouge-pale: #3A1A1A; --jaune: #E8B931;
     --ombre: 0 1px 2px rgba(0,0,0,.3); --accent-txt: #3FD18A;
   }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="clair"]) {
     --fond: #0B1512; --carte: #13211C; --encre: #EAF2EE; --doux: #9AB1A6; --trait: #22352E;
-    --vert-pale: #12352A; --rouge-pale: #3A1A1A;
+    --vert-pale: #12352A; --rouge-pale: #3A1A1A; --jaune: #E8B931;
     --ombre: 0 1px 2px rgba(0,0,0,.3); --accent-txt: #3FD18A;
   }
 }
