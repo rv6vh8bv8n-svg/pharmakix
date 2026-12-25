@@ -1018,7 +1018,6 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
   :root:not([data-theme="clair"]) .teinte-bleu   { --t: #6FB6E0; --tf: #112833; }
 }
 
-.intro-planning { margin: 0 0 16px; font-size: 14.5px; line-height: 1.55; color: var(--doux); max-width: 62ch; }
 
 .grille-sections { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); }
 .carte-section { position: relative; display: block; padding: 18px 18px 16px; text-decoration: none; color: inherit;

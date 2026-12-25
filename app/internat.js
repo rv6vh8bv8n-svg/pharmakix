@@ -21,11 +21,15 @@ const RUBRIQUES_INTERNAT = [
     texte: "L'essentiel de chaque item, à relire la veille." },
   { cle: "ancrage", nom: "Ancrage", emoji: "🔁",
     texte: "Les questions reviennent au bon moment pour ne plus les oublier." },
-  { cle: "planning", nom: "Planning", emoji: "📅",
+  { cle: "programme", nom: "Programme", emoji: "📅",
     texte: "Les cinq sections du programme, leurs matières et leurs items." }
 ];
 
-const rubriqueInternat = (cle) => RUBRIQUES_INTERNAT.find((r) => r.cle === cle);
+/* « planning » est l'ancien nom de la rubrique Programme : les liens déjà donnés
+   sous cette adresse continuent de l'ouvrir. */
+const ALIAS_INTERNAT = { planning: "programme" };
+const rubriqueInternat = (cle) =>
+  RUBRIQUES_INTERNAT.find((r) => r.cle === (ALIAS_INTERNAT[cle] || cle));
 
 /* Deux rubriques se travaillent en deux temps : les sujets eux-mêmes, et la méthode
    pour les aborder. L'onglet Méthodologie existe avant son contenu, pour que la place
@@ -52,7 +56,7 @@ async function vueInternat(zone, route = []) {
   entrerInternat();
   const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
   if (r.cle === "annales") await contenuAnnales(zone, route.slice(1));
-  else if (r.cle === "planning") vuePlanning(zone, route.slice(1));
+  else if (r.cle === "programme") vueProgramme(zone, route.slice(1));
   else if ((r.cle === "dossiers" || r.cle === "exercices") && route[1] !== "methodologie") {
     await contenuEntrainement(zone, r, route.slice(1)); return;
   }
@@ -214,11 +218,11 @@ async function contenuAnnales(zone, sous) {
 }
 
 /* ------------------------------------------------- Le sujet et sa correction */
-/* ------------------------------------------------- Planning : le programme */
+/* ------------------------------------------------- Le programme du concours */
 /* Trois niveaux : les cinq sections, les matières d'une section, les items
    d'une matière. Le contenu viendra s'accrocher aux matières au fur et à mesure. */
-function vuePlanning(zone, sous = []) {
-  const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat("planning")}`;
+function vueProgramme(zone, sous = []) {
+  const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat("programme")}`;
   const s = sectionInternat(sous[0]);
   if (!s) { zone.innerHTML = tete + listeSections(); poserComptes(zone); return; }
   const m = matiereInternat(s, sous[1]);
@@ -268,15 +272,9 @@ async function poserComptes(zone) {
 }
 
 function listeSections() {
-  const total = SECTIONS_INTERNAT.reduce((n, s) => n + compterItems(s), 0);
-  return `${titreSection("Le programme du concours", "📅")}
-    <p class="intro-planning">Les cinq sections de l'arrêté, leurs ${total} items répartis en
-      ${SECTIONS_INTERNAT.reduce((n, s) => n + s.matieres.length, 0)} matières.
-      Chaque matière porte les questions d'annales qui l'interrogent : ouvre une section
-      pour retrouver une discipline par son nom.</p>
-    <div class="grille-sections">
+  return `<div class="grille-sections">
       ${SECTIONS_INTERNAT.map((s) => `
-        <a class="carte carte-section teinte-${s.teinte}" href="#/internat/planning/${s.cle}">
+        <a class="carte carte-section teinte-${s.teinte}" href="#/internat/programme/${s.cle}">
           <span class="romain">${s.romain}</span>
           <span class="emoji-section" aria-hidden="true">${s.emoji}</span>
           <h3>${esc(s.court)}</h3>
@@ -297,7 +295,7 @@ function apercuMatiere(m, max = 108) {
 }
 
 function vueSection(s) {
-  return `<a class="retour" href="#/internat/planning">‹ Le programme</a>
+  return `<a class="retour" href="#/internat/programme">‹ Programme</a>
     <header class="tete-section teinte-${s.teinte}">
       <span class="romain">${s.romain}</span>
       <h1>${esc(s.nom)}</h1>
@@ -306,7 +304,7 @@ function vueSection(s) {
     </header>
     <div class="grille-matieres">
       ${s.matieres.map((m) => `
-        <a class="carte carte-matiere" href="#/internat/planning/${s.cle}/${m.cle}">
+        <a class="carte carte-matiere" href="#/internat/programme/${s.cle}/${m.cle}">
           <h3>${esc(m.nom)}</h3>
           ${m.items.length === 1 && m.items[0][1] === m.nom ? ""
             : `<p class="apercu-items">${esc(apercuMatiere(m))}</p>`}
@@ -318,7 +316,7 @@ function vueSection(s) {
 
 function vueMatiereInternat(s, m) {
   // La teinte porte sur tout le bloc : l'en-tête et les numéros d'items la reprennent.
-  return `<a class="retour" href="#/internat/planning/${s.cle}">‹ ${esc(s.court)}</a>
+  return `<a class="retour" href="#/internat/programme/${s.cle}">‹ ${esc(s.court)}</a>
     <div class="teinte-${s.teinte}">
     <header class="tete-matiere">
       <span class="sur">Section ${s.romain} · ${esc(s.court)}</span>
@@ -595,7 +593,7 @@ async function vueSujetInternat(zone, f, id, visee) {
       </div>
     </form>`;
   brancherCopieInternat(zone, session, questions);
-  // Arrivée depuis une matière du planning : on ouvre le sujet sur la question visée.
+  // Arrivée depuis une matière du programme : on ouvre le sujet sur la question visée.
   if (visee) {
     const bloc = zone.querySelector(`#q-${Number(visee)}`);
     if (bloc) {
