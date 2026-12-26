@@ -132,9 +132,13 @@ function quitterInternat() {
   try { localStorage.removeItem("pk_internat"); } catch { /* rien */ }
   location.hash = "#/accueil";
 }
-const dansInternat = (onglet) => accesInternat() && (onglet === "internat" || (modeInternat() && onglet === "profil"));
-/* Sans accès à l'internat, l'onglet n'apparaît nulle part. */
-const sansInternatFerme = (onglets) => (accesInternat() ? onglets : onglets.filter(([id]) => id !== "internat"));
+/* L'espace se parcourt avec ou sans accès : c'est vueInternat qui décide de montrer
+   la matière ou l'annonce « bientôt ». */
+const dansInternat = (onglet) => onglet === "internat" || (modeInternat() && onglet === "profil");
+/* L'onglet est visible par tout le monde : sans accès, l'espace se parcourt mais chaque
+   rubrique annonce qu'elle arrive. C'est la vitrine de l'offre, pas une fuite de contenu :
+   vueInternat n'affiche aucune matière tant que l'accès n'est pas acquis. */
+const sansInternatFerme = (onglets) => onglets;
 
 function rendre() {
   const racine = $("#racine");
@@ -146,8 +150,6 @@ function rendre() {
   if (!anneeConnue || !String(etat.profil.faculte || "").trim()) { racine.innerHTML = vueChoixEtudes(); brancherChoixEtudes(); return; }
   const [chemin, requete] = location.hash.replace(/^#\/?/, "").split("?");
   const route = (chemin || "accueil").split("/").map(decodeURIComponent);
-  // Espace internat fermé au public : une adresse tapée à la main ramène à l'accueil.
-  if (route[0] === "internat" && !accesInternat()) { location.replace("#/accueil"); return; }
   // Le mode tuteur est réservé aux comptes administrateurs ; la base le vérifie aussi.
   if (route[0] === "tuteur" && !etat.admin) { location.replace("#/accueil"); return; }
   const onglet = route[0];

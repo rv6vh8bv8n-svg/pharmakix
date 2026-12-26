@@ -57,6 +57,7 @@ async function vueInternat(zone, route = []) {
   const r = rubriqueInternat(route[0]) || RUBRIQUES_INTERNAT[0];
   if (r.cle === "annales") await contenuAnnales(zone, route.slice(1));
   else if (r.cle === "programme") vueProgramme(zone, route.slice(1));
+  else if (r.cle === "ancrage") await vueAncrage(zone, route.slice(1));
   else if ((r.cle === "dossiers" || r.cle === "exercices") && route[1] !== "methodologie") {
     await contenuEntrainement(zone, r, route.slice(1)); return;
   }
@@ -68,6 +69,19 @@ async function vueInternat(zone, route = []) {
   // La bande défile : on ramène la rubrique ouverte sous les yeux, utile sur téléphone.
   const active = zone.querySelector(".bande-internat .puce.actif");
   if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+/* La vitrine : ce que voit un étudiant qui n'a pas encore l'accès. Les huit rubriques
+   restent navigables, pour qu'il voie ce que contient l'offre, mais chacune annonce
+   seulement qu'elle arrive. Aucune requête n'est faite : rien ne peut fuiter. */
+function vitrineInternat(r) {
+  return `${entete("Internat", "Préparer le concours")}
+    ${bandeInternat(r.cle)}
+    ${titreSection(esc(r.nom), r.emoji)}
+    <div class="vide vide-internat">
+      <p><b>En cours de production, ça arrive bientôt !</b></p>
+      <p>${esc(r.texte)}</p>
+    </div>`;
 }
 
 /* Sur ordinateur, les rubriques vivent dans la barre latérale, à la place des onglets
@@ -206,10 +220,7 @@ async function contenuAnnales(zone, sous) {
   zone.innerHTML = `${tete}${titreSection("Par année", "📅")}
     ${sessions.length ? `<div class="liste-annales-internat">${sessions.map((s) => `
       <a class="carte annale-internat" href="#/internat/annales/${f.cle}/${s.id}">
-        <span class="annee-internat">${s.annee}</span>
-        ${f.cle === "qcm" ? "" : `<span class="titre-internat">${esc(s.titre)}</span>`}
-        ${epreuveDe(s) ? `<span class="petit-gris">${epreuveDe(s)}</span>` : ""}
-        ${s.duree_min ? `<span class="petit-gris">${s.duree_min} min</span>` : ""}
+        <span class="annee-internat">${anneeUniv(s)}</span>
       </a>`).join("")}</div>`
       : `<div class="vide vide-internat">
           <p><b>Aucune annale de cette famille pour l'instant.</b></p>
@@ -218,6 +229,223 @@ async function contenuAnnales(zone, sous) {
 }
 
 /* ------------------------------------------------- Le sujet et sa correction */
+/* ------------------------------------------------- Ancrage */
+/* Deux façons de revenir sur ce qu'on a travaillé, et l'étudiant choisit la sienne :
+   - les QCM d'annales ratés, que l'application connaît déjà par les copies remises ;
+   - ses propres ancrages, qu'il rédige lui-même, recto-verso.
+   Les deux se révisent de la même manière, et la seconde liste n'appartient qu'à lui. */
+const VOLETS_ANCRAGE = [["", "QCM ratés"], ["mes-ancrages", "Mes ancrages"]];
+
+function segmentsAncrage(volet) {
+  return `<div class="segments">${VOLETS_ANCRAGE.map(([cle, nom]) =>
+    `<a class="${cle === volet ? "actif" : ""}" href="#/internat/ancrage${cle ? "/" + cle : ""}">${esc(nom)}</a>`).join("")}</div>`;
+}
+
+/* Les paliers de révision, en jours. Un ancrage su monte d'un palier et revient plus tard ;
+   un ancrage manqué redescend au premier et revient le jour même. */
+const PALIERS_ANCRAGE = [0, 1, 3, 7, 16, 35];
+const echeanceAncrage = (niveau) => {
+  const d = new Date();
+  d.setDate(d.getDate() + PALIERS_ANCRAGE[Math.min(niveau, PALIERS_ANCRAGE.length - 1)]);
+  return d.toISOString().slice(0, 10);
+};
+
+async function vueAncrage(zone, sous = []) {
+  const r = rubriqueInternat("ancrage");
+  const volet = sous[0] === "mes-ancrages" ? "mes-ancrages" : "";
+  const tete = `${entete("Internat", "Préparer le concours")}${bandeInternat("ancrage")}
+    ${titreSection(esc(r.nom), r.emoji)}${segmentsAncrage(volet)}`;
+  if (volet === "mes-ancrages") return mesAncrages(zone, tete);
+  return qcmRates(zone, tete);
+}
+
+/* ---------------------------------------- 1. les QCM ratés */
+/* Une question est « ratée » dès qu'elle n'a pas rapporté les 2 points du barème :
+   une erreur comme une copie blanche méritent d'être revues. */
+async function qcmRates(zone, tete) {
+  zone.innerHTML = `${tete}<div class="vide">Recherche de tes questions ratées…</div>`;
+  const { data: copies } = await sb.from("internat_copies").select("id").not("remis_le", "is", null);
+  const ids = (copies || []).map((c) => c.id);
+  if (!ids.length) {
+    zone.innerHTML = `${tete}<div class="vide vide-internat">
+      <p><b>Rien à revoir pour l'instant.</b></p>
+      <p>Compose une épreuve de QCM dans les annales : les questions qui ne rapportent pas les 2 points viendront se ranger ici.</p>
+      <a class="bouton" href="#/internat/annales/qcm">Aller aux annales</a></div>`;
+    return;
+  }
+  const { data: reps } = await sb.from("internat_reponses")
+    .select("question_id,points,copie_id").in("copie_id", ids).lt("points", 2);
+  // Une même question peut avoir été ratée plusieurs fois : on ne la propose qu'une fois.
+  const ratees = [...new Set((reps || []).map((x) => x.question_id))];
+  if (!ratees.length) {
+    zone.innerHTML = `${tete}<div class="vide vide-internat">
+      <p><b>Aucune question ratée.</b></p>
+      <p>Tout ce que tu as composé jusqu'ici a rapporté les 2 points. Rien à réancrer.</p></div>`;
+    return;
+  }
+  const { data: qs } = await sb.from("internat_questions")
+    .select("id,numero,type,enonce,figure,propositions,bonnes,justifications,explication,notee,session_id")
+    .in("id", ratees).eq("publie", true).order("id");
+  const questions = (qs || []).filter((q) => q.notee !== false);
+  if (!questions.length) { zone.innerHTML = `${tete}<div class="vide">Ces questions ne sont plus disponibles.</div>`; return; }
+  zone.innerHTML = `${tete}
+    <div class="sujet-tete carte">
+      <div class="sur">Ancrage · QCM ratés</div>
+      <h1>${questions.length} question${questions.length > 1 ? "s" : ""} à reprendre</h1>
+      <p class="gris">Les questions de tes copies qui n'ont pas rapporté les 2 points. Elles sont corrigées ici sans être réenregistrées : c'est un entraînement, pas une nouvelle copie.</p>
+    </div>
+    <form id="copie-ancrage" class="copie-internat">
+      ${questions.map(blocQuestion).join("")}
+      <div class="carte actions-copie">
+        <button type="submit" class="bouton" id="corriger-ancrage">Corriger</button>
+        <p class="petit-gris" id="etat-ancrage"></p>
+      </div>
+    </form>`;
+  brancherSerieLocale(zone, questions, "#copie-ancrage", "#corriger-ancrage", "#etat-ancrage");
+}
+
+/* La correction d'une série libre : même affichage que pour une annale, mais le score
+   reste à l'écran et n'est pas envoyé — aucune copie n'est créée. */
+function brancherSerieLocale(zone, questions, selForm, selBouton, selEtat) {
+  const form = zone.querySelector(selForm);
+  if (!form) return;
+  zone.querySelectorAll('input[type="radio"]').forEach((r) => {
+    r.addEventListener("click", () => {
+      if (r.dataset.cochee === "1") { r.checked = false; r.dataset.cochee = ""; }
+      else { zone.querySelectorAll(`input[name="${r.name}"]`).forEach((a) => (a.dataset.cochee = "")); r.dataset.cochee = "1"; }
+    });
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (form.dataset.corrige === "1") return;
+    const reponses = {};
+    questions.forEach((q) => {
+      reponses[q.id] = [...zone.querySelectorAll(`input[name="q-${q.id}"]:checked`)].map((i) => Number(i.value));
+    });
+    const repondues = questions.filter((q) => reponses[q.id].length).length;
+    if (!repondues) { zone.querySelector(selEtat).textContent = "Réponds à au moins une question avant de corriger."; return; }
+    form.dataset.corrige = "1";
+    zone.querySelector(selBouton).disabled = true;
+    const points = questions.reduce((t, q) => t + noteInternat(q.type, q.bonnes || [], reponses[q.id]), 0);
+    afficherCorrection(zone, questions, reponses, { points, sur: questions.length * 2 });
+  });
+}
+
+/* ---------------------------------------- 2. les ancrages de l'étudiant */
+async function mesAncrages(zone, tete) {
+  zone.innerHTML = `${tete}<div class="vide">Chargement de tes ancrages…</div>`;
+  const { data, error } = await sb.from("internat_ancrages")
+    .select("id,recto,verso,niveau,echeance,tentatives,reussites").order("echeance").order("id");
+  if (error) { zone.innerHTML = `${tete}<div class="vide">Impossible de charger tes ancrages. Réessaie dans un instant.</div>`; return; }
+  const liste = data || [];
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const dues = liste.filter((a) => a.echeance <= aujourdhui);
+  zone.innerHTML = `${tete}
+    <div class="sujet-tete carte">
+      <div class="sur">Ancrage · Mes ancrages</div>
+      <h1>${liste.length} ancrage${liste.length > 1 ? "s" : ""}</h1>
+      <p class="gris">${liste.length
+        ? `${dues.length} à revoir aujourd'hui. Un ancrage su revient plus tard, un ancrage manqué revient le jour même.`
+        : "Écris ce que tu veux retenir : une question au recto, sa réponse au verso."}</p>
+      ${dues.length ? '<button type="button" class="bouton" id="reviser-ancrages">Réviser les ' + dues.length + " à revoir</button>" : ""}
+    </div>
+    <form class="carte ancrage-forme" id="ancrage-forme">
+      <h3>Nouvel ancrage</h3>
+      <label class="champ"><span>Recto — ce que tu te demandes</span>
+        <textarea id="ancrage-recto" rows="2" maxlength="2000" required placeholder="Mécanisme d'action du tacrolimus ?"></textarea></label>
+      <label class="champ"><span>Verso — ce qu'il faut savoir</span>
+        <textarea id="ancrage-verso" rows="4" maxlength="4000" required placeholder="Anticalcineurine : fixation sur FKBP-12…"></textarea></label>
+      <button type="submit" class="bouton">Ajouter</button>
+      <p class="petit-gris" id="ancrage-etat"></p>
+    </form>
+    <div id="ancrage-liste">${liste.map(carteAncrage).join("") || '<div class="vide vide-internat"><p>Aucun ancrage pour l\'instant.</p></div>'}</div>`;
+  brancherMesAncrages(zone, liste, dues);
+}
+
+const carteAncrage = (a) => `<article class="carte ancrage-item" data-ancrage="${a.id}">
+  <div class="ancrage-texte">
+    <p class="ancrage-recto">${esc(a.recto)}</p>
+    <p class="ancrage-verso">${esc(a.verso)}</p>
+    <p class="petit-gris">Palier ${a.niveau} · à revoir le ${esc(a.echeance)}${a.tentatives ? ` · ${a.reussites}/${a.tentatives} réussis` : ""}</p>
+  </div>
+  <button type="button" class="lien-discret ancrage-supprimer" data-id="${a.id}">Supprimer</button>
+</article>`;
+
+function brancherMesAncrages(zone, liste, dues) {
+  const forme = zone.querySelector("#ancrage-forme");
+  const etat = zone.querySelector("#ancrage-etat");
+  forme.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const recto = zone.querySelector("#ancrage-recto").value.trim();
+    const verso = zone.querySelector("#ancrage-verso").value.trim();
+    if (!recto || !verso) { etat.textContent = "Le recto et le verso sont nécessaires."; return; }
+    etat.textContent = "Enregistrement…";
+    const { error } = await sb.from("internat_ancrages").insert({ recto, verso });
+    if (error) { etat.textContent = "L'ancrage n'a pas pu être enregistré. Réessaie dans un instant."; return; }
+    rendre();
+  });
+  zone.querySelectorAll(".ancrage-supprimer").forEach((b) => {
+    b.addEventListener("click", async () => {
+      if (!confirm("Supprimer cet ancrage ?")) return;
+      const { error } = await sb.from("internat_ancrages").delete().eq("id", Number(b.dataset.id));
+      if (error) { etat.textContent = "La suppression a échoué."; return; }
+      rendre();
+    });
+  });
+  const bouton = zone.querySelector("#reviser-ancrages");
+  if (bouton) bouton.addEventListener("click", () => reviserAncrages(zone, dues));
+}
+
+/* La révision : un ancrage à la fois, le verso caché jusqu'à ce que l'étudiant l'ait cherché. */
+function reviserAncrages(zone, dues) {
+  let i = 0, sus = 0;
+  const couche = document.createElement("div");
+  couche.className = "fenetre-fond";
+  document.body.appendChild(couche);
+  const fermer = () => { couche.remove(); rendre(); };
+  const montrer = () => {
+    if (i >= dues.length) {
+      couche.innerHTML = `<div class="fenetre carte">
+        <h3>Révision terminée</h3>
+        <p class="gris">${sus} ancrage${sus > 1 ? "s" : ""} su${sus > 1 ? "s" : ""} sur ${dues.length}.</p>
+        <button type="button" class="bouton" id="ancrage-fin">Fermer</button></div>`;
+      couche.querySelector("#ancrage-fin").onclick = fermer;
+      return;
+    }
+    const a = dues[i];
+    couche.innerHTML = `<div class="fenetre carte ancrage-revision">
+      <div class="sur">Ancrage ${i + 1} sur ${dues.length}</div>
+      <p class="ancrage-recto">${esc(a.recto)}</p>
+      <div id="ancrage-reponse" hidden><p class="ancrage-verso">${esc(a.verso)}</p></div>
+      <div class="ancrage-actions">
+        <button type="button" class="bouton" id="ancrage-voir">Voir la réponse</button>
+        <button type="button" class="bouton secondaire" id="ancrage-rate" hidden>À revoir</button>
+        <button type="button" class="bouton" id="ancrage-su" hidden>Je savais</button>
+      </div>
+      <button type="button" class="lien-discret" id="ancrage-quitter">Arrêter</button></div>`;
+    const voir = couche.querySelector("#ancrage-voir");
+    voir.onclick = () => {
+      couche.querySelector("#ancrage-reponse").hidden = false;
+      voir.hidden = true;
+      couche.querySelector("#ancrage-rate").hidden = false;
+      couche.querySelector("#ancrage-su").hidden = false;
+    };
+    couche.querySelector("#ancrage-quitter").onclick = fermer;
+    const noter = async (reussi) => {
+      const niveau = reussi ? Math.min(a.niveau + 1, PALIERS_ANCRAGE.length - 1) : 0;
+      if (reussi) sus++;
+      await sb.from("internat_ancrages").update({
+        niveau, echeance: echeanceAncrage(niveau), tentatives: a.tentatives + 1,
+        reussites: a.reussites + (reussi ? 1 : 0), maj: new Date().toISOString()
+      }).eq("id", a.id);
+      i++; montrer();
+    };
+    couche.querySelector("#ancrage-su").onclick = () => noter(true);
+    couche.querySelector("#ancrage-rate").onclick = () => noter(false);
+  };
+  montrer();
+}
+
 /* ------------------------------------------------- Le programme du concours */
 /* Trois niveaux : les cinq sections, les matières d'une section, les items
    d'une matière. Le contenu viendra s'accrocher aux matières au fur et à mesure. */
@@ -432,7 +660,10 @@ function extrait(enonce, max = 130) {
    mois de composition (« Annales PHA Décembre 2021 »), les étudiants et les préparations
    parlent de la session de l'année universitaire suivante (« concours 2022 »). On affiche
    les deux, pour que l'étudiant s'y retrouve quelle que soit la source qu'il consulte. */
-const epreuveDe = (s) => (s && s.annee_epreuve ? `épreuves de décembre ${s.annee_epreuve}` : "");
+/* Une session porte deux dates : le mois de composition (décembre 2024) et l'année
+   universitaire que les étudiants lui donnent (2024-2025). C'est cette dernière qui
+   sert partout, et elle suffit : « 2024-2025 » se lit d'un coup d'œil dans une liste. */
+const anneeUniv = (s) => (s ? (s.annee_epreuve ? `${s.annee_epreuve}-${s.annee}` : String(s.annee)) : "");
 
 const LETTRES_INTERNAT = ["A", "B", "C", "D", "E"];
 
@@ -475,8 +706,7 @@ async function vueEpreuveDossiers(zone, f, id, choisi, ctx) {
   const tete = `${retour}
     <div class="sujet-tete carte">
       <div class="sur">${esc(c.sur)}</div>
-      <h1>${esc(titre || "Session " + session.annee)}</h1>
-      ${!titre && epreuveDe(session) ? `<p class="sous-titre-sujet">${epreuveDe(session)}</p>` : ""}
+      <h1>${esc(titre || "Session " + anneeUniv(session))}</h1>
     </div>`;
   const dossier = choisi ? dossiers.find((x) => x.numero === Number(choisi)) : null;
   if (!dossier) {
@@ -573,8 +803,7 @@ async function vueSujetInternat(zone, f, id, visee) {
   zone.innerHTML = `${retour}
     <div class="sujet-tete carte">
       <div class="sur">Annales du concours · ${esc(f.nom)}</div>
-      <h1>Session ${session.annee}</h1>
-      ${epreuveDe(session) ? `<p class="sous-titre-sujet">${epreuveDe(session)}</p>` : ""}
+      <h1>Session ${anneeUniv(session)}</h1>
       ${f.cle === "qcm" ? "" : `<p class="sous-titre-sujet">${esc(session.titre)}</p>`}
       <p class="gris">${notees.length} questions notées, ${notees.length * 2} points.
         Barème du concours : 2 points sans erreur, 1 point pour une erreur, 0,4 point pour deux, 0 au-delà.

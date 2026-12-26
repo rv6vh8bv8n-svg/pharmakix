@@ -926,8 +926,9 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
 
 /* ------------------------------------------- Internat : annales et copies */
 .liste-annales-internat { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-.annale-internat { display: flex; flex-direction: column; gap: 4px; padding: 16px; text-decoration: none; color: inherit; }
-.annale-internat .annee-internat { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-txt); }
+/* La carte d'une session ne porte plus que l'année universitaire : on la centre. */
+.annale-internat { display: flex; flex-direction: column; gap: 4px; padding: 16px; text-decoration: none; color: inherit; align-items: center; text-align: center; }
+.annale-internat .annee-internat { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-txt); white-space: nowrap; }
 .annale-internat .titre-internat { font-size: 14.5px; font-weight: 600; }
 
 .sujet-tete { padding: 18px 20px; margin-bottom: 14px; }
@@ -1167,3 +1168,24 @@ button.carte.ann-choix-btn { display: flex; flex-direction: column; align-items:
   .champs-cote { grid-template-columns: 1fr; }
   .boutons-tuteur button { flex: 1 1 100%; }
 }
+
+/* ------------------------------------------------- Ancrage */
+/* Le formulaire de saisie et la liste des ancrages de l'étudiant. */
+.ancrage-forme { display: grid; gap: 10px; margin-bottom: 14px; }
+.ancrage-forme h3 { margin: 0; }
+.ancrage-forme .champ { display: grid; gap: 4px; }
+.ancrage-forme .champ span { font-size: 13px; font-weight: 600; color: var(--doux); }
+.ancrage-forme textarea { width: 100%; resize: vertical; font: inherit; padding: 10px 12px;
+  border: 1px solid var(--trait); border-radius: 12px; background: var(--fond); color: var(--encre); }
+.ancrage-forme .bouton { justify-self: start; }
+
+.ancrage-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; margin-bottom: 10px; }
+.ancrage-item .ancrage-texte { min-width: 0; }
+.ancrage-item .lien-discret { margin: 0; flex: none; font-size: 13px; }
+.ancrage-recto { margin: 0 0 4px; font-weight: 700; font-size: 15.5px; line-height: 1.45; }
+.ancrage-verso { margin: 0 0 4px; font-size: 14.5px; line-height: 1.5; color: var(--encre); white-space: pre-wrap; }
+
+.ancrage-revision { text-align: left; }
+.ancrage-revision .ancrage-recto { font-size: 18px; margin: 8px 0 14px; }
+.ancrage-revision .ancrage-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
