@@ -131,6 +131,35 @@ def main():
     else:
         print(f"  v{v_sw} partout")
 
+    # ---- 6. la CSP couvre bien les domaines appelés par le code
+    print("6. Content-Security-Policy")
+    entetes = io.open(os.path.join(RACINE, "_headers"), encoding="utf-8").read()
+    regles = re.findall(r"Content-Security-Policy: (.+)", entetes)
+    if not regles:
+        erreur(soucis, "aucune Content-Security-Policy dans _headers")
+    else:
+        autorises = set(re.findall(r"https://([a-zA-Z0-9._-]+)", " ".join(regles)))
+        appeles = set()
+        for racine, _, fichiers in os.walk(RACINE):
+            if any(p in racine for p in (".git", "node_modules", "annales")):
+                continue
+            for f in fichiers:
+                if not f.endswith((".js", ".html")):
+                    continue
+                texte = io.open(os.path.join(racine, f), encoding="utf-8", errors="replace").read()
+                # Seules les ressources *chargées dans la page* dépendent de la CSP.
+                # Un <a href="https://..."> est une navigation : il n'est pas concerné.
+                appeles |= set(re.findall(r'\bsrc="https://([a-zA-Z0-9._-]+)', texte))
+                appeles |= set(re.findall(r'<link\b[^>]*\bhref="https://([a-zA-Z0-9._-]+)', texte))
+                appeles |= set(re.findall(r'fetch\(\s*["\x27`]https://([a-zA-Z0-9._-]+)', texte))
+                appeles |= set(re.findall(r'(?:importScripts|new Worker)\(\s*["\x27`]https://([a-zA-Z0-9._-]+)', texte))
+        # pharmakix.fr est le site lui-même ; schema.org n'est qu'un identifiant de vocabulaire
+        manquants = sorted(appeles - autorises - {"pharmakix.fr", "www.pharmakix.fr", "schema.org"})
+        if manquants:
+            erreur(soucis, "domaines chargés mais absents de la CSP : " + ", ".join(manquants))
+        else:
+            print("  %d domaine(s) autorisé(s), aucun appel hors CSP" % len(autorises))
+
     # ---- bascule de version
     if "--version" in sys.argv and not soucis:
         n = int(v_sw) + 1

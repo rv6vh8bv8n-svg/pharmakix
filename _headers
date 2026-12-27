@@ -1,10 +1,23 @@
 # En-têtes de sécurité (Netlify)
+#
+# La CSP est en deux temps. Les pages de présentation portent de gros scripts
+# écrits directement dans le HTML : elles ont donc besoin de 'unsafe-inline'.
+# L'application, elle, n'a aucun script en ligne — c'est là que se trouvent les
+# sessions et le contenu payant, donc c'est là que la règle est stricte.
+# Les attributs style="..." sont partout dans le code de l'application : le
+# 'unsafe-inline' des styles est inévitable tant qu'ils n'ont pas été sortis,
+# et il est très peu dangereux comparé à celui des scripts.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), payment=(), microphone=(self)
   Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://urbicovkidlvdwiicvyn.supabase.co wss://urbicovkidlvdwiicvyn.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'
+
+# L'application : aucun script en ligne, donc pas de 'unsafe-inline' pour les scripts
+/app/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://urbicovkidlvdwiicvyn.supabase.co wss://urbicovkidlvdwiicvyn.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'
 
 # Polices et icônes : elles ne changent pas, le navigateur les garde un an
 /polices/*

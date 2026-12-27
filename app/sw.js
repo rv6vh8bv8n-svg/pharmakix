@@ -27,7 +27,7 @@ self.addEventListener("activate", (e) => {
 const pageHorsLigne = () => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PharmaKix</title>
   <body style="font-family:-apple-system,system-ui,sans-serif;background:#0D2B22;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px">
   <div><h1 style="font-size:22px">Pas de connexion</h1><p style="color:#A9C2B7">Ouvre PharmaKix une fois avec internet pour pouvoir l'utiliser hors ligne ensuite.</p>
-  <button onclick="location.reload()" style="margin-top:12px;background:#F2C14E;border:0;border-radius:10px;padding:12px 18px;font-weight:700">Réessayer</button></div></body>`,
+  <a href="" style="display:inline-block;margin-top:12px;background:#F2C14E;color:#0D2B22;border-radius:10px;padding:12px 18px;font-weight:700;text-decoration:none">Réessayer</a></div></body>`,
   { headers: { "Content-Type": "text/html; charset=utf-8" } });
 
 self.addEventListener("fetch", (e) => {
