@@ -542,7 +542,13 @@ async function fenetreEnLigne() {
     fond.querySelector(".fenetre").innerHTML = `<h3>En ligne</h3>
       <div class="puces">${[[5, "5 min"], [30, "30 min"], [1440, "24 h"]].map(([m, l]) => `<button type="button" class="puce ${minutes === m ? "actif" : ""}" data-m="${m}">${l}</button>`).join("")}</div>
       <h4 style="margin:6px 0">Comptes (${data.comptes.length})</h4>
-      ${data.comptes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${data.comptes.map((c) => `<tr class="ad-clic" data-fiche="${esc(c.email || "")}" title="Ouvrir la fiche"><td><b>${esc([c.prenom, c.nom].filter(Boolean).join(" ") || "Sans nom")}</b><br><small class="petit-gris">${esc(c.email || "")}${c.annee ? " · " + esc(c.annee) : ""}</small></td><td style="text-align:right;white-space:nowrap">${depuis(c.vu_le)} <span class="petit-gris">›</span></td></tr>`).join("")}</tbody></table></div>`
+      ${data.comptes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${data.comptes.map((c) => {
+          // Les comptes vus à l'instant ressortent : point vert et nom plus gras. Les autres
+          // restent en graisse normale, sinon tout est en gras et plus rien ne se repère.
+          const frais = Date.now() - new Date(c.vu_le) < 2 * 60 * 1000;
+          const nom = esc([c.prenom, c.nom].filter(Boolean).join(" ") || "Sans nom");
+          return `<tr class="ad-clic" data-fiche="${esc(c.email || "")}" title="Ouvrir la fiche"><td>${frais ? `<span style="color:#0E9F5B;font-size:11px;vertical-align:1px">●</span> <b style="font-weight:800">${nom}</b>` : `<span style="font-weight:500">${nom}</span>`}<br><small class="petit-gris">${esc(c.email || "")}${c.annee ? " · " + esc(c.annee) : ""}</small></td><td style="text-align:right;white-space:nowrap">${frais ? `<b>${depuis(c.vu_le)}</b>` : depuis(c.vu_le)} <span class="petit-gris">›</span></td></tr>`;
+        }).join("")}</tbody></table></div>`
         : '<p class="ad-vide">Aucun compte sur cette période.</p>'}
       <h4 style="margin:14px 0 6px">Visiteurs non connectés (${anonymes.length})</h4>
       ${anonymes.length ? `<div class="ad-table-scroll"><table class="ad-table"><tbody>${anonymes.slice(0, 60).map((v) => `<tr><td>${esc(v.chemin || "–")}<br><small class="petit-gris">${esc([v.appareil, v.source].filter(Boolean).join(" · "))}</small></td><td style="text-align:right;white-space:nowrap">${depuis(v.vu_le)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="ad-vide">Aucun visiteur anonyme.</p>'}
