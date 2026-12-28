@@ -137,6 +137,22 @@ const CTX_EXERCICES = {
   conseil: "le barème note les étapes du raisonnement, pas seulement le résultat."
 };
 
+/* Les mêmes exercices, mais vus depuis les annales : rangés par année comme les
+   autres épreuves du concours, et non par discipline. */
+const CTX_ANNALES_EXERCICES = {
+  base: "#/internat/annales/exercice",
+  retourNom: "Annales · Exercices",
+  sur: "Annales du concours · Exercices",
+  attente: "Chargement de l'épreuve…",
+  absent: "Cet exercice n'est pas disponible.",
+  liste: ["Les exercices de l'épreuve", "🧮"],
+  mot: "Exercice",
+  corrige: "Correction et barème",
+  bouton: "Voir la correction",
+  bilan: "Correction",
+  conseil: "le barème note les étapes du raisonnement, pas seulement le résultat."
+};
+
 /* Trois niveaux : les disciplines, les cas d'une discipline, puis le cas lui-même.
    Les deux derniers passent par la vue des dossiers, la même que pour les annales. */
 async function contenuEntrainement(zone, r, sous) {
@@ -787,6 +803,7 @@ function brancherCopieDossier(zone, questions, c) {
 
 async function vueSujetInternat(zone, f, id, visee) {
   if (f.cle === "dossier") return vueEpreuveDossiers(zone, f, id, visee);
+  if (f.cle === "exercice") return vueEpreuveDossiers(zone, f, id, visee, CTX_ANNALES_EXERCICES);
   const retour = `<a class="retour" href="#/internat/annales/${f.cle}">‹ Annales · ${esc(f.nom)}</a>`;
   zone.innerHTML = `${retour}<div class="vide">Chargement du sujet…</div>`;
   const [s, q] = await Promise.all([
