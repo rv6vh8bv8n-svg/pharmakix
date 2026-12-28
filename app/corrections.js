@@ -118,6 +118,63 @@ function brancherStyloQcm(boite, question) {
   boite.appendChild(b);
 }
 
+/* ------------------------------------------- annales de QCM de l'internat */
+
+/* La correction d'une question d'internat a deux parties : une justification par
+   proposition, et une synthèse. Les deux se réécrivent dans la même fenêtre. */
+function brancherStyloInternat(corr, q) {
+  if (!etat.admin || !corr || !q?.id || corr.querySelector(".corr-stylo")) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "corr-stylo";
+  b.title = "Réécrire cette correction";
+  b.setAttribute("aria-label", b.title);
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+  b.addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const lettres = ["A", "B", "C", "D", "E"];
+    const just = Array.isArray(q.justifications) ? q.justifications : [];
+    const champs = (q.propositions || []).map((p, i) => ({
+      cle: String(i), court: true,
+      label: `${lettres[i] || i + 1}. ${String(p).slice(0, 90)}`,
+      valeur: just[i] || "",
+    }));
+    champs.push({ cle: "explication", label: "Synthèse", valeur: q.explication || "" });
+    ouvrirEditeur({
+      titre: `Question ${q.numero || ""}`.trim(),
+      enonce: q.enonce || "",
+      champs,
+      texteSeul: true,
+      enregistrer: (v) => sb.rpc("reecrire_correction_internat", {
+        p_id: q.id,
+        p_explication: v.explication,
+        p_justifications: (q.propositions || []).map((p, i) => v[String(i)] || ""),
+      }),
+      applique: (v) => {
+        q.explication = v.explication;
+        q.justifications = (q.propositions || []).map((p, i) => v[String(i)] || "");
+        corr.querySelectorAll(".justifications-internat li").forEach((li, i) => {
+          const g = li.querySelector("b");
+          li.textContent = " " + (q.justifications[i] || "");
+          if (g) li.prepend(g);
+        });
+        const s = corr.querySelector(".synthese-internat");
+        if (s) s.textContent = q.explication;
+        else if (q.explication) {
+          const p = document.createElement("p");
+          p.className = "synthese-internat";
+          p.textContent = q.explication;
+          corr.appendChild(p);
+        }
+        corr.appendChild(b);
+      },
+    });
+  });
+  corr.appendChild(b);
+}
+
 /* ---------------------------------------------------------------- l'éditeur */
 
 function ouvrirEditeur(o) {
@@ -130,7 +187,10 @@ function ouvrirEditeur(o) {
       <button type="button" class="corr-fermer" aria-label="Fermer">×</button>
     </div>
     ${o.enonce ? `<p class="corr-enonce">${esc(o.enonce)}</p>` : ""}
-    <textarea class="corr-zone" spellcheck="true" aria-label="Contenu de la correction"></textarea>
+    ${(o.champs || [{ cle: "_", label: null }]).map((c, i) => `
+      ${c.label ? `<label class="corr-label" for="corr-z${i}">${esc(c.label)}</label>` : ""}
+      <textarea class="corr-zone" id="corr-z${i}" data-cle="${esc(c.cle)}" spellcheck="true"
+        ${c.court ? 'rows="2"' : ""} aria-label="${esc(c.label || "Contenu de la correction")}"></textarea>`).join("")}
     <p class="corr-aide">${o.texteSeul
       ? "Texte simple. La modification part en ligne dès l'enregistrement."
       : "Mise en forme en HTML : &lt;p&gt; pour un paragraphe, &lt;strong&gt; pour du gras, &lt;ol&gt;&lt;li&gt; pour une liste. La modification part en ligne dès l'enregistrement."}</p>
@@ -144,11 +204,12 @@ function ouvrirEditeur(o) {
     </div>
   </div>`;
   document.body.appendChild(fond);
-  const zone = fond.querySelector(".corr-zone");
+  const zones = [...fond.querySelectorAll(".corr-zone")];
   const err = fond.querySelector(".corr-erreur");
   const ok = fond.querySelector(".corr-ok");
-  zone.value = o.valeur || "";
-  zone.focus();
+  if (o.champs) o.champs.forEach((c, i) => (zones[i].value = c.valeur || ""));
+  else zones[0].value = o.valeur || "";
+  zones[0].focus();
 
   const fermer = () => { fond.remove(); document.removeEventListener("keydown", surTouche); };
   const surTouche = (e) => { if (e.key === "Escape") fermer(); };
@@ -166,8 +227,12 @@ function ouvrirEditeur(o) {
   };
 
   ok.onclick = async () => {
-    const v = zone.value.trim();
-    if (!v) { err.hidden = false; err.textContent = "Une correction ne peut pas être vide."; return; }
+    // plusieurs champs : on rend un objet clé → texte ; un seul : le texte
+    const v = o.champs
+      ? Object.fromEntries(zones.map((z) => [z.dataset.cle, z.value.trim()]))
+      : zones[0].value.trim();
+    const vide = o.champs ? !Object.values(v).some((x) => x) : !v;
+    if (vide) { err.hidden = false; err.textContent = "Une correction ne peut pas être vide."; return; }
     ok.disabled = true; ok.textContent = "Enregistrement…"; err.hidden = true;
     try {
       const { error } = await o.enregistrer(v);

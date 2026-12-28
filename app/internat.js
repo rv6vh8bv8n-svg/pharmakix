@@ -934,6 +934,8 @@ function afficherCorrection(zone, questions, reponses, resultat) {
           </li>`).join("")}
       </ul>
       ${q.explication ? `<p class="synthese-internat">${esc(q.explication)}</p>` : ""}`;
+    // un administrateur peut réécrire la correction sans quitter la copie
+    if (typeof brancherStyloInternat === "function") brancherStyloInternat(corr, q);
   });
   const points = Number(resultat.points), sur = Number(resultat.sur);
   const actions = zone.querySelector(".actions-copie");

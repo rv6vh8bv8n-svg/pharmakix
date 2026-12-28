@@ -804,3 +804,9 @@ article.corr-reecrite > .ann-q-tete .corr-stylo { color: var(--accent-txt); bord
   .corr-actions { flex-direction: column-reverse; align-items: stretch; }
   .corr-actions-d { justify-content: flex-end; }
 }
+
+.corr-label { display: block; margin: 12px 0 4px; font-size: .86rem; font-weight: 600; color: var(--doux); }
+.corr-fenetre .corr-zone + .corr-label { margin-top: 14px; }
+.corr-fenetre .corr-zone[rows="2"] { min-height: 64px; }
+.correction-internat { position: relative; padding-right: 38px; }
+.correction-internat .corr-stylo { position: absolute; top: 10px; right: 8px; }
