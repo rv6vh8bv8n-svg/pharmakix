@@ -156,7 +156,7 @@ function rendre() {
   racine.innerHTML = coquille(onglet);
   brancherCoquille();
   const zone = $(".principal-contenu");
-  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion, internat: vueInternat, tuteur: vueTuteur };
+  const vues = { accueil: vueAccueil, cours: vueCours, revision: vueRevision, quiz: vueQuiz, annales: vueToutesAnnales, agenda: vueAgenda, "tp-infectio": vueTPInfectio, messages: vueMessages, profil: vueProfil, recherche: vueRecherche, premium: vuePremium, admin: vueAdmin, discussion: vueDiscussion, internat: vueInternat, tuteur: vueTuteur, biodiversite: vueSchemasBiodiv };
   const vue = vues[onglet] || vueAccueil;
   Promise.resolve(vue(zone, route.slice(1), new URLSearchParams(requete || ""))).catch((e) => {
     console.error(e);

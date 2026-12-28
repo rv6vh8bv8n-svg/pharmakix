@@ -692,6 +692,7 @@ function vueMatiere(zone, ueId) {
       ${aED ? etape(3, "📐", "ED", "Corrigés de la fac et sujets pour s'entraîner", 'href="#" data-va="m-ed"') : ""}
       ${aAnnales ? etape(3 + nED, "📝", "Annales", aED ? "Biophysique et chimie analytique" : "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
       ${ueId === 14 && tpPourMoi() ? etape((aAnnales ? 4 : 3) + nED, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
+      ${ueId === UE_SCHEMAS ? etape((aAnnales ? 4 : 3) + nED, "🧬", "Schémas", "Les schémas des cours, à légender soi-même", 'href="#/biodiversite"') : ""}
     </div>
 
     <h2 class="m-titre" id="m-apprendre"><span style="background:${t}">1</span>Apprendre le cours</h2>
@@ -714,6 +715,9 @@ function vueMatiere(zone, ueId) {
     ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">${3 + nED}</span>Annales corrigées</h2>
     <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">📝</span>
       <span><b>${aED ? "Annales de biophysique et de chimie analytique, corrigées" : "Les sujets d'examen, corrigés"}</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
+    ${ueId === UE_SCHEMAS ? `<h2 class="m-titre" id="m-schemas"><span style="background:${t}">${(aAnnales ? 4 : 3) + nED}</span>Schémas interactifs</h2>
+    <a class="carte ann-appel" href="#/biodiversite" style="--c:${t}"><span class="ann-appel-ic">🧬</span>
+      <span><b>Les schémas des cours, à légender soi-même</b><small>Clique sur une structure pour sa définition, puis passe en mode révision : les numéros disparaissent</small></span><span class="fin">›</span></a>` : ""}
 `;
 
   zone.querySelectorAll("[data-va]").forEach((a) => a.addEventListener("click", (e) => {

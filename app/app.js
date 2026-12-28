@@ -65,6 +65,7 @@ const cleCours = (r) => `${r.ue_id}-${r.partie_ordre}-${r.cours_ordre}`;
 // Matière présente seulement côté application web (pas dans la base) : le CSP de 4ᵉ année
 const UE_CSP = 900;
 const UE_CSP_COURS = 901; // la matière « CSP » de l'onglet Cours (cas d'entraînement)
+const UE_SCHEMAS = 29;    // Biodiversité et bioévolution : la matière qui porte les schémas interactifs
 const UE_VIRTUELLES = [
   { id: UE_CSP, annee: 4, semestre: 1, nom: "CSP · Certificat de synthèse pharmaceutique", icone: "annales", couleur: "#7A5AF8", ordre: 99 },
   { id: UE_CSP_COURS, annee: 4, semestre: 1, nom: "CSP", icone: "annales", couleur: "#7A5AF8", ordre: 99 }
