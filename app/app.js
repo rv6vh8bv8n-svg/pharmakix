@@ -821,13 +821,15 @@ function lancerSerie({ titre, questions, couleur, fin, melanger: doitMelanger = 
       $("#corr").innerHTML = `<div class="correction ${juste ? "ok" : "ko"}"><b>${juste ? "Bonne réponse ✓ · 1 point" : s.tempsEcoule ? "⏱ Temps écoulé · 0 point" : qrm ? `${nbErr} erreur${nbErr > 1 ? "s" : ""} · ${libellePoints(pts)}` : "Pas tout à fait · 0 point"}</b>
         ${juste ? "" : `<div>Réponse${q.bonnes.length > 1 ? "s" : ""} : ${q.bonnes.map((b) => lettres[b]).join(", ")}</div>`}
         ${q.explication ? (localStorage.getItem("explicationAuToucher") === "1"
-          ? `<div style="margin-top:6px"><button class="lien-bouton" id="voir-expl">Voir l'explication</button><div id="expl" class="cache">${esc(q.explication)}</div></div>`
-          : `<div style="margin-top:6px">${esc(q.explication)}</div>`) : ""}
+          ? `<div class="corr-expl" style="margin-top:6px"><button class="lien-bouton" id="voir-expl">Voir l'explication</button><div id="expl" class="cache"><span class="corr-texte">${esc(q.explication)}</span></div></div>`
+          : `<div class="corr-expl" style="margin-top:6px"><span class="corr-texte">${esc(q.explication)}</span></div>`) : ""}
         <div class="corr-pied"><button class="lien-bouton" id="signaler">Signaler une erreur</button>
         ${q.cle && etat.suivis[q.cle] ? `<button class="lien-bouton" id="ignorer">${etat.suivis[q.cle].ignoree ? "✓ Retirée de mes révisions · Annuler" : "🙈 Ne plus me proposer cette question"}</button>` : ""}
         ${q.id ? flechePartage({ type: "qcm", question_id: q.id, titre: (q.enonce || "").slice(0, 90), cours: nomCours || q.cours || "" }, "Envoyer cette question à un ami") : ""}</div></div>
         ${boutonDiscussion(q)}`;
       $("#signaler").onclick = () => signaler(q, nomCours || q.cours);
+      // Un administrateur peut réécrire l'explication sans quitter la question
+      if (typeof brancherStyloQcm === "function") brancherStyloQcm($(".corr-expl"), q);
       // Question sans intérêt pour l'étudiant : elle sort de ses révisions et de « Mes erreurs », même ratée
       $("#ignorer")?.addEventListener("click", (e) => {
         const sv = etat.suivis[q.cle];

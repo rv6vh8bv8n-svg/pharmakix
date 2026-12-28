@@ -514,6 +514,8 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
   const ann = zone.querySelector(".ann");
   ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => ann.addEventListener(ev, (e) => e.preventDefault()));
   brancherMediasProteges(ann);   // figures chiffrées : <img data-prot data-cle="annales">
+  // réécritures des administrateurs, puis le stylo si on en est un
+  if (typeof brancherCorrections === "function") brancherCorrections(ann, dossier).catch(() => {});
   ajusterPlusTard(ann);
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => ajusterPlusTard(ann));
