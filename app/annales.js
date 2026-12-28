@@ -693,6 +693,7 @@ function vueMatiere(zone, ueId) {
       ${aAnnales ? etape(3 + nED, "📝", "Annales", aED ? "Biophysique et chimie analytique" : "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
       ${ueId === 14 && tpPourMoi() ? etape((aAnnales ? 4 : 3) + nED, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
       ${ueId === UE_SCHEMAS ? etape((aAnnales ? 4 : 3) + nED, "🧬", "Schémas", "Les schémas des cours, à légender soi-même", 'href="#/biodiversite"') : ""}
+      ${ueId === UE_PHARMACOGNOSIE ? etape((aAnnales ? 4 : 3) + nED, "🔬", "TP", "Reconnaître les drogues végétales en vitrine", 'href="#/tp-pharmaco"') : ""}
     </div>
 
     <h2 class="m-titre" id="m-apprendre"><span style="background:${t}">1</span>Apprendre le cours</h2>
@@ -706,6 +707,10 @@ function vueMatiere(zone, ueId) {
       <button class="carte outil" id="serie-mesure"><span class="ic">☑️</span><span><h3>Série sur mesure</h3><p>Le contenu, le niveau et le nombre de questions</p></span></button>
       <a class="carte outil" href="#/revision/erreurs"><span class="ic">↩︎</span><span><h3>Mes erreurs</h3><p>Reprendre les questions ratées</p></span></a>
     </div>
+
+    ${ueId === UE_PHARMACOGNOSIE ? `<h2 class="m-titre" id="m-tp"><span style="background:${t}">${(aAnnales ? 4 : 3) + nED}</span>TP — reconnaissance des drogues</h2>
+    <a class="carte ann-appel" href="#/tp-pharmaco" style="--c:${t}"><span class="ann-appel-ic">🔬</span>
+      <span><b>Reconnaître une drogue végétale en vitrine</b><small>L'organe, le nom français, le nom latin et la famille — comme à l'examen</small></span><span class="fin">›</span></a>` : ""}
 
     ${aED ? `<h2 class="m-titre" id="m-ed"><span style="background:${t}">3</span>ED de statistiques</h2>
     <a class="carte ann-appel" href="#/cours/${ueId}/ed" style="--c:${t}"><span class="ann-appel-ic">📘</span>
