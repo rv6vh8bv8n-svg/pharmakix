@@ -34,12 +34,23 @@ async function brancherCorrections(zone, dossier) {
     if (!rep) return;
     const neuf = reecrites[art.dataset.k];
     if (neuf != null) {
+      const pied = rep.querySelector(".ann-pied");
       rep.innerHTML = neuf;
+      if (pied) rep.appendChild(pied);
       art.classList.add("corr-reecrite");
     }
     if (etat.admin) poserStylo(art, rep, dossier, art.dataset.k, neuf != null);
   });
   if (etat.admin) brancherMediasProteges(zone);   // une correction réécrite peut citer une figure
+}
+
+/* L'application ajoute sous chaque correction un pied de page (signalement, envoi à un ami).
+   Il ne fait pas partie de la correction : il ne doit ni s'afficher dans l'éditeur, ni être
+   enregistré, sans quoi il se retrouverait figé dans le texte et dupliqué à chaque affichage. */
+function contenuCorrection(rep) {
+  const c = rep.cloneNode(true);
+  c.querySelectorAll(".ann-pied, .corr-stylo, [data-branche]").forEach((e) => e.remove());
+  return c.innerHTML.trim();
 }
 
 function poserStylo(art, rep, dossier, cle, reecrite) {
@@ -57,14 +68,16 @@ function poserStylo(art, rep, dossier, cle, reecrite) {
     ouvrirEditeur({
       titre: art.querySelector(".ann-num")?.textContent || "Correction",
       enonce: art.querySelector(".ann-enonce")?.textContent || "",
-      valeur: rep.innerHTML.trim(),
+      valeur: contenuCorrection(rep),
       reecrite,
       enregistrer: (html) => sb.rpc("reecrire_correction_annale", { p_dossier: dossier, p_cle: cle, p_html: html }),
       restaurer: reecrite ? () => sb.rpc("restaurer_correction_annale", { p_dossier: dossier, p_cle: cle }) : null,
       applique: (html) => {
         delete CORR_CACHE[dossier];
         if (html == null) { location.reload(); return; }   // originale rétablie : elle est dans le fichier
+        const pied = rep.querySelector(".ann-pied");
         rep.innerHTML = html;
+        if (pied) rep.appendChild(pied);                   // le pied de page reste au bas de la correction
         art.classList.add("corr-reecrite");
         brancherMediasProteges(rep);
       },
