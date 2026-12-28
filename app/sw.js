@@ -3,21 +3,19 @@
    - Les fichiers de l'appli sont gardés dès l'installation : PharmaKix s'ouvre même sans réseau.
    - Les appels à Supabase et à Stripe ne sont jamais mis en cache (les données hors ligne sont gérées par l'appli).
    - Notifications : affichage et ouverture de la bonne page. */
-const CACHE = "pharmakix-v68";
+const CACHE = "pharmakix-v69";
 const COQUILLE = [
-  "./", "index.html", "app.css", "theme.css", "schemas.css", "manifest.webmanifest",
+  "./", "index.html", "app.css", "theme.css", "schemas.css", "vendor/supabase-js-2.121.0.js", "manifest.webmanifest",
   "icones.js", "app.js", "vues.js", "contenu.js", "social.js", "horsligne.js", "officine.js", "extras.js", "premium.js",
   "agenda.js", "parrainage.js", "visite.js", "admin.js", "installer.js", "ligue.js", "notifications.js", "discussions.js", "messages.js", "duelresultat.js", "defipopup.js", "media.js", "annales.js", "schemas.js", "tp.js", "tp-pharmaco.js", "tpendo.js", "jeux.js", "infectio.js", "bareme-internat.js", "programme-internat.js", "internat.js", "tuteur.js", "maj.js", "infectio/index.json", "infectio/comparatifs.json", "infectio/fiches/aspergillus-fumigatus.json", "infectio/fiches/candida-albicans.json", "infectio/fiches/clostridioides-difficile.json", "infectio/fiches/escherichia-coli.json", "infectio/fiches/helicobacter-pylori.json", "infectio/fiches/mycobacterium-tuberculosis.json", "infectio/fiches/plasmodium.json", "infectio/fiches/salmonella.json", "infectio/fiches/staphylococcus-aureus.json", "infectio/fiches/toxoplasma-gondii.json", "infectio/fiches/vih.json", "infectio/fiches/virus-hepatite-b.json", "infectio/fiches/virus-influenza.json",
   "../mesure.js", "../favicon.svg", "../polices/archivo.css", "../polices/Archivo-Regular.woff2", "../polices/Archivo-Medium.woff2",
   "../polices/Archivo-SemiBold.woff2", "../polices/Archivo-Bold.woff2", "../polices/Archivo-ExtraBold.woff2", "../polices/Archivo-Black.woff2",
   "../polices/ArchivoCondensed-Black.woff2", "../icones/icone-192.png"
 ];
-const BIBLIOTHEQUE = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
     await Promise.all(COQUILLE.map((f) => c.add(new Request(f, { cache: "reload" })).catch(() => {})));
-    await c.add(new Request(BIBLIOTHEQUE, { mode: "no-cors" })).catch(() => {});
   }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
@@ -34,15 +32,6 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // bibliothèque Supabase (CDN) : copie locale d'abord, mise à jour en arrière-plan
-  if (req.url.startsWith(BIBLIOTHEQUE)) {
-    e.respondWith(caches.open(CACHE).then(async (c) => {
-      const enCache = await c.match(BIBLIOTHEQUE);
-      const frais = fetch(req).then((r) => { if (r.ok || r.type === "opaque") c.put(BIBLIOTHEQUE, r.clone()); return r; }).catch(() => null);
-      return enCache || (await frais) || Response.error();
-    }));
-    return;
-  }
   if (url.origin !== self.location.origin) return;   // Supabase, Stripe : on ne touche pas
   e.respondWith(
     fetch(req)
