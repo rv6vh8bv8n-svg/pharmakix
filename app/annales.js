@@ -390,6 +390,9 @@ function ouvrirLecteur(html, titre, retourHash) {
       d.addEventListener("copy", (e) => e.preventDefault());
       d.addEventListener("dragstart", (e) => e.preventDefault());
       d.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && ["p", "s", "c"].includes(e.key.toLowerCase())) e.preventDefault(); });
+      // les figures du document sont chiffrées comme son texte : l'iframe reste sur notre origine,
+      // elle peut donc afficher les objets URL créés ici
+      brancherMediasProteges(d);
     } catch {}
     applique();
   });
@@ -510,6 +513,7 @@ async function vueSessionAnnale(zone, u, dossier, sid) {
   });
   const ann = zone.querySelector(".ann");
   ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => ann.addEventListener(ev, (e) => e.preventDefault()));
+  brancherMediasProteges(ann);   // figures chiffrées : <img data-prot data-cle="annales">
   ajusterPlusTard(ann);
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => ajusterPlusTard(ann));

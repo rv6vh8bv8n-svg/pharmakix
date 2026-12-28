@@ -150,5 +150,11 @@
    "gratuit": false
   }
  ],
- "total": 285
+ "total": 285,
+ "figures": [
+  "image1.png.bin",
+  "image10.png.bin",
+  "image11.png.bin",
+  "image12.png.bin"
+ ]
 }

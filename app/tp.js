@@ -2,7 +2,7 @@
    Source des fiches : TP de parasitologie, séance 1 (UE31-01 Infectiologie 1). */
 
 const TP_DOSSIER = "tp/";
-const TP_GRATUITS = ["sarcoptes", "ixodes"];
+// Tout le TP est Premium : les photos sont chiffrées dans app/tp/*.bin.
 
 const TP_CORPS = [["non", "Corps non segmenté"], ["trois", "Corps segmenté en 3 parties"], ["buccales", "Pièces buccales seules"]];
 const TP_STADES = [["larve", "Larve"], ["adulte", "Nymphe ou adulte"]];
@@ -74,7 +74,7 @@ const TP_FICHES = [
 
 /* ---------------------------------------------------------------- Outils */
 const tpFiche = (id) => TP_FICHES.find((f) => f.id === id);
-const tpAcces = (f) => etat.premium || TP_GRATUITS.includes(f.id);
+const tpAcces = () => etat.premium;
 const tpListe = (v) => (Array.isArray(v) ? v : [v]);
 function tpScores() { try { return JSON.parse(localStorage.getItem("tpScores") || "{}"); } catch { return {}; } }
 function tpEnregistrer(id, s, m) {
@@ -129,13 +129,14 @@ function tpListeVue(zone) {
     <div class="tp-liste">${TP_FICHES.map((f) => {
       const s = scores[f.id]; const ferme = !tpAcces(f);
       return `<a class="carte tp-carte" href="#/tp-infectio/ecto/${f.id}" ${ferme ? 'data-ferme="1"' : ""}>
-        <img src="${TP_DOSSIER}${f.imgs[0].src}" alt="" loading="lazy">
+        <img data-prot="${TP_DOSSIER}${binDe(f.imgs[0].src)}" alt="" loading="lazy">
         <span class="tp-carte-t"><b>Photo ${f.n}</b>
           <small>${s ? `Meilleur score : ${s.s} / ${s.m}` : "Pas encore essayé"}</small></span>
         ${ferme ? '<span class="etiquette premium">Premium</span>' : s && s.s === s.m ? '<span class="etiquette">Réussi</span>' : ""}</a>`;
     }).join("")}</div>
     <p class="petit-gris">Chaque case cochée à tort retire un point. Sources : fiches du TP de parasitologie, séance 1.</p>`;
   zone.querySelectorAll("[data-ferme]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); paywall("Les photos de TP"); }));
+  brancherMediasProteges(zone);
 }
 
 /* ---------------------------------------------------------------- Page : une photo */
@@ -148,7 +149,7 @@ function tpPhotoVue(zone, f) {
 
   const photos = `<div class="tp-photos n${f.imgs.length}">${f.imgs.map((im, k) => `
     <figure class="tp-photo"><button type="button" class="tp-zoom" data-zoom="${k}" aria-label="Agrandir la photo">
-      <span class="tp-cadre"><img src="${TP_DOSSIER}${im.src}" alt="${esc(im.alt)}">
+      <span class="tp-cadre"><img data-prot="${TP_DOSSIER}${binDe(im.src)}" alt="${esc(im.alt)}">
       ${im.tag ? `<span class="tp-tag">${esc(im.tag)}</span>` : ""}
       ${(im.marques || []).map((m) => `<span class="tp-marque ${m.c}" style="left:${m.x}%;top:${m.y}%">${esc(m.t)}</span>`).join("")}
       ${valide && k === 0 ? (f.pins || []).map((p, i) => `<span class="tp-pin" style="left:${p.x}%;top:${p.y}%">${i + 1}</span>`).join("") : ""}
@@ -192,6 +193,7 @@ function tpPhotoVue(zone, f) {
 
   zone.innerHTML = `<a class="retour" href="#/tp-infectio/ecto">‹ Ectoparasites</a>${barre}<div class="tp-grille"><div class="tp-colonne-photo">${photos}<p class="petit-gris">Touche une photo pour l'agrandir.</p></div>${droite}</div>`;
 
+  brancherMediasProteges(zone);
   const redessiner = () => tpPhotoVue(zone, f);
   zone.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => tpAgrandir(f.imgs[Number(b.dataset.zoom)])));
   if (valide) {
@@ -213,8 +215,9 @@ function tpPhotoVue(zone, f) {
 function tpAgrandir(im) {
   const fond = document.createElement("div");
   fond.className = "fenetre-fond tp-agrandi";
-  fond.innerHTML = `<div class="tp-agrandi-cadre"><img src="${TP_DOSSIER}${im.src}" alt="${esc(im.alt)}"><button type="button" class="bouton secondaire" id="tp-fermer">Fermer</button></div>`;
+  fond.innerHTML = `<div class="tp-agrandi-cadre"><img data-prot="${TP_DOSSIER}${binDe(im.src)}" alt="${esc(im.alt)}"><button type="button" class="bouton secondaire" id="tp-fermer">Fermer</button></div>`;
   fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
   document.body.appendChild(fond);
+  brancherMediasProteges(fond);
   fond.querySelector("#tp-fermer").onclick = () => fond.remove();
 }

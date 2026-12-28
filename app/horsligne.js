@@ -95,6 +95,9 @@ async function prechargerAnnales() {
       const I = await r.json();
       for (const s of I.sessions || []) await fetch(`annales/${d}/${s.id}.json`).catch(() => {});
       await fetch(`annales/${d}/document.json`).catch(() => {});   // absent pour certaines matières : sans conséquence
+      // les figures sont chiffrées : il faut les descendre aussi, sinon les annales
+      // téléchargées s'ouvrent sans leurs schémas
+      for (const f of I.figures || []) await fetch(`annales/${d}/img/${f}`).catch(() => {});
     }
     await HL.ecrire(marque, Date.now());
   } catch { /* on réessaiera au prochain lancement */ }

@@ -101,5 +101,21 @@
    "gratuit": true
   }
  ],
- "total": 204
+ "total": 204,
+ "figures": [
+  "image1.png.bin",
+  "image10.png.bin",
+  "image11.png.bin",
+  "image12.png.bin",
+  "image14.png.bin",
+  "image17.png.bin",
+  "image18.png.bin",
+  "image2.png.bin",
+  "image22.png.bin",
+  "image23.png.bin",
+  "image25.png.bin",
+  "image28.png.bin",
+  "image6.png.bin",
+  "image8.png.bin"
+ ]
 }

@@ -13,7 +13,7 @@
 "use strict";
 
 const TPP_DOSSIER = "tp-pharmaco/";
-const TPP_GRATUITS = ["ginkgo", "sene-foliole"];   // deux drogues ouvertes, comme pour le TP infectio
+// Tout le TP est Premium : les photos sont chiffrées dans app/tp-pharmaco/*.bin.
 
 const TPP_ORGANES = [
   ["racine", "Racine"], ["rhizome", "Rhizome"], ["ecorce", "Écorce"], ["feuille", "Feuille"],
@@ -121,7 +121,7 @@ TPP_DROGUES.forEach((d, i) => (d.n = i + 1));
 
 const TPP_AVEC_PHOTO = () => TPP_DROGUES.filter((d) => d.img);
 const tppDrogue = (id) => TPP_DROGUES.find((d) => d.id === id);
-const tppAcces = (d) => etat.premium || TPP_GRATUITS.includes(d.id);
+const tppAcces = () => etat.premium;
 const TPP_NOMS = [...new Set(TPP_DROGUES.map((d) => d.nom))].sort((a, b) => a.localeCompare(b, "fr"));
 const TPP_LATINS = [...new Set(TPP_DROGUES.map((d) => d.latin))].sort();
 const TPP_FAMILLES = [...new Set(TPP_DROGUES.map((d) => d.famille))].sort();
@@ -182,7 +182,7 @@ function tppListeVue(zone) {
   const carte = (d) => {
     const s = scores[d.id]; const ferme = !tppAcces(d);
     return `<a class="carte tp-carte" href="#/tp-pharmaco/${d.id}" ${ferme ? 'data-ferme="1"' : ""}>
-      <img src="${TPP_DOSSIER}${d.img}" alt="" loading="lazy">
+      <img data-prot="${TPP_DOSSIER}${binDe(d.img)}" alt="" loading="lazy">
       <span class="tp-carte-t"><b>${esc(d.nom)}</b>
         <small>${s ? `Meilleur score : ${s.s} / ${s.m}` : "Pas encore essayé"}</small></span>
       ${ferme ? '<span class="etiquette premium">Premium</span>' : s && s.s === s.m ? '<span class="etiquette">Réussi</span>' : ""}</a>`;
@@ -199,6 +199,7 @@ function tppListeVue(zone) {
     <p class="petit-gris">Chaque critère coché à tort retire un point. Programme établi d'après les passages « à reconnaitre pour le TP » des cours d'UE5.
     Les noms latins et familles que le cours ne donne pas explicitement sont signalés sur la fiche : vérifie-les sur l'étiquette de la vitrine.</p>`;
   zone.querySelectorAll("[data-ferme]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); paywall("Le TP de pharmacognosie"); }));
+  brancherMediasProteges(zone);
 }
 
 /* ---------------------------------------------------------------- Page : une drogue */
@@ -216,7 +217,7 @@ function tppDrogueVue(zone, d) {
 
   const photos = `<div class="tp-photos n1"><figure class="tp-photo">
     <button type="button" class="tp-zoom" data-zoom="1" aria-label="Agrandir la photo">
-      <span class="tp-cadre"><img src="${TPP_DOSSIER}${d.img}" alt="Drogue végétale présentée en vitrine, à identifier"></span>
+      <span class="tp-cadre"><img data-prot="${TPP_DOSSIER}${binDe(d.img)}" alt="Drogue végétale présentée en vitrine, à identifier"></span>
     </button></figure></div>`;
 
   let droite;
@@ -262,6 +263,7 @@ function tppDrogueVue(zone, d) {
   zone.innerHTML = `<a class="retour" href="#/tp-pharmaco">‹ TP de pharmacognosie</a>${barre}
     <div class="tp-grille"><div class="tp-colonne-photo">${photos}<p class="petit-gris">Touche la photo pour l'agrandir.</p></div>${droite}</div>`;
 
+  brancherMediasProteges(zone);
   const redessiner = () => tppDrogueVue(zone, d);
   zone.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => tppAgrandir(d)));
   if (valide) {
@@ -287,9 +289,10 @@ function tppDrogueVue(zone, d) {
 function tppAgrandir(d) {
   const fond = document.createElement("div");
   fond.className = "fenetre-fond tp-agrandi";
-  fond.innerHTML = `<div class="tp-agrandi-cadre"><img src="${TPP_DOSSIER}${d.img}" alt="Drogue végétale présentée en vitrine">
+  fond.innerHTML = `<div class="tp-agrandi-cadre"><img data-prot="${TPP_DOSSIER}${binDe(d.img)}" alt="Drogue végétale présentée en vitrine">
     <button type="button" class="bouton secondaire" id="tpp-fermer">Fermer</button></div>`;
   fond.addEventListener("click", (e) => { if (e.target === fond) fond.remove(); });
   document.body.appendChild(fond);
+  brancherMediasProteges(fond);
   fond.querySelector("#tpp-fermer").onclick = () => fond.remove();
 }

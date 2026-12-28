@@ -765,3 +765,9 @@ a.bouton.petit { text-decoration: none; }
 #maj-bandeau .bouton { background: #F2C14E; color: #26200B; border: 0; }
 #maj-bandeau .maj-fermer { background: none; border: 0; color: #A9C2B7; font-size: 22px; line-height: 1; padding: 0 2px; }
 @media (max-width: 760px) { #maj-bandeau { bottom: 72px; } }
+
+/* Médias Premium chiffrés : le temps du déchiffrement, puis le cas où il échoue */
+img.media-attente { opacity: 0; }
+span.media-absent { display: flex; align-items: center; justify-content: center; min-height: 120px;
+  padding: 18px; text-align: center; font-size: 13px; color: var(--doux);
+  background: var(--vert-pale); border-radius: 10px; }
