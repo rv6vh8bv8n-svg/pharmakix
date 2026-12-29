@@ -210,7 +210,7 @@ async function vueModeOfficine(zone, mode) {
       if (mode === "interactions") qs = genInteractions(await donnees("interactions"), rates, 15);
       else if (mode === "doses") qs = genDoses(rates, 15);
       else if (mode === "antidotes") qs = genAntidotes(await donnees("antidotes"), rates, 15);
-      else if (mode === "phyto") qs = genPhyto(await contenu("fiches", tout("fiches_pratiques", "*", "ordre")), rates, 15);
+      else if (mode === "phyto") qs = genPhyto(await contenu("phyto", async () => (await sb.rpc("fiches_phyto")).data || []), rates, 15);
       else qs = genVaccins(await donnees("vaccins"), rates, 15);
     } catch { return toast("Contenu indisponible, réessaie."); }
     if (!qs.length) return toast("Pas assez de contenu pour une série.");

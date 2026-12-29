@@ -284,13 +284,13 @@ async function vueGlossaire(zone) {
 /* ---------------------------------------------------------------- Fiches conseil, plantes, vaccins */
 const TYPES_FICHES = { conseil: ["Conseil au comptoir", "💬", "#30B0C7"], plante: ["Phytothérapie", "🌿", "#34C759"], vaccin: ["Vaccination", "💉", "#007AFF"] };
 async function vueFichesPratiques(zone, route) {
-  const fiches = await contenu("fiches", tout("fiches_pratiques", "*", "ordre"));
+  const fiches = await contenu("fiches", tout("fiches_pratiques", "id,type,categorie,titre,sous_titre,ordre,gratuit", "ordre"));
   if (route[0]) {
     const f = fiches.find((x) => x.id === route[0]);
     if (!f) { zone.innerHTML = '<div class="vide">Fiche introuvable.</div>'; return; }
     if (!f.gratuit && !estPremium()) { location.hash = "#/revision/fiches"; return paywall("Cette fiche"); }
     const [nomType, ic, c] = TYPES_FICHES[f.type] || ["Fiche", "📄", "#0D7340"];
-    const k = f.contenu || {};
+    const k = (await contenuProtege("fiche_contenu", f.id)) || {};
     zone.innerHTML = `<a class="retour" href="#/revision/fiches">‹ Fiches conseil</a>${entete(`${ic} ${nomType} · ${esc(f.categorie)}`, esc(f.titre), esc(f.sous_titre || ""), c)}
       <div class="grille-fiche">${(k.sections || []).map((s) => `<div class="carte bloc-fiche"><h3>${emoji(s.icone, "•")} ${esc(s.titre)}</h3><ul>${(s.points || []).map((p) => `<li>${enLigne(p)}</li>`).join("")}</ul></div>`).join("")}</div>
       ${k.alerte ? `<div class="carte alerte-rouge"><h3>🚨 ${esc(k.alerte.titre)}</h3><ul>${k.alerte.points.map((p) => `<li>${enLigne(p)}</li>`).join("")}</ul></div>` : ""}

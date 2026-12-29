@@ -19,6 +19,13 @@ function contenu(cle, fabrique) {
   if (!cacheContenu[cle]) cacheContenu[cle] = fabrique().catch((e) => { delete cacheContenu[cle]; throw e; });
   return cacheContenu[cle];
 }
+// Le contenu payant des fiches et des cas n'est plus lisible directement :
+// il passe par une fonction SQL qui verifie le droit d'acces de l'appelant.
+const contenuProtege = async (fn, id) => {
+  const { data, error } = await sb.rpc(fn, { p_id: id });
+  if (error) throw error;
+  return data || null;
+};
 const tout = (table, colonnes = "*", ordre) => () => chargerTout(() => { let r = sb.from(table).select(colonnes); if (ordre) r = r.order(ordre); return r; });
 
 /* ---------------------------------------------------------------- Progression partagée avec l'appli */

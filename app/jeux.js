@@ -123,7 +123,7 @@ const niveauCas = (c) => c.niveau || 1;
 
 async function vueCasPratiques(zone, route) {
   const type = route[0] === "comptoir" ? "comptoir" : "ordonnance";
-  let cas = (await contenu("cas", tout("cas_pratiques", "*", "ordre"))).filter((c) => c.type === type);
+  let cas = (await contenu("cas", tout("cas_pratiques", "id,type,theme,titre,ordre,gratuit,niveau", "ordre"))).filter((c) => c.type === type);
   const faits = JSON.parse(localStorage.getItem("casFaits") || "{}");
   const faitsDans = (liste) => liste.filter((c) => faits[c.id] != null).length;
   let niv = null;
@@ -144,7 +144,7 @@ async function vueCasPratiques(zone, route) {
     const c = cas.find((x) => x.id === route[1]);
     if (!c) { zone.innerHTML = '<div class="vide">Cas introuvable.</div>'; return; }
     if (!c.gratuit && !estPremium()) { location.hash = type === "comptoir" ? `#/quiz/cas/comptoir/n${niveauCas(c)}` : `#/quiz/cas/${type}`; return paywall("Ce cas pratique"); }
-    return jouerCas(c);
+    return await jouerCas(c);
   }
   const themes = [...new Set(cas.map((c) => c.theme))];
   const [nom, ic, coul] = type === "ordonnance" ? ["Analyse d'ordonnances", "📋", "#5856D6"] : niv ? [`Niveau ${niv[0]} · ${niv[1]}`, niv[3], niv[4]] : ["Cas de comptoir", "💬", "#30B0C7"];
@@ -155,8 +155,8 @@ async function vueCasPratiques(zone, route) {
   zone.querySelectorAll(".tuile").forEach((a) => { if (a.querySelector(".cadenas")) a.addEventListener("click", (e) => { e.preventDefault(); paywall("Ce cas pratique"); }); });
 }
 
-function jouerCas(c) {
-  const k = c.contenu || {};
+async function jouerCas(c) {
+  const k = (await contenuProtege("cas_contenu", c.id)) || {};
   const etapes = k.etapes || [];
   const coul = c.type === "ordonnance" ? "#5856D6" : "#30B0C7";
   const couche = $("#couche");
@@ -360,7 +360,7 @@ function jouerDictee(qs) {
 /* ---------------------------------------------------------------- Profil de compétences */
 async function vueCompetences(zone) {
   zone.innerHTML = '<a class="retour" href="#/quiz">‹ Quiz</a><div class="vide">Chargement…</div>';
-  const cas = await contenu("cas", tout("cas_pratiques", "*", "ordre"));
+  const cas = await contenu("cas", tout("cas_pratiques", "id,type,theme,titre,ordre,gratuit,niveau", "ordre"));
   const faits = JSON.parse(localStorage.getItem("casFaits") || "{}");
   const dic = JSON.parse(localStorage.getItem("dicteeStats") || '{"points":0,"total":0}');
   const groupes = {};
