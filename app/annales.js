@@ -696,16 +696,38 @@ async function vueSeanceTP(zone, ueId, id) {
 
   zone.innerHTML = `${retour}
     ${entete(`TP et ED · ${esc(u.nom)}`, esc(p.nom), `${sections.length} partie${sections.length > 1 ? "s" : ""} · ${p.duree_minutes} min de lecture`, t)}
-    <div class="carte ann-mode"><b>📐 Séance remise au propre</b><p>${esc(p.description || "La séance faite en cours, rédigée et corrigée.")} Le document se lit ici, il ne s'enregistre pas.</p></div>
-    <div class="ann seance-tp" style="--c:${t}">${sections.map((x, n) => `<div class="ann-prof"><span>${esc(x.titre)}</span><small>${n + 1} / ${sections.length}</small></div>
-      <div class="md">${md(x.contenu)}</div>`).join("")}</div>
+    <div class="ann doc-seance" style="--c:${t}">
+      <div class="doc-couv">
+        <div class="doc-sur">${u.annee}<sup>e</sup> année · Semestre ${u.semestre} · ${esc(u.nom)}</div>
+        <h2 class="doc-titre">${esc(p.nom.replace(/^(ED|TD|TP)\s*·\s*/, ""))}</h2>
+        <svg class="doc-trace" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 35 H150 l14 -26 l13 50 l12 -58 l14 48 l11 -14 H300 l16 -22 l12 44 l13 -52 l14 44 l10 -14 H600" /></svg>
+        <p class="doc-resume">${esc(p.description || "La séance faite en cours, rédigée et corrigée.")}</p>
+        <div class="doc-stats">
+          <div><b>${sections.length}</b><small>partie${sections.length > 1 ? "s" : ""}</small></div>
+          ${questions.length ? `<div><b>${questions.length}</b><small>questions corrigées</small></div>` : ""}
+          <div><b>${p.duree_minutes}</b><small>min de lecture</small></div>
+        </div>
+        <p class="doc-pied">pharmakix.fr · Document réservé aux abonnés PharmaKix</p>
+      </div>
+      <div class="doc-page">
+        <h3 class="doc-h">Sommaire</h3>
+        <p class="doc-note">La séance est rédigée dans l'ordre de la correction. Chaque partie reprend un temps de l'ED.</p>
+        <ol class="doc-som">${sections.map((x, n) => `<li><a href="#" data-part="${n}"><span>${n + 1}</span>${esc(x.titre)}</a></li>`).join("")}</ol>
+      </div>
+      <div class="doc-page">${sections.map((x, n) => `<div class="ann-prof" id="part-${n}"><span>${esc(x.titre)}</span><small>${n + 1} / ${sections.length}</small></div>
+        <div class="md">${md(x.contenu)}</div>`).join("")}</div>
+    </div>
     ${questions.length ? `<div class="carte fin-lecon" style="--c:${t}"><h3>Tu as fini de lire ?</h3>
       <p class="gris">${questions.length} questions pour vérifier que la séance est acquise.</p>
       <div class="actions-serie"><button class="bouton" id="quiz-tp" style="background:${t}">Faire les questions de la séance</button></div></div>` : ""}
     <div class="ann-nav">${prec ? `<a class="bouton secondaire" href="${lien(prec)}">‹ ${esc(prec.nom)}</a>` : "<span></span>"}
       ${suiv ? `<a class="bouton secondaire" href="${lien(suiv)}">${esc(suiv.nom)} ›</a>` : ""}</div>`;
 
-  const doc = zone.querySelector(".seance-tp");
+  const doc = zone.querySelector(".doc-seance");
+  doc.querySelectorAll("[data-part]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); document.getElementById(`part-${a.dataset.part}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
   ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => doc.addEventListener(ev, (e) => e.preventDefault()));
   $("#quiz-tp")?.addEventListener("click", () => lancerSerie({ titre: p.nom, questions, couleur: t, nomCours: p.nom }));
 }

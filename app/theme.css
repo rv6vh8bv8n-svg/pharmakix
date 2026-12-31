@@ -607,12 +607,37 @@ a.carte.ann-appel { display: flex; }
 .ann-session .barre-prog { display: block; }
 .ann-session small.gris { display: block; }
 .ann { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-/* Séance de TP ou d'ED : le document suivi, mis en page comme un fichier d'annales */
-.seance-tp { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 4px 22px 22px; }
-.seance-tp .ann-prof:first-child { margin-top: 18px; }
-.seance-tp .ann-prof small { margin-left: auto; font-variant-numeric: tabular-nums; }
-.seance-tp .md > :last-child { margin-bottom: 0; }
-@media (max-width: 560px) { .seance-tp { padding: 4px 16px 18px; } }
+/* Séance de TP ou d'ED : un document relié — couverture, sommaire, puis le texte */
+.doc-seance { display: flex; flex-direction: column; gap: 18px; }
+.doc-couv { background: #0D2B22; color: #fff; border-radius: 18px; padding: 40px 38px 30px; display: flex; flex-direction: column; min-height: 420px; }
+.doc-sur { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #8FD9B4; }
+.doc-titre { font-size: clamp(30px, 5.2vw, 52px); font-weight: 900; font-stretch: 85%; line-height: 1.04; letter-spacing: -0.03em; color: #3FD18A; margin: 10px 0 0; }
+.doc-trace { width: 100%; height: 70px; margin: 26px 0 22px; display: block; }
+.doc-trace path { fill: none; stroke: #3FD18A; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.doc-resume { color: #BFD8CC; font-size: 15px; line-height: 1.5; max-width: 46ch; margin: 0; }
+.doc-stats { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: auto; padding-top: 34px; }
+.doc-stats > div { border-top: 1px solid rgba(255,255,255,.35); padding-top: 10px; min-width: 110px; }
+.doc-stats b { display: block; font-size: 34px; font-weight: 900; font-stretch: 85%; letter-spacing: -0.02em; line-height: 1.05; }
+.doc-stats small { color: #BFD8CC; font-size: 13px; }
+.doc-pied { color: #7D9A8D; font-size: 12.5px; margin: 24px 0 0; }
+.doc-page { background: var(--carte); border: 1px solid var(--trait); border-radius: 18px; padding: 34px 38px; }
+.doc-h { font-size: 26px; font-weight: 900; font-stretch: 85%; letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 8px; }
+.doc-note { color: var(--doux); font-size: 14px; margin: 0 0 18px; max-width: 60ch; }
+.doc-som { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+.doc-som li { border-top: 1px solid var(--trait); }
+.doc-som li:last-child { border-bottom: 1px solid var(--trait); }
+.doc-som a { display: flex; align-items: baseline; gap: 14px; padding: 13px 2px; text-decoration: none; color: inherit; font-size: 15.5px; font-weight: 600; }
+.doc-som a:hover { color: var(--accent-txt); }
+.doc-som a span { font-family: var(--mono); font-size: 12px; color: var(--doux); flex: none; width: 20px; }
+.doc-page .ann-prof:first-child { margin-top: 0; }
+.doc-page .ann-prof small { margin-left: auto; font-variant-numeric: tabular-nums; }
+.doc-page .md > :last-child { margin-bottom: 0; }
+@media (max-width: 560px) {
+  .doc-couv { padding: 28px 22px 24px; min-height: 0; border-radius: 14px; }
+  .doc-page { padding: 24px 18px; border-radius: 14px; }
+  .doc-stats { gap: 10px 20px; padding-top: 24px; }
+  .doc-stats b { font-size: 26px; }
+}
 .ann img { pointer-events: none; }
 @media print { .ann, .ann-barre, .ann-nav { display: none !important; } }
 
