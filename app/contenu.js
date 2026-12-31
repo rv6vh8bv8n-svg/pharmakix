@@ -58,7 +58,10 @@ function md(texte) {
 
 /* ---------------------------------------------------------------- Leçons PharmaKix */
 const chargerMatieresLecons = () => contenu("matieres", tout("matieres", "id,nom,icone,couleur,ordre", "ordre"));
-const chargerPathologies = () => contenu("pathologies", tout("pathologies", "id,matiere_id,nom,icone,description,duree_minutes,ordre", "ordre"));
+const chargerPathologies = () => contenu("pathologies", tout("pathologies", "id,matiere_id,nom,icone,description,duree_minutes,ordre,genre,ue_id", "ordre"));
+// Les TP et ED sont rangés dans la page de leur matière de fac, pas dans les leçons PharmaKix.
+// On les garde dans la liste chargée (la leçon s'ouvre par la même page) mais hors des sommaires.
+const estEDFac = (p) => p.genre === "ed";
 
 async function vueLecons(zone, route) {
   const [matieres, paths] = await Promise.all([chargerMatieresLecons(), chargerPathologies()]);
@@ -67,7 +70,7 @@ async function vueLecons(zone, route) {
   if (route[0]) {
     const m = matieres.find((x) => x.id === route[0]);
     if (!m) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
-    const liste = paths.filter((p) => p.matiere_id === m.id).sort((a, b) => a.ordre - b.ordre);
+    const liste = paths.filter((p) => p.matiere_id === m.id && !estEDFac(p)).sort((a, b) => a.ordre - b.ordre);
     const c = couleurNommee(m.couleur);
     const nbFinies = liste.filter((p) => finies.has(p.id)).length;
     zone.innerHTML = `<a class="retour" href="#/cours/lecons">‹ Leçons</a>
@@ -85,11 +88,13 @@ async function vueLecons(zone, route) {
     $("#bp")?.addEventListener("click", () => paywall("Les leçons PharmaKix"));
     return;
   }
+  const lecons = paths.filter((p) => !estEDFac(p));
+  const avecLecons = matieres.filter((m) => lecons.some((p) => p.matiere_id === m.id));
   zone.innerHTML = `${entete("Cours", "Mes cours")}
     ${ongletsCours("lecons")}
-    <p class="gris" style="margin-top:0">Des leçons courtes par pathologie, avec un quiz à la fin. ${paths.length} leçons dans ${matieres.length} matières.</p>
-    <div class="grille">${matieres.map((m) => {
-      const liste = paths.filter((p) => p.matiere_id === m.id);
+    <p class="gris" style="margin-top:0">Des leçons courtes par pathologie, avec un quiz à la fin. ${lecons.length} leçons dans ${avecLecons.length} matières. Les TP et ED sont rangés dans leur matière, à côté des annales.</p>
+    <div class="grille">${avecLecons.map((m) => {
+      const liste = paths.filter((p) => p.matiere_id === m.id && !estEDFac(p));
       const n = liste.filter((p) => finies.has(p.id)).length;
       const c = couleurNommee(m.couleur);
       return `<a class="carte" href="#/cours/lecons/${encodeURIComponent(m.id)}"><div class="ligne">

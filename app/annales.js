@@ -640,7 +640,24 @@ async function vueMatiereCSP(zone, u) {
     }).join("")}</div>`;
 }
 
-function vueMatiere(zone, ueId) {
+/* ---------------- TP et ED de la fac
+   Les séances de TP et d'ED sont écrites comme des leçons (table pathologies, genre = 'ed').
+   La colonne ue_id les rattache à la matière de la fac : c'est ce qui permet de les ranger
+   dans la page de la matière, à côté des annales, plutôt que dans les leçons PharmaKix. */
+let indexED = null;
+async function edParUE() {
+  if (indexED) return indexED;
+  const { data, error } = await sb.from("pathologies")
+    .select("id,matiere_id,nom,icone,description,duree_minutes,ue_id,ordre")
+    .eq("genre", "ed").not("ue_id", "is", null).order("ordre");
+  if (error) return new Map();          // pas de cache sur erreur : on réessaie au prochain affichage
+  const m = new Map();
+  for (const p of data || []) { if (!m.has(p.ue_id)) m.set(p.ue_id, []); m.get(p.ue_id).push(p); }
+  indexED = m;
+  return m;
+}
+
+async function vueMatiere(zone, ueId) {
   const u = ueParId(ueId);
   if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
   if (ueId === UE_CSP_COURS) return vueMatiereCSP(zone, u);
@@ -654,7 +671,14 @@ function vueMatiere(zone, ueId) {
   const pctMatiere = total ? Math.round((faites / total) * 100) : 0;
   const aAnnales = !!ANNALES[ueId];
   const aED = ED_UES.has(ueId);   // matière avec une section ED et une section Annales séparées
-  const nED = aED ? 1 : 0;        // décalage de numérotation des étapes
+  const edsUE = (await edParUE()).get(ueId) || [];   // TP et ED corrigés de cette matière
+  const aEDTP = edsUE.length > 0;
+  // Numérotation des étapes : 1 Apprendre, 2 S'entraîner, puis ce que la matière possède.
+  let nEtape = 2;
+  const nStats = aED ? ++nEtape : 0;
+  const nAnn = aAnnales ? ++nEtape : 0;
+  const nEDTP = aEDTP ? ++nEtape : 0;
+  const nExtra = nEtape + 1;
 
   const ligneCours = (r) => {
     const b = bilans.get(r);
@@ -691,15 +715,16 @@ function vueMatiere(zone, ueId) {
 
   zone.innerHTML = `<a class="retour" href="#/cours">‹ Matières</a>
     <div class="entete-page"><div class="sur" style="color:${t}">${u.annee}<sup>e</sup> année · Semestre ${u.semestre}</div><h1>${esc(u.nom)}</h1>
-      <p>${cours.length} cours · ${total} questions${aAnnales ? (aED ? " · ED et annales corrigés" : " · annales corrigées") : ""} · ${pctMatiere} % fait</p></div>
+      <p>${cours.length} cours · ${total} questions${aAnnales ? (aED ? " · ED et annales corrigés" : " · annales corrigées") : ""}${aEDTP ? ` · ${edsUE.length} TP et ED` : ""} · ${pctMatiere} % fait</p></div>
     <div class="parcours">
       ${etape(1, "📖", "Apprendre", `${cours.length} cours, fiches et flashcards`, 'href="#" data-va="m-apprendre"')}
       ${etape(2, "🎯", "S'entraîner", "Séries de questions sur toute la matière", 'href="#" data-va="m-entrainer"')}
-      ${aED ? etape(3, "📐", "ED", "Corrigés de la fac et sujets pour s'entraîner", 'href="#" data-va="m-ed"') : ""}
-      ${aAnnales ? etape(3 + nED, "📝", "Annales", aED ? "Biophysique et chimie analytique" : "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
-      ${ueId === 14 && tpPourMoi() ? etape((aAnnales ? 4 : 3) + nED, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
-      ${ueId === UE_SCHEMAS ? etape((aAnnales ? 4 : 3) + nED, "🧬", "Schémas", "Les schémas des cours, à légender soi-même", 'href="#/biodiversite"') : ""}
-      ${ueId === UE_PHARMACOGNOSIE ? etape((aAnnales ? 4 : 3) + nED, "🔬", "TP", "Reconnaître les drogues végétales en vitrine", 'href="#/tp-pharmaco"') : ""}
+      ${aED ? etape(nStats, "📐", "ED", "Corrigés de la fac et sujets pour s'entraîner", 'href="#" data-va="m-ed"') : ""}
+      ${aAnnales ? etape(nAnn, "📝", "Annales", aED ? "Biophysique et chimie analytique" : "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
+      ${aEDTP ? etape(nEDTP, "📐", "TP et ED", `${edsUE.length} séance${edsUE.length > 1 ? "s" : ""} corrigée${edsUE.length > 1 ? "s" : ""}`, 'href="#" data-va="m-edtp"') : ""}
+      ${ueId === 14 && tpPourMoi() ? etape(nExtra, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
+      ${ueId === UE_SCHEMAS ? etape(nExtra, "🧬", "Schémas", "Les schémas des cours, à légender soi-même", 'href="#/biodiversite"') : ""}
+      ${ueId === UE_PHARMACOGNOSIE ? etape(nExtra, "🔬", "TP", "Reconnaître les drogues végétales en vitrine", 'href="#/tp-pharmaco"') : ""}
     </div>
 
     <h2 class="m-titre" id="m-apprendre"><span style="background:${t}">1</span>Apprendre le cours</h2>
@@ -714,19 +739,25 @@ function vueMatiere(zone, ueId) {
       <a class="carte outil" href="#/revision/erreurs"><span class="ic">↩︎</span><span><h3>Mes erreurs</h3><p>Reprendre les questions ratées</p></span></a>
     </div>
 
-    ${ueId === UE_PHARMACOGNOSIE ? `<h2 class="m-titre" id="m-tp"><span style="background:${t}">${(aAnnales ? 4 : 3) + nED}</span>TP — reconnaissance des drogues</h2>
+    ${ueId === UE_PHARMACOGNOSIE ? `<h2 class="m-titre" id="m-tp"><span style="background:${t}">${nExtra}</span>TP — reconnaissance des drogues</h2>
     <a class="carte ann-appel" href="#/tp-pharmaco" style="--c:${t}"><span class="ann-appel-ic">🔬</span>
       <span><b>Reconnaître une drogue végétale en vitrine</b><small>L'organe, le nom français, le nom latin et la famille — comme à l'examen</small></span><span class="fin">›</span></a>` : ""}
 
-    ${aED ? `<h2 class="m-titre" id="m-ed"><span style="background:${t}">3</span>ED de statistiques</h2>
+    ${aED ? `<h2 class="m-titre" id="m-ed"><span style="background:${t}">${nStats}</span>ED de statistiques</h2>
     <a class="carte ann-appel" href="#/cours/${ueId}/ed" style="--c:${t}"><span class="ann-appel-ic">📘</span>
       <span><b>ED corrigés de la fac</b><small>Les sujets faits en séance, corrigés pas à pas : pour revoir la méthode</small></span><span class="fin">›</span></a>
     <a class="carte ann-appel" href="#/cours/${ueId}/ed/entrainement" style="--c:${t}"><span class="ann-appel-ic">✍️</span>
       <span><b>ED pour s'entraîner</b><small>Des sujets nouveaux sur le même modèle : à faire seul, puis corriger</small></span><span class="fin">›</span></a>` : ""}
-    ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">${3 + nED}</span>Annales corrigées</h2>
+    ${aAnnales ? `<h2 class="m-titre" id="m-annales"><span style="background:${t}">${nAnn}</span>Annales corrigées</h2>
     <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">📝</span>
       <span><b>${aED ? "Annales de biophysique et de chimie analytique, corrigées" : "Les sujets d'examen, corrigés"}</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
-    ${ueId === UE_SCHEMAS ? `<h2 class="m-titre" id="m-schemas"><span style="background:${t}">${(aAnnales ? 4 : 3) + nED}</span>Schémas interactifs</h2>
+    ${aEDTP ? `<h2 class="m-titre" id="m-edtp"><span style="background:${t}">${nEDTP}</span>TP et ED corrigés</h2>
+    <p class="m-aide">Les séances de TP et d'ED faites en cours, remises au propre et corrigées, avec leurs questions à la fin.</p>
+    <div class="carte sans-pad liste-cours">${edsUE.map((p) => `<a href="#/cours/lecons/${encodeURIComponent(p.matiere_id)}/${encodeURIComponent(p.id)}">
+      <span class="num" style="background:${t}">${emoji(p.icone)}</span>
+      <span style="flex:1;min-width:0"><div class="t">${esc(p.nom)}</div><div class="s">${esc(p.description || "")}</div></span>
+      <span class="s">${p.duree_minutes} min</span></a>`).join("")}</div>` : ""}
+    ${ueId === UE_SCHEMAS ? `<h2 class="m-titre" id="m-schemas"><span style="background:${t}">${nExtra}</span>Schémas interactifs</h2>
     <a class="carte ann-appel" href="#/biodiversite" style="--c:${t}"><span class="ann-appel-ic">🧬</span>
       <span><b>Les schémas des cours, à légender soi-même</b><small>Clique sur une structure pour sa définition, puis passe en mode révision : les numéros disparaissent</small></span><span class="fin">›</span></a>` : ""}
 `;
