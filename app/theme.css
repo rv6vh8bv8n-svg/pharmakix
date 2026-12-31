@@ -607,6 +607,13 @@ a.carte.ann-appel { display: flex; }
 .ann-session .barre-prog { display: block; }
 .ann-session small.gris { display: block; }
 .ann { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Séance de TP ou d'ED : un document suivi, lu comme une annale */
+.seance-tp { display: flex; flex-direction: column; gap: 14px; }
+.seance-tp .tp-part { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 16px 18px; }
+.seance-tp .tp-h { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+.seance-tp .tp-h span { font-size: 20px; line-height: 1; }
+.seance-tp .tp-part > .md > :first-child { margin-top: 0; }
+.seance-tp .tp-part > .md > :last-child { margin-bottom: 0; }
 .ann img { pointer-events: none; }
 @media print { .ann, .ann-barre, .ann-nav { display: none !important; } }
 

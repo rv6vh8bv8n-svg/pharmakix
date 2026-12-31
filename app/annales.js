@@ -657,6 +657,60 @@ async function edParUE() {
   return m;
 }
 
+/* ---------------- Lecture d'une séance de TP ou d'ED
+   Même présentation que les annales : un document suivi, qu'on lit sans pouvoir le copier
+   ni l'enregistrer. Les questions de la séance restent accessibles en bas, comme un quiz. */
+async function vueSeanceTP(zone, ueId, id) {
+  const u = ueParId(ueId);
+  if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
+  const t = teinte(u);
+  const retour = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Chargement…</div>`;
+
+  const liste = (await edParUE()).get(ueId) || [];
+  const p = liste.find((x) => x.id === id);
+  if (!p) { zone.innerHTML = `${retour}<div class="carte vide">Séance introuvable.</div>`; return; }
+  const i = liste.indexOf(p);
+  if (i > 0 && !estPremium()) {
+    zone.innerHTML = `${retour}${entete(`TP et ED · ${esc(u.nom)}`, esc(p.nom), esc(p.description || ""), t)}
+      <div class="carte lanceur-reglages verrouille" style="text-align:center"><span class="gros-cadenas">🔒</span><h3>Séance Premium</h3>
+      <p class="gris">${esc(liste[0].nom)} est offerte. Toutes les autres séances de TP et d'ED sont incluses dans Premium.</p>
+      <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`;
+    $("#pw").addEventListener("click", () => paywall("Les TP et ED corrigés"));
+    return;
+  }
+
+  const [sec, qs] = await Promise.all([
+    sb.from("sections_lecon").select("titre,icone,contenu,ordre").eq("pathologie_id", id).order("ordre"),
+    sb.from("questions_lecon").select("id,question,reponses,bonne_reponse,bonnes_reponses,explication,ordre").eq("pathologie_id", id).order("ordre")
+  ]);
+  const sections = sec.data || [];
+  if (!sections.length) { zone.innerHTML = `${retour}<div class="carte vide">Séance indisponible pour l'instant.</div>`; return; }
+  const questions = (qs.data || []).map((q) => {
+    const bonnes = q.bonnes_reponses?.length ? q.bonnes_reponses : [q.bonne_reponse];
+    return { id: q.id, enonce: q.question, reponses: q.reponses, bonnes, type: bonnes.length > 1 ? "qrm" : "qcm",
+             explication: q.explication || "", cours: p.nom, cle: `${p.id}|${q.question}`, pathologie_id: p.id };
+  });
+  const prec = liste[i - 1], suiv = liste[i + 1];
+  const lien = (x) => `#/cours/${ueId}/tp/${encodeURIComponent(x.id)}`;
+
+  zone.innerHTML = `${retour}
+    ${entete(`TP et ED · ${esc(u.nom)}`, esc(p.nom), `${sections.length} partie${sections.length > 1 ? "s" : ""} · ${p.duree_minutes} min de lecture`, t)}
+    <div class="carte ann-mode"><b>📐 Séance remise au propre</b><p>${esc(p.description || "La séance faite en cours, rédigée et corrigée.")} Le document se lit ici, il ne s'enregistre pas.</p></div>
+    <div class="ann seance-tp" style="--c:${t}">${sections.map((x) => `<section class="tp-part">
+      <h2 class="tp-h"><span>${emoji(x.icone, "📘")}</span>${esc(x.titre)}</h2>
+      <div class="md">${md(x.contenu)}</div></section>`).join("")}</div>
+    ${questions.length ? `<div class="carte fin-lecon" style="--c:${t}"><h3>Tu as fini de lire ?</h3>
+      <p class="gris">${questions.length} questions pour vérifier que la séance est acquise.</p>
+      <div class="actions-serie"><button class="bouton" id="quiz-tp" style="background:${t}">Faire les questions de la séance</button></div></div>` : ""}
+    <div class="ann-nav">${prec ? `<a class="bouton secondaire" href="${lien(prec)}">‹ ${esc(prec.nom)}</a>` : "<span></span>"}
+      ${suiv ? `<a class="bouton secondaire" href="${lien(suiv)}">${esc(suiv.nom)} ›</a>` : ""}</div>`;
+
+  const doc = zone.querySelector(".seance-tp");
+  ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => doc.addEventListener(ev, (e) => e.preventDefault()));
+  $("#quiz-tp")?.addEventListener("click", () => lancerSerie({ titre: p.nom, questions, couleur: t, nomCours: p.nom }));
+}
+
 async function vueMatiere(zone, ueId) {
   const u = ueParId(ueId);
   if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
@@ -753,10 +807,13 @@ async function vueMatiere(zone, ueId) {
       <span><b>${aED ? "Annales de biophysique et de chimie analytique, corrigées" : "Les sujets d'examen, corrigés"}</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
     ${aEDTP ? `<h2 class="m-titre" id="m-edtp"><span style="background:${t}">${nEDTP}</span>TP et ED corrigés</h2>
     <p class="m-aide">Les séances de TP et d'ED faites en cours, remises au propre et corrigées, avec leurs questions à la fin.</p>
-    <div class="carte sans-pad liste-cours">${edsUE.map((p) => `<a href="#/cours/lecons/${encodeURIComponent(p.matiere_id)}/${encodeURIComponent(p.id)}">
+    <div class="carte sans-pad liste-cours">${edsUE.map((p, i) => {
+      const libre = estPremium() || i === 0;
+      return `<a href="${libre ? `#/cours/${ueId}/tp/${encodeURIComponent(p.id)}` : "#"}" data-tpv="${libre ? "" : "1"}">
       <span class="num" style="background:${t}">${emoji(p.icone)}</span>
       <span style="flex:1;min-width:0"><div class="t">${esc(p.nom)}</div><div class="s">${esc(p.description || "")}</div></span>
-      <span class="s">${p.duree_minutes} min</span></a>`).join("")}</div>` : ""}
+      ${libre ? `<span class="s">${p.duree_minutes} min</span>` : '<span class="etiquette premium">Premium</span>'}</a>`;
+    }).join("")}</div>` : ""}
     ${ueId === UE_SCHEMAS ? `<h2 class="m-titre" id="m-schemas"><span style="background:${t}">${nExtra}</span>Schémas interactifs</h2>
     <a class="carte ann-appel" href="#/biodiversite" style="--c:${t}"><span class="ann-appel-ic">🧬</span>
       <span><b>Les schémas des cours, à légender soi-même</b><small>Clique sur une structure pour sa définition, puis passe en mode révision : les numéros disparaissent</small></span><span class="fin">›</span></a>` : ""}
@@ -765,6 +822,7 @@ async function vueMatiere(zone, ueId) {
   zone.querySelectorAll("[data-va]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault(); document.getElementById(a.dataset.va)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
+  zone.querySelectorAll('[data-tpv="1"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); paywall("Les TP et ED corrigés"); }));
   $("#serie-mesure").addEventListener("click", () => ouvrirSelecteurCours(ueId));
   $("#serie-matiere").addEventListener("click", async () => {
     const accessibles = tous.filter((r) => etat.premium || !r.premium);
