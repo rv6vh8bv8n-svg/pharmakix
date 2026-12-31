@@ -68,7 +68,7 @@ async function vuePremium(zone, route, params) {
       ${[
         ["Comment marchent les dates ?", "Les semestres suivent l'année universitaire : du 15 juillet au 31 décembre, puis du 1er janvier au 14 juillet. L'offre Année couvre les deux. Ta date de fin est affichée avant le paiement."],
         ["Est-ce un abonnement ?", "Non. Tu paies une fois. À la fin de la période, rien n'est prélevé : tu choisis si tu continues."],
-        ["Ça marche aussi sur l'appli iPhone ?", "Oui, avec le même compte."],
+        ["Je peux l'utiliser sur mon téléphone ?", "Oui. PharmaKix fonctionne dans le navigateur, et tu peux l'ajouter à ton écran d'accueil pour l'ouvrir en plein écran, comme une application."],
         ["Et si je suis encore en essai gratuit ?", "Premium prend le relais à la fin de l'essai, pour la période en cours à ce moment-là."],
         ["J'ai un code promo ou un code cadeau", "Un code promo se saisit sur la page de paiement, sous le montant. Un code cadeau PharmaKix (PK-…) s'active dans le champ « J'ai un code cadeau », plus haut sur cette page."],
         ["Un problème avec un paiement ?", "Écris-nous depuis Profil, Nous contacter. On répond vite."]

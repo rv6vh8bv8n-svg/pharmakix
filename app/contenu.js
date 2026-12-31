@@ -137,7 +137,7 @@ async function vueLecon(zone, matiere, liste, id) {
       ${suivante ? `<a class="lien-fleche" href="#/cours/lecons/${encodeURIComponent(matiere.id)}/${encodeURIComponent(suivante.id)}">Leçon suivante : ${esc(suivante.nom)} ›</a>` : ""}
     </div>
     <div class="carte notes-lecon"><h3>📝 Mes notes</h3>
-      <textarea id="note" placeholder="Tes notes personnelles sur cette leçon (enregistrées automatiquement, aussi sur l'appli)">${esc(etat.notes[p.id] || "")}</textarea>
+      <textarea id="note" placeholder="Tes notes personnelles sur cette leçon (enregistrées automatiquement)">${esc(etat.notes[p.id] || "")}</textarea>
       <small class="petit-gris" id="note-etat"></small></div>`;
   zone.querySelectorAll("[data-sec]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
@@ -370,7 +370,7 @@ function vueCalculatrice(zone) {
 async function vueNotes(zone) {
   const paths = await chargerPathologies().catch(() => []);
   const notes = Object.entries(etat.notes).filter(([, t]) => t && t.trim());
-  zone.innerHTML = `<a class="retour" href="#/revision">‹ Révision</a>${entete("Outils", "Mes notes", "Tes notes personnelles, synchronisées avec l'appli.", "#FF9500")}
+  zone.innerHTML = `<a class="retour" href="#/revision">‹ Révision</a>${entete("Outils", "Mes notes", "Tes notes personnelles, retrouvées sur tous tes appareils.", "#FF9500")}
     ${notes.length ? `<div class="grille">${notes.map(([id, t]) => {
       const p = paths.find((x) => x.id === id);
       return `<a class="carte" href="#/cours/lecons/${encodeURIComponent(p?.matiere_id || "")}/${encodeURIComponent(id)}"><h3>${esc(p?.nom || id)}</h3><p class="note-apercu">${esc(t)}</p></a>`;

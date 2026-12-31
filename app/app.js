@@ -1,5 +1,5 @@
-/* PharmaKix — espace étudiant (version web de l'application iPhone)
-   Mêmes comptes et mêmes données que l'appli : base Supabase partagée.
+/* PharmaKix — espace étudiant
+   Comptes et données dans Supabase, partagés avec le reste du site.
    Navigation par adresse (#/accueil, #/cours, #/revision, #/profil…), sans rechargement de page. */
 "use strict";
 
@@ -418,7 +418,7 @@ function vueAuth() {
     <section class="auth-vitrine"><div class="logo"><img src="../logo.svg" alt="">PharmaKix</div>
       <div><h1>Révise ta pharma avec de vrais cours de fac.</h1>
         <ul><li>Des QCM et QRM corrigés et expliqués, cours par cours</li><li>« Mes erreurs » et révision espacée automatique</li>
-          <li>Défi du jour, flashcards et fiches de cours</li><li>Ta progression synchronisée avec l'appli iPhone</li></ul></div>
+          <li>Défi du jour, flashcards et fiches de cours</li><li>Ta progression gardée d'un appareil à l'autre</li></ul></div>
       <small>© PharmaKix · <a href="../" style="color:inherit">Retour au site</a></small></section>
     <section class="auth-panneau"><div class="auth-carte"><div class="logo-mobile"><img src="../logo.svg" alt="">PharmaKix</div>${corps}</div></section></div>`;
 }
@@ -635,7 +635,7 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
         </ul>
       </div>
       ${verrou ? `<div class="lanceur-reglages verrouille"><span class="gros-cadenas">🔒</span><h3>Cours Premium</h3>
-          <p class="gris">Le premier cours de chaque matière est gratuit. Premium s'active depuis l'appli iPhone et fonctionne aussi ici.</p>
+          <p class="gris">Le premier cours de chaque matière est gratuit. Premium débloque tous les autres.</p>
           <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`
       : `<div class="lanceur-reglages">
           <div class="reglage"><span class="reglage-titre">Niveau de difficulté</span>

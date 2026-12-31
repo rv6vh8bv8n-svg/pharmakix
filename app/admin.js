@@ -136,7 +136,7 @@ async function vueAdmin(zone, route, params) {
       ${tuileAdmin("Comptes créés", adN(s.inscriptions_periode), `${adN(s.comptes_total)} au total · ${adN(s.comptes_confirmes)} confirmés`)}
       ${tuileAdmin("Étudiants actifs", adN(s.actifs_7j), `sur 7 jours · ${adN(s.actifs_jour)} aujourd'hui · ${adN(s.actifs_30j)} sur 30 jours`)}
       ${tuileAdmin("Chiffre d'affaires", adEuros(s.ca_periode), `${adN(s.achats_periode)} achat${s.achats_periode > 1 ? "s" : ""} · ${adEuros(s.ca_total)} au total`)}
-      ${tuileAdmin("Premium actifs", adN(s.premium_actifs), `${adN(s.acheteurs_web)} sur le site · ${adN(s.abonnes_appli)} sur l'appli`)}
+      ${tuileAdmin("Premium actifs", adN(s.premium_actifs), `${adN(s.acheteurs_web)} sur le site${s.abonnes_appli ? ` · ${adN(s.abonnes_appli)} via l'ancienne appli` : ""}`)}
       ${tuileAdmin("Essais gratuits", adN(s.essais_en_cours), `en cours · ${adN(s.essais_termines)} terminés`)}
     </div>
 
