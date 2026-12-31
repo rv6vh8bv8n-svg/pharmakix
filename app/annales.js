@@ -694,25 +694,14 @@ async function vueSeanceTP(zone, ueId, id) {
   const prec = liste[i - 1], suiv = liste[i + 1];
   const lien = (x) => `#/cours/${ueId}/tp/${encodeURIComponent(x.id)}`;
 
+  // Sur-titre : « ED 3 », « TD 1 », « TP »… repris du nom de la séance, jamais inventé.
+  const g = p.nom.match(/^(ED|TD|TP)\s*(\d+)?/);
+  const genreLib = g ? g[1] + (g[2] ? ` ${g[2]}` : "") : "Séance";
   zone.innerHTML = `${retour}
-    ${entete(`TP et ED · ${esc(u.nom)}`, esc(p.nom), `${sections.length} partie${sections.length > 1 ? "s" : ""} · ${p.duree_minutes} min de lecture`, t)}
     <div class="ann doc-seance" style="--c:${t}">
-      <div class="doc-couv">
-        <div class="doc-sur">${u.annee}<sup>e</sup> année · Semestre ${u.semestre} · ${esc(u.nom)}</div>
-        <h2 class="doc-titre">${esc(p.nom.replace(/^(ED|TD|TP)\s*·\s*/, ""))}</h2>
-        <svg class="doc-trace" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 35 H150 l14 -26 l13 50 l12 -58 l14 48 l11 -14 H300 l16 -22 l12 44 l13 -52 l14 44 l10 -14 H600" /></svg>
-        <p class="doc-resume">${esc(p.description || "La séance faite en cours, rédigée et corrigée.")}</p>
-        <div class="doc-stats">
-          <div><b>${sections.length}</b><small>partie${sections.length > 1 ? "s" : ""}</small></div>
-          ${questions.length ? `<div><b>${questions.length}</b><small>questions corrigées</small></div>` : ""}
-          <div><b>${p.duree_minutes}</b><small>min de lecture</small></div>
-        </div>
-        <p class="doc-pied">pharmakix.fr · Document réservé aux abonnés PharmaKix</p>
-      </div>
-      <div class="doc-page">
-        <h3 class="doc-h">Sommaire</h3>
-        <p class="doc-note">La séance est rédigée dans l'ordre de la correction. Chaque partie reprend un temps de l'ED.</p>
+      <div class="doc-tete">
+        <div class="doc-sur">${genreLib}</div>
+        <h1 class="doc-titre">${esc(p.nom)}</h1>
         <ol class="doc-som">${sections.map((x, n) => `<li><a href="#" data-part="${n}"><span>${n + 1}</span>${esc(x.titre)}</a></li>`).join("")}</ol>
       </div>
       <div class="doc-page">${sections.map((x, n) => `<div class="ann-prof" id="part-${n}"><span>${esc(x.titre)}</span><small>${n + 1} / ${sections.length}</small></div>
