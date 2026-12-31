@@ -697,9 +697,8 @@ async function vueSeanceTP(zone, ueId, id) {
   zone.innerHTML = `${retour}
     ${entete(`TP et ED · ${esc(u.nom)}`, esc(p.nom), `${sections.length} partie${sections.length > 1 ? "s" : ""} · ${p.duree_minutes} min de lecture`, t)}
     <div class="carte ann-mode"><b>📐 Séance remise au propre</b><p>${esc(p.description || "La séance faite en cours, rédigée et corrigée.")} Le document se lit ici, il ne s'enregistre pas.</p></div>
-    <div class="ann seance-tp" style="--c:${t}">${sections.map((x) => `<section class="tp-part">
-      <h2 class="tp-h"><span>${emoji(x.icone, "📘")}</span>${esc(x.titre)}</h2>
-      <div class="md">${md(x.contenu)}</div></section>`).join("")}</div>
+    <div class="ann seance-tp" style="--c:${t}">${sections.map((x, n) => `<div class="ann-prof"><span>${esc(x.titre)}</span><small>${n + 1} / ${sections.length}</small></div>
+      <div class="md">${md(x.contenu)}</div>`).join("")}</div>
     ${questions.length ? `<div class="carte fin-lecon" style="--c:${t}"><h3>Tu as fini de lire ?</h3>
       <p class="gris">${questions.length} questions pour vérifier que la séance est acquise.</p>
       <div class="actions-serie"><button class="bouton" id="quiz-tp" style="background:${t}">Faire les questions de la séance</button></div></div>` : ""}
