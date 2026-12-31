@@ -16,6 +16,18 @@ function md(texte) {
     const l = lignes[i];
     const t = l.trim();
     if (!t) { fermer(); i++; continue; }
+    if (t.startsWith(":::svg")) {                                 // schéma vectoriel (figure dessinée par PharmaKix)
+      fermer();
+      const legende = t.slice(6).trim();
+      i++;
+      const buf = [];
+      while (i < lignes.length && lignes[i].trim() !== ":::") { buf.push(lignes[i]); i++; }
+      i++;
+      const brut = buf.join("\n").trim();
+      if (/^<svg[\s>]/i.test(brut) && !/<script|<foreignObject|\son\w+\s*=|javascript:/i.test(brut))
+        html += `<figure class="schema-lecon">${brut}${legende ? `<figcaption>${enLigne(legende)}</figcaption>` : ""}</figure>`;
+      continue;
+    }
     if (t.startsWith("|")) {                                      // tableau
       fermer();
       const rangs = [];

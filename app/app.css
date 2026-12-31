@@ -331,6 +331,9 @@ a.stat:hover { border-color: var(--vert-vif); }
 .md blockquote { margin: 10px 0; padding: 10px 14px; border-left: 4px solid var(--c, var(--vert-vif)); background: var(--vert-pale); border-radius: 0 10px 10px 0; }
 .md code { background: var(--trait); padding: 1px 5px; border-radius: 5px; font-size: .92em; }
 .tableau-defile { overflow-x: auto; margin: 10px 0; }
+.schema-lecon { margin: 14px 0; padding: 12px; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--carte); color: var(--encre); text-align: center; }
+.schema-lecon svg { width: 100%; height: auto; max-width: 620px; }
+.schema-lecon figcaption { margin-top: 8px; font-size: 13px; color: var(--doux); }
 .md-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; border: 1px solid var(--trait); border-radius: 12px; overflow: hidden; }
 .md-table th { background: var(--vert-nuit); color: white; text-align: left; padding: 9px 12px; font-weight: 700; }
 .md-table td { padding: 9px 12px; border-top: 1px solid var(--trait); vertical-align: top; }
