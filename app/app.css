@@ -469,6 +469,7 @@ a.outil-carte:hover, button.outil-carte:hover { transform: translateY(-2px); bor
 .outil-carte.bientot { background: transparent; border-style: dashed; box-shadow: none; }
 .outil-carte.bientot .outil-ic { filter: grayscale(1); opacity: .6; background: var(--trait); }
 .outil-carte.bientot b { color: var(--doux); }
+.tag-verrou { margin-left: auto; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #8A6A00; background: #FFF2CC; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
 .tag-bientot { margin-left: auto; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--doux); background: var(--trait); padding: 4px 9px; border-radius: 99px; }
 
 /* ---------- Profil (refonte façon réglages iPhone) ---------- */

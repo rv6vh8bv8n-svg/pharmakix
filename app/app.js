@@ -657,7 +657,8 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
       ${nbJamais && b.faites ? `<button class="raccourci" id="go-new"><span>✦</span>Les ${nbJamais} jamais faite${nbJamais > 1 ? "s" : ""}</button>` : ""}</div>` : ""}
     <h2 class="section-titre" style="--c:var(--accent-txt)"><span>🧰</span>Pour réviser ce cours</h2>
     <div class="outils-grille">
-      ${fiche ? outil(true, `href="fiches/fiche-${k}.pdf" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF")
+      ${verrou ? `<button class="outil-carte" id="fiche-pw" type="button"><span class="outil-ic">📄</span><span><b>Fiche du cours</b><small>L'essentiel du cours, en PDF</small></span><span class="tag-verrou">🔒 Premium</span></button>`
+        : fiche ? outil(true, `href="fiches/fiche-${k}.pdf" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF")
         : `<div id="fiche-stockage">${outil(false, "", "📄", "Fiche du cours", "L'essentiel du cours, en PDF")}</div>`}
       ${outil(nbFlash > 0, 'id="flash" type="button"', "🃏", "Flashcards", nbFlash ? `${nbFlash} notions clés à mémoriser` : "Les notions clés à mémoriser")}
     </div>`;
@@ -699,8 +700,10 @@ async function vuePageCours(zone, ueId, partie, coursOrdre) {
     $("#go-new")?.addEventListener("click", () => lancer((q) => !etat.suivis[q.cle], 0, "Questions jamais faites"));
   }
   $("#pw")?.addEventListener("click", () => paywall("Ce cours"));
+  $("#fiche-pw")?.addEventListener("click", () => paywall("La fiche de ce cours"));
   // Fiches rangées dans le stockage Supabase (dossier privé « fiches ») : lien temporaire d'une heure
-  if (!fiche) {
+  // La première fiche de chaque matière est libre ; les autres suivent le verrou du cours.
+  if (!fiche && !verrou) {
     sb.storage.from("fiches").createSignedUrl(`fiche-${k}.pdf`, 3600).then(({ data }) => {
       if (!data?.signedUrl || !$("#fiche-stockage")) return;
       $("#fiche-stockage").innerHTML = outil(true, `href="${data.signedUrl}" target="_blank" rel="noopener"`, "📄", "Fiche du cours", "L'essentiel du cours, en PDF");
