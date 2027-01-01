@@ -98,53 +98,42 @@ function couperTitre(nom) {
 const GENRES = { ED: "ED", TD: "TD", TP: "TP" };
 const genreDe = (nom) => (nom.match(/^(ED|TD|TP)\b/) || [])[1] || "Séances";
 
-function documentTPHtml(u, seances, tronque) {
-  const nbQ = seances.reduce((n, s) => n + s.questions.length, 0);
-  const nbP = seances.reduce((n, s) => n + s.sections.length, 0);
-  const minutes = seances.reduce((n, s) => n + (s.duree_minutes || 0), 0);
-  const ancre = (s) => `s-${s.id.replace(/[^a-z0-9-]/gi, "")}`;
-
-  const groupes = [];
-  for (const s of seances) {
-    const g = genreDe(s.nom);
-    const d = groupes.find((x) => x.g === g) || (groupes.push({ g, l: [] }), groupes[groupes.length - 1]);
-    d.l.push(s);
-  }
-  const sommaire = groupes.map((d) => `<div class="som-bloc"><div class="som-genre">${esc(GENRES[d.g] || d.g)}</div><ul>${d.l.map((s) => `
-    <li><a href="#${ancre(s)}"><span>${esc(s.nom.replace(/^(ED|TD|TP)\s*\d*\s*·\s*/, ""))}</span><i></i><b>${s.sections.length} partie${s.sections.length > 1 ? "s" : ""}</b></a>
-      <div class="som-parties">${s.sections.map((x) => esc(x.titre)).join(" · ")}</div></li>`).join("")}</ul></div>`).join("");
-
-  const corps = seances.map((s) => `<section class="seance feuille" id="${ancre(s)}">
-    <div class="seance-sur">${esc(genreDe(s.nom))} · ${esc(u.nom)}</div>
-    <h2>${esc(s.nom.replace(/^(ED|TD|TP)\s*\d*\s*·\s*/, ""))}</h2>
-    ${s.sections.map((x, n) => `<div class="partie">
-      <h3 class="partie-t">${esc(x.titre)}<em>${n + 1} / ${s.sections.length}</em></h3>
-      <div class="md">${md(x.contenu)}</div></div>`).join("")}
-  </section>`).join("");
+/* Le document d'UNE séance : sa page de titre, son sommaire, puis son texte. */
+function documentTPHtml(u, s) {
+  const genre = genreDe(s.nom);
+  const sujet = s.nom.replace(/^(ED|TD|TP)\s*(\d+)?\s*·\s*/, "");
+  const num = (s.nom.match(/^(?:ED|TD|TP)\s*(\d+)/) || [])[1];
+  const lib = (GENRES[genre] || genre) + (num ? ` ${num}` : "");
 
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TP et ED · ${esc(u.nom)}</title><style>${styleDocumentTP()}</style></head><body>
+<title>${esc(lib)} · ${esc(sujet)}</title><style>${styleDocumentTP()}</style></head><body>
 <section class="couv">
   <div class="couv-logo"><img src="/logo.svg" alt="">PharmaKix</div>
-  <div class="couv-sur">TP et ED corrigés</div>
-  ${couperTitre(u.nom)}
+  <div class="couv-sur">${esc(lib)} corrigé</div>
+  ${couperTitre(sujet)}
   <svg class="couv-trace" viewBox="0 0 800 120" preserveAspectRatio="none"><polyline fill="none" stroke="#2fd082" stroke-width="3" stroke-linejoin="round"
     points="0,70 150,70 168,36 182,104 196,70 260,70 276,50 292,90 308,70 400,70 418,36 432,104 446,70 520,70 536,52 552,88 568,70 660,70 678,40 692,100 706,70 800,70"/></svg>
-  <div class="couv-ue">${u.annee}<sup>e</sup> année · semestre ${u.semestre} · les séances de TP et d'ED faites en cours, rédigées et corrigées, dans l'ordre de l'année.</div>
+  <div class="couv-ue">${esc(u.nom)} · ${u.annee}<sup>e</sup> année, semestre ${u.semestre}${s.description ? ` — ${esc(s.description)}` : ""}</div>
   <div class="couv-stats">
-    <div><b>${seances.length}</b><span>séance${seances.length > 1 ? "s" : ""} corrigée${seances.length > 1 ? "s" : ""}</span></div>
-    <div><b>${nbP}</b><span>parties rédigées</span></div>
-    <div><b>${nbQ || minutes}</b><span>${nbQ ? "questions corrigées" : "minutes de lecture"}</span></div>
+    <div><b>${s.sections.length}</b><span>partie${s.sections.length > 1 ? "s" : ""}</span></div>
+    ${s.questions.length ? `<div><b>${s.questions.length}</b><span>questions corrigées</span></div>` : ""}
+    <div><b>${s.duree_minutes || 0}</b><span>minutes de lecture</span></div>
   </div>
   <div class="couv-pied">pharmakix.fr · Document réservé aux abonnés PharmaKix</div>
 </section>
 <section class="feuille">
   <h2 class="titre-page">Sommaire</h2>
-  <p class="sous-page">Les séances sont rangées dans l'ordre de l'année. Chaque partie reprend un temps de la séance.</p>
-  ${sommaire}
+  <p class="sous-page">La séance est rédigée dans l'ordre de la correction. Chaque partie reprend un temps du ${esc(GENRES[genre] || genre)}.</p>
+  <div class="som-bloc"><div class="som-genre">${esc(lib)}</div><ul>${s.sections.map((x, n) => `
+    <li><a href="#p-${n}"><span>${esc(x.titre)}</span><i></i><b>${n + 1} / ${s.sections.length}</b></a></li>`).join("")}</ul></div>
 </section>
-${corps}
-${tronque ? `<section class="feuille"><div class="fin"><b>La suite est réservée aux abonnés.</b> Ce document contient la première séance de la matière. Les ${tronque} autres séances de TP et d'ED sont incluses dans Premium.</div></section>` : ""}
+<section class="seance feuille">
+  <div class="seance-sur">${esc(lib)} · ${esc(u.nom)}</div>
+  <h2>${esc(sujet)}</h2>
+  ${s.sections.map((x, n) => `<div class="partie" id="p-${n}">
+    <h3 class="partie-t">${esc(x.titre)}<em>${n + 1} / ${s.sections.length}</em></h3>
+    <div class="md">${md(x.contenu)}</div></div>`).join("")}
+</section>
 </body></html>`;
 }
