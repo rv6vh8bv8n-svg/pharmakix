@@ -17,7 +17,11 @@ function styleDocumentTP() {
 @page { size: A4; margin: 16mm 15mm 18mm; }
 @page :first { margin: 0; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Archivo", sans-serif; color: var(--encre); font-size: 10.2pt; line-height: 1.5; background: #fff; }
+/* Fond de lecture : les pages sont centrées dessus, comme dans une visionneuse */
+body { margin: 0; padding: 0 0 10mm; font-family: "Archivo", sans-serif; color: var(--encre); font-size: 10.2pt; line-height: 1.5; background: #e6ebe8; }
+.couv, .feuille { margin: 0 auto; box-shadow: 0 1px 6px rgba(4, 34, 26, .14); }
+.feuille + .feuille, .couv + .feuille { margin-top: 8mm; }
+@media print { body { background: #fff; padding: 0; } .couv, .feuille { box-shadow: none; margin-top: 0; } }
 b, strong { font-weight: 700; }
 
 /* Couverture */
@@ -25,6 +29,7 @@ b, strong { font-weight: 700; }
    (« Cardiologie »). Un sujet d'ED est bien plus long et venait chevaucher le reste. */
 .couv { min-height: 297mm; width: 210mm; max-width: 100%; background: #062b20; color: #f2f7f4;
   position: relative; overflow: hidden; padding: 24mm 22mm 16mm; display: flex; flex-direction: column; }
+.feuille { background: #fff; }
 .couv > * { position: relative; }
 .couv::before { content: ""; position: absolute; right: -60mm; top: -50mm; width: 190mm; height: 190mm; border-radius: 50%; background: radial-gradient(circle, #0e9f5b55, transparent 65%); }
 .couv-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16pt; letter-spacing: -.01em; }
@@ -43,7 +48,7 @@ b, strong { font-weight: 700; }
 .couv-pied { margin-top: 7mm; font-size: 8.5pt; color: #7e9e8e; }
 
 /* Sommaire */
-.feuille { width: 210mm; max-width: 100%; margin: 0 auto; padding: 16mm 15mm 18mm; }
+.feuille { width: 210mm; max-width: 100%; padding: 16mm 15mm 18mm; }
 .titre-page { font-family: "ArchivoC"; font-weight: 900; font-size: 30pt; text-transform: uppercase; line-height: 1; margin: 0 0 2mm; }
 .sous-page { color: var(--doux); margin: 0 0 8mm; font-size: 11pt; }
 .som-bloc { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; padding: 4mm 0; border-top: 1px solid var(--trait); break-inside: avoid; }
@@ -86,6 +91,8 @@ b, strong { font-weight: 700; }
   .couv-stats { padding-top: 10mm; gap: 4mm; }
   .couv-stats b { font-size: 20pt; }
   .feuille { padding: 10mm 6mm; }
+  body { padding-bottom: 6mm; }
+  .feuille + .feuille, .couv + .feuille { margin-top: 5mm; }
   .som-bloc { grid-template-columns: 1fr; }
 }`;
 }
