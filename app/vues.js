@@ -309,7 +309,7 @@ async function vueAccueil(zone) {
 function vueCours(zone, route, params) {
   if (route[0] === "lecons") return vueLecons(zone, route.slice(1));
   if (route[0] === "agenda") { location.replace("#/agenda" + (route[1] ? "/" + route[1] : "")); return; }  // ancien lien : l'emploi du temps vit sur l'accueil
-  if (route[0] && route[1] === "tp" && route[2]) return vueSeanceTP(zone, Number(route[0]), route[2]);
+  if (route[0] && route[1] === "tp") return vueSeanceTP(zone, Number(route[0]), route[2]);
   if (route[0] && (route[1] === "annales" || route[1] === "ed")) return vueAnnales(zone, Number(route[0]), route.slice(2), route[1]);
   if (route[0] && route[1] && route[2]) return vuePageCours(zone, Number(route[0]), Number(route[1]), Number(route[2]));
   if (route[0]) return vueMatiere(zone, Number(route[0]));

@@ -360,13 +360,13 @@ function fermerLecteur() {
   lecteurDoc.remove(); lecteurDoc = null;
   document.body.classList.remove("doc-ouvert");
 }
-function ouvrirLecteur(html, titre, retourHash) {
+function ouvrirLecteur(html, titre, retourHash, opts = {}) {
   fermerLecteur();
   const zoomDepart = Number(localStorage.getItem("pk_doc_zoom")) || 1;
   const o = document.createElement("div");
   o.className = "doc-plein";
   o.innerHTML = `<div class="doc-tete">
-      <button type="button" class="doc-fermer" aria-label="Fermer le document">‹ Annales</button>
+      <button type="button" class="doc-fermer" aria-label="Fermer le document">‹ ${esc(opts.retourLib || "Annales")}</button>
       <b>${esc(titre)}</b>
       <span class="doc-outils">
         <button type="button" class="doc-z" data-p="-1" aria-label="Réduire">A−</button>
@@ -393,6 +393,7 @@ function ouvrirLecteur(html, titre, retourHash) {
       // les figures du document sont chiffrées comme son texte : l'iframe reste sur notre origine,
       // elle peut donc afficher les objets URL créés ici
       brancherMediasProteges(d);
+      if (opts.ancre) d.getElementById(opts.ancre)?.scrollIntoView();
     } catch {}
     applique();
   });
@@ -657,68 +658,52 @@ async function edParUE() {
   return m;
 }
 
-/* ---------------- Lecture d'une séance de TP ou d'ED
-   Même présentation que les annales : un document suivi, qu'on lit sans pouvoir le copier
-   ni l'enregistrer. Les questions de la séance restent accessibles en bas, comme un quiz. */
+/* ---------------- Le document des TP et ED d'une matière
+   Comme « Ouvrir le document complet » des annales : toutes les séances de la matière
+   réunies en un document avec couverture et sommaire, ouvert en plein écran. Cliquer une
+   séance ouvre le même document, positionné dessus. */
 async function vueSeanceTP(zone, ueId, id) {
   const u = ueParId(ueId);
   if (!u) { zone.innerHTML = '<div class="vide">Matière introuvable.</div>'; return; }
   const t = teinte(u);
-  const retour = `<a class="retour" href="#/cours/${ueId}">‹ ${esc(u.nom)}</a>`;
-  zone.innerHTML = `${retour}<div class="vide">Chargement…</div>`;
+  const retourHash = `#/cours/${ueId}`;
+  const retour = `<a class="retour" href="${retourHash}">‹ ${esc(u.nom)}</a>`;
+  zone.innerHTML = `${retour}<div class="vide">Ouverture du document…</div>`;
 
   const liste = (await edParUE()).get(ueId) || [];
-  const p = liste.find((x) => x.id === id);
-  if (!p) { zone.innerHTML = `${retour}<div class="carte vide">Séance introuvable.</div>`; return; }
-  const i = liste.indexOf(p);
-  if (i > 0 && !estPremium()) {
-    zone.innerHTML = `${retour}${entete(`TP et ED · ${esc(u.nom)}`, esc(p.nom), esc(p.description || ""), t)}
-      <div class="carte lanceur-reglages verrouille" style="text-align:center"><span class="gros-cadenas">🔒</span><h3>Séance Premium</h3>
-      <p class="gris">${esc(liste[0].nom)} est offerte. Toutes les autres séances de TP et d'ED sont incluses dans Premium.</p>
-      <button class="bouton" id="pw" style="background:${t}">Découvrir Premium</button></div>`;
-    $("#pw").addEventListener("click", () => paywall("Les TP et ED corrigés"));
+  if (!liste.length) { zone.innerHTML = `${retour}<div class="carte vide">Pas encore de TP ni d'ED pour cette matière.</div>`; return; }
+
+  // Sans abonnement, le document ne contient que la première séance de la matière.
+  const retenues = estPremium() ? liste : liste.slice(0, 1);
+  const tronque = liste.length - retenues.length;
+
+  let seances;
+  try {
+    seances = await Promise.all(retenues.map(async (p) => {
+      const [sec, qs] = await Promise.all([
+        sb.from("sections_lecon").select("titre,contenu,ordre").eq("pathologie_id", p.id).order("ordre"),
+        sb.from("questions_lecon").select("id").eq("pathologie_id", p.id)
+      ]);
+      return { ...p, sections: sec.data || [], questions: qs.data || [] };
+    }));
+  } catch {
+    zone.innerHTML = `${retour}<div class="carte vide">Document indisponible${horsLigne.actif ? " hors ligne" : ""}.</div>`;
     return;
   }
+  seances = seances.filter((x) => x.sections.length);
+  if (!seances.length) { zone.innerHTML = `${retour}<div class="carte vide">Document indisponible pour l'instant.</div>`; return; }
 
-  const [sec, qs] = await Promise.all([
-    sb.from("sections_lecon").select("titre,icone,contenu,ordre").eq("pathologie_id", id).order("ordre"),
-    sb.from("questions_lecon").select("id,question,reponses,bonne_reponse,bonnes_reponses,explication,ordre").eq("pathologie_id", id).order("ordre")
-  ]);
-  const sections = sec.data || [];
-  if (!sections.length) { zone.innerHTML = `${retour}<div class="carte vide">Séance indisponible pour l'instant.</div>`; return; }
-  const questions = (qs.data || []).map((q) => {
-    const bonnes = q.bonnes_reponses?.length ? q.bonnes_reponses : [q.bonne_reponse];
-    return { id: q.id, enonce: q.question, reponses: q.reponses, bonnes, type: bonnes.length > 1 ? "qrm" : "qcm",
-             explication: q.explication || "", cours: p.nom, cle: `${p.id}|${q.question}`, pathologie_id: p.id };
-  });
-  const prec = liste[i - 1], suiv = liste[i + 1];
-  const lien = (x) => `#/cours/${ueId}/tp/${encodeURIComponent(x.id)}`;
+  const vise = seances.find((x) => x.id === id);
+  const ancre = vise ? `s-${vise.id.replace(/[^a-z0-9-]/gi, "")}` : "";
+  const html = documentTPHtml(u, seances, tronque);
 
-  // Sur-titre : « ED 3 », « TD 1 », « TP »… repris du nom de la séance, jamais inventé.
-  const g = p.nom.match(/^(ED|TD|TP)\s*(\d+)?/);
-  const genreLib = g ? g[1] + (g[2] ? ` ${g[2]}` : "") : "Séance";
-  zone.innerHTML = `${retour}
-    <div class="ann doc-seance" style="--c:${t}">
-      <div class="doc-tete">
-        <div class="doc-sur">${genreLib}</div>
-        <h1 class="doc-titre">${esc(p.nom)}</h1>
-        <ol class="doc-som">${sections.map((x, n) => `<li><a href="#" data-part="${n}"><span>${n + 1}</span>${esc(x.titre)}</a></li>`).join("")}</ol>
-      </div>
-      <div class="doc-page">${sections.map((x, n) => `<div class="ann-prof" id="part-${n}"><span>${esc(x.titre)}</span><small>${n + 1} / ${sections.length}</small></div>
-        <div class="md">${md(x.contenu)}</div>`).join("")}</div>
-    </div>
-    ${questions.length ? `<div class="carte fin-lecon" style="--c:${t}"><h3>Tu as fini de lire ?</h3>
-      <p class="gris">${questions.length} questions pour vérifier que la séance est acquise.</p>
-      <div class="actions-serie"><button class="bouton" id="quiz-tp" style="background:${t}">Faire les questions de la séance</button></div></div>` : ""}
-    <div class="ann-nav">${prec ? `<a class="bouton secondaire" href="${lien(prec)}">‹ ${esc(prec.nom)}</a>` : "<span></span>"}
-      ${suiv ? `<a class="bouton secondaire" href="${lien(suiv)}">${esc(suiv.nom)} ›</a>` : ""}</div>`;
-
-  const doc = zone.querySelector(".doc-seance");
-  doc.querySelectorAll("[data-part]").forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault(); document.getElementById(`part-${a.dataset.part}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }));
-  ["copy", "cut", "contextmenu", "dragstart"].forEach((ev) => doc.addEventListener(ev, (e) => e.preventDefault()));
-  $("#quiz-tp")?.addEventListener("click", () => lancerSerie({ titre: p.nom, questions, couleur: t, nomCours: p.nom }));
+  zone.innerHTML = `${retour}${entete(esc(u.nom), "TP et ED corrigés", "Lecture en plein écran", t)}
+    <div class="carte vide">Le document est ouvert par-dessus l'écran.
+      <p><button class="comprime" type="button" id="doc-rouvrir">Rouvrir le document</button></p>
+      ${tronque ? `<p class="gris">Il contient la première séance. Les ${tronque} autres sont incluses dans Premium.</p>` : ""}</div>`;
+  const lancer = () => ouvrirLecteur(html, `TP et ED · ${u.nom}`, retourHash, { retourLib: u.nom, ancre });
+  zone.querySelector("#doc-rouvrir").onclick = lancer;
+  lancer();
 }
 
 async function vueMatiere(zone, ueId) {
@@ -785,7 +770,7 @@ async function vueMatiere(zone, ueId) {
       ${etape(2, "🎯", "S'entraîner", "Séries de questions sur toute la matière", 'href="#" data-va="m-entrainer"')}
       ${aED ? etape(nStats, "📐", "ED", "Corrigés de la fac et sujets pour s'entraîner", 'href="#" data-va="m-ed"') : ""}
       ${aAnnales ? etape(nAnn, "📝", "Annales", aED ? "Biophysique et chimie analytique" : "Les sujets d'examen corrigés", `href="#/cours/${ueId}/annales"`) : ""}
-      ${aEDTP ? etape(nEDTP, "📐", "TP et ED", `${edsUE.length} séance${edsUE.length > 1 ? "s" : ""} corrigée${edsUE.length > 1 ? "s" : ""}`, 'href="#" data-va="m-edtp"') : ""}
+      ${aEDTP ? etape(nEDTP, "📐", "TP et ED", `${edsUE.length} séance${edsUE.length > 1 ? "s" : ""} corrigée${edsUE.length > 1 ? "s" : ""}`, `href="#/cours/${ueId}/tp"`) : ""}
       ${ueId === 14 && tpPourMoi() ? etape(nExtra, "🔬", "TP partiel", "Parasites sur lame : ecto et endoparasites", 'href="#/tp-infectio"') : ""}
       ${ueId === UE_SCHEMAS ? etape(nExtra, "🧬", "Schémas", "Les schémas des cours, à légender soi-même", 'href="#/biodiversite"') : ""}
       ${ueId === UE_PHARMACOGNOSIE ? etape(nExtra, "🔬", "TP", "Reconnaître les drogues végétales en vitrine", 'href="#/tp-pharmaco"') : ""}
@@ -816,7 +801,10 @@ async function vueMatiere(zone, ueId) {
     <a class="carte ann-appel" href="#/cours/${ueId}/annales" style="--c:${t}" id="m-ann"><span class="ann-appel-ic">📝</span>
       <span><b>${aED ? "Annales de biophysique et de chimie analytique, corrigées" : "Les sujets d'examen, corrigés"}</b><small id="m-ann-info">Toutes les sessions, classées par année</small></span><span class="fin">›</span></a>` : ""}
     ${aEDTP ? `<h2 class="m-titre" id="m-edtp"><span style="background:${t}">${nEDTP}</span>TP et ED corrigés</h2>
-    <p class="m-aide">Les séances de TP et d'ED faites en cours, remises au propre et corrigées, avec leurs questions à la fin.</p>
+    <p class="m-aide">Les séances de TP et d'ED faites en cours, remises au propre et corrigées.</p>
+    <a class="carte ann-appel" href="#/cours/${ueId}/tp" style="--c:${t}"><span class="ann-appel-ic">📘</span>
+      <span><b>Ouvrir le document complet</b><small>Les ${edsUE.length} séances réunies, avec sommaire</small></span>
+      <span class="fin">›</span></a>
     <div class="carte sans-pad liste-cours">${edsUE.map((p, i) => {
       const libre = estPremium() || i === 0;
       return `<a href="${libre ? `#/cours/${ueId}/tp/${encodeURIComponent(p.id)}` : "#"}" data-tpv="${libre ? "" : "1"}">
