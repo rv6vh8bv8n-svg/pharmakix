@@ -21,20 +21,26 @@ body { margin: 0; font-family: "Archivo", sans-serif; color: var(--encre); font-
 b, strong { font-weight: 700; }
 
 /* Couverture */
-.couv { min-height: 297mm; width: 210mm; max-width: 100%; background: #062b20; color: #f2f7f4; position: relative; overflow: hidden; padding: 30mm 22mm; }
+/* Tout en flux : la couverture d'annales était calée en absolu pour un titre court
+   (« Cardiologie »). Un sujet d'ED est bien plus long et venait chevaucher le reste. */
+.couv { min-height: 297mm; width: 210mm; max-width: 100%; background: #062b20; color: #f2f7f4;
+  position: relative; overflow: hidden; padding: 24mm 22mm 16mm; display: flex; flex-direction: column; }
+.couv > * { position: relative; }
 .couv::before { content: ""; position: absolute; right: -60mm; top: -50mm; width: 190mm; height: 190mm; border-radius: 50%; background: radial-gradient(circle, #0e9f5b55, transparent 65%); }
-.couv-logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17pt; letter-spacing: -.01em; }
-.couv-logo img { width: 42px; height: 42px; }
-.couv-sur { margin-top: 26mm; font-family: "ArchivoC"; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; font-size: 10pt; color: #7fd6a6; }
-.couv h1 { font-family: "ArchivoC"; font-weight: 900; font-size: 64pt; line-height: .9; margin: 6mm 0 0; letter-spacing: -.01em; text-transform: uppercase; }
+.couv-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16pt; letter-spacing: -.01em; }
+.couv-logo img { width: 36px; height: 36px; }
+.couv-sur { margin-top: 16mm; font-family: "ArchivoC"; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; font-size: 10pt; color: #7fd6a6; }
+.couv h1 { font-family: "ArchivoC"; font-weight: 900; font-size: 52pt; line-height: .92; margin: 5mm 0 0; letter-spacing: -.01em; text-transform: uppercase; overflow-wrap: break-word; }
+.couv h1.long { font-size: 40pt; }
+.couv h1.tres-long { font-size: 31pt; }
 .couv h1 span { color: #2fd082; display: block; }
-.couv-trace { position: absolute; left: 0; right: 0; top: 118mm; height: 40mm; opacity: .9; }
-.couv-ue { margin-top: 70mm; font-size: 13pt; color: #cfe3d8; max-width: 120mm; }
-.couv-stats { position: absolute; left: 22mm; right: 22mm; bottom: 26mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.couv-trace { height: 26mm; width: 100%; margin: 9mm 0 0; flex: none; opacity: .9; }
+.couv-ue { margin-top: 9mm; font-size: 12pt; color: #cfe3d8; max-width: 130mm; }
+.couv-stats { margin-top: auto; padding-top: 16mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
 .couv-stats div { border-top: 2px solid #2fd082; padding-top: 3mm; }
 .couv-stats b { display: block; font-family: "ArchivoC"; font-weight: 900; font-size: 30pt; line-height: 1; color: #fff; }
 .couv-stats span { font-size: 9.5pt; color: #a9c9b8; }
-.couv-pied { position: absolute; left: 22mm; bottom: 12mm; font-size: 8.5pt; color: #7e9e8e; }
+.couv-pied { margin-top: 7mm; font-size: 8.5pt; color: #7e9e8e; }
 
 /* Sommaire */
 .feuille { width: 210mm; max-width: 100%; margin: 0 auto; padding: 16mm 15mm 18mm; }
@@ -72,13 +78,13 @@ b, strong { font-weight: 700; }
 .md figcaption { font-size: 8pt; color: var(--doux); margin-top: 1mm; }
 .fin { margin-top: 10mm; padding: 4mm 5mm; background: var(--creme); border-radius: 10px; font-size: 9.6pt; color: var(--doux); }
 @media (max-width: 760px) {
-  .couv { padding: 18mm 10mm; min-height: 0; }
-  .couv h1 { font-size: 38pt; }
-  .couv-ue { margin-top: 30mm; }
-  .couv-trace { position: static; height: 26mm; margin: 8mm 0 0; }
-  .couv-stats { position: static; margin-top: 10mm; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .couv { padding: 14mm 9mm; min-height: 0; }
+  .couv h1 { font-size: 34pt; }
+  .couv h1.long { font-size: 27pt; }
+  .couv h1.tres-long { font-size: 22pt; }
+  .couv-trace { height: 18mm; margin: 7mm 0 0; }
+  .couv-stats { padding-top: 10mm; gap: 4mm; }
   .couv-stats b { font-size: 20pt; }
-  .couv-pied { position: static; margin-top: 8mm; }
   .feuille { padding: 10mm 6mm; }
   .som-bloc { grid-template-columns: 1fr; }
 }`;
@@ -87,12 +93,13 @@ b, strong { font-weight: 700; }
 /* Le titre de la matière coupé en deux, comme sur les couvertures d'annales */
 function couperTitre(nom) {
   const n = esc(nom);
-  if (n.length < 9) return `<h1>${n}</h1>`;
+  const cl = nom.length > 46 ? " class=\"tres-long\"" : nom.length > 30 ? " class=\"long\"" : "";
+  if (n.length < 9) return `<h1${cl}>${n}</h1>`;
   const c = Math.round(n.length * 0.55);
   let i = n.lastIndexOf(" ", c);
   if (i < 3) i = n.indexOf(" ", c);
   if (i < 3) i = c;
-  return `<h1>${n.slice(0, i).trim()}<span>${n.slice(i).trim()}</span></h1>`;
+  return `<h1${cl}>${n.slice(0, i).trim()}<span>${n.slice(i).trim()}</span></h1>`;
 }
 
 const GENRES = { ED: "ED", TD: "TD", TP: "TP" };
